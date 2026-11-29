@@ -1,6 +1,7 @@
 'use client'
 
 import { useAuth } from '@/context/auth'
+import { useCall } from '@/components/calls/CallProvider'
 import {
   callLogView,
   ChatError,
@@ -59,6 +60,14 @@ export default function MoveChatButton({
 
   const enabled = !!moveId && !!authId && hasCounterpart
   const closed = isConversationClosed(moveStatus)
+
+  // The chat is a modal dialog, which makes everything outside it inert: an
+  // incoming ring could be seen but not answered, and an active call's hang-up
+  // and mute could not be reached (P6 pass 2026-11-29). Step aside for calls.
+  const { busy: callBusy } = useCall()
+  useEffect(() => {
+    if (callBusy) setOpen(false)
+  }, [callBusy])
 
   // Load once, then follow realtime for as long as the button is on screen.
   useEffect(() => {

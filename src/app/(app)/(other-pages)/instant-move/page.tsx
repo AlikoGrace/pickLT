@@ -37,6 +37,7 @@ import { isPhoneFallbackOpen } from '@/lib/call-state'
 import { parseBreakdown } from '@/lib/pricingEngine'
 import { useTranslation } from 'react-i18next'
 import { claimMoveCancellation, markMoveCancellationExplained } from '@/lib/cancellation-alerts'
+import { shouldChooseAnotherMover, type OfferState } from '@/lib/move-offer'
 
 // ─── Types ──────────────────────────────────────────────
 interface MoverInfo {
@@ -162,9 +163,24 @@ const InstantMovePage = () => {
           throw new Error(err.error || t('errors:move.loadFailed'))
         }
         const data = await res.json()
+        // The offer ended while this page was closed (declined or ran out):
+        // same as the live event below, pick another mover.
+        const offer = data.offer as OfferState | null
+        if (shouldChooseAnotherMover(data.move?.status, offer)) {
+          if (offer?.lastMoverProfileId) {
+            const existing = JSON.parse(sessionStorage.getItem('declinedMoverIds') || '[]') as string[]
+            if (!existing.includes(offer.lastMoverProfileId)) {
+              existing.push(offer.lastMoverProfileId)
+              sessionStorage.setItem('declinedMoverIds', JSON.stringify(existing))
+            }
+          }
+          sessionStorage.removeItem('activeMoveId')
+          sessionStorage.removeItem('activeMoveRequestId')
+          router.push('/instant-move/select-mover')
+          return
+        }
         setMoveData(data.move as MoveData)
-        setMover(data.mover as MoverInfo)
-        console.log(data)
+        setMover((data.mover as MoverInfo | null) ?? null)
       } catch (err) {
         console.error('Failed to fetch move data:', err)
         setLoadError(err instanceof Error ? err.message : t('errors:move.loadFailed'))
@@ -917,7 +933,9 @@ const InstantMovePage = () => {
     )
   }
 
-  if (loadError || !moveData || !mover) {
+  // No mover until one accepts (create-instant leaves the move unassigned),
+  // so a missing mover only means "not found" once the move left waiting.
+  if (loadError || !moveData || (!mover && !waitingForAcceptance)) {
     return (
       <div className="fixed inset-0 bg-white dark:bg-neutral-900 flex items-center justify-center p-4">
         <div className="text-center max-w-sm">

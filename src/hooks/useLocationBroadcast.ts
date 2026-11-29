@@ -57,11 +57,17 @@ export function useLocationBroadcast({
     if (!enabled) return
     if (typeof navigator === 'undefined' || !navigator.geolocation) return
 
+    // Last fix from the watch; dropped when the watch reports an error, so the
+    // heartbeat never keeps a lost position alive.
+    let lastFix: GeolocationPosition | null = null
+
     watchId.current = navigator.geolocation.watchPosition(
       (position) => {
+        lastFix = position
         sendLocation(position)
       },
       (err) => {
+        lastFix = null
         console.warn('[LocationBroadcast] Geolocation error:', err.message)
       },
       {
@@ -71,11 +77,21 @@ export function useLocationBroadcast({
       }
     )
 
+    // watchPosition only fires when the position changes, so a mover standing
+    // still (a laptop, a parked van) stopped sending and went stale after the
+    // 3-minute window: online on the dashboard, invisible to clients (P6 pass
+    // 2026-11-29). No callback means no movement, so re-send the last fix as a
+    // heartbeat, at least 15 s apart (sendLocation still throttles).
+    const heartbeat = setInterval(() => {
+      if (lastFix) sendLocation(lastFix)
+    }, Math.max(intervalMs, 15_000))
+
     return () => {
+      clearInterval(heartbeat)
       if (watchId.current !== null) {
         navigator.geolocation.clearWatch(watchId.current)
         watchId.current = null
       }
     }
-  }, [enabled, sendLocation])
+  }, [enabled, sendLocation, intervalMs])
 }

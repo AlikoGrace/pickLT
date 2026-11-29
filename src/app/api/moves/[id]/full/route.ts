@@ -7,6 +7,8 @@ import { getSessionUserId } from '@/lib/auth-session'
 import { displayNameOf } from '@/lib/account-delete'
 import { isOnJob, type JobMove } from '@/lib/mover-position'
 import { PLATFORM_TZ } from '@/lib/constants'
+import { Query } from 'node-appwrite'
+import { isOfferedMover, offerStateOf, type OfferRequestRow } from '@/lib/move-offer'
 
 /**
  * GET /api/moves/[id]/full
@@ -59,7 +61,30 @@ export async function GET(
 
     const isMover = moverProfile?.userId === userId || (moverProfile?.userId as any)?.$id === userId
 
-    if (!isOwner && !isMover) {
+    // An unassigned move (instant moves stay `booked` until accept) is offered
+    // through move_requests: the offered mover may read it for the popup, and
+    // the client learns whether an offer is still open (P6 pass 2026-11-29).
+    let offerRows: OfferRequestRow[] = []
+    if (!moverProfileId) {
+      const requests = await databases.listDocuments(
+        APPWRITE.DATABASE_ID,
+        APPWRITE.COLLECTIONS.MOVE_REQUESTS,
+        [Query.equal('moveId', [id]), Query.orderDesc('$createdAt'), Query.limit(50)]
+      )
+      offerRows = requests.documents as unknown as OfferRequestRow[]
+    }
+
+    let isOffered = false
+    if (!isOwner && !isMover && offerRows.length > 0) {
+      const own = await databases.listDocuments(
+        APPWRITE.DATABASE_ID,
+        APPWRITE.COLLECTIONS.MOVER_PROFILES,
+        [Query.equal('userId', [userId]), Query.limit(1)]
+      )
+      isOffered = isOfferedMover(offerRows, own.documents[0]?.$id ?? null)
+    }
+
+    if (!isOwner && !isMover && !isOffered) {
       return NextResponse.json({ error: t('errors:auth.forbidden') }, { status: 403 })
     }
 
@@ -88,6 +113,8 @@ export async function GET(
     const response: Record<string, unknown> = {
       // Only the client answers a price prompt (`move.pendingOffer`, plan pricing/8).
       viewerIsClient: isOwner,
+      // Unassigned moves only: is an offer still open, and how did the last end.
+      offer: !moverProfileId && isOwner ? offerStateOf(offerRows) : null,
       move: {
         ...move,
         // Flatten moverProfileId to just the ID string
