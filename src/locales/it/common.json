@@ -29,6 +29,9 @@
     "continue": {
       "cta": "Continua"
     },
+    "darkMode": {
+      "label": "Modalità scura"
+    },
     "decline": {
       "cta": "Rifiuta"
     },

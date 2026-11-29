@@ -29,6 +29,9 @@
     "continue": {
       "cta": "Devam et"
     },
+    "darkMode": {
+      "label": "Karanlık mod"
+    },
     "decline": {
       "cta": "Reddet"
     },

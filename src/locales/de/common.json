@@ -29,6 +29,9 @@
     "continue": {
       "cta": "Weiter"
     },
+    "darkMode": {
+      "label": "Dunkelmodus"
+    },
     "decline": {
       "cta": "Ablehnen"
     },

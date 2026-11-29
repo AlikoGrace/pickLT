@@ -29,6 +29,9 @@
     "continue": {
       "cta": "Continuar"
     },
+    "darkMode": {
+      "label": "Modo oscuro"
+    },
     "decline": {
       "cta": "Rechazar"
     },

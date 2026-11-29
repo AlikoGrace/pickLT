@@ -29,6 +29,9 @@
     "continue": {
       "cta": "Kontynuuj"
     },
+    "darkMode": {
+      "label": "Tryb ciemny"
+    },
     "decline": {
       "cta": "Odrzuć"
     },
