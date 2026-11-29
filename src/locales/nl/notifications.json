@@ -213,7 +213,7 @@
   "offer": {
     "priceConfirm": {
       "title": "Nieuwe prijs bevestigen",
-      "body": "Een verhuizer die verder weg is kan je verhuizing doen voor {{amount}} {{currency}} in plaats van {{previousAmount}} {{currency}}. Open de verhuizing om te accepteren of te weigeren."
+      "body": "Een andere verhuizer kan je verhuizing doen voor {{amount}} {{currency}} in plaats van {{previousAmount}} {{currency}}. Open de verhuizing om te accepteren of te weigeren."
     },
     "clientDeclined": {
       "title": "Prijs niet geaccepteerd",

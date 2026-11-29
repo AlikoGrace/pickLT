@@ -217,7 +217,7 @@
   "offer": {
     "priceConfirm": {
       "title": "Nowa cena do potwierdzenia",
-      "body": "Przewoźnik znajdujący się dalej może wykonać Twoją przeprowadzkę za {{amount}} {{currency}} zamiast {{previousAmount}} {{currency}}. Otwórz przeprowadzkę, aby zaakceptować lub odrzucić."
+      "body": "Inny przewoźnik może wykonać Twoją przeprowadzkę za {{amount}} {{currency}} zamiast {{previousAmount}} {{currency}}. Otwórz przeprowadzkę, aby zaakceptować lub odrzucić."
     },
     "clientDeclined": {
       "title": "Cena nie została zaakceptowana",

@@ -18,6 +18,7 @@ import {
   pendingOfferExpired,
   priceOfferForMover,
 } from '@/lib/offer-pricing-server'
+import { CLIENT_NO_ANSWER } from '@/lib/pending-offer'
 
 /**
  * POST /api/moves/offer-decision
@@ -97,20 +98,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, action: 'clientDecline', moveId })
     }
 
-    const expire = async (fnCode: 'offer.notPending' | 'offer.expired') => {
+    // A late answer leaves the prompt `unconfirmed` (this mover is not offered
+    // the move again); a move that went elsewhere or a price that moved leaves
+    // it `expired`.
+    const expire = async (
+      fnCode: 'offer.notPending' | 'offer.expired',
+      requestStatus: 'expired' | typeof CLIENT_NO_ANSWER = 'expired',
+    ) => {
       await closePendingOffer({
         databases,
         move,
         moveId,
         pending,
-        requestStatus: 'expired',
+        requestStatus,
         i18nKey: 'offer.clientNoAnswer',
         title: 'Offer closed',
         body: 'The client did not confirm the price in time. The move was not assigned to you.',
       })
       return refuse(fnCode)
     }
-    if (pendingOfferExpired(pending, Date.now())) return expire('offer.expired')
+    if (pendingOfferExpired(pending, Date.now())) return expire('offer.expired', CLIENT_NO_ANSWER)
 
     const existingMover = relId(move.moverProfileId)
     if ((existingMover && existingMover !== pending.moverProfileId) || !ASSIGNABLE_STATUSES.has(move.status)) {

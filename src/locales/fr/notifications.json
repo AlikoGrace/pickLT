@@ -213,7 +213,7 @@
   "offer": {
     "priceConfirm": {
       "title": "Nouveau prix à confirmer",
-      "body": "Un déménageur plus éloigné peut effectuer votre déménagement pour {{amount}} {{currency}} au lieu de {{previousAmount}} {{currency}}. Ouvrez le déménagement pour accepter ou refuser."
+      "body": "Un autre déménageur peut effectuer votre déménagement pour {{amount}} {{currency}} au lieu de {{previousAmount}} {{currency}}. Ouvrez le déménagement pour accepter ou refuser."
     },
     "clientDeclined": {
       "title": "Prix non accepté",

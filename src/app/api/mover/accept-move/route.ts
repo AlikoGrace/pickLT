@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
             userId: clientAuthId,
             type: 'system',
             title: 'New price to confirm',
-            body: 'A mover farther away can take your move at a different price. Please confirm.',
+            body: 'Another mover can take your move at a different price. Please confirm.',
             data: { moveId, handle: targetMove.handle ?? null },
             i18n: {
               key: 'offer.priceConfirm',

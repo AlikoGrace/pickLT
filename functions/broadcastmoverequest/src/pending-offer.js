@@ -16,6 +16,26 @@
 export const CLIENT_CONFIRM_SECONDS = 180;
 /** The request status while the client is being asked. */
 export const AWAITING_CLIENT = 'awaiting_client';
+/**
+ * The request status when the client did not confirm the price in time (no
+ * answer, or an answer after the time ran out). Unlike `expired` (an offer
+ * nobody answered, which stays open to that mover), this mover is not offered
+ * the move again: plan pricing/8 sends it "to the others" (P6 pass 2026-11-29).
+ */
+export const CLIENT_NO_ANSWER = 'unconfirmed';
+
+/**
+ * Mark a lapsed price prompt `unconfirmed`, or `expired` where the schema has
+ * no `unconfirmed` yet (scripts/widen-request-status.ts). `update` writes the
+ * request row's columns.
+ */
+export async function markUnconfirmed(update, respondedAt) {
+  try {
+    await update({ status: CLIENT_NO_ANSWER, respondedAt });
+  } catch {
+    await update({ status: 'expired', respondedAt });
+  }
+}
 
 function cents(eur) {
   const n = Number(eur);

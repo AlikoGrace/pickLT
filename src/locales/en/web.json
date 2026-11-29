@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "New price to confirm",
     "body": {
-      "named": "{{name}} can take your move. This mover is farther from your pickup address, so the price is higher.",
-      "unnamed": "A mover farther from your pickup address can take your move, so the price is higher."
+      "named": "{{name}} can take your move. The price is higher because of this mover's distance to your pickup address and their vehicle.",
+      "unnamed": "Another mover can take your move. The price is higher because of their distance to your pickup address and their vehicle."
     },
     "distance": {
       "label": "Mover's distance to the pickup address"

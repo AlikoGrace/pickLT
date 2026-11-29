@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Nuevo precio por confirmar",
     "body": {
-      "named": "{{name}} puede hacer tu mudanza. Este transportista está más lejos de tu dirección de recogida, por eso el precio es más alto.",
-      "unnamed": "Un transportista que está más lejos de tu dirección de recogida puede hacer tu mudanza, por eso el precio es más alto."
+      "named": "{{name}} puede hacer tu mudanza. El precio es más alto por la distancia de este transportista a tu dirección de recogida y por su vehículo.",
+      "unnamed": "Otro transportista puede hacer tu mudanza. El precio es más alto por su distancia a tu dirección de recogida y por su vehículo."
     },
     "distance": {
       "label": "Distancia del transportista a la dirección de recogida"

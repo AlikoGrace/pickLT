@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Nouveau prix à confirmer",
     "body": {
-      "named": "{{name}} peut effectuer votre déménagement. Ce déménageur est plus éloigné de votre adresse d'enlèvement, le prix est donc plus élevé.",
-      "unnamed": "Un déménageur plus éloigné de votre adresse d'enlèvement peut effectuer votre déménagement, le prix est donc plus élevé."
+      "named": "{{name}} peut effectuer votre déménagement. Le prix est plus élevé en raison de la distance de ce déménageur à votre adresse d'enlèvement et de son véhicule.",
+      "unnamed": "Un autre déménageur peut effectuer votre déménagement. Le prix est plus élevé en raison de sa distance à votre adresse d'enlèvement et de son véhicule."
     },
     "distance": {
       "label": "Distance du déménageur jusqu'à l'adresse d'enlèvement"

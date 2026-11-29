@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Neuen Preis bestätigen",
     "body": {
-      "named": "{{name}} kann Ihren Umzug übernehmen. Dieser Umzugshelfer ist weiter von Ihrer Abholadresse entfernt, daher ist der Preis höher.",
-      "unnamed": "Ein Umzugshelfer, der weiter von Ihrer Abholadresse entfernt ist, kann Ihren Umzug übernehmen, daher ist der Preis höher."
+      "named": "{{name}} kann Ihren Umzug übernehmen. Der Preis ist wegen der Entfernung dieses Umzugshelfers zu Ihrer Abholadresse und seines Fahrzeugs höher.",
+      "unnamed": "Ein anderer Umzugshelfer kann Ihren Umzug übernehmen. Der Preis ist wegen seiner Entfernung zu Ihrer Abholadresse und seines Fahrzeugs höher."
     },
     "distance": {
       "label": "Entfernung des Umzugshelfers zur Abholadresse"

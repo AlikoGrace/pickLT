@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Onaylanacak yeni fiyat",
     "body": {
-      "named": "{{name}} taşımanızı yapabilir. Bu nakliyeci alım adresinize daha uzak olduğu için fiyat daha yüksek.",
-      "unnamed": "Alım adresinize daha uzak bir nakliyeci taşımanızı yapabilir, bu nedenle fiyat daha yüksek."
+      "named": "{{name}} taşımanızı yapabilir. Bu nakliyecinin alım adresinize uzaklığı ve aracı nedeniyle fiyat daha yüksek.",
+      "unnamed": "Başka bir nakliyeci taşımanızı yapabilir. Alım adresinize uzaklığı ve aracı nedeniyle fiyat daha yüksek."
     },
     "distance": {
       "label": "Nakliyecinin alım adresine mesafesi"

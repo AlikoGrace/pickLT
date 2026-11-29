@@ -307,6 +307,9 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
   const { t } = useTranslation()
   const { user } = useAuth()
   const vehicle = useVehicleReadiness()
+  // An offer is priced for this mover's own vehicle (P6 pass 2026-11-29), so
+  // that is the vehicle shown; the move's class is the one it was booked with.
+  const offerVehicleType = user?.moverDetails?.vehicleType || null
 
   const moverProfileId = user?.moverDetails?.profileId
   const isVerifiedMover = user?.moverDetails?.verificationStatus === 'verified'
@@ -800,10 +803,10 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
                   {crewText}
                 </span>
               )}
-              {move?.vehicleType && (
+              {(offerVehicleType || move?.vehicleType) && (
                 <span className="text-xs px-2 py-1 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 rounded-full flex items-center gap-1">
                   <TruckIcon className="w-3 h-3" />
-                  {vehicleLabel(t, move.vehicleType)}
+                  {vehicleLabel(t, offerVehicleType || move?.vehicleType)}
                 </span>
               )}
             </div>
@@ -1028,7 +1031,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
                     {move.totalWeightKg != null && move.totalWeightKg > 0 && (
                       <InfoRow icon={CubeIcon} label={t('booking:field.weight.label')} value={formatWeightKg(move.totalWeightKg)} />
                     )}
-                    {move.vehicleType && <InfoRow icon={TruckIcon} label={t('booking:field.vehicle.label')} value={vehicleLabel(t, move.vehicleType)} />}
+                    {(offerVehicleType || move.vehicleType) && <InfoRow icon={TruckIcon} label={t('booking:field.vehicle.label')} value={vehicleLabel(t, offerVehicleType || move.vehicleType)} />}
                     {crewText && <InfoRow icon={UserGroupIcon} label={t('booking:field.crew.label')} value={crewText} />}
                   </div>
 

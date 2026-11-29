@@ -213,7 +213,7 @@
   "offer": {
     "priceConfirm": {
       "title": "New price to confirm",
-      "body": "A mover farther away can take your move for {{amount}} {{currency}} instead of {{previousAmount}} {{currency}}. Open the move to accept or decline."
+      "body": "Another mover can take your move for {{amount}} {{currency}} instead of {{previousAmount}} {{currency}}. Open the move to accept or decline."
     },
     "clientDeclined": {
       "title": "Price not accepted",

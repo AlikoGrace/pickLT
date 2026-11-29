@@ -213,7 +213,7 @@
   "offer": {
     "priceConfirm": {
       "title": "Nuevo precio por confirmar",
-      "body": "Un transportista más lejano puede hacer tu mudanza por {{amount}} {{currency}} en lugar de {{previousAmount}} {{currency}}. Abre la mudanza para aceptar o rechazar."
+      "body": "Otro transportista puede hacer tu mudanza por {{amount}} {{currency}} en lugar de {{previousAmount}} {{currency}}. Abre la mudanza para aceptar o rechazar."
     },
     "clientDeclined": {
       "title": "Precio no aceptado",

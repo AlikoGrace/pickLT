@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Nieuwe prijs bevestigen",
     "body": {
-      "named": "{{name}} kan je verhuizing doen. Deze verhuizer is verder van je ophaaladres, daarom is de prijs hoger.",
-      "unnamed": "Een verhuizer die verder van je ophaaladres is kan je verhuizing doen, daarom is de prijs hoger."
+      "named": "{{name}} kan je verhuizing doen. De prijs is hoger door de afstand van deze verhuizer tot je ophaaladres en zijn voertuig.",
+      "unnamed": "Een andere verhuizer kan je verhuizing doen. De prijs is hoger door zijn afstand tot je ophaaladres en zijn voertuig."
     },
     "distance": {
       "label": "Afstand van de verhuizer tot het ophaaladres"

@@ -39,9 +39,11 @@ export function approachMetres(move, mover) {
 
 /**
  * The offer for this mover: the move's stored quote with the approach line for
- * the mover's distance. `null` when the move has no v3 quote, is not an instant
- * move, or a position is missing; the caller then offers the move at its
- * stored price, as before this feature.
+ * the mover's distance and the vehicle line for the mover's own class (a
+ * rebroadcast can reach a mover with another vehicle than the one the move was
+ * priced for; P6 pass 2026-11-29). `null` when the move has no v3 quote, is
+ * not an instant move, or a position is missing; the caller then offers the
+ * move at its stored price, as before this feature.
  */
 export function priceOfferForMover({ move, mover, config, approachM }) {
   if (!move || move.moveCategory !== 'instant') return null;
@@ -49,7 +51,7 @@ export function priceOfferForMover({ move, mover, config, approachM }) {
   if (!stored || stored.mode !== 'instant') return null;
   const metres = typeof approachM === 'number' && Number.isFinite(approachM) ? Math.max(0, Math.round(approachM)) : approachMetres(move, mover);
   if (metres === null) return null;
-  const breakdown = repriceApproach(stored, metres / 1000, config);
+  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType);
   return {
     breakdown,
     approachM: metres,
@@ -71,10 +73,13 @@ export function offerColumns(offer) {
 
 /** Columns of a `moves` row when this offer becomes the price of the move. */
 export function movePriceColumns(offer) {
+  const vehicleType = offer.breakdown?.profile?.vehicleType;
   return {
     estimatedPrice: offer.total,
     priceBreakdown: serializeBreakdown(offer.breakdown),
     approachM: offer.approachM,
+    // The class the move is now priced with: the assigned mover's.
+    ...(typeof vehicleType === 'string' && vehicleType ? { vehicleType } : {}),
   };
 }
 

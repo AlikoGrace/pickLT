@@ -1912,8 +1912,8 @@
   "priceConfirm": {
     "title": "Nuovo prezzo da confermare",
     "body": {
-      "named": "{{name}} può eseguire il tuo trasloco. Questo traslocatore è più lontano dal tuo indirizzo di ritiro, quindi il prezzo è più alto.",
-      "unnamed": "Un traslocatore più lontano dal tuo indirizzo di ritiro può eseguire il tuo trasloco, quindi il prezzo è più alto."
+      "named": "{{name}} può eseguire il tuo trasloco. Il prezzo è più alto per la distanza di questo traslocatore dal tuo indirizzo di ritiro e per il suo veicolo.",
+      "unnamed": "Un altro traslocatore può eseguire il tuo trasloco. Il prezzo è più alto per la sua distanza dal tuo indirizzo di ritiro e per il suo veicolo."
     },
     "distance": {
       "label": "Distanza del traslocatore dall'indirizzo di ritiro"

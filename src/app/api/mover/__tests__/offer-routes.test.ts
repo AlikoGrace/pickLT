@@ -314,8 +314,23 @@ describe('offer-decision: the client answers', () => {
     expect(res.status).toBe(409)
     expect(await res.json()).toMatchObject({ ok: false, fnCode: 'offer.expired', error: 'errors:offer.expired' })
     expect(move()).toMatchObject({ moverProfileId: null, estimatedPrice: agreed.total, pendingOffer: null })
-    expect(request('r_far').status).toBe('expired')
+    // `unconfirmed`, not `expired`: this mover is not offered the move again.
+    expect(request('r_far').status).toBe('unconfirmed')
     expect(notifications.map((n) => [n.userId, n.i18n.key])).toEqual([['auth_far', 'offer.clientNoAnswer']])
+  })
+
+  it('a late answer falls back to expired before the schema has unconfirmed', async () => {
+    await prompt()
+    const late = { ...JSON.parse(move().pendingOffer), expiresAt: new Date(Date.now() - 1000).toISOString() }
+    move().pendingOffer = JSON.stringify(late)
+    const real = db.updateDocument.getMockImplementation()!
+    db.updateDocument.mockImplementation(async (d: string, col: string, id: string, data: Doc) => {
+      if (data.status === 'unconfirmed') throw new Error('Invalid document structure: status must be one of ...')
+      return real(d, col, id, data)
+    })
+    const res = await post(offerDecision, { moveId: 'move_1', decision: 'accept' })
+    expect(res.status).toBe(409)
+    expect(request('r_far').status).toBe('expired')
   })
 
   it('never charges more than the price the client was shown', async () => {

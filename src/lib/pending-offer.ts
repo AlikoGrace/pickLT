@@ -16,6 +16,11 @@
 export const CLIENT_CONFIRM_SECONDS = 180;
 /** `move_requests.status` while the client is being asked. */
 export const AWAITING_CLIENT = 'awaiting_client';
+/**
+ * `move_requests.status` when the client did not confirm the price in time.
+ * This mover is not offered the move again (plan pricing/8, P6 pass 2026-11-29).
+ */
+export const CLIENT_NO_ANSWER = 'unconfirmed';
 
 export interface PendingOffer {
   requestId: string;
@@ -100,6 +105,6 @@ export function offerOutcome(status: unknown): OfferOutcome {
   if (status === AWAITING_CLIENT) return 'waiting';
   if (status === 'accepted') return 'assigned';
   if (status === 'cancelled') return 'declined';
-  if (status === 'expired' || status === 'declined') return 'closed';
+  if (status === 'expired' || status === 'declined' || status === CLIENT_NO_ANSWER) return 'closed';
   return 'open';
 }

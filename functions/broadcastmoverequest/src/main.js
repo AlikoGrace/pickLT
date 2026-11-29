@@ -12,7 +12,7 @@ import {
   toPricingConfig,
 } from './pricing-engine.js';
 import { offerColumns, priceOfferForMover } from './offer-pricing.js';
-import { AWAITING_CLIENT, isUnknownAttributeError } from './pending-offer.js';
+import { AWAITING_CLIENT, CLIENT_NO_ANSWER, isUnknownAttributeError } from './pending-offer.js';
 
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
 const MOVES_COLLECTION = process.env.APPWRITE_COLLECTION_MOVES;
@@ -382,16 +382,21 @@ export default async ({ req, res, log, error }) => {
 
     // A mover who turned this move down is not asked again (P6 pass
     // 2026-11-29): `declined` (said no to the offer; expirepriorityrequests
-    // rebroadcasts after a decline) and `cancelled` (dropped the job after
-    // accepting, via cancelmove, or the client refused their price). When
+    // rebroadcasts after a decline), `cancelled` (dropped the job after
+    // accepting, via cancelmove, or the client refused their price) and
+    // `unconfirmed` (the client did not confirm their price in time). When
     // another mover accepts, sibling offers become `expired`, so those movers
     // stay eligible. Without this, a dropped job went straight back to the
     // mover who dropped it.
-    const declinedRes = await databases.listDocuments(DATABASE_ID, MOVE_REQUESTS_COLLECTION, [
+    // `unconfirmed`: the client let this mover's higher price run out.
+    const turnedDown = (statuses) => databases.listDocuments(DATABASE_ID, MOVE_REQUESTS_COLLECTION, [
       Query.equal('moveId', moveId),
-      Query.equal('status', ['declined', 'cancelled']),
+      Query.equal('status', statuses),
       Query.limit(100),
     ]);
+    // Before scripts/widen-request-status.ts the enum may refuse the new value.
+    const declinedRes = await turnedDown(['declined', 'cancelled', CLIENT_NO_ANSWER])
+      .catch(() => turnedDown(['declined', 'cancelled']));
     const declinedBy = new Set((declinedRes.documents || []).map(r => relId(r.moverProfileId)).filter(Boolean));
     const notDeclined = declinedBy.size > 0 ? inCountry.filter(m => !declinedBy.has(m.$id)) : inCountry;
     if (notDeclined.length < inCountry.length) {

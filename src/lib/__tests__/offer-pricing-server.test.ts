@@ -122,6 +122,36 @@ describe('priceOfferForMover', () => {
   })
 })
 
+describe('priceOfferForMover with the mover\'s vehicle (P6 pass 2026-11-29)', () => {
+  it('charges the offered mover\'s class, up and down, like a fresh quote', () => {
+    const { move, quote } = storedMove(0) // priced for a small van
+    const truck = priceOfferForMover({ move, mover: { vehicleType: 'large_truck' }, config: null, approachM: 19_500 })!
+    const fresh = quoteMove({ ...INPUT, vehicleType: 'large_truck', approachKm: 19.5 }, null)
+    expect(truck.total).toBe(fresh.total)
+    expect(truck.breakdown.lines.vehicle).toBe(fresh.lines.vehicle)
+    expect(truck.breakdown.profile.vehicleType).toBe('large_truck')
+    expect(truck.total).toBeGreaterThan(quote.total)
+
+    const truckMove = { ...move, priceBreakdown: serializeBreakdown(fresh), estimatedPrice: fresh.total }
+    const van = priceOfferForMover({ move: truckMove, mover: { vehicleType: 'small_van' }, config: null, approachM: 19_500 })!
+    expect(van.total).toBe(quoteMove({ ...INPUT, approachKm: 19.5 }, null).total)
+    expect(van.total).toBeLessThan(fresh.total)
+  })
+
+  it('keeps the quoted class for the same class or no class', () => {
+    const { move } = storedMove(0)
+    const same = priceOfferForMover({ move, mover: { vehicleType: 'small_van' }, config: null, approachM: 0 })!
+    const none = priceOfferForMover({ move, config: null, approachM: 0 })!
+    expect(same.total).toBe(none.total)
+  })
+
+  it('records the assigned mover\'s class on the move', () => {
+    const { move } = storedMove(0)
+    const offer = priceOfferForMover({ move, mover: { vehicleType: 'medium_truck' }, config: null, approachM: 0 })!
+    expect(movePriceColumns(offer).vehicleType).toBe('medium_truck')
+  })
+})
+
 describe('offer and move columns', () => {
   it('carries the offer on the request row in cents and metres', () => {
     const { move } = storedMove()

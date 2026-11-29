@@ -516,19 +516,36 @@ function approachCharge(
  * The fee rate, VAT rate and minimum charge are the ones the quote was priced
  * with (`breakdown.rates`); the approach rates come from `config`. The result
  * equals `quoteMove` run again with the new `approachKm`.
+ *
+ * `vehicleType` (the offered mover's class) reprices the vehicle line too when
+ * it differs from the quoted class (master D8): a rebroadcast reaching a mover
+ * with another vehicle charges that mover's class, not the first mover's (P6
+ * pass 2026-11-29). The result then equals `quoteMove` with that class.
  */
 export function repriceApproach(
   breakdown: QuoteBreakdown,
   straightKm: unknown,
   config?: PricingConfig | null,
+  vehicleType?: unknown,
 ): QuoteBreakdown {
   const trace = new RateTrace(config)
   const { approachKm, approach } = approachCharge(breakdown.mode, breakdown.tier, straightKm, trace)
-  const used: Record<string, number> = breakdown.rates ?? {}
+  const used: Record<string, number> = { ...(breakdown.rates ?? {}) }
   const rateOf = (key: PricingKey): number =>
     typeof used[key] === 'number' && Number.isFinite(used[key]) ? used[key] : rate(config, key)
 
   const lines = { ...breakdown.lines, approach: eur(approach) }
+  let profile = { ...breakdown.profile, approachKm: round3(approachKm) }
+  const quotedClass = breakdown.profile.vehicleType
+  if (isVehicleClass(vehicleType) && vehicleType !== quotedClass) {
+    const vehicle = cents(
+      trace.maybe(`vehicle.charge.${vehicleType}`) ?? trace.get('vehicle.charge.small_van'),
+    )
+    lines.vehicle = eur(vehicle)
+    profile = { ...profile, vehicleType }
+    // The quoted class's charge no longer prices anything.
+    delete used[`vehicle.charge.${quotedClass}`]
+  }
   const operationalSubtotal = Object.values(lines).reduce((sum, v) => sum + cents(v), 0)
   const adjustedSubtotal = roundHalfUp(operationalSubtotal * breakdown.modeMultiplier)
   const platformFee =
@@ -540,7 +557,7 @@ export function repriceApproach(
 
   return {
     ...breakdown,
-    profile: { ...breakdown.profile, approachKm: round3(approachKm) },
+    profile,
     lines,
     operationalSubtotal: eur(operationalSubtotal),
     modeAdjustment: eur(adjustedSubtotal - operationalSubtotal),

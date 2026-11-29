@@ -19,7 +19,7 @@ import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { unknownAttributeOf, writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { relId, writeNotification } from '@/lib/notify'
-import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, parsePendingOffer, type PendingOffer } from '@/lib/pending-offer'
+import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, CLIENT_NO_ANSWER, parsePendingOffer, type PendingOffer } from '@/lib/pending-offer'
 import type { PricingConfig } from '@/lib/pricing'
 import { parseBreakdown, repriceApproach, serializeBreakdown, type QuoteBreakdown } from '@/lib/pricingEngine'
 import { loadPricingConfig } from '@/lib/pricing-server'
@@ -91,7 +91,9 @@ export function priceOfferForMover(args: {
       ? Math.max(0, Math.round(approachM))
       : approachMetres(move, mover)
   if (metres === null) return null
-  const breakdown = repriceApproach(stored, metres / 1000, config)
+  // The mover's own vehicle class too: a rebroadcast can reach a mover with
+  // another vehicle than the move was priced for (P6 pass 2026-11-29).
+  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType)
   return {
     breakdown,
     approachM: metres,
@@ -111,11 +113,19 @@ export function offerColumns(offer: MoverOffer | null | undefined): Row {
 }
 
 /** Columns of a `moves` row when this offer becomes the price of the move. */
-export function movePriceColumns(offer: MoverOffer): { estimatedPrice: number; priceBreakdown: string; approachM: number } {
+export function movePriceColumns(offer: MoverOffer): {
+  estimatedPrice: number
+  priceBreakdown: string
+  approachM: number
+  vehicleType?: string
+} {
+  const vehicleType = offer.breakdown?.profile?.vehicleType
   return {
     estimatedPrice: offer.total,
     priceBreakdown: serializeBreakdown(offer.breakdown),
     approachM: offer.approachM,
+    // The class the move is now priced with: the assigned mover's.
+    ...(typeof vehicleType === 'string' && vehicleType ? { vehicleType } : {}),
   }
 }
 
@@ -236,7 +246,8 @@ export async function closePendingOffer(args: {
   move: Row
   moveId: string
   pending: PendingOffer
-  requestStatus: 'cancelled' | 'expired'
+  /** `unconfirmed` (no answer in time) falls back to `expired` before the schema has it. */
+  requestStatus: 'cancelled' | 'expired' | typeof CLIENT_NO_ANSWER
   i18nKey: 'offer.clientDeclined' | 'offer.clientNoAnswer'
   /** English fallback; the recipient reads `i18nKey` in their own language. */
   title: string
@@ -244,10 +255,16 @@ export async function closePendingOffer(args: {
 }): Promise<void> {
   const { databases, move, moveId, pending } = args
   const respondedAt = new Date().toISOString()
-  await databases
-    .updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVE_REQUESTS, pending.requestId, {
-      status: args.requestStatus,
+  const update = (status: string) =>
+    databases.updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVE_REQUESTS, pending.requestId, {
+      status,
       respondedAt,
+    })
+  await update(args.requestStatus)
+    .catch((e) => {
+      // Before scripts/widen-request-status.ts the enum has no `unconfirmed`.
+      if (args.requestStatus === CLIENT_NO_ANSWER) return update('expired')
+      throw e
     })
     .catch((e) => console.warn(`[offer] closing request ${pending.requestId} failed:`, e))
   await databases

@@ -1942,8 +1942,8 @@
   "priceConfirm": {
     "title": "Nowa cena do potwierdzenia",
     "body": {
-      "named": "{{name}} może wykonać Twoją przeprowadzkę. Ten przewoźnik znajduje się dalej od Twojego adresu odbioru, dlatego cena jest wyższa.",
-      "unnamed": "Przewoźnik znajdujący się dalej od Twojego adresu odbioru może wykonać Twoją przeprowadzkę, dlatego cena jest wyższa."
+      "named": "{{name}} może wykonać Twoją przeprowadzkę. Cena jest wyższa ze względu na odległość tego przewoźnika od Twojego adresu odbioru i jego pojazd.",
+      "unnamed": "Inny przewoźnik może wykonać Twoją przeprowadzkę. Cena jest wyższa ze względu na jego odległość od Twojego adresu odbioru i jego pojazd."
     },
     "distance": {
       "label": "Odległość przewoźnika od adresu odbioru"
