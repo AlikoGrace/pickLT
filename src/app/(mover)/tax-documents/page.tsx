@@ -94,7 +94,7 @@ export default function TaxDocumentsPage() {
                   href={`/api/mover/tax-statements/${st.$id}/pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl bg-primary-6000 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
+                  className="rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
                 >
                   {t('web:mover.tax.openPdf.cta')}
                 </a>

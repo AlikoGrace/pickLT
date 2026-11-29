@@ -135,6 +135,22 @@ describe('create-instant crew gate reads the stored crewSize', () => {
   })
 })
 
+// P6 pass 2026-11-29: the move stays unassigned until the mover accepts, so
+// the mover app shows the offer, acceptmove can take it and the expiry
+// sweeper can rebroadcast it. The offer itself names the mover.
+describe('create-instant leaves the move for the accept', () => {
+  it('writes a booked move with no mover or vehicle, and a pending request to the chosen mover', async () => {
+    const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'light', inventoryItems: { armchair: 1 } }))
+    expect(res.status).toBe(200)
+    const move = moveWrite()
+    expect(move.status).toBe('booked')
+    expect(move.moverProfileId).toBeUndefined()
+    expect(move.vehicleId).toBeUndefined()
+    const request = db.createDocument.mock.calls.find((c) => c[1] === 'move_requests')?.[3] as Record<string, unknown>
+    expect(request).toMatchObject({ moverProfileId: 'mp_1', status: 'pending' })
+  })
+})
+
 // Plan legal/1.scope-lock S2/S3: a closed pickup market or a cross-border move
 // is refused before anything is written.
 describe.each([

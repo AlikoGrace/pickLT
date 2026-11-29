@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Ta przeprowadzka jest opłacana kartą. Otwórz aplikację PickLte, aby dokończyć płatność. Obciążamy zapisaną kartę, nic nie płacisz gotówką."
     },
-    "chat": {
-      "comingSoon": "Czat będzie dostępny wkrótce!"
-    },
     "inventory": {
       "next": {
         "cta": "Dodaj zdjęcia"
@@ -1997,6 +1994,17 @@
     "monitoring": {
       "title": "Monitorowanie błędów (Sentry)",
       "description": "Zgłasza błędy na stronie, aby można było je naprawić. Wyłączone, dopóki nie wyrazisz zgody. Wyłączenie działa od następnego załadowania strony."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Wyślij"
+    },
+    "close": {
+      "cta": "Zamknij"
+    },
+    "empty": {
+      "body": "Brak wiadomości. Napisz, aby uzgodnić szczegóły przeprowadzki."
     }
   }
 }

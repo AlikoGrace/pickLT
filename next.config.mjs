@@ -4,6 +4,13 @@ import { withSentryConfig } from '@sentry/nextjs/config'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // The driver's live profile subscription (plan pickltmobile/.agent/plans/
+  // migration/1 T2) needs the mover_profiles collection id in the browser.
+  // It is an id, not a secret: derive it from the server variable so no
+  // deployment needs a second copy of it.
+  env: {
+    NEXT_PUBLIC_COLLECTION_MOVER_PROFILES: process.env.APPWRITE_COLLECTION_MOVER_PROFILES || '',
+  },
   images: {
     minimumCacheTTL: 2678400 * 6, // 3 months
     remotePatterns: [
@@ -36,6 +43,14 @@ const nextConfig = {
         hostname: 'fra.cloud.appwrite.io',
         port: '',
         pathname: '/**',
+      },
+      // Self-hosted Appwrite (plan pickltmobile/.agent/plans/migration/0):
+      // files stored after the move carry this host.
+      {
+        protocol: 'https',
+        hostname: 'api.picklte.com',
+        port: '',
+        pathname: '/v1/storage/**',
       },
     ],
   },

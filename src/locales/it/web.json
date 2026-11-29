@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Questo trasloco si paga con carta. Apri l’app PickLte per completare il pagamento: la carta salvata viene addebitata lì, non è dovuto nulla in contanti."
     },
-    "chat": {
-      "comingSoon": "La chat arriverà presto!"
-    },
     "inventory": {
       "next": {
         "cta": "Aggiungi foto"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Monitoraggio degli errori (Sentry)",
       "description": "Segnala gli errori del sito perché possano essere corretti. Disattivato finché non accetti. La disattivazione ha effetto dal caricamento successivo della pagina."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Invia"
+    },
+    "close": {
+      "cta": "Chiudi"
+    },
+    "empty": {
+      "body": "Ancora nessun messaggio. Scrivi per organizzare il trasloco."
     }
   }
 }

@@ -32,6 +32,7 @@ import { formatDateWith, formatDistanceKm, formatDurationHm, formatMoney, format
 import PriceBreakdown from '@/components/PriceBreakdown'
 import { moveCurrency } from '@/lib/currency'
 import CallInAppButton from '@/components/calls/CallInAppButton'
+import MoveChatButton from '@/components/chat/MoveChatButton'
 import { DELETED_NAME, displayNameOf } from '@/lib/account-delete'
 import { canCallOnMove } from '@/lib/call-state'
 import MoveRouteMap from '@/components/MoveRouteMap'
@@ -947,6 +948,15 @@ export default function MoverMoveDetailsPage() {
               </h3>
               {/* In-app call to the client — assigned mover, open move only */}
               <CallInAppButton
+                moveId={moveDocId}
+                moveStatus={rawStatus}
+                hasCounterpart={isAssignedMover && !clientDeleted}
+                counterpartName={displayNameOf(contactInfo?.fullName, t('common:user.deleted.label'), contactInfo?.fullName ?? '')}
+                fallbackName={t('web:call.party.client')}
+                className="mb-4 w-full"
+              />
+              {/* Chat with the other party (history stays readable once closed) */}
+              <MoveChatButton
                 moveId={moveDocId}
                 moveStatus={rawStatus}
                 hasCounterpart={isAssignedMover && !clientDeleted}

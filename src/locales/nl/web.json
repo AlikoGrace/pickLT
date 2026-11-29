@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Deze verhuizing wordt met kaart betaald. Open de PickLte-app om de betaling af te ronden: je opgeslagen kaart wordt daar belast, contant hoef je niets te betalen."
     },
-    "chat": {
-      "comingSoon": "Chatfunctie komt binnenkort!"
-    },
     "inventory": {
       "next": {
         "cta": "Foto's toevoegen"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Foutbewaking (Sentry)",
       "description": "Meldt fouten op deze site zodat ze verholpen kunnen worden. Uit tot je akkoord gaat. Uitzetten werkt vanaf het volgende laden van de pagina."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Verzenden"
+    },
+    "close": {
+      "cta": "Sluiten"
+    },
+    "empty": {
+      "body": "Nog geen berichten. Stuur een bericht om je verhuizing af te stemmen."
     }
   }
 }

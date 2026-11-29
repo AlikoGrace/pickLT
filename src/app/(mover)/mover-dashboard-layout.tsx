@@ -13,7 +13,9 @@ import FeeStatusBanner from '@/components/mover/FeeStatusBanner'
 import VettingStatusBanner from '@/components/mover/VettingStatusBanner'
 import OnlineSwitch from '@/components/mover/OnlineSwitch'
 import { feeStandingAllowsWork } from '@/lib/feeLedger'
-import type { VehicleDoc } from '@/lib/types'
+import type { MoverProfileDoc, VehicleDoc } from '@/lib/types'
+import { client } from '@/lib/appwrite'
+import { moverDetailsChanged } from '@/lib/mover-details'
 import type { VettingView } from '@/lib/mover-vetting-view'
 import { fetchVettingView } from '@/lib/vetting-client'
 import { DOCUMENTS_HREF } from '@/lib/vetting-form'
@@ -168,6 +170,8 @@ interface Props {
 }
 
 const PROFILE_REFRESH_INTERVAL_MS = 60_000
+const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
+const MOVER_PROFILES_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVER_PROFILES || ''
 const PROFILE_REFRESH_MIN_GAP_MS = 10_000
 
 // Full-screen map pages — hide mobile header to maximise visible map area
@@ -219,6 +223,34 @@ const MoverDashboardLayout = ({ children }: Props) => {
       clearInterval(id)
     }
   }, [hasMoverProfile])
+  // Live profile: the same re-read the moment the row changes something the
+  // dashboard shows (an admin verdict, a fee standing, a vehicle switch). The
+  // 15 s location writes don't. The poll above stays as the fallback.
+  const userRef = useRef(user)
+  userRef.current = user
+  const liveProfileId = user?.moverDetails?.profileId ?? null
+  // Bumped on each live change: the residence review is read through its own
+  // route (below), not the auth profile, so it re-reads on this too.
+  const [liveTick, setLiveTick] = useState(0)
+  useEffect(() => {
+    if (!liveProfileId || !DATABASE_ID || !MOVER_PROFILES_COLLECTION) return
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const channel = `databases.${DATABASE_ID}.collections.${MOVER_PROFILES_COLLECTION}.documents.${liveProfileId}`
+    const unsubscribe = client.subscribe(channel, (event) => {
+      const current = userRef.current?.moverDetails
+      const row = event.payload as MoverProfileDoc | undefined
+      if (!current || !row || !moverDetailsChanged(current, row)) return
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        void refreshProfileRef.current({ background: true })
+        setLiveTick((n) => n + 1)
+      }, 300)
+    })
+    return () => {
+      clearTimeout(timer)
+      unsubscribe()
+    }
+  }, [liveProfileId])
   const moverDetails = user?.moverDetails
   // The current `vehicles` row is only needed to tell a first rental review
   // from a CHANGE review, and for the rejection reason / plate in the prompts.
@@ -273,7 +305,7 @@ const MoverDashboardLayout = ({ children }: Props) => {
     return () => {
       cancelled = true
     }
-  }, [profileId, pathname])
+  }, [profileId, pathname, liveTick])
   const vehicleState = withExpiredRental(vehicleServiceState(moverDetails, currentVehicle, nowMs), moverDetails, expiredRental)
   // After an expiry nothing is current; the expired rental names the prompt and the banner.
   const shownVehicle = currentVehicle ?? (vehicleState === 'RENTAL_EXPIRED' ? expiredRental : null)

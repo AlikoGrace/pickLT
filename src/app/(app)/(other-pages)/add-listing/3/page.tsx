@@ -26,7 +26,6 @@ const Page = () => {
     dropoffFloorLevel,
     dropoffElevatorAvailable,
     dropoffParkingSituation,
-    dropoffArrangeHaltverbot,
     setDropoffStreetAddress,
     setDropoffApartmentUnit,
     setDropoffFloorLevel,
@@ -77,13 +76,13 @@ const Page = () => {
     setDropoffFloorLevel((formObject['floorLevel'] as FloorLevelKey) || null)
     setDropoffElevatorAvailable(formObject['elevatorAvailable'] === 'on')
     setDropoffParkingSituation((formObject['parkingSituation'] as DropoffParkingKey) || null)
-    setDropoffArrangeHaltverbot(formObject['arrangeHaltverbot'] === 'yes')
+    // The Haltverbot service is retired (device-pass/1 T1).
+    setDropoffArrangeHaltverbot(false)
 
     // Redirect to the next step
     router.push('/add-listing/4')
   }
 
-  const needsLoadingZone = dropoffParkingSituation === 'loading_zone'
 
   return (
     <>
@@ -195,51 +194,16 @@ const Page = () => {
             <option value="limited">{t('booking:dropoffParking.limited.label')}</option>
             <option value="street_only">{t('booking:dropoffParking.streetOnly.label')}</option>
             <option value="underground">{t('booking:dropoffParking.underground.label')}</option>
-            <option value="loading_zone">{t('booking:dropoffParking.loadingZone.label')}</option>
+            {/* No "loading zone (Haltverbot)": arranging one is a retired platform
+                service (device-pass/1 T1). Old moves still show the stored value. */}
           </Select>
           {formErrors.parkingSituation && (
             <div className="text-sm text-red-600 mt-2">{formErrors.parkingSituation}</div>
           )}
         </FormItem>
 
-        {/* Conditional: Arrange Haltverbot for Drop-off */}
-        {needsLoadingZone && (
-          <div className="p-4 bg-neutral-50 dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700">
-            <FormItem
-              label={t('booking:haltverbot.arrangeDropoff.label')}
-              desccription={t('booking:haltverbot.arrangeDropoff.helper')}
-            >
-              <div className="flex items-center gap-6 mt-2">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="arrangeHaltverbot"
-                    value="yes"
-                    checked={dropoffArrangeHaltverbot === true}
-                    onChange={() => setDropoffArrangeHaltverbot(true)}
-                    className="w-4 h-4 text-primary-600"
-                  />
-                  <span className="text-sm">{t('booking:haltverbot.arrangeYes.label')}</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="arrangeHaltverbot"
-                    value="no"
-                    checked={dropoffArrangeHaltverbot === false}
-                    onChange={() => setDropoffArrangeHaltverbot(false)}
-                    className="w-4 h-4 text-primary-600"
-                  />
-                  <span className="text-sm">{t('booking:haltverbot.arrangeNo.label')}</span>
-                </label>
-              </div>
-            </FormItem>
-          </div>
-        )}
-
         {/* Hidden fields */}
         <input type="hidden" name="dropoffElevatorAvailable" value={dropoffElevatorAvailable ? 'on' : 'off'} />
-        <input type="hidden" name="dropoffArrangeHaltverbot" value={dropoffArrangeHaltverbot ? 'yes' : 'no'} />
       </Form>
     </>
   )

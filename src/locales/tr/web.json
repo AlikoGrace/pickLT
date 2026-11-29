@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Bu taşınmanın ödemesi kartla yapılır. Ödemeyi tamamlamak için PickLte uygulamasını açın. Kayıtlı kartınızdan orada tahsilat yapılır, nakit ödeme gerekmez."
     },
-    "chat": {
-      "comingSoon": "Sohbet özelliği çok yakında!"
-    },
     "inventory": {
       "next": {
         "cta": "Fotoğraf ekle"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Hata izleme (Sentry)",
       "description": "Sitedeki hataları düzeltilebilmeleri için bildirir. Siz kabul edene kadar kapalı. Kapatma, bir sonraki sayfa yüklemesinde geçerli olur."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Gönder"
+    },
+    "close": {
+      "cta": "Kapat"
+    },
+    "empty": {
+      "body": "Henüz mesaj yok. Taşınmanızı planlamak için yazın."
     }
   }
 }

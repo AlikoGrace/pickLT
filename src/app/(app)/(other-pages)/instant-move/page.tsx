@@ -32,6 +32,7 @@ import PendingOfferPrompt from '@/components/PendingOfferPrompt'
 import { moveCurrency } from '@/lib/currency'
 import { parsePendingOffer } from '@/lib/pending-offer'
 import CallInAppButton from '@/components/calls/CallInAppButton'
+import MoveChatButton from '@/components/chat/MoveChatButton'
 import { isPhoneFallbackOpen } from '@/lib/call-state'
 import { parseBreakdown } from '@/lib/pricingEngine'
 import { useTranslation } from 'react-i18next'
@@ -213,7 +214,7 @@ const InstantMovePage = () => {
 
   // ─── Waiting for mover acceptance ─────────────────────
   const waitingForAcceptance = moveData
-    ? ['pending', 'mover_assigned'].includes(moveData.status)
+    ? ['pending', 'booked', 'mover_assigned'].includes(moveData.status)
     : false
 
   // Initialize mover position from their profile data (currentLatitude/currentLongitude)
@@ -233,6 +234,7 @@ const InstantMovePage = () => {
     if (!moveData) return
     const status = moveData.status
     switch (status) {
+      case 'booked':
       case 'mover_assigned':
       case 'pending':
         // Still waiting - don't change phase
@@ -543,10 +545,6 @@ const InstantMovePage = () => {
     }
   }
 
-  const handleMessageMover = () => {
-    alert(t('web:instant.chat.comingSoon'))
-  }
-
   // ─── Payment confirmation state ───────────────────────
   const [isConfirmingPayment, setIsConfirmingPayment] = useState(false)
   const [paymentConfirmed, setPaymentConfirmed] = useState(false)
@@ -846,10 +844,14 @@ const InstantMovePage = () => {
               fallbackName={t('web:call.party.mover')}
               className="w-full"
             />
-            <ButtonSecondary onClick={handleMessageMover} className="flex-1 !py-2">
-              <HugeiconsIcon icon={Message01Icon} size={16} strokeWidth={1.5} className="mr-1.5" />
-              {t('common:action.message.cta')}
-            </ButtonSecondary>
+            <MoveChatButton
+              moveId={moveData?.$id}
+              moveStatus={moveData?.status}
+              hasCounterpart={!!moveData?.moverProfileId}
+              counterpartName={mover.name}
+              fallbackName={t('web:call.party.mover')}
+              className="flex-1 !py-2"
+            />
             {/* Phone line: a live move only, folded away under the in-app call (calls plan 4). */}
             {mover?.phone && isPhoneFallbackOpen(moveData?.status) && (
               <div className="w-full">
@@ -1159,7 +1161,8 @@ const InstantMovePage = () => {
             </div>
             <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">{t('moves:cancelConfirm.title')}</h3>
             <p className="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400">
-              {t('moves:cancelConfirm.subtitle')}
+              {/* No mover is on the way before one accepts. */}
+              {waitingForAcceptance ? t('moves:cancelConfirm.window') : t('moves:cancelConfirm.subtitle')}
             </p>
             {cancelError && (
               <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">

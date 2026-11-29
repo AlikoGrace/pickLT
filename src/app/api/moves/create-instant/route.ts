@@ -231,8 +231,9 @@ export async function POST(req: NextRequest) {
     const handle = `IM-${Date.now().toString(36).toUpperCase()}`
 
     // An instant move names its mover up front, so the row can carry the
-    // mover's read grant immediately. `moverProfileId` is a mover_profiles $id,
-    // NOT an auth id — resolve it through `mover_profiles.userId` first.
+    // mover's read grant immediately (the web accept route adds none).
+    // `moverProfileId` is a mover_profiles $id, NOT an auth id — resolve it
+    // through `mover_profiles.userId` first.
     const moverUserId = relId(mover.userId)
 
     // ── Create the move document ────────────────────────────
@@ -243,11 +244,15 @@ export async function POST(req: NextRequest) {
         // Pickup country (C2) — the market this move is priced and matched in.
         countryCode,
         clientId: userId,
-        moverProfileId: moverProfileId,
-        status: 'mover_assigned',
-        // Snapshot of the vehicle doing the job (master D13) — this path
-        // assigns the mover without an accept route in between.
-        vehicleId: mover.currentVehicleId ?? null,
+        // Unassigned until the mover accepts, exactly like the app's path
+        // (createmove + createpriorityrequest): the move_request below names
+        // the mover, and the accept (acceptmove or /api/mover/accept-move)
+        // writes moverProfileId, the vehicle snapshot and `mover_accepted`.
+        // Pre-assigning here hid the offer from the mover app (its popup
+        // drops a move that already has a mover), made acceptmove answer
+        // alreadyTaken, and left nothing for the expiry sweeper to rebroadcast
+        // (P6 pass 2026-11-29).
+        status: 'booked',
         moveCategory: 'instant',
         // Enforced tier + server totals (crew master D5).
         ...classification,

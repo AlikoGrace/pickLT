@@ -12,6 +12,7 @@ import type { RealtimeResponseEvent, Models } from 'appwrite'
 import { Query } from 'appwrite'
 import ButtonPrimary from '@/shared/ButtonPrimary'
 import CallInAppButton from '@/components/calls/CallInAppButton'
+import MoveChatButton from '@/components/chat/MoveChatButton'
 import {
   TruckIcon,
   CheckCircleIcon,
@@ -714,6 +715,15 @@ export default function ActiveMovePage() {
               </div>
               {/* In-app call to the client (hidden once the move is closed) */}
               <CallInAppButton
+                moveId={move.$id as string}
+                moveStatus={phase === 'completed' ? 'completed' : (move.status as string)}
+                hasCounterpart={true}
+                counterpartName={move.contactFullName as string | null}
+                fallbackName={t('web:call.party.client')}
+                className="shrink-0 !px-3 !py-1.5 !text-xs"
+              />
+              {/* Chat with the other party (history stays readable once closed) */}
+              <MoveChatButton
                 moveId={move.$id as string}
                 moveStatus={phase === 'completed' ? 'completed' : (move.status as string)}
                 hasCounterpart={true}

@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Esta mudanza se paga con tarjeta. Abre la app de PickLte para completar el pago: se cobrará en tu tarjeta guardada y no hay que pagar nada en efectivo."
     },
-    "chat": {
-      "comingSoon": "¡El chat estará disponible muy pronto!"
-    },
     "inventory": {
       "next": {
         "cta": "Añadir fotos"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Monitorización de errores (Sentry)",
       "description": "Informa de los errores del sitio para poder corregirlos. Desactivada hasta que aceptes. Desactivarla surte efecto en la siguiente carga de página."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Enviar"
+    },
+    "close": {
+      "cta": "Cerrar"
+    },
+    "empty": {
+      "body": "Aún no hay mensajes. Escribe para coordinar tu mudanza."
     }
   }
 }

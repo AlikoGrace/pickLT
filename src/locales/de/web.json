@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Dieser Umzug wird per Karte bezahlt. Öffnen Sie die PickLte App, um die Zahlung abzuschließen. Dort wird Ihre hinterlegte Karte belastet, bar ist nichts fällig."
     },
-    "chat": {
-      "comingSoon": "Die Chat-Funktion kommt bald!"
-    },
     "inventory": {
       "next": {
         "cta": "Fotos hinzufügen"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Fehlerüberwachung (Sentry)",
       "description": "Meldet Fehler auf dieser Website, damit sie behoben werden können. Aus, bis Sie zustimmen. Das Ausschalten wirkt ab dem nächsten Seitenaufruf."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Senden"
+    },
+    "close": {
+      "cta": "Schließen"
+    },
+    "empty": {
+      "body": "Noch keine Nachrichten. Schreiben Sie, um Ihren Umzug abzustimmen."
     }
   }
 }

@@ -228,11 +228,19 @@ const SelectMoverPage = () => {
 
   // Fetch nearby movers from API
   useEffect(() => {
+    // No pickup (opened directly, or the draft was cleared by a cancel): there
+    // is nothing to search around. Searching a default city answered "no
+    // movers" for a place the client never chose; send them to the start once
+    // the draft has had a moment to load from storage (P6 pass 2026-11-29).
+    if (!pickupCoordinates) {
+      const timer = setTimeout(() => router.replace('/'), 1500)
+      return () => clearTimeout(timer)
+    }
     const fetchMovers = async () => {
       try {
         setFetchError(null)
-        const lat = pickupCoordinates?.latitude || 52.52
-        const lng = pickupCoordinates?.longitude || 13.405
+        const lat = pickupCoordinates.latitude
+        const lng = pickupCoordinates.longitude
 
         // Country-scoped (C6): only movers in the pickup's market.
         const country = pickupCountryCode ? `&country=${encodeURIComponent(pickupCountryCode)}` : ''
@@ -254,7 +262,7 @@ const SelectMoverPage = () => {
     // Small delay for better UX
     const timer = setTimeout(fetchMovers, 1000)
     return () => clearTimeout(timer)
-  }, [pickupCoordinates, pickupCountryCode, radiusKm])
+  }, [pickupCoordinates, pickupCountryCode, radiusKm, router])
 
   const outcome = searchOutcome(stage, apiMovers.length)
 
@@ -919,7 +927,7 @@ const SelectMoverPage = () => {
                 disabled={method === 'card' && !cardAvailable}
                 className={`flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                   paymentMethod === method
-                    ? 'bg-primary-6000 border-primary-6000 text-white'
+                    ? 'bg-primary-600 border-primary-600 text-white'
                     : 'border-neutral-300 dark:border-neutral-600 text-neutral-700 dark:text-neutral-300'
                 }`}
               >

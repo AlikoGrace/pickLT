@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "This move is paid by card. Open the PickLte app to complete the payment: your saved card is charged there, nothing is due in cash."
     },
-    "chat": {
-      "comingSoon": "Chat feature coming soon!"
-    },
     "inventory": {
       "next": {
         "cta": "Add photos"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Error monitoring (Sentry)",
       "description": "Reports errors on this site so they can be fixed. Off until you accept. Turning it off takes effect on the next page load."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Send"
+    },
+    "close": {
+      "cta": "Close"
+    },
+    "empty": {
+      "body": "No messages yet. Write to coordinate your move."
     }
   }
 }

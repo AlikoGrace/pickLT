@@ -43,6 +43,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { ARRIVAL_WINDOW_SLUGS } from '@/lib/service-limits'
 import CallInAppButton from '@/components/calls/CallInAppButton'
+import MoveChatButton from '@/components/chat/MoveChatButton'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, arrivalWindowOptionLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 
@@ -999,6 +1000,15 @@ export default function MoveDetailsPage() {
 
               {/* In-app call (hidden once the move is closed) */}
               <CallInAppButton
+                moveId={moveDocId}
+                moveStatus={rawStatus}
+                hasCounterpart={hasMoverAssigned}
+                counterpartName={moverInfo.name}
+                fallbackName={t('web:call.party.mover')}
+                className="mb-4 w-full"
+              />
+              {/* Chat with the other party (history stays readable once closed) */}
+              <MoveChatButton
                 moveId={moveDocId}
                 moveStatus={rawStatus}
                 hasCounterpart={hasMoverAssigned}

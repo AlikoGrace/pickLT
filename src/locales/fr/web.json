@@ -229,9 +229,6 @@
     "cardInApp": {
       "helper": "Ce déménagement est payé par carte. Ouvrez l'application PickLte pour finaliser le paiement : votre carte enregistrée y est débitée, rien n'est à régler en espèces."
     },
-    "chat": {
-      "comingSoon": "Fonction de messagerie bientôt disponible !"
-    },
     "inventory": {
       "next": {
         "cta": "Ajouter des photos"
@@ -1967,6 +1964,17 @@
     "monitoring": {
       "title": "Suivi des erreurs (Sentry)",
       "description": "Signale les erreurs du site afin qu'elles soient corrigées. Désactivé tant que vous n'avez pas accepté. La désactivation prend effet au prochain chargement de page."
+    }
+  },
+  "chat": {
+    "send": {
+      "cta": "Envoyer"
+    },
+    "close": {
+      "cta": "Fermer"
+    },
+    "empty": {
+      "body": "Aucun message pour l’instant. Écrivez pour organiser votre déménagement."
     }
   }
 }

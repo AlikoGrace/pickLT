@@ -7,6 +7,7 @@ import { OAuthProvider } from 'appwrite'
 import { exchangeGoogleIdToken, GoogleAuthError } from '@/lib/googleauth-client'
 import { isRoleRefusalCode, RoleRefusalError, type RoleRefusalCode } from '@/lib/role-gate'
 import type { UserDoc, MoverProfileDoc, CrewMemberDoc } from '@/lib/types'
+import { moverDetailsOf } from '@/lib/mover-details'
 // Non-component `t` (see src/lib/i18n-runtime.ts): these throws happen inside
 // callbacks, not in render, so there is no hook to read from here.
 import { t } from '@/lib/i18n-runtime'
@@ -248,44 +249,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         emailVerified: userDoc.emailVerified ?? false,
         phoneVerified: userDoc.phoneVerified ?? false,
         countryCode: userDoc.countryCode ?? null,
-        ...(moverProfile && {
-          moverDetails: {
-            profileId: moverProfile.$id,
-            driversLicense: moverProfile.driversLicense ?? undefined,
-            driversLicensePhoto: moverProfile.driversLicensePhoto ?? undefined,
-            socialSecurityNumber: moverProfile.socialSecurityNumber ?? undefined,
-            taxNumber: moverProfile.taxNumber ?? undefined,
-            primaryCity: moverProfile.primaryCity ?? undefined,
-            primaryCountry: moverProfile.primaryCountry ?? undefined,
-            vehicleBrand: moverProfile.vehicleBrand ?? undefined,
-            vehicleModel: moverProfile.vehicleModel ?? undefined,
-            vehicleYear: moverProfile.vehicleYear ?? undefined,
-            vehicleCapacity: moverProfile.vehicleCapacity ?? undefined,
-            vehicleRegistration: moverProfile.vehicleRegistration ?? undefined,
-            vehicleType: moverProfile.vehicleType ?? undefined,
-            rating: moverProfile.rating ?? undefined,
-            totalMoves: moverProfile.totalMoves ?? undefined,
-            yearsExperience: moverProfile.yearsExperience ?? undefined,
-            verificationStatus: moverProfile.verificationStatus ?? undefined,
-            isOnline: moverProfile.isOnline ?? undefined,
-            languages: moverProfile.languages ?? undefined,
-            // Defaults match the backfill (D14): a legacy row is an owned
-            // driver with no vehicle entity yet.
-            vehicleOwnership: moverProfile.vehicleOwnership === 'rented' ? 'rented' : 'owned',
-            vehicleStatus: moverProfile.vehicleStatus ?? 'none',
-            currentVehicleId: moverProfile.currentVehicleId ?? null,
-            vehicleConfirmedServiceDate: moverProfile.vehicleConfirmedServiceDate ?? null,
-            vehicleReconfirmRequired: moverProfile.vehicleReconfirmRequired === true,
-            vehicleRentalStartAt: moverProfile.vehicleRentalStartAt ?? null,
-            vehicleRentalEndAt: moverProfile.vehicleRentalEndAt ?? null,
-            vehicleRentalHours: moverProfile.vehicleRentalHours ?? null,
-            ownedVehicleId: moverProfile.ownedVehicleId ?? null,
-            countryCode: moverProfile.countryCode ?? null,
-            feeOwedCents: moverProfile.feeOwedCents ?? 0,
-            feeOldestDueAt: moverProfile.feeOldestDueAt ?? null,
-            feeStanding: moverProfile.feeStanding ?? 'ok',
-          },
-        }),
+        ...(moverProfile && { moverDetails: moverDetailsOf(moverProfile) }),
       }
 
       setUser(mappedUser)

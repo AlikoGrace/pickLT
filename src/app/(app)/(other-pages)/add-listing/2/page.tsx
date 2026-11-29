@@ -21,8 +21,6 @@ const Page = () => {
     pickupStreetAddress,
     pickupApartmentUnit,
     pickupAccessNotes,
-    pickupLoadingZoneRequired,
-    pickupArrangeHaltverbot,
     setPickupStreetAddress,
     setPickupApartmentUnit,
     setPickupAccessNotes,
@@ -65,8 +63,8 @@ const Page = () => {
     setPickupStreetAddress(String(formObject['streetAddress'] || ''))
     setPickupApartmentUnit(String(formObject['apartmentUnit'] || ''))
     setPickupAccessNotes(String(formObject['accessNotes'] || ''))
-    setPickupLoadingZoneRequired(formObject['loadingZoneRequired'] === 'yes')
-    setPickupArrangeHaltverbot(formObject['arrangeHaltverbot'] === 'yes')
+    setPickupLoadingZoneRequired(false)
+    setPickupArrangeHaltverbot(false)
 
     // Redirect to the next step
     router.push('/add-listing/3')
@@ -122,77 +120,8 @@ const Page = () => {
           />
         </FormItem>
 
-        <Divider />
-
-        {/* Loading Zone Required */}
-        <FormItem
-          label={t('booking:haltverbot.label')}
-          desccription={t('booking:haltverbot.helper')}
-        >
-          <div className="flex items-center gap-6 mt-2">
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="loadingZoneRequired"
-                value="yes"
-                checked={pickupLoadingZoneRequired === true}
-                onChange={() => setPickupLoadingZoneRequired(true)}
-                className="w-4 h-4 text-primary-600"
-              />
-              <span className="text-sm">{t('common:answer.yes.label')}</span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="loadingZoneRequired"
-                value="no"
-                checked={pickupLoadingZoneRequired === false}
-                onChange={() => setPickupLoadingZoneRequired(false)}
-                className="w-4 h-4 text-primary-600"
-              />
-              <span className="text-sm">{t('common:answer.no.label')}</span>
-            </label>
-          </div>
-        </FormItem>
-
-        {/* Conditional: Arrange Haltverbot */}
-        {pickupLoadingZoneRequired && (
-          <div className="p-4 bg-neutral-50 dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700">
-            <FormItem
-              label={t('booking:haltverbot.arrange.label')}
-              desccription={t('booking:haltverbot.arrange.helper')}
-            >
-              <div className="flex items-center gap-6 mt-2">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="arrangeHaltverbot"
-                    value="yes"
-                    checked={pickupArrangeHaltverbot === true}
-                    onChange={() => setPickupArrangeHaltverbot(true)}
-                    className="w-4 h-4 text-primary-600"
-                  />
-                  <span className="text-sm">{t('booking:haltverbot.arrangeYes.label')}</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="arrangeHaltverbot"
-                    value="no"
-                    checked={pickupArrangeHaltverbot === false}
-                    onChange={() => setPickupArrangeHaltverbot(false)}
-                    className="w-4 h-4 text-primary-600"
-                  />
-                  <span className="text-sm">{t('booking:haltverbot.arrangeNo.label')}</span>
-                </label>
-              </div>
-            </FormItem>
-          </div>
-        )}
-
-        {/* Hidden fields for form submission */}
-        <input type="hidden" name="pickupLoadingZoneRequired" value={pickupLoadingZoneRequired ? 'yes' : 'no'} />
-        <input type="hidden" name="pickupArrangeHaltverbot" value={pickupArrangeHaltverbot ? 'yes' : 'no'} />
+        {/* No loading-zone question: arranging a Haltverbot permit is a platform
+            service, retired with the intermediary scope (device-pass/1 T1). */}
       </Form>
     </>
   )
