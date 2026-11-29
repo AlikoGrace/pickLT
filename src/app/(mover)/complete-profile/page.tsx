@@ -24,6 +24,7 @@ import {
 } from '@/lib/complete-profile-validation'
 import { countryFlag, countryName, localizedCountryName } from '@/lib/countryCode'
 import { SUPPORTED_COUNTRIES } from '@/lib/supportedCountries'
+import { useMarkets } from '@/hooks/useMarkets'
 import { submitVehicle, uploadVehiclePhoto } from '@/lib/vehicle-client'
 import type { RentalWindowInput, VehicleOwnership } from '@/lib/vehicle-service'
 import { DEFAULT_UNCERTIFIED_DAILY_MOVE_CAP, type ResidenceDocType } from '@/lib/vetting'
@@ -31,7 +32,7 @@ import { fetchDailyCap, uploadVettingPhoto } from '@/lib/vetting-client'
 import { minExpiryDate, vettingErrorKey, vettingStepErrors } from '@/lib/vetting-form'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   TruckIcon,
@@ -85,9 +86,22 @@ const LANGUAGES_OPTIONS: { value: string; code: string }[] = [
  * the English name (`primaryCountry`, the legacy display/sanctions field),
  * derived through the shared resolver — never from a label.
  */
-const COUNTRY_OPTIONS: string[] = [...SUPPORTED_COUNTRIES]
+const COMPILED_ORDER: string[] = [...SUPPORTED_COUNTRIES]
   .sort((a, b) => Number(b.live) - Number(a.live))
   .map((c) => c.code)
+
+/**
+ * The operator's markets (`platform_config.supported_countries`, via
+ * `useMarkets`), in the compiled order with markets the compiled list does not
+ * know (Ghana) after it. The compiled list alone left a driver in a market the
+ * operator opened unable to register on the web (P6 pass 2026-11-29).
+ */
+function countryOptionsFrom(markets: readonly { code: string }[]): string[] {
+  const codes = new Set(markets.map((m) => m.code))
+  const known = COMPILED_ORDER.filter((c) => codes.has(c))
+  const extra = [...codes].filter((c) => !COMPILED_ORDER.includes(c))
+  return [...known, ...extra]
+}
 
 type Step = CompleteProfileStep
 
@@ -144,6 +158,8 @@ export default function CompleteProfilePage() {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? i18n.language
+  const markets = useMarkets()
+  const countryOptions = useMemo(() => countryOptionsFrom(markets), [markets])
 
   const [currentStep, setCurrentStep] = useState<Step>('personal')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -898,7 +914,7 @@ export default function CompleteProfilePage() {
                 className="w-full rounded-xl border border-neutral-200 bg-transparent px-4 py-2.5 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-neutral-700"
               >
                 <option value="">{t('common:field.country.placeholder')}</option>
-                {COUNTRY_OPTIONS.map((code) => (
+                {countryOptions.map((code) => (
                   <option key={code} value={code}>
                     {countryFlag(code)} {localizedCountryName(code, locale)}
                   </option>

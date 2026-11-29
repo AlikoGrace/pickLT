@@ -228,6 +228,7 @@ const MoverDashboardLayout = ({ children }: Props) => {
   // 15 s location writes don't. The poll above stays as the fallback.
   const userRef = useRef(user)
   userRef.current = user
+  const vettingRef = useRef<VettingView | null>(null)
   const liveProfileId = user?.moverDetails?.profileId ?? null
   // Bumped on each live change: the residence review is read through its own
   // route (below), not the auth profile, so it re-reads on this too.
@@ -239,7 +240,16 @@ const MoverDashboardLayout = ({ children }: Props) => {
     const unsubscribe = client.subscribe(channel, (event) => {
       const current = userRef.current?.moverDetails
       const row = event.payload as MoverProfileDoc | undefined
-      if (!current || !row || !moverDetailsChanged(current, row)) return
+      if (!current || !row) return
+      // The residence and certificate reviews are not part of the auth profile;
+      // compare them with the vetting view on screen instead.
+      const shown = vettingRef.current
+      const r = row as MoverProfileDoc & { residenceStatus?: string; movingCertificateStatus?: string }
+      const vettingChanged =
+        !!shown &&
+        ((r.residenceStatus !== undefined && r.residenceStatus !== shown.residence.status) ||
+          (r.movingCertificateStatus !== undefined && r.movingCertificateStatus !== shown.certificate.status))
+      if (!moverDetailsChanged(current, row) && !vettingChanged) return
       clearTimeout(timer)
       timer = setTimeout(() => {
         void refreshProfileRef.current({ background: true })
@@ -289,6 +299,7 @@ const MoverDashboardLayout = ({ children }: Props) => {
   // Read on every navigation: the writers are the documents page (the driver)
   // and the admin app (the review), and neither reaches the auth profile.
   const [vetting, setVetting] = useState<VettingView | null>(null)
+  vettingRef.current = vetting
   useEffect(() => {
     if (!profileId) {
       setVetting(null)
