@@ -380,18 +380,22 @@ export default async ({ req, res, log, error }) => {
       log(`country gate: ${countryGated}/${vetted.length} ready movers dropped (not in ${moveCountry})`);
     }
 
-    // A mover who declined this move is not asked again: a decline now leads
-    // to a rebroadcast (expirepriorityrequests), which would otherwise put the
-    // same offer straight back in front of them (P6 pass 2026-11-29).
+    // A mover who turned this move down is not asked again (P6 pass
+    // 2026-11-29): `declined` (said no to the offer; expirepriorityrequests
+    // rebroadcasts after a decline) and `cancelled` (dropped the job after
+    // accepting, via cancelmove, or the client refused their price). When
+    // another mover accepts, sibling offers become `expired`, so those movers
+    // stay eligible. Without this, a dropped job went straight back to the
+    // mover who dropped it.
     const declinedRes = await databases.listDocuments(DATABASE_ID, MOVE_REQUESTS_COLLECTION, [
       Query.equal('moveId', moveId),
-      Query.equal('status', 'declined'),
+      Query.equal('status', ['declined', 'cancelled']),
       Query.limit(100),
     ]);
     const declinedBy = new Set((declinedRes.documents || []).map(r => relId(r.moverProfileId)).filter(Boolean));
     const notDeclined = declinedBy.size > 0 ? inCountry.filter(m => !declinedBy.has(m.$id)) : inCountry;
     if (notDeclined.length < inCountry.length) {
-      log(`decline gate: ${inCountry.length - notDeclined.length} mover(s) dropped (declined this move)`);
+      log(`decline gate: ${inCountry.length - notDeclined.length} mover(s) dropped (declined or dropped this move)`);
     }
 
     // Calculate distances; certified movers first among equally near ones,
