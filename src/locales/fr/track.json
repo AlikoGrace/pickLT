@@ -213,7 +213,7 @@
       "title": "Arrivé à destination !"
     },
     "awaitingAccept": {
-      "subtitle": "Votre demande a été envoyée. Le déménageur répondra sous peu.",
+      "subtitle": "Votre demande a été envoyée. Si ce déménageur ne peut pas l’accepter, nous la proposerons à d’autres déménageurs à proximité.",
       "title": "En attente de l’acceptation du déménageur"
     },
     "awaitingPayment": {

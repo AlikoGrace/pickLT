@@ -8,7 +8,7 @@ import { displayNameOf } from '@/lib/account-delete'
 import { isOnJob, type JobMove } from '@/lib/mover-position'
 import { PLATFORM_TZ } from '@/lib/constants'
 import { Query } from 'node-appwrite'
-import { isOfferedMover, offerStateOf, type OfferRequestRow } from '@/lib/move-offer'
+import { isOfferedMover, type OfferRequestRow } from '@/lib/move-offer'
 
 /**
  * GET /api/moves/[id]/full
@@ -62,10 +62,10 @@ export async function GET(
     const isMover = moverProfile?.userId === userId || (moverProfile?.userId as any)?.$id === userId
 
     // An unassigned move (instant moves stay `booked` until accept) is offered
-    // through move_requests: the offered mover may read it for the popup, and
-    // the client learns whether an offer is still open (P6 pass 2026-11-29).
+    // through move_requests: the offered mover may read it for the popup
+    // (P6 pass 2026-11-29).
     let offerRows: OfferRequestRow[] = []
-    if (!moverProfileId) {
+    if (!moverProfileId && !isOwner) {
       const requests = await databases.listDocuments(
         APPWRITE.DATABASE_ID,
         APPWRITE.COLLECTIONS.MOVE_REQUESTS,
@@ -113,8 +113,6 @@ export async function GET(
     const response: Record<string, unknown> = {
       // Only the client answers a price prompt (`move.pendingOffer`, plan pricing/8).
       viewerIsClient: isOwner,
-      // Unassigned moves only: is an offer still open, and how did the last end.
-      offer: !moverProfileId && isOwner ? offerStateOf(offerRows) : null,
       move: {
         ...move,
         // Flatten moverProfileId to just the ID string

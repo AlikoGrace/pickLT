@@ -213,7 +213,7 @@
       "title": "Aangekomen op de bestemming!"
     },
     "awaitingAccept": {
-      "subtitle": "Je aanvraag is verstuurd. De verhuizer reageert zo.",
+      "subtitle": "Je aanvraag is verstuurd. Kan deze verhuizer hem niet aannemen, dan bieden we hem aan andere verhuizers in de buurt aan.",
       "title": "Wachten op bevestiging van de verhuizer"
     },
     "awaitingPayment": {

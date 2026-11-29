@@ -213,7 +213,7 @@
       "title": "Am Ziel angekommen!"
     },
     "awaitingAccept": {
-      "subtitle": "Ihre Anfrage ist gesendet. Der Umzugsprofi antwortet in Kürze.",
+      "subtitle": "Ihre Anfrage ist gesendet. Kann dieser Umzugsprofi sie nicht annehmen, bieten wir sie anderen Umzugsprofis in der Nähe an.",
       "title": "Warten auf Zusage des Umzugsprofis"
     },
     "awaitingPayment": {

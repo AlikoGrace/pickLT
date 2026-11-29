@@ -217,7 +217,7 @@
       "title": "Na miejscu docelowym!"
     },
     "awaitingAccept": {
-      "subtitle": "Twoje zlecenie zostało wysłane. Przewoźnik wkrótce odpowie.",
+      "subtitle": "Twoje zlecenie zostało wysłane. Jeśli ten przewoźnik nie może go przyjąć, zaproponujemy je innym przewoźnikom w pobliżu.",
       "title": "Czekamy na potwierdzenie przewoźnika"
     },
     "awaitingPayment": {

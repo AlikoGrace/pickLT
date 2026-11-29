@@ -30,14 +30,12 @@ import { formatDistanceKm, formatMoney } from '@/lib/format'
 import PriceBreakdown from '@/components/PriceBreakdown'
 import PendingOfferPrompt from '@/components/PendingOfferPrompt'
 import { moveCurrency } from '@/lib/currency'
-import { parsePendingOffer } from '@/lib/pending-offer'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
 import { isPhoneFallbackOpen } from '@/lib/call-state'
 import { parseBreakdown } from '@/lib/pricingEngine'
 import { useTranslation } from 'react-i18next'
 import { claimMoveCancellation, markMoveCancellationExplained } from '@/lib/cancellation-alerts'
-import { shouldChooseAnotherMover, type OfferState } from '@/lib/move-offer'
 
 // ─── Types ──────────────────────────────────────────────
 interface MoverInfo {
@@ -124,14 +122,6 @@ const InstantMovePage = () => {
   const [isLoadingData, setIsLoadingData] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const moveIdRef = useRef<string | null>(null)
-  // Requests that reached the client as a price prompt (plan pricing/8). They
-  // come from a mover other than the chosen one, so their closing is not the
-  // chosen mover turning the move down.
-  const promptRequestIdsRef = useRef<Set<string>>(new Set())
-  useEffect(() => {
-    const prompt = parsePendingOffer(moveData?.pendingOffer)
-    if (prompt) promptRequestIdsRef.current.add(prompt.requestId)
-  }, [moveData?.pendingOffer])
 
   /** Reload the move and its mover after the client answered a price prompt. */
   const refreshMove = useCallback(() => {
@@ -163,22 +153,6 @@ const InstantMovePage = () => {
           throw new Error(err.error || t('errors:move.loadFailed'))
         }
         const data = await res.json()
-        // The offer ended while this page was closed (declined or ran out):
-        // same as the live event below, pick another mover.
-        const offer = data.offer as OfferState | null
-        if (shouldChooseAnotherMover(data.move?.status, offer)) {
-          if (offer?.lastMoverProfileId) {
-            const existing = JSON.parse(sessionStorage.getItem('declinedMoverIds') || '[]') as string[]
-            if (!existing.includes(offer.lastMoverProfileId)) {
-              existing.push(offer.lastMoverProfileId)
-              sessionStorage.setItem('declinedMoverIds', JSON.stringify(existing))
-            }
-          }
-          sessionStorage.removeItem('activeMoveId')
-          sessionStorage.removeItem('activeMoveRequestId')
-          router.push('/instant-move/select-mover')
-          return
-        }
         setMoveData(data.move as MoveData)
         setMover((data.mover as MoverInfo | null) ?? null)
       } catch (err) {
@@ -335,7 +309,6 @@ const InstantMovePage = () => {
     const moveId = moveIdRef.current
     const dbId = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID
     const movesColl = process.env.NEXT_PUBLIC_COLLECTION_MOVES
-    const moveReqColl = process.env.NEXT_PUBLIC_COLLECTION_MOVE_REQUESTS
 
     if (!moveId || !dbId) return
 
@@ -344,13 +317,9 @@ const InstantMovePage = () => {
     const moveDocChannel = movesColl
       ? `databases.${dbId}.collections.${movesColl}.documents.${moveId}`
       : null
-    const moveReqChannel = moveReqColl
-      ? `databases.${dbId}.collections.${moveReqColl}.documents`
-      : null
 
     const channels: string[] = []
     if (moveDocChannel) channels.push(moveDocChannel)
-    if (moveReqChannel) channels.push(moveReqChannel)
 
     if (channels.length === 0) return
 
@@ -365,9 +334,6 @@ const InstantMovePage = () => {
         const isMoveDoc =
           doc.$collectionId === movesColl ||
           (moveDocChannel != null && response.channels.includes(moveDocChannel))
-        const isMoveRequestDoc =
-          doc.$collectionId === moveReqColl ||
-          (moveReqChannel != null && response.channels.includes(moveReqChannel))
 
         if (isMoveDoc) {
           // Extract moverProfileId — may arrive as a string or a relationship object
@@ -466,28 +432,11 @@ const InstantMovePage = () => {
           }
         }
 
-        if (isMoveRequestDoc) {
-          const docMoveId = typeof doc.moveId === 'string' ? doc.moveId : (doc.moveId as Record<string, string>)?.$id
-          if (docMoveId === moveId) {
-            const status = doc.status as string
-            if ((status === 'declined' || status === 'expired') && !promptRequestIdsRef.current.has(doc.$id)) {
-              // Store the declined mover ID to exclude from future selections
-              const declinedMoverId = typeof doc.moverProfileId === 'string'
-                ? doc.moverProfileId
-                : (doc.moverProfileId as Record<string, string>)?.$id || ''
-              if (declinedMoverId) {
-                const existing = JSON.parse(sessionStorage.getItem('declinedMoverIds') || '[]') as string[]
-                if (!existing.includes(declinedMoverId)) {
-                  existing.push(declinedMoverId)
-                  sessionStorage.setItem('declinedMoverIds', JSON.stringify(existing))
-                }
-              }
-              sessionStorage.removeItem('activeMoveId')
-              sessionStorage.removeItem('activeMoveRequestId')
-              router.push('/instant-move/select-mover')
-            }
-          }
-        }
+        // A declined or run-out offer no longer sends the client back to
+        // select-mover: that booked a second move and left this one `booked`
+        // forever. The server now rebroadcasts this move to the other movers
+        // (expirepriorityrequests), so the client keeps waiting here, like the
+        // app (P6 pass 2026-11-29). An acceptance arrives as a move update.
       }
     )
 

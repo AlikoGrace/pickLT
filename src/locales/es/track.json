@@ -213,7 +213,7 @@
       "title": "¡Ha llegado al destino!"
     },
     "awaitingAccept": {
-      "subtitle": "Hemos enviado tu solicitud. El transportista responderá en breve.",
+      "subtitle": "Hemos enviado tu solicitud. Si este transportista no puede aceptarla, se la ofreceremos a otros transportistas cercanos.",
       "title": "Esperando la aceptación del transportista"
     },
     "awaitingPayment": {

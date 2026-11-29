@@ -213,7 +213,7 @@
       "title": "Arrivato a destinazione!"
     },
     "awaitingAccept": {
-      "subtitle": "La tua richiesta è stata inviata. Il traslocatore risponderà a breve.",
+      "subtitle": "La tua richiesta è stata inviata. Se questo traslocatore non può accettarla, la proporremo ad altri traslocatori nelle vicinanze.",
       "title": "In attesa che il traslocatore accetti"
     },
     "awaitingPayment": {

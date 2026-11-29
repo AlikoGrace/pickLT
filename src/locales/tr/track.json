@@ -213,7 +213,7 @@
       "title": "Varış noktasına ulaşıldı!"
     },
     "awaitingAccept": {
-      "subtitle": "Talebiniz gönderildi. Nakliyeci kısa süre içinde yanıt verecek.",
+      "subtitle": "Talebiniz gönderildi. Bu nakliyeci kabul edemezse, talebinizi yakındaki diğer nakliyecilere sunacağız.",
       "title": "Nakliyecinin kabul etmesi bekleniyor"
     },
     "awaitingPayment": {

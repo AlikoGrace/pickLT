@@ -213,7 +213,7 @@
       "title": "Arrived at destination!"
     },
     "awaitingAccept": {
-      "subtitle": "Your request has been sent. The mover will respond shortly.",
+      "subtitle": "Your request has been sent. If this mover can't take it, we'll offer it to other movers nearby.",
       "title": "Waiting for mover to accept"
     },
     "awaitingPayment": {

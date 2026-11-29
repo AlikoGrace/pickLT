@@ -380,10 +380,24 @@ export default async ({ req, res, log, error }) => {
       log(`country gate: ${countryGated}/${vetted.length} ready movers dropped (not in ${moveCountry})`);
     }
 
+    // A mover who declined this move is not asked again: a decline now leads
+    // to a rebroadcast (expirepriorityrequests), which would otherwise put the
+    // same offer straight back in front of them (P6 pass 2026-11-29).
+    const declinedRes = await databases.listDocuments(DATABASE_ID, MOVE_REQUESTS_COLLECTION, [
+      Query.equal('moveId', moveId),
+      Query.equal('status', 'declined'),
+      Query.limit(100),
+    ]);
+    const declinedBy = new Set((declinedRes.documents || []).map(r => relId(r.moverProfileId)).filter(Boolean));
+    const notDeclined = declinedBy.size > 0 ? inCountry.filter(m => !declinedBy.has(m.$id)) : inCountry;
+    if (notDeclined.length < inCountry.length) {
+      log(`decline gate: ${inCountry.length - notDeclined.length} mover(s) dropped (declined this move)`);
+    }
+
     // Calculate distances; certified movers first among equally near ones,
     // then proximity (plan legal/7, V2).
     const withinRadius = withinSearchRings(
-      inCountry.map(m => ({
+      notDeclined.map(m => ({
         ...m,
         certified: isCertified(m),
         distanceKm: haversineKm(
