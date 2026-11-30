@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: t('errors:auth.unauthorized') }, { status: 401 })
     }
 
-    const { latitude, longitude, heading, speed, moveId } = await req.json()
+    const { latitude, longitude, heading, speed, moveId, mocked, isMocked } = await req.json()
 
     if (
       typeof latitude !== 'number' ||
@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
       heading: typeof heading === 'number' ? heading : null,
       speed: typeof speed === 'number' ? speed : null,
       moveId: typeof moveId === 'string' ? moveId : null,
+      mocked: mocked === true || isMocked === true,
       nowMs: Date.now(),
       tz: PLATFORM_TZ,
     })

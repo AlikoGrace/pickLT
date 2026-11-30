@@ -1,5 +1,6 @@
 import { Client, Databases, ID, Permission, Query, Role } from 'node-appwrite';
 
+import { checkArrivalGeofence, loadServerGeofenceEnforced } from './arrival-geofence.js';
 import { isOnJob, TRACKED_STATUSES, wipeMoverPositionIfIdle } from './mover-position.js';
 import { touchWorkDay } from './work-hours.js';
 
@@ -347,6 +348,34 @@ export default async ({ req, res, log, error }) => {
         },
         400,
       );
+    }
+
+    // Server-side arrival geofence (BACKLOG item 4). The two arrivals need
+    // the mover's STORED position (written by updatemoverlocation) to be
+    // fresh, not mocked and near the address on the move. Missing coordinates
+    // on either side fail OPEN with a warning: a real move is never stuck on
+    // a failed geocode. Escape hatch: SERVER_GEOFENCE_ENFORCED=false or
+    // platform_config.server_geofence = {"enforced":false}.
+    if (newStatus === 'mover_arrived' || newStatus === 'arrived_destination') {
+      const enforced = await loadServerGeofenceEnforced({
+        databases,
+        Query,
+        databaseId: DATABASE_ID,
+        collectionId: process.env.APPWRITE_COLLECTION_PLATFORM_CONFIG || 'platform_config',
+        envValue: process.env.SERVER_GEOFENCE_ENFORCED,
+        error,
+      });
+      const verdict = checkArrivalGeofence({ newStatus, move, position: profile, nowMs: Date.now(), enforced });
+      if (!verdict.ok) {
+        log(
+          `[updatemovestatus] geofence refused ${moveId} → ${newStatus}: ${verdict.fnCode}` +
+            (verdict.distanceM !== null ? ` (${Math.round(verdict.distanceM)} m)` : ''),
+        );
+        return res.json({ error: 'Arrival refused by the server geofence', fnCode: verdict.fnCode }, 403);
+      }
+      if (!verdict.checked && verdict.reason !== 'disabled') {
+        error(`[updatemovestatus] geofence skipped for ${moveId} → ${newStatus}: ${verdict.reason} (fail-open)`);
+      }
     }
 
     // Update move status (+ timestamps). Payment rows are owned by the

@@ -733,6 +733,13 @@
                     "format": ""
                 },
                 {
+                    "key": "locationMocked",
+                    "type": "boolean",
+                    "required": false,
+                    "array": false,
+                    "default": false
+                },
+                {
                     "key": "vehicleOwnership",
                     "type": "string",
                     "required": false,

@@ -15,6 +15,8 @@
  * clock formats come from `lib/format.ts`, and the catalog keeps the words.
  */
 
+import { GEOFENCE_RADIUS_M } from './arrival-geofence'
+
 /**
  * How far a mover's available-moves feed reaches. Enforced in
  * `app/api/mover/nearby-moves/route.ts`, which imports this rather than declaring
@@ -26,11 +28,11 @@ export const NEARBY_MOVES_RADIUS_KM = 30
 export const AVAILABLE_MOVES_POLL_SECONDS = 30
 
 /**
- * How close a mover must be to the pickup before "Arrived at pickup" unlocks.
- * `pickltmover/lib/mover-status.ts` calls the same constant `GEOFENCE_RADIUS_M`
- * and holds the same value.
+ * How close a mover must be to the pickup (or drop-off) before the arrival
+ * unlocks. One value for the app, this page and the server check, which adds
+ * a little slack: `GEOFENCE_RADIUS_M` in `./arrival-geofence` (BACKLOG item 4).
  */
-export const ARRIVAL_GEOFENCE_M = 100
+export const ARRIVAL_GEOFENCE_M = GEOFENCE_RADIUS_M
 
 /**
  * Largest file `app/api/user/upload-photo/route.ts` accepts, in megabytes. The

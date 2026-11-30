@@ -10,6 +10,8 @@ import { relId, writeNotification, statusNotification } from '@/lib/notify'
 import { paymentPermissions } from '@/lib/doc-permissions'
 import { wipeAfterMoveEnded, type PositionDb } from '@/lib/mover-position-server'
 import { touchWorkDayForMove, type WorkHoursDb } from '@/lib/work-hours-server'
+import { arrivalGeofenceVerdict, type GeofenceDb } from '@/lib/arrival-geofence-server'
+import type { GeofenceMove, GeofencePosition } from '@/lib/arrival-geofence'
 import { Query, ID } from 'node-appwrite'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -89,6 +91,26 @@ export async function POST(request: NextRequest) {
         // both statuses — and the user needs the outcome, not the enum pair.
         { error: t('errors:move.invalidTransition') },
         { status: 400 }
+      )
+    }
+
+    // Server-side arrival geofence (BACKLOG item 4): the two arrivals need
+    // the mover's stored position to be fresh, not mocked and near the address
+    // on the move. Missing coordinates fail open (logged). Escape hatch:
+    // SERVER_GEOFENCE_ENFORCED=false or platform_config.server_geofence.
+    const geofence = await arrivalGeofenceVerdict(databases as unknown as GeofenceDb, {
+      moveId,
+      newStatus: status,
+      move: move as GeofenceMove,
+      profile: moverProfile as GeofencePosition,
+      nowMs: Date.now(),
+    })
+    if (!geofence.ok) {
+      return NextResponse.json(
+        // i18n-keys: errors:move.notAtPickup, errors:move.notAtDropoff,
+        // i18n-keys: errors:move.positionStale, errors:move.mockedLocation
+        { error: t(`errors:${geofence.fnCode}`), fnCode: geofence.fnCode },
+        { status: 403 }
       )
     }
 

@@ -16,6 +16,7 @@
 import { ID, Permission, Query, Role } from 'node-appwrite'
 
 import { withRetry } from './appwrite-server'
+import { writeDroppingUnknownAttributes } from './appwrite-write'
 import { APPWRITE } from './constants'
 import { FEES_RESTRICTED, feeRestricted, residenceBlock, type ResidenceBlock } from './mover-gates'
 import { TRACKED_STATUSES, isOnJob, moverMaySharePosition, movesOnJob } from './mover-position'
@@ -132,6 +133,8 @@ export interface PositionPing {
   speed?: number | null
   /** Screen intent only. Honoured when it is one of the mover's own jobs. */
   moveId?: string | null
+  /** The fix came from a mock-location provider (Android app builds report it). */
+  mocked?: boolean
   nowMs: number
   tz?: string
 }
@@ -221,12 +224,18 @@ export async function recordMoverPosition(databases: PositionDb, ping: PositionP
 
   // The profile mirror: the freshness stamp every visibility gate reads
   // (3 min). `isOnline` is NOT touched: a ping never puts a mover online.
-  await withRetry(() =>
-    databases.updateDocument(DB(), COL().MOVER_PROFILES, moverProfileId, {
+  // `locationMocked` is this fix's mock-location flag (BACKLOG item 4: an
+  // arrival on a mocked position is refused). Written without it until
+  // `npm run schema:geofence` has added the column.
+  await writeDroppingUnknownAttributes(
+    {
       currentLatitude: ping.latitude,
       currentLongitude: ping.longitude,
       locationUpdatedAt: timestamp,
-    }),
+      locationMocked: ping.mocked === true,
+    },
+    (data) => withRetry(() => databases.updateDocument(DB(), COL().MOVER_PROFILES, moverProfileId, data)),
+    'mover-position',
   )
 
   return { ok: true, shared: true, locationId: rowId as string }

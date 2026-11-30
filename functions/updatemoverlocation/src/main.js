@@ -71,6 +71,11 @@ export default async ({ req, res, log, error }) => {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const { moveId, latitude, longitude, heading, speed } = body;
+    // Android reports a fix from a mock-location app as `mocked` (expo-location).
+    // Stored, never refused here: only an ARRIVAL on a mocked position is
+    // refused (updatemovestatus, BACKLOG item 4). An old build sends nothing,
+    // which reads as not mocked.
+    const mocked = body.mocked === true || body.isMocked === true;
     const authId = req.headers['x-appwrite-user-id'] ?? null;
 
     if (!authId) return res.json({ error: 'Unauthenticated', fnCode: 'api.unauthorized' }, 401);
@@ -204,11 +209,25 @@ export default async ({ req, res, log, error }) => {
     // here before the first realtime event lands. `locationUpdatedAt` is the
     // freshness stamp discovery filters on (T2: a killed app leaves isOnline
     // stuck true with frozen coords; staleness is how ghosts are excluded).
-    await databases.updateDocument(DATABASE_ID, MOVER_PROFILES_COLLECTION, moverProfileId, {
+    //
+    // `locationMocked` is the mock-location flag of THIS fix. Until the column
+    // exists (`npm run schema:geofence`) the write is retried without it, so
+    // deploying this before the schema never drops a position.
+    const profilePatch = {
       currentLatitude: latitude,
       currentLongitude: longitude,
       locationUpdatedAt: payload.timestamp,
-    });
+    };
+    try {
+      await databases.updateDocument(DATABASE_ID, MOVER_PROFILES_COLLECTION, moverProfileId, {
+        ...profilePatch,
+        locationMocked: mocked,
+      });
+    } catch (patchErr) {
+      if (!/unknown attribute/i.test(String(patchErr && patchErr.message))) throw patchErr;
+      error(`updatemoverlocation: mover_profiles.locationMocked missing (run schema:geofence): ${patchErr.message}`);
+      await databases.updateDocument(DATABASE_ID, MOVER_PROFILES_COLLECTION, moverProfileId, profilePatch);
+    }
 
     return res.json({ success: true, shared: true, locationId: rowId });
   } catch (err) {

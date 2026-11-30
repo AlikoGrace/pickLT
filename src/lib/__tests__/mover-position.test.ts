@@ -144,7 +144,7 @@ describe('recordMoverPosition', () => {
       'db',
       'profiles',
       'prof_1',
-      { currentLatitude: 52.52, currentLongitude: 13.405, locationUpdatedAt: iso(NOW) },
+      { currentLatitude: 52.52, currentLongitude: 13.405, locationUpdatedAt: iso(NOW), locationMocked: false },
     )
   })
 
@@ -245,5 +245,31 @@ describe('wipeMoverPositionIfIdle', () => {
       wiped: false,
       reason: 'error',
     })
+  })
+})
+
+describe('recordMoverPosition: mock-location flag (BACKLOG item 4)', () => {
+  const profileWrites = (db: ReturnType<typeof fakeDb>) =>
+    (db.updateDocument.mock.calls as unknown as unknown[][]).filter((c) => c[1] === 'profiles').map((c) => c[3])
+
+  it('stores the flag on the profile', async () => {
+    const db = fakeDb({ profiles: [{ ...VERIFIED, isOnline: true }], locations: [{ $id: 'loc_1' }] })
+    await recordMoverPosition(db, { ...ping, mocked: true })
+    expect(profileWrites(db)).toEqual([expect.objectContaining({ locationMocked: true })])
+  })
+
+  it('writes without the column until the schema has it', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const db = fakeDb({ profiles: [{ ...VERIFIED, isOnline: true }], locations: [{ $id: 'loc_1' }] })
+    const update = db.updateDocument as unknown as ReturnType<typeof vi.fn>
+    update.mockImplementation(async (...args: unknown[]) => {
+      const [, collection, , data] = args as [string, string, string, Record<string, unknown>]
+      if (collection === 'profiles' && 'locationMocked' in data) {
+        throw new Error('Invalid document structure: Unknown attribute: "locationMocked"')
+      }
+      return {}
+    })
+    await expect(recordMoverPosition(db, { ...ping, mocked: true })).resolves.toMatchObject({ shared: true })
+    expect(profileWrites(db).at(-1)).toEqual({ currentLatitude: 52.52, currentLongitude: 13.405, locationUpdatedAt: iso(NOW) })
   })
 })
