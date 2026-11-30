@@ -24,6 +24,7 @@ import {
   CallApiError,
   callErrorKey,
   callOutcomeKey,
+  createPeerLostGrace,
   declineCall,
   fetchCallToken,
   formatDuration,
@@ -157,6 +158,8 @@ export default function CallProvider({ children }: { children: ReactNode }) {
   const cancelRequestedRef = useRef(false)
   const lingerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const notificationRef = useRef<Notification | null>(null)
+  /** The other party's grace period after a ParticipantDisconnected (BACKLOG 35). */
+  const peerGraceRef = useRef<ReturnType<typeof createPeerLostGrace> | null>(null)
 
   const setActive = useCallback((next: ActiveCall | null | ((prev: ActiveCall | null) => ActiveCall | null)) => {
     const value = typeof next === 'function' ? next(activeRef.current) : next
@@ -181,6 +184,8 @@ export default function CallProvider({ children }: { children: ReactNode }) {
 
   // ── Media teardown ──────────────────────────────────────────────────────
   const disconnectRoom = useCallback(() => {
+    peerGraceRef.current?.clear()
+    peerGraceRef.current = null
     const room = roomRef.current
     roomRef.current = null
     if (room) room.disconnect().catch(() => {})
@@ -214,6 +219,22 @@ export default function CallProvider({ children }: { children: ReactNode }) {
       const room = new lk.Room({ adaptiveStream: false, dynacast: false })
       roomRef.current = room
       const stale = () => sessionRef.current !== session || roomRef.current !== room
+      // LiveKit is restarting our connection: the Room must not be torn down now.
+      let restarting = false
+      peerGraceRef.current?.clear()
+      const peerGrace = createPeerLostGrace({
+        peerPresent: () => room.remoteParticipants.size > 0,
+        reconnecting: () => restarting,
+        stillLive: () => !stale() && activeRef.current?.call?.status === 'accepted',
+        onExpire: () => {
+          // The other side stayed gone (tab closed, network lost for good):
+          // the call is over for both, not a silent line.
+          const callId = activeRef.current?.call?.$id
+          finish('web:call.outcome.ended')
+          if (callId) callAction('end', callId).catch(() => {})
+        },
+      })
+      peerGraceRef.current = peerGrace
 
       room
         .on(lk.RoomEvent.TrackSubscribed, (track) => {
@@ -227,6 +248,7 @@ export default function CallProvider({ children }: { children: ReactNode }) {
         })
         .on(lk.RoomEvent.ParticipantConnected, () => {
           if (stale()) return
+          peerGrace.clear()
           setActive((prev) =>
             prev
               ? {
@@ -240,19 +262,21 @@ export default function CallProvider({ children }: { children: ReactNode }) {
         .on(lk.RoomEvent.ParticipantDisconnected, () => {
           if (stale() || room.remoteParticipants.size > 0) return
           const a = activeRef.current
-          // The other side left an answered call: hang up for both.
+          // The other side left an answered call. A full LiveKit reconnect
+          // (theirs or ours) reports this too, so it is not a hang-up: they
+          // get PEER_LOST_GRACE_MS to rejoin before the call ends for both.
           if (a?.call?.status === 'accepted') {
-            const callId = a.call.$id
-            finish('web:call.outcome.ended')
-            callAction('end', callId).catch(() => {})
+            peerGrace.arm()
           } else {
             patchActive({ remotePresent: false })
           }
         })
         .on(lk.RoomEvent.Reconnecting, () => {
+          restarting = true
           if (!stale()) patchActive({ media: 'reconnecting' })
         })
         .on(lk.RoomEvent.Reconnected, () => {
+          restarting = false
           if (!stale()) patchActive({ media: 'connected' })
         })
         .on(lk.RoomEvent.Disconnected, () => {

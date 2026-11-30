@@ -237,3 +237,50 @@ export function micErrorCode(err: unknown): 'call.micDenied' | 'call.micUnavaila
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') return 'call.micDenied'
   return 'call.micUnavailable'
 }
+
+// ── Peer-lost grace (BACKLOG 35) ─────────────────────────────────────────────
+
+/**
+ * The other party dropped out of the LiveKit room. A full reconnect (ours
+ * after a network change, or theirs rejoining) reports a
+ * `ParticipantDisconnected` that is not a hang-up; ending the call there tore
+ * the Room down mid-restart ("Local fingerprint does not match identity" on
+ * the apps). Wait this long for them to come back; a real hang-up still ends
+ * the call at once through the call row. Same value as the apps.
+ */
+export const PEER_LOST_GRACE_MS = 20_000
+
+export interface PeerLostGraceHooks {
+  /** The other party is back in the room. */
+  peerPresent(): boolean
+  /** Our own Room is reconnecting: never tear it down now. */
+  reconnecting(): boolean
+  /** The call is still the accepted one this timer was armed for. */
+  stillLive(): boolean
+  /** Give up on the peer: end the call. */
+  onExpire(): void
+}
+
+/**
+ * The grace timer. `arm()` on `ParticipantDisconnected`, `clear()` on
+ * `ParticipantConnected` and on teardown. On expiry: nothing when the peer is
+ * back or the call is over; re-arms while our Room is still reconnecting
+ * (decide once that settles); otherwise `onExpire()`.
+ */
+export function createPeerLostGrace(hooks: PeerLostGraceHooks, graceMs: number = PEER_LOST_GRACE_MS) {
+  let timer: ReturnType<typeof setTimeout> | null = null
+  const clear = () => {
+    if (timer) clearTimeout(timer)
+    timer = null
+  }
+  const arm = (): void => {
+    clear()
+    timer = setTimeout(() => {
+      timer = null
+      if (!hooks.stillLive() || hooks.peerPresent()) return
+      if (hooks.reconnecting()) return arm()
+      hooks.onExpire()
+    }, graceMs)
+  }
+  return { arm, clear, isArmed: () => timer !== null }
+}
