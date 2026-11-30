@@ -1916,7 +1916,14 @@
                         "tax_statement",
                         "vehicle_verified",
                         "vehicle_rejected",
-                        "vehicle_confirmation_required"
+                        "vehicle_confirmation_required",
+                        "call_missed",
+                        "fee_due",
+                        "fee_overdue",
+                        "fee_restricted",
+                        "fee_paid",
+                        "vehicle_rental_expiring",
+                        "vehicle_rental_expired"
                     ]
                 },
                 {
