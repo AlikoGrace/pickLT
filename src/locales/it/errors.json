@@ -119,6 +119,7 @@
     "adminAccount": "Questo è un account amministratore. Gli account amministratore possono accedere solo alla dashboard di amministrazione.",
     "forbidden": "Accesso negato",
     "initSessionFailed": "Impossibile inizializzare la sessione",
+    "invalidPhoneCredentials": "Numero di telefono o password non corretti.",
     "noActiveSession": "Nessuna sessione attiva",
     "noSession": {
       "error": "Nessun utente autenticato"

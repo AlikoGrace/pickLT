@@ -119,6 +119,7 @@
     "adminAccount": "Bu bir yönetici hesabı. Yönetici hesapları yalnızca yönetim paneline giriş yapabilir.",
     "forbidden": "Erişim reddedildi",
     "initSessionFailed": "Oturum başlatılamadı",
+    "invalidPhoneCredentials": "Telefon numarası veya şifre hatalı.",
     "noActiveSession": "Aktif oturum yok",
     "noSession": {
       "error": "Kimliği doğrulanmış kullanıcı yok"

@@ -123,6 +123,7 @@
     "adminAccount": "To jest konto administratora. Konta administratora mogą logować się tylko do panelu administracyjnego.",
     "forbidden": "Brak dostępu",
     "initSessionFailed": "Nie udało się zainicjować sesji",
+    "invalidPhoneCredentials": "Nieprawidłowy numer telefonu lub hasło.",
     "noActiveSession": "Brak aktywnej sesji",
     "noSession": {
       "error": "Brak zalogowanego użytkownika"

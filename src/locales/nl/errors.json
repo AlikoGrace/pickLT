@@ -119,6 +119,7 @@
     "adminAccount": "Dit is een beheerdersaccount. Beheerdersaccounts kunnen alleen inloggen op het beheerdashboard.",
     "forbidden": "Geen toegang",
     "initSessionFailed": "Sessie kon niet worden gestart",
+    "invalidPhoneCredentials": "Onjuist telefoonnummer of wachtwoord.",
     "noActiveSession": "Geen actieve sessie",
     "noSession": {
       "error": "Geen ingelogde gebruiker"

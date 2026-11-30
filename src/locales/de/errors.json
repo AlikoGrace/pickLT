@@ -119,6 +119,7 @@
     "adminAccount": "Dies ist ein Admin-Konto. Admin-Konten können sich nur im Admin-Dashboard anmelden.",
     "forbidden": "Zugriff verweigert",
     "initSessionFailed": "Sitzung konnte nicht initialisiert werden",
+    "invalidPhoneCredentials": "Telefonnummer oder Passwort ist falsch.",
     "noActiveSession": "Keine aktive Sitzung",
     "noSession": {
       "error": "Kein angemeldeter Benutzer"

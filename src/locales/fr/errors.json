@@ -119,6 +119,7 @@
     "adminAccount": "Ceci est un compte administrateur. Les comptes administrateur peuvent uniquement se connecter au tableau de bord d'administration.",
     "forbidden": "Accès refusé",
     "initSessionFailed": "Échec de l’ouverture de session",
+    "invalidPhoneCredentials": "Numéro de téléphone ou mot de passe incorrect.",
     "noActiveSession": "Aucune session active",
     "noSession": {
       "error": "Aucun utilisateur connecté"

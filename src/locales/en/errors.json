@@ -119,6 +119,7 @@
     "adminAccount": "This is an admin account. Admin accounts can only sign in to the admin dashboard.",
     "forbidden": "Forbidden",
     "initSessionFailed": "Failed to initialize session",
+    "invalidPhoneCredentials": "Incorrect phone number or password.",
     "noActiveSession": "No active session",
     "noSession": {
       "error": "No authenticated user"

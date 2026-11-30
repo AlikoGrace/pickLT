@@ -119,6 +119,7 @@
     "adminAccount": "Esta es una cuenta de administrador. Las cuentas de administrador solo pueden iniciar sesión en el panel de administración.",
     "forbidden": "Acceso denegado",
     "initSessionFailed": "No se ha podido inicializar la sesión",
+    "invalidPhoneCredentials": "Número de teléfono o contraseña incorrectos.",
     "noActiveSession": "No hay ninguna sesión activa",
     "noSession": {
       "error": "No hay ningún usuario autenticado"
