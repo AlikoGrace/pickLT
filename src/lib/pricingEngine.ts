@@ -146,6 +146,12 @@ export interface QuoteProfile {
   extraHelpers: number
   /** `crew + extraHelpers` — the crew that turns up and is stored on the move. */
   totalCrew: number
+  /**
+   * The extra helpers the client asked for, present only when this quote bills
+   * fewer because the mover it is priced for brings fewer (BACKLOG 27, plan
+   * crew/2). `extraHelpers` is then the billed count.
+   */
+  extraHelpersRequested?: number
   /** Driving distance to the pickup the approach line was priced on; 0 when none. */
   approachKm: number
   vehicleType: VehicleClass
@@ -521,12 +527,17 @@ function approachCharge(
  * it differs from the quoted class (master D8): a rebroadcast reaching a mover
  * with another vehicle charges that mover's class, not the first mover's (P6
  * pass 2026-11-29). The result then equals `quoteMove` with that class.
+ *
+ * `crewSize` (the offered mover's crew, driver included) bills the extra
+ * helpers that mover brings, like `repriceForCrew` (BACKLOG 27). Omitted, the
+ * helpers stay as quoted.
  */
 export function repriceApproach(
   breakdown: QuoteBreakdown,
   straightKm: unknown,
   config?: PricingConfig | null,
   vehicleType?: unknown,
+  crewSize?: unknown,
 ): QuoteBreakdown {
   const trace = new RateTrace(config)
   const { approachKm, approach } = approachCharge(breakdown.mode, breakdown.tier, straightKm, trace)
@@ -546,6 +557,88 @@ export function repriceApproach(
     // The quoted class's charge no longer prices anything.
     delete used[`vehicle.charge.${quotedClass}`]
   }
+  if (crewSize !== undefined) {
+    profile = crewAdjusted(breakdown, profile, lines, crewSize, rateOf)
+  }
+  return retotal(breakdown, profile, lines, used, trace, rateOf)
+}
+
+/**
+ * The same quote billed for a mover's crew (BACKLOG 27, plan crew/2): the extra
+ * helpers billed are the ones this mover brings beyond the minimum crew, up to
+ * the number the client asked for. Only `lines.extraHelpers` changes; totals are
+ * recomputed with the quote's own fee, VAT and minimum, like `repriceApproach`.
+ * An unknown crew size bills the helpers as asked. Repricing a quote that was
+ * already billed for a smaller crew restores the asked-for helpers for a bigger
+ * one (never more than asked).
+ */
+export function repriceForCrew(
+  breakdown: QuoteBreakdown,
+  crewSize: unknown,
+  config?: PricingConfig | null,
+): QuoteBreakdown {
+  const trace = new RateTrace(config)
+  const used: Record<string, number> = { ...(breakdown.rates ?? {}) }
+  const rateOf = (key: PricingKey): number =>
+    typeof used[key] === 'number' && Number.isFinite(used[key]) ? used[key] : rate(config, key)
+  const lines = { ...breakdown.lines }
+  const profile = crewAdjusted(breakdown, { ...breakdown.profile }, lines, crewSize, rateOf)
+  return retotal(breakdown, profile, lines, used, trace, rateOf)
+}
+
+/**
+ * Does a mover's crew meet the minimum crew of a job (the hard gate, BACKLOG 27)?
+ * An unknown crew size or minimum passes, like the capacity gate passes an
+ * unmeasured load: a profile written before the column existed is not silently
+ * excluded.
+ */
+export function crewMeetsMinimum(crewSize: unknown, minimumCrew: unknown): boolean {
+  if (typeof crewSize !== 'number' || !Number.isFinite(crewSize)) return true
+  if (typeof minimumCrew !== 'number' || !Number.isFinite(minimumCrew)) return true
+  return crewSize >= minimumCrew
+}
+
+/**
+ * Extra helpers billed for a mover (owner's decision on BACKLOG 27): the
+ * helpers they bring beyond the minimum crew, up to the number asked for. An
+ * unknown crew size bills the helpers as asked.
+ */
+export function billedExtraHelpers(minimumCrew: unknown, requested: unknown, crewSize: unknown): number {
+  const asked = Math.floor(nonNegative(requested))
+  if (typeof crewSize !== 'number' || !Number.isFinite(crewSize)) return asked
+  const spare = Math.floor(crewSize) - Math.floor(nonNegative(minimumCrew))
+  return Math.min(asked, Math.max(0, spare))
+}
+
+function crewAdjusted(
+  breakdown: QuoteBreakdown,
+  profile: QuoteProfile,
+  lines: QuoteLines,
+  crewSize: unknown,
+  rateOf: (key: PricingKey) => number,
+): QuoteProfile {
+  const asked =
+    typeof breakdown.profile.extraHelpersRequested === 'number'
+      ? breakdown.profile.extraHelpersRequested
+      : breakdown.profile.extraHelpers
+  const billed = billedExtraHelpers(breakdown.profile.crew, asked, crewSize)
+  if (billed === breakdown.profile.extraHelpers && asked === breakdown.profile.extraHelpers) return profile
+  const laborRate = rateOf(tierKey(breakdown.tier, 'laborRatePerHour'))
+  lines.extraHelpers = eur(roundHalfUp(billed * laborRate * breakdown.profile.billableHours * 100))
+  const next: QuoteProfile = { ...profile, extraHelpers: billed, totalCrew: breakdown.profile.crew + billed }
+  if (billed < asked) next.extraHelpersRequested = asked
+  else delete next.extraHelpersRequested
+  return next
+}
+
+function retotal(
+  breakdown: QuoteBreakdown,
+  profile: QuoteProfile,
+  lines: QuoteLines,
+  used: Record<string, number>,
+  trace: RateTrace,
+  rateOf: (key: PricingKey) => number,
+): QuoteBreakdown {
   const operationalSubtotal = Object.values(lines).reduce((sum, v) => sum + cents(v), 0)
   const adjustedSubtotal = roundHalfUp(operationalSubtotal * breakdown.modeMultiplier)
   const platformFee =
@@ -752,8 +845,9 @@ export function quoteMove(input: QuoteInput, config?: PricingConfig | null): Quo
 
 /**
  * Quote a job for one specific mover (the instant mover list). The mover's
- * vehicle class sets the vehicle line; the mover's crew size never changes the
- * price (master D7) — it only decides eligibility.
+ * vehicle class sets the vehicle line. The mover's crew size decides
+ * eligibility (at least the minimum crew) and how many of the asked-for extra
+ * helpers are billed (BACKLOG 27); it never raises the price.
  */
 export function quoteForMover(
   input: Omit<QuoteInput, 'vehicleType'>,
@@ -764,11 +858,15 @@ export function quoteForMover(
     { ...input, vehicleType: mover.vehicleType ?? null, approachKm: mover.distanceKm ?? input.approachKm },
     config,
   )
-  // An unknown crew size (null, undefined, unparseable) is not "one mover" —
-  // it passes, exactly like the capacity gate passes an unmeasured load.
-  const crewSize = typeof mover.crewSize === 'number' ? mover.crewSize : NaN
-  const eligible = !Number.isFinite(crewSize) || crewSize >= quote.profile.requiredCrew
-  return { quote, eligible, reason: eligible ? 'ok' : 'crew' }
+  // The minimum crew (tier crew or what the items need, `profile.crew`) is a
+  // hard gate; extra helpers are billed only as far as this mover brings them
+  // (BACKLOG 27, plan crew/2).
+  const eligible = crewMeetsMinimum(mover.crewSize, quote.profile.crew)
+  const billed =
+    eligible && billedExtraHelpers(quote.profile.crew, quote.profile.extraHelpers, mover.crewSize) < quote.profile.extraHelpers
+      ? repriceForCrew(quote, mover.crewSize, config)
+      : quote
+  return { quote: billed, eligible, reason: eligible ? 'ok' : 'crew' }
 }
 
 // ── Persistence helpers ────────────────────────────────────────────────────
@@ -821,6 +919,9 @@ export function parseBreakdown(raw: unknown): QuoteBreakdown | null {
         typeof profile.totalCrew === 'number'
           ? profile.totalCrew
           : (typeof profile.crew === 'number' ? profile.crew : 0) + extraHelpers,
+      ...(typeof profile.extraHelpersRequested === 'number'
+        ? { extraHelpersRequested: profile.extraHelpersRequested }
+        : {}),
     },
     serviceLines: Array.isArray(b.serviceLines) ? b.serviceLines : [],
     itemLines: Array.isArray(b.itemLines) ? b.itemLines : [],
