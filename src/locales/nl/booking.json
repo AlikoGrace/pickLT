@@ -1043,7 +1043,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} verhuizer verborgen: team te klein voor deze lading",
-      "helper_other": "{{count}} verhuizers verborgen: team te klein voor deze lading"
+      "helper_other": "{{count}} verhuizers verborgen: team te klein voor deze lading",
+      "all_one": "Geen verhuizer in de buurt heeft het team dat deze verhuizing nodig heeft (minstens {{count}} persoon, chauffeur inbegrepen).",
+      "all_other": "Geen verhuizer in de buurt heeft het team dat deze verhuizing nodig heeft (minstens {{count}} personen, chauffeur inbegrepen)."
     },
     "discount": {
       "label": "Korting"
@@ -1146,6 +1148,19 @@
     },
     "customerPays": {
       "label": "Klant betaalt"
+    },
+    "crewShortfall": {
+      "partial_one": "Deze verhuizer brengt {{billed}} van de {{requested}} extra helpers mee die je vroeg. De ontbrekende helper wordt je niet aangerekend.",
+      "partial_other": "Deze verhuizer brengt {{billed}} van de {{requested}} extra helpers mee die je vroeg. De {{count}} ontbrekende helpers worden je niet aangerekend.",
+      "none_one": "Deze verhuizer brengt geen extra helper mee. De gevraagde helper wordt je niet aangerekend.",
+      "none_other": "Deze verhuizer brengt geen extra helpers mee. De {{count}} gevraagde helpers worden je niet aangerekend."
+    },
+    "moverCrew": {
+      "required_one": "Breng minstens {{count}} persoon mee, chauffeur inbegrepen",
+      "required_other": "Breng minstens {{count}} personen mee, chauffeur inbegrepen",
+      "extrasAsked_one": "De klant vroeg {{count}} extra helper. Je wordt ervoor betaald als je die meebrengt.",
+      "extrasAsked_other": "De klant vroeg {{count}} extra helpers. Je wordt betaald voor elke helper die je meebrengt.",
+      "netAtYourCrew": "Je verdient {{amount}} met je team van {{crew}}"
     }
   },
   "route": {

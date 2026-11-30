@@ -216,7 +216,8 @@
       "short": {
         "error": "Verzenden is mislukt bij {{stage}}"
       }
-    }
+    },
+    "moverCrewTooSmall": "Het team van deze verhuizer is te klein voor je verhuizing. Kies een andere verhuizer."
   },
   "location": {
     "unavailable": {
@@ -287,7 +288,8 @@
     "countryMismatch": "Deze verhuizing is in {{country}}; je account is in een ander land geregistreerd.",
     "residenceNotVerified": "Je verblijfsdocument is nog niet goedgekeurd. Upload het of wacht tot de controle klaar is.",
     "residenceExpired": "Je verblijfsdocument is verlopen. Upload het nieuwe om te blijven werken.",
-    "dailyCapReached": "Je hebt de limiet aan verhuizingen voor vandaag bereikt. Voor verhuizers met een geverifieerd verhuiscertificaat geldt geen daglimiet."
+    "dailyCapReached": "Je hebt de limiet aan verhuizingen voor vandaag bereikt. Voor verhuizers met een geverifieerd verhuiscertificaat geldt geen daglimiet.",
+    "crewTooSmall": "Je team is te klein voor deze verhuizing. Voeg helpers toe aan je team om ze aan te nemen."
   },
   "movers": {
     "fetchFailed": "Verhuizers konden niet worden opgehaald",

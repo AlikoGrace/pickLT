@@ -216,7 +216,8 @@
       "short": {
         "error": "Submission failed at {{stage}}"
       }
-    }
+    },
+    "moverCrewTooSmall": "This mover's crew is too small for your move. Please choose another mover."
   },
   "location": {
     "unavailable": {
@@ -287,7 +288,8 @@
     "countryMismatch": "This move is in {{country}}; your account is registered in another country.",
     "residenceNotVerified": "Your residence document has not been approved yet. Upload it, or wait for the review to finish.",
     "residenceExpired": "Your residence document has expired. Upload the new one to keep working.",
-    "dailyCapReached": "You have reached today's limit of moves. Movers with a verified moving certificate have no daily limit."
+    "dailyCapReached": "You have reached today's limit of moves. Movers with a verified moving certificate have no daily limit.",
+    "crewTooSmall": "Your crew is too small for this move. Add helpers to your crew to take it."
   },
   "movers": {
     "fetchFailed": "Failed to fetch movers",

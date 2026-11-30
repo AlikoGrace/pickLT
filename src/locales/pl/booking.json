@@ -1066,7 +1066,11 @@
       "helper_few": "Ukryto {{count}} przewoźników: ekipa za mała na ten ładunek",
       "helper_many": "Ukryto {{count}} przewoźników: ekipa za mała na ten ładunek",
       "helper_one": "Ukryto {{count}} przewoźnika: ekipa za mała na ten ładunek",
-      "helper_other": "Ukryto {{count}} przewoźnika: ekipa za mała na ten ładunek"
+      "helper_other": "Ukryto {{count}} przewoźnika: ekipa za mała na ten ładunek",
+      "all_one": "Żaden przewoźnik w pobliżu nie ma ekipy potrzebnej do tej przeprowadzki (co najmniej {{count}} osoba, łącznie z kierowcą).",
+      "all_few": "Żaden przewoźnik w pobliżu nie ma ekipy potrzebnej do tej przeprowadzki (co najmniej {{count}} osoby, łącznie z kierowcą).",
+      "all_many": "Żaden przewoźnik w pobliżu nie ma ekipy potrzebnej do tej przeprowadzki (co najmniej {{count}} osób, łącznie z kierowcą).",
+      "all_other": "Żaden przewoźnik w pobliżu nie ma ekipy potrzebnej do tej przeprowadzki (co najmniej {{count}} osoby, łącznie z kierowcą)."
     },
     "discount": {
       "label": "Rabat"
@@ -1179,6 +1183,27 @@
     },
     "customerPays": {
       "label": "Klient płaci"
+    },
+    "crewShortfall": {
+      "partial_one": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za brakującego pomocnika nie płacisz.",
+      "partial_few": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
+      "partial_many": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
+      "partial_other": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
+      "none_one": "Ten przewoźnik nie przyjedzie z dodatkowym pomocnikiem. Za zamówionego pomocnika nie płacisz.",
+      "none_few": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz.",
+      "none_many": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz.",
+      "none_other": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz."
+    },
+    "moverCrew": {
+      "required_one": "Przyjedź z co najmniej {{count}} osobą, łącznie z kierowcą",
+      "required_few": "Przyjedź z co najmniej {{count}} osobami, łącznie z kierowcą",
+      "required_many": "Przyjedź z co najmniej {{count}} osobami, łącznie z kierowcą",
+      "required_other": "Przyjedź z co najmniej {{count}} osobami, łącznie z kierowcą",
+      "extrasAsked_one": "Klient zamówił {{count}} dodatkowego pomocnika. Otrzymasz za niego zapłatę, jeśli go przywieziesz.",
+      "extrasAsked_few": "Klient zamówił {{count}} dodatkowych pomocników. Otrzymasz zapłatę za każdego, którego przywieziesz.",
+      "extrasAsked_many": "Klient zamówił {{count}} dodatkowych pomocników. Otrzymasz zapłatę za każdego, którego przywieziesz.",
+      "extrasAsked_other": "Klient zamówił {{count}} dodatkowych pomocników. Otrzymasz zapłatę za każdego, którego przywieziesz.",
+      "netAtYourCrew": "Zarabiasz {{amount}} z ekipą liczącą {{crew}} os."
     }
   },
   "route": {

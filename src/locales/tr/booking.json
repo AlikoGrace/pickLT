@@ -1043,7 +1043,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} nakliyeci gizlendi: ekip bu yük için çok küçük",
-      "helper_other": "{{count}} nakliyeci gizlendi: ekip bu yük için çok küçük"
+      "helper_other": "{{count}} nakliyeci gizlendi: ekip bu yük için çok küçük",
+      "all_one": "Yakındaki hiçbir nakliyecinin bu taşınma için gereken ekibi yok (sürücü dahil en az {{count}} kişi).",
+      "all_other": "Yakındaki hiçbir nakliyecinin bu taşınma için gereken ekibi yok (sürücü dahil en az {{count}} kişi)."
     },
     "discount": {
       "label": "İndirim"
@@ -1146,6 +1148,19 @@
     },
     "customerPays": {
       "label": "Müşteri öder"
+    },
+    "crewShortfall": {
+      "partial_one": "Bu nakliyeci istediğiniz {{requested}} ek yardımcıdan {{billed}} tanesini getiriyor. Eksik yardımcı için ücret alınmaz.",
+      "partial_other": "Bu nakliyeci istediğiniz {{requested}} ek yardımcıdan {{billed}} tanesini getiriyor. Eksik {{count}} yardımcı için ücret alınmaz.",
+      "none_one": "Bu nakliyeci ek yardımcı getirmiyor. İstediğiniz yardımcı için ücret alınmaz.",
+      "none_other": "Bu nakliyeci ek yardımcı getirmiyor. İstediğiniz {{count}} yardımcı için ücret alınmaz."
+    },
+    "moverCrew": {
+      "required_one": "Sürücü dahil en az {{count}} kişi getirin",
+      "required_other": "Sürücü dahil en az {{count}} kişi getirin",
+      "extrasAsked_one": "Müşteri {{count}} ek yardımcı istedi. Getirirseniz bunun için ödeme alırsınız.",
+      "extrasAsked_other": "Müşteri {{count}} ek yardımcı istedi. Getirdiğiniz her biri için ödeme alırsınız.",
+      "netAtYourCrew": "{{crew}} kişilik ekibinizle {{amount}} kazanırsınız"
     }
   },
   "route": {

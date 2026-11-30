@@ -216,7 +216,8 @@
       "short": {
         "error": "Gönderim {{stage}} aşamasında başarısız oldu"
       }
-    }
+    },
+    "moverCrewTooSmall": "Bu nakliyecinin ekibi taşınmanız için çok küçük. Lütfen başka bir nakliyeci seçin."
   },
   "location": {
     "unavailable": {
@@ -287,7 +288,8 @@
     "countryMismatch": "Bu taşıma {{country}} içinde; hesabınız başka bir ülkede kayıtlı.",
     "residenceNotVerified": "İkamet belgeniz henüz onaylanmadı. Belgeyi yükleyin veya incelemenin bitmesini bekleyin.",
     "residenceExpired": "İkamet belgenizin süresi doldu. Çalışmaya devam etmek için yenisini yükleyin.",
-    "dailyCapReached": "Bugünkü taşıma sınırına ulaştınız. Doğrulanmış taşımacılık sertifikası olan nakliyeciler için günlük sınır yoktur."
+    "dailyCapReached": "Bugünkü taşıma sınırına ulaştınız. Doğrulanmış taşımacılık sertifikası olan nakliyeciler için günlük sınır yoktur.",
+    "crewTooSmall": "Ekibiniz bu taşınma için çok küçük. Kabul etmek için ekibinize yardımcı ekleyin."
   },
   "movers": {
     "fetchFailed": "Nakliyeciler getirilemedi",

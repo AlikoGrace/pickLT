@@ -1043,7 +1043,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} transportista oculto: equipo demasiado pequeño para esta carga",
-      "helper_other": "{{count}} transportistas ocultos: equipo demasiado pequeño para esta carga"
+      "helper_other": "{{count}} transportistas ocultos: equipo demasiado pequeño para esta carga",
+      "all_one": "Ningún transportista cercano tiene el equipo que necesita esta mudanza (al menos {{count}} persona, conductor incluido).",
+      "all_other": "Ningún transportista cercano tiene el equipo que necesita esta mudanza (al menos {{count}} personas, conductor incluido)."
     },
     "discount": {
       "label": "Descuento"
@@ -1146,6 +1148,19 @@
     },
     "customerPays": {
       "label": "El cliente paga"
+    },
+    "crewShortfall": {
+      "partial_one": "Este transportista trae {{billed}} de los {{requested}} ayudantes adicionales que pediste. No se te cobra el ayudante que falta.",
+      "partial_other": "Este transportista trae {{billed}} de los {{requested}} ayudantes adicionales que pediste. No se te cobran los {{count}} ayudantes que faltan.",
+      "none_one": "Este transportista no trae ningún ayudante adicional. No se te cobra el que pediste.",
+      "none_other": "Este transportista no trae ayudantes adicionales. No se te cobran los {{count}} que pediste."
+    },
+    "moverCrew": {
+      "required_one": "Lleva al menos {{count}} persona, conductor incluido",
+      "required_other": "Lleva al menos {{count}} personas, conductor incluido",
+      "extrasAsked_one": "El cliente pidió {{count}} ayudante adicional. Se te paga si lo llevas.",
+      "extrasAsked_other": "El cliente pidió {{count}} ayudantes adicionales. Se te paga por cada uno que lleves.",
+      "netAtYourCrew": "Ganas {{amount}} con tu equipo de {{crew}}"
     }
   },
   "route": {

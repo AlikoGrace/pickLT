@@ -216,7 +216,8 @@
       "short": {
         "error": "L’envoi a échoué à l’étape {{stage}}"
       }
-    }
+    },
+    "moverCrewTooSmall": "L’équipe de ce déménageur est trop réduite pour votre déménagement. Veuillez choisir un autre déménageur."
   },
   "location": {
     "unavailable": {
@@ -287,7 +288,8 @@
     "countryMismatch": "Ce déménagement a lieu en {{country}} ; votre compte est enregistré dans un autre pays.",
     "residenceNotVerified": "Votre document de séjour n'a pas encore été approuvé. Téléversez-le ou attendez la fin de la vérification.",
     "residenceExpired": "Votre document de séjour a expiré. Téléversez le nouveau pour continuer à travailler.",
-    "dailyCapReached": "Vous avez atteint la limite de déménagements pour aujourd'hui. Les déménageurs dont le certificat de déménagement est vérifié n'ont pas de limite quotidienne."
+    "dailyCapReached": "Vous avez atteint la limite de déménagements pour aujourd'hui. Les déménageurs dont le certificat de déménagement est vérifié n'ont pas de limite quotidienne.",
+    "crewTooSmall": "Votre équipe est trop réduite pour ce déménagement. Ajoutez des aides à votre équipe pour l’accepter."
   },
   "movers": {
     "fetchFailed": "Échec de la récupération des déménageurs",

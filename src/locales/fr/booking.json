@@ -1045,7 +1045,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} déménageur masqué : équipe trop réduite pour ce chargement",
-      "helper_other": "{{count}} déménageurs masqués : équipe trop réduite pour ce chargement"
+      "helper_other": "{{count}} déménageurs masqués : équipe trop réduite pour ce chargement",
+      "all_one": "Aucun déménageur à proximité n’a l’équipe nécessaire pour ce déménagement (au moins {{count}} personne, chauffeur compris).",
+      "all_other": "Aucun déménageur à proximité n’a l’équipe nécessaire pour ce déménagement (au moins {{count}} personnes, chauffeur compris)."
     },
     "discount": {
       "label": "Remise"
@@ -1148,6 +1150,19 @@
     },
     "customerPays": {
       "label": "Le client paie"
+    },
+    "crewShortfall": {
+      "partial_one": "Ce déménageur vient avec {{billed}} des {{requested}} aides supplémentaires demandées. L’aide manquante ne vous est pas facturée.",
+      "partial_other": "Ce déménageur vient avec {{billed}} des {{requested}} aides supplémentaires demandées. Les {{count}} aides manquantes ne vous sont pas facturées.",
+      "none_one": "Ce déménageur ne vient avec aucune aide supplémentaire. L’aide demandée ne vous est pas facturée.",
+      "none_other": "Ce déménageur ne vient avec aucune aide supplémentaire. Les {{count}} aides demandées ne vous sont pas facturées."
+    },
+    "moverCrew": {
+      "required_one": "Venez au moins à {{count}} personne, chauffeur compris",
+      "required_other": "Venez au moins à {{count}} personnes, chauffeur compris",
+      "extrasAsked_one": "Le client a demandé {{count}} aide supplémentaire. Vous êtes payé pour elle si vous l’amenez.",
+      "extrasAsked_other": "Le client a demandé {{count}} aides supplémentaires. Vous êtes payé pour chacune que vous amenez.",
+      "netAtYourCrew": "Vous gagnez {{amount}} avec votre équipe de {{crew}}"
     }
   },
   "route": {

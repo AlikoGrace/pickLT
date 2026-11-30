@@ -1043,7 +1043,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} traslocatore nascosto: squadra troppo piccola per questo carico",
-      "helper_other": "{{count}} traslocatori nascosti: squadra troppo piccola per questo carico"
+      "helper_other": "{{count}} traslocatori nascosti: squadra troppo piccola per questo carico",
+      "all_one": "Nessun traslocatore nelle vicinanze ha la squadra necessaria per questo trasloco (almeno {{count}} persona, autista incluso).",
+      "all_other": "Nessun traslocatore nelle vicinanze ha la squadra necessaria per questo trasloco (almeno {{count}} persone, autista incluso)."
     },
     "discount": {
       "label": "Sconto"
@@ -1146,6 +1148,19 @@
     },
     "customerPays": {
       "label": "Il cliente paga"
+    },
+    "crewShortfall": {
+      "partial_one": "Questo traslocatore porta {{billed}} dei {{requested}} aiutanti extra richiesti. L’aiutante mancante non ti viene addebitato.",
+      "partial_other": "Questo traslocatore porta {{billed}} dei {{requested}} aiutanti extra richiesti. I {{count}} aiutanti mancanti non ti vengono addebitati.",
+      "none_one": "Questo traslocatore non porta aiutanti extra. L’aiutante richiesto non ti viene addebitato.",
+      "none_other": "Questo traslocatore non porta aiutanti extra. I {{count}} aiutanti richiesti non ti vengono addebitati."
+    },
+    "moverCrew": {
+      "required_one": "Porta almeno {{count}} persona, autista incluso",
+      "required_other": "Porta almeno {{count}} persone, autista incluso",
+      "extrasAsked_one": "Il cliente ha chiesto {{count}} aiutante extra. Vieni pagato se lo porti.",
+      "extrasAsked_other": "Il cliente ha chiesto {{count}} aiutanti extra. Vieni pagato per ognuno che porti.",
+      "netAtYourCrew": "Guadagni {{amount}} con la tua squadra di {{crew}}"
     }
   },
   "route": {

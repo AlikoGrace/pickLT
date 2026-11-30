@@ -1044,7 +1044,9 @@
     },
     "crewTooSmall": {
       "helper_one": "{{count}} Umzugshelfer ausgeblendet: Team zu klein für diese Ladung",
-      "helper_other": "{{count}} Umzugshelfer ausgeblendet: Team zu klein für diese Ladung"
+      "helper_other": "{{count}} Umzugshelfer ausgeblendet: Team zu klein für diese Ladung",
+      "all_one": "Kein Umzugsprofi in der Nähe hat das Team, das dieser Umzug braucht (mindestens {{count}} Person, Fahrer eingeschlossen).",
+      "all_other": "Kein Umzugsprofi in der Nähe hat das Team, das dieser Umzug braucht (mindestens {{count}} Personen, Fahrer eingeschlossen)."
     },
     "discount": {
       "label": "Rabatt"
@@ -1147,6 +1149,19 @@
     },
     "customerPays": {
       "label": "Kunde zahlt"
+    },
+    "crewShortfall": {
+      "partial_one": "Dieser Umzugsprofi bringt {{billed}} von {{requested}} gewünschten zusätzlichen Helfern mit. Der fehlende Helfer wird Ihnen nicht berechnet.",
+      "partial_other": "Dieser Umzugsprofi bringt {{billed}} von {{requested}} gewünschten zusätzlichen Helfern mit. Die {{count}} fehlenden Helfer werden Ihnen nicht berechnet.",
+      "none_one": "Dieser Umzugsprofi bringt keinen zusätzlichen Helfer mit. Der gewünschte Helfer wird Ihnen nicht berechnet.",
+      "none_other": "Dieser Umzugsprofi bringt keine zusätzlichen Helfer mit. Die {{count}} gewünschten Helfer werden Ihnen nicht berechnet."
+    },
+    "moverCrew": {
+      "required_one": "Mindestens {{count}} Person mitbringen, Fahrer eingeschlossen",
+      "required_other": "Mindestens {{count}} Personen mitbringen, Fahrer eingeschlossen",
+      "extrasAsked_one": "Der Kunde wünscht {{count}} zusätzlichen Helfer. Sie werden dafür bezahlt, wenn Sie ihn mitbringen.",
+      "extrasAsked_other": "Der Kunde wünscht {{count}} zusätzliche Helfer. Sie werden für jeden bezahlt, den Sie mitbringen.",
+      "netAtYourCrew": "Sie verdienen {{amount}} mit Ihrem Team von {{crew}}"
     }
   },
   "route": {

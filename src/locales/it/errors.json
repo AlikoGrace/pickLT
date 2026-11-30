@@ -216,7 +216,8 @@
       "short": {
         "error": "L’invio non è riuscito nella fase {{stage}}"
       }
-    }
+    },
+    "moverCrewTooSmall": "La squadra di questo traslocatore è troppo piccola per il tuo trasloco. Scegli un altro traslocatore."
   },
   "location": {
     "unavailable": {
@@ -287,7 +288,8 @@
     "countryMismatch": "Questo trasloco è in {{country}}; il tuo account è registrato in un altro paese.",
     "residenceNotVerified": "Il tuo documento di soggiorno non è ancora stato approvato. Caricalo oppure attendi la fine della verifica.",
     "residenceExpired": "Il tuo documento di soggiorno è scaduto. Carica quello nuovo per continuare a lavorare.",
-    "dailyCapReached": "Hai raggiunto il limite di traslochi di oggi. I traslocatori con un certificato di trasloco verificato non hanno un limite giornaliero."
+    "dailyCapReached": "Hai raggiunto il limite di traslochi di oggi. I traslocatori con un certificato di trasloco verificato non hanno un limite giornaliero.",
+    "crewTooSmall": "La tua squadra è troppo piccola per questo trasloco. Aggiungi aiutanti alla tua squadra per accettarlo."
   },
   "movers": {
     "fetchFailed": "Impossibile recuperare i traslocatori",

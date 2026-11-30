@@ -220,7 +220,8 @@
       "short": {
         "error": "Wysyłanie nie powiodło się na etapie {{stage}}"
       }
-    }
+    },
+    "moverCrewTooSmall": "Ekipa tego przewoźnika jest za mała na Twoją przeprowadzkę. Wybierz innego przewoźnika."
   },
   "location": {
     "unavailable": {
@@ -291,7 +292,8 @@
     "countryMismatch": "Ta przeprowadzka odbywa się w kraju: {{country}}; Twoje konto jest zarejestrowane w innym kraju.",
     "residenceNotVerified": "Twój dokument pobytowy nie został jeszcze zatwierdzony. Prześlij go lub poczekaj na zakończenie weryfikacji.",
     "residenceExpired": "Twój dokument pobytowy stracił ważność. Prześlij nowy, aby dalej pracować.",
-    "dailyCapReached": "Osiągnięto dzisiejszy limit przeprowadzek. Przewoźników ze zweryfikowanym certyfikatem przeprowadzkowym limit dzienny nie obowiązuje."
+    "dailyCapReached": "Osiągnięto dzisiejszy limit przeprowadzek. Przewoźników ze zweryfikowanym certyfikatem przeprowadzkowym limit dzienny nie obowiązuje.",
+    "crewTooSmall": "Twoja ekipa jest za mała na tę przeprowadzkę. Dodaj pomocników do ekipy, aby ją przyjąć."
   },
   "movers": {
     "fetchFailed": "Nie udało się pobrać przewoźników",
