@@ -44,6 +44,7 @@ import type { TFunction } from 'i18next'
 import { ARRIVAL_WINDOW_SLUGS } from '@/lib/service-limits'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
+import CashPaymentConfirm from '@/components/CashPaymentConfirm'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, arrivalWindowOptionLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 
@@ -566,6 +567,18 @@ export default function MoveDetailsPage() {
       {/* A mover's higher price, for the client to accept or decline. */}
       {viewerIsClient && (
         <PendingOfferPrompt moveId={moveDocId} pendingOffer={pendingOfferRaw} currency={currency} onResolved={() => fetchFromDb()} />
+      )}
+      {/* The client's "I have paid" at the end of the move (P6 pass 2026-11-29). */}
+      {viewerIsClient && rawStatus === 'awaiting_payment' && moveDocId && (
+        <div className="mb-6">
+          <CashPaymentConfirm
+            moveId={moveDocId}
+            paymentMethod={paymentMethod}
+            fallbackAmount={finalPrice ?? estimatedPrice}
+            currency={currency}
+            onConfirmed={() => fetchFromDb()}
+          />
+        </div>
       )}
       {/* Back link */}
       <Link
