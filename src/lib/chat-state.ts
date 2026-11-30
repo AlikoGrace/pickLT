@@ -19,6 +19,8 @@ export interface MessageDoc {
   kind?: 'text' | 'call' | null
   callStatus?: 'ended' | 'missed' | 'declined' | 'cancelled' | null
   durationSec?: number | null
+  /** When a call was placed; its row is written when it ends. */
+  callStartedAt?: string | null
 }
 
 export const CHAT_TEXT_MAX = 2000

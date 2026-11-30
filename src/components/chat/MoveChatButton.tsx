@@ -18,7 +18,8 @@ import {
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { ChatBubbleLeftRightIcon, FlagIcon, PaperAirplaneIcon, PhoneIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import ReportDialog from '@/components/reports/ReportDialog'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { withDayDividers } from '@/lib/chat-days'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 interface Props {
@@ -92,6 +93,9 @@ export default function MoveChatButton({
     }
   }, [enabled, moveId, authId])
 
+  // A divider before the first message of each day (BACKLOG 17), as in the apps.
+  const listItems = useMemo(() => withDayDividers(t, messages), [t, messages])
+
   const unread = authId ? messages.filter((m) => m.recipientId === authId && !m.isRead).length : 0
 
   // Reading while open: mark incoming as read and keep the newest in view.
@@ -162,7 +166,17 @@ export default function MoveChatButton({
               {!loadFailed && messages.length === 0 && (
                 <p className="mt-8 text-center text-sm text-neutral-500 dark:text-neutral-400">{t('web:chat.empty.body')}</p>
               )}
-              {messages.map((m) => {
+              {listItems.map((item) => {
+                if (item.type === 'day') {
+                  return (
+                    <div key={item.key} className="flex items-center gap-3 py-2" role="separator" aria-label={item.label}>
+                      <span className="h-px flex-1 bg-neutral-200 dark:bg-neutral-700" />
+                      <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">{item.label}</span>
+                      <span className="h-px flex-1 bg-neutral-200 dark:bg-neutral-700" />
+                    </div>
+                  )
+                }
+                const m = item.message
                 const call = callLogView(m, authId)
                 if (call) {
                   return (
