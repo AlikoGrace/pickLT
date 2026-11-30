@@ -9,6 +9,8 @@ import {
   onNotificationsRead,
 } from '@/lib/notifications-client'
 import type { NotificationDoc } from '@/lib/types'
+import { crewRequestIdOf } from '@/lib/crew-negotiation-view'
+import { openCrewRequest } from '@/lib/crew-request-client'
 import { CloseButton, Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { BellIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
@@ -178,6 +180,9 @@ const NotifyDropdown: FC<Props> = ({ className = '', itemHref = '/account', butt
                   onClick={() => {
                     // Fire and forget: navigation must not wait on the write.
                     if (!item.isRead) markNotificationRead(item.$id).catch(() => {})
+                    // A client's smaller-crew request opens the answer panel (plan crew/3).
+                    const crewRequestId = side === 'mover' ? crewRequestIdOf(item) : null
+                    if (crewRequestId) openCrewRequest(crewRequestId)
                   }}
                   className="relative -m-3 flex rounded-lg p-2 pe-8 transition duration-150 ease-in-out hover:bg-gray-100 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-orange-500/50 dark:hover:bg-gray-700"
                 >

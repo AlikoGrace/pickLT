@@ -37,6 +37,9 @@ import { shortCrewJob, shortCrewJobLine } from '@/lib/short-crew-display'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { installHeaders } from '@/lib/install-id'
 import QueueNoticeOffer from '@/components/mover/QueueNoticeOffer'
+import CrewRequestPanel from '@/components/mover/CrewRequestPanel'
+import { crewRequestsUrl, laterDeadline, newCrewRequestIds } from '@/lib/crew-negotiation-view'
+import { onCrewRequestOpen } from '@/lib/crew-request-client'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVE_REQUESTS_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVE_REQUESTS || ''
@@ -104,6 +107,10 @@ interface WaitingOffer {
 const WAITING_GRACE_SECONDS = 45
 /** How often the waiting screen re-reads the request (realtime is the fast path). */
 const WAITING_POLL_MS = 3000
+
+/** How often the crew request check re-reads the notification feed; faster while waiting on a client. */
+const CREW_REQUEST_POLL_MS = 15000
+const CREW_REQUEST_POLL_WAITING_MS = 4000
 
 /** Fallback offer length (priority default, `createpriorityrequest`). */
 const FALLBACK_WINDOW_SECONDS = 600
@@ -342,6 +349,11 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
   // A move just assigned while the mover may be on another (BACKLOG 16).
   const [queueNoticeMoveId, setQueueNoticeMoveId] = useState<string | null>(null)
   const closeQueueNotice = useCallback(() => setQueueNoticeMoveId(null), [])
+  // A client's smaller-crew request (plan crew/3): the negotiation the panel
+  // shows, the ones waiting behind it, and the ones this tab already looked at.
+  const [crewRequest, setCrewRequest] = useState<{ id: string; explicit: boolean } | null>(null)
+  const crewQueueRef = useRef<string[]>([])
+  const crewSeenRef = useRef<Set<string>>(new Set())
 
   // Keep incomingRef in sync
   useEffect(() => { incomingRef.current = incoming }, [incoming])
@@ -584,6 +596,69 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
       unsubscribe()
     }
   }, [moverProfileId, isVerifiedMover, fetchMoveDetails])
+
+  // Crew requests: the notification feed is the only way in (the mover cannot
+  // read the unassigned move). Checked on mount, on returning to the tab, every
+  // 15 s (every 4 s while a client is deciding on this mover's price), and at
+  // once from the bell.
+  const showCrewRequest = useCallback((id: string, explicit: boolean) => {
+    crewSeenRef.current.add(id)
+    setCrewRequest((cur) => {
+      if (!cur) return { id, explicit }
+      if (cur.id !== id && !crewQueueRef.current.includes(id)) crewQueueRef.current.push(id)
+      return cur
+    })
+  }, [])
+  const closeCrewRequest = useCallback(() => {
+    const next = crewQueueRef.current.shift()
+    setCrewRequest(next ? { id: next, explicit: false } : null)
+  }, [])
+  const crewAccepted = useCallback(
+    (moveId: string) => {
+      setWaiting(null)
+      router.push('/active-move')
+      setQueueNoticeMoveId(moveId)
+    },
+    [router],
+  )
+  const crewClientDeadline = useCallback((moveId: string, iso: string) => {
+    setWaiting((w) => {
+      if (!w || w.moveId !== moveId) return w
+      const later = laterDeadline(w.expiresAt, iso)
+      return later && later !== w.expiresAt ? { ...w, expiresAt: later } : w
+    })
+  }, [])
+  useEffect(() => onCrewRequestOpen((id) => showCrewRequest(id, true)), [showCrewRequest])
+  const isWaiting = waiting !== null
+  useEffect(() => {
+    if (!moverProfileId || !isVerifiedMover) return
+    let cancelled = false
+    const check = async () => {
+      try {
+        const nowMs = Date.now()
+        const res = await fetch(crewRequestsUrl(nowMs), { cache: 'no-store' })
+        if (!res.ok || cancelled) return
+        const json = (await res.json()) as { documents?: { $id: string; $createdAt: string; type?: string; data?: unknown }[] }
+        if (cancelled) return
+        for (const id of newCrewRequestIds(json.documents ?? [], crewSeenRef.current, nowMs)) showCrewRequest(id, false)
+      } catch {
+        // The next round catches up.
+      }
+    }
+    void check()
+    const poll = setInterval(check, isWaiting ? CREW_REQUEST_POLL_WAITING_MS : CREW_REQUEST_POLL_MS)
+    const onFocus = () => {
+      if (document.visibilityState === 'visible') void check()
+    }
+    window.addEventListener('focus', onFocus)
+    document.addEventListener('visibilitychange', onFocus)
+    return () => {
+      cancelled = true
+      clearInterval(poll)
+      window.removeEventListener('focus', onFocus)
+      document.removeEventListener('visibilitychange', onFocus)
+    }
+  }, [moverProfileId, isVerifiedMover, isWaiting, showCrewRequest])
 
   const handleAccept = useCallback(async () => {
     if (!incoming) return
@@ -1251,6 +1326,16 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
       {renderPopup()}
       {renderWaiting()}
       {renderOfferNotice()}
+      {crewRequest && (
+        <CrewRequestPanel
+          key={crewRequest.id}
+          negotiationId={crewRequest.id}
+          explicit={crewRequest.explicit}
+          onClose={closeCrewRequest}
+          onAccepted={crewAccepted}
+          onClientDeadline={crewClientDeadline}
+        />
+      )}
       {queueNoticeMoveId && <QueueNoticeOffer key={queueNoticeMoveId} moveId={queueNoticeMoveId} onDone={closeQueueNotice} />}
     </>
   )

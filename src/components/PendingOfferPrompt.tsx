@@ -4,7 +4,22 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { formatDistanceKm, formatMoney } from '@/lib/format'
-import { openPendingOffer, parsePendingOffer, priceIncrease, secondsLeft } from '@/lib/pending-offer'
+import { parsePendingOffer, priceIncrease, secondsLeft, type CrewNegotiationState } from '@/lib/pending-offer'
+import {
+  canAskSmallerCrew,
+  clientCrewNotice,
+  clientCrewView,
+  crewAskPayload,
+  crewOptionsPayload,
+  crewRespondPayload,
+  effectiveNegotiation,
+  promptDeadline,
+  readCrewOptions,
+  readNegotiation,
+  respondOutcome,
+  type ClientDecision,
+  type CrewOption,
+} from '@/lib/crew-negotiation-view'
 import { helperShortfall, helperShortfallMessage } from '@/lib/crew-shortfall'
 
 /** `m:ss`, the same in every language. */
@@ -13,7 +28,7 @@ export function formatCountdown(totalSeconds: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-type Busy = 'accept' | 'decline' | null
+type Busy = 'accept' | 'decline' | 'ask' | ClientDecision | null
 
 /**
  * The client's prompt for a mover's higher price (plan pricing/8, option B).
@@ -23,6 +38,11 @@ type Busy = 'accept' | 'decline' | null
  * the client says yes; no answer within the countdown counts as a no, and the
  * server closes the offer. Renders nothing unless `moves.pendingOffer` holds an
  * offer that is still open.
+ *
+ * When a smaller crew costs less, the client can ask this mover for one (plan
+ * crew/3, part 2): pick a size, wait for the mover, then answer a counter
+ * (accept it, take the original price, or find another mover). A declined or
+ * unanswered ask brings back Confirm / Decline with a line saying so.
  */
 export default function PendingOfferPrompt({
   moveId,
@@ -47,7 +67,18 @@ export default function PendingOfferPrompt({
   const [answeredRequestId, setAnsweredRequestId] = useState<string | null>(null)
   const [notice, setNotice] = useState<{ kind: 'info' | 'error'; text: string } | null>(null)
 
-  const expiresMs = parsed ? Date.parse(parsed.expiresAt) : null
+  // The crew negotiation (plan crew/3): sizes on offer, the one this page just
+  // asked for (until the row catches up), and whether the picker is open.
+  const [crewOptions, setCrewOptions] = useState<{ requestId: string; options: CrewOption[] } | null>(null)
+  const [localNegotiation, setLocalNegotiation] = useState<{ requestId: string; n: CrewNegotiationState } | null>(null)
+  const [picking, setPicking] = useState(false)
+  const [pickedCrew, setPickedCrew] = useState<number | null>(null)
+
+  const negotiation = parsed
+    ? effectiveNegotiation(parsed.negotiation, localNegotiation?.requestId === parsed.requestId ? localNegotiation.n : null)
+    : null
+  const deadline = parsed ? promptDeadline(parsed.expiresAt, negotiation) : null
+  const expiresMs = deadline ? Date.parse(deadline) : null
   useEffect(() => {
     if (expiresMs === null) return
     setNowMs(Date.now())
@@ -55,8 +86,104 @@ export default function PendingOfferPrompt({
     return () => clearInterval(id)
   }, [expiresMs])
 
-  const offer = openPendingOffer(pendingOffer, nowMs)
+  const offer = parsed && deadline && Date.parse(deadline) > nowMs ? { ...parsed, expiresAt: deadline } : null
   const showPrompt = !!offer && !!moveId && offer.requestId !== answeredRequestId
+
+  // The sizes the client may ask for, once per price prompt with no negotiation yet.
+  const openRequestId = showPrompt && !negotiation ? offer.requestId : null
+  useEffect(() => {
+    if (!openRequestId || !moveId) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const res = await fetch('/api/moves/crew-negotiation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(crewOptionsPayload(moveId)),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!cancelled) setCrewOptions({ requestId: openRequestId, options: res.ok && data.ok ? readCrewOptions(data) : [] })
+      } catch {
+        if (!cancelled) setCrewOptions({ requestId: openRequestId, options: [] })
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [openRequestId, moveId])
+
+  const options = offer && crewOptions?.requestId === offer.requestId ? crewOptions.options : []
+  const view = clientCrewView({ negotiation, picking, nowMs })
+  const crewNotice = clientCrewNotice(negotiation, nowMs)
+
+  /** The offer is gone (answered too late, or the move went elsewhere). */
+  const closeAsGone = (fnCode: unknown) => {
+    if (!offer) return
+    // i18n-keys: errors:offer.notPending, errors:offer.expired
+    const code = fnCode === 'offer.notPending' || fnCode === 'offer.expired' ? fnCode : 'offer.expired'
+    setAnsweredRequestId(offer.requestId)
+    setNotice({ kind: 'error', text: t(`errors:${code}`) })
+    onResolved?.('closed')
+  }
+
+  const askCrew = async () => {
+    if (!offer || !moveId || busy || pickedCrew === null) return
+    setBusy('ask')
+    setNotice(null)
+    try {
+      const res = await fetch('/api/moves/crew-negotiation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(crewAskPayload(moveId, pickedCrew)),
+      })
+      const data = await res.json().catch(() => ({}))
+      const n = res.ok && data.ok ? readNegotiation(data.negotiation) : null
+      if (n) {
+        setLocalNegotiation({ requestId: offer.requestId, n })
+        setPicking(false)
+        return
+      }
+      if (data.fnCode === 'offer.notPending' || data.fnCode === 'offer.expired') {
+        closeAsGone(data.fnCode)
+        return
+      }
+      setNotice({ kind: 'error', text: data.error || t('web:priceConfirm.failed.error') })
+    } catch {
+      setNotice({ kind: 'error', text: t('web:priceConfirm.failed.error') })
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const respond = async (decision: ClientDecision) => {
+    if (!offer || !moveId || busy) return
+    setBusy(decision)
+    setNotice(null)
+    try {
+      const res = await fetch('/api/moves/crew-negotiation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(crewRespondPayload(moveId, decision)),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.ok) {
+        const outcome = respondOutcome(decision)
+        setAnsweredRequestId(offer.requestId)
+        if (outcome === 'declined') setNotice({ kind: 'info', text: t('web:priceConfirm.declined.notice') })
+        onResolved?.(outcome)
+        return
+      }
+      if (data.fnCode === 'offer.notPending' || data.fnCode === 'offer.expired') {
+        closeAsGone(data.fnCode)
+        return
+      }
+      setNotice({ kind: 'error', text: data.error || t('web:priceConfirm.failed.error') })
+    } catch {
+      setNotice({ kind: 'error', text: t('web:priceConfirm.failed.error') })
+    } finally {
+      setBusy(null)
+    }
+  }
 
   const answer = async (decision: 'accept' | 'decline') => {
     if (!offer || !moveId || busy) return
@@ -76,12 +203,7 @@ export default function PendingOfferPrompt({
         return
       }
       if (res.status === 409) {
-        // The offer is gone (answered too late, or the move went elsewhere).
-        // i18n-keys: errors:offer.notPending, errors:offer.expired
-        const code = data.fnCode === 'offer.notPending' || data.fnCode === 'offer.expired' ? data.fnCode : 'offer.expired'
-        setAnsweredRequestId(offer.requestId)
-        setNotice({ kind: 'error', text: t(`errors:${code}`) })
-        onResolved?.('closed')
+        closeAsGone(data.fnCode)
         return
       }
       setNotice({ kind: 'error', text: data.error || t('web:priceConfirm.failed.error') })
@@ -133,39 +255,111 @@ export default function PendingOfferPrompt({
         </div>
 
         <div className="space-y-4 p-5">
-          <p className="text-sm text-neutral-700 dark:text-neutral-200">
-            {offer.moverName
-              ? t('web:priceConfirm.body.named', { name: offer.moverName })
-              : t('web:priceConfirm.body.unnamed')}
-          </p>
+          {view === 'price' && (
+            <>
+              <p className="text-sm text-neutral-700 dark:text-neutral-200">
+                {offer.moverName
+                  ? t('web:priceConfirm.body.named', { name: offer.moverName })
+                  : t('web:priceConfirm.body.unnamed')}
+              </p>
 
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.distance.label')}</dt>
-              <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatDistanceKm(offer.approachM / 1000)}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.previous.label')}</dt>
-              <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatMoney(offer.previousTotal, { currency })}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.difference.label')}</dt>
-              <dd className="font-medium text-amber-700 dark:text-amber-300">+{formatMoney(increase, { currency })}</dd>
-            </div>
-            <div className="flex justify-between gap-4 border-t border-neutral-200 pt-2 text-base dark:border-neutral-700">
-              <dt className="font-semibold text-neutral-900 dark:text-neutral-100">{t('web:priceConfirm.new.label')}</dt>
-              <dd className="font-bold text-neutral-900 dark:text-neutral-100">{formatMoney(offer.total, { currency })}</dd>
-            </div>
-          </dl>
+              <dl className="space-y-2 text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.distance.label')}</dt>
+                  <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatDistanceKm(offer.approachM / 1000)}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.previous.label')}</dt>
+                  <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatMoney(offer.previousTotal, { currency })}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.difference.label')}</dt>
+                  <dd className="font-medium text-amber-700 dark:text-amber-300">+{formatMoney(increase, { currency })}</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-t border-neutral-200 pt-2 text-base dark:border-neutral-700">
+                  <dt className="font-semibold text-neutral-900 dark:text-neutral-100">{t('web:priceConfirm.new.label')}</dt>
+                  <dd className="font-bold text-neutral-900 dark:text-neutral-100">{formatMoney(offer.total, { currency })}</dd>
+                </div>
+              </dl>
 
-          {(() => {
-            // This mover brings fewer extra helpers than asked; those are not billed (BACKLOG 27).
-            const short = helperShortfallMessage(helperShortfall(offer))
-            return short ? (
-              <p className="text-xs text-amber-700 dark:text-amber-400">{t(short.key, short.params)}</p>
-            ) : null
-          })()}
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.helper')}</p>
+              {(() => {
+                // This mover brings fewer extra helpers than asked; those are not billed (BACKLOG 27).
+                const short = helperShortfallMessage(helperShortfall(offer))
+                return short ? (
+                  <p className="text-xs text-amber-700 dark:text-amber-400">{t(short.key, short.params)}</p>
+                ) : null
+              })()}
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.helper')}</p>
+
+              {crewNotice && (
+                // i18n-keys: booking:pricing.crewNegotiation.declined, booking:pricing.crewNegotiation.expired
+                <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200" role="status">
+                  {t(`booking:pricing.crewNegotiation.${crewNotice}`)}
+                </p>
+              )}
+            </>
+          )}
+
+          {view === 'picker' && (
+            <fieldset className="space-y-2">
+              <legend className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                {t('booking:pricing.crewNegotiation.askTitle')}
+              </legend>
+              <p className="pb-1 text-sm text-neutral-500 dark:text-neutral-400">{t('booking:pricing.crewNegotiation.askHelper')}</p>
+              {options.map((o) => (
+                <label
+                  key={o.crew}
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 text-sm ${
+                    pickedCrew === o.crew
+                      ? 'border-primary-600 bg-primary-50 dark:bg-primary-950'
+                      : 'border-neutral-200 dark:border-neutral-700'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="crew-ask"
+                    value={o.crew}
+                    checked={pickedCrew === o.crew}
+                    onChange={() => setPickedCrew(o.crew)}
+                    className="text-primary-600"
+                  />
+                  <span className="text-neutral-800 dark:text-neutral-100">
+                    {t('booking:pricing.crewNegotiation.option', { count: o.crew, amount: formatMoney(o.total, { currency }) })}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+
+          {view === 'waiting' && negotiation && (
+            <div className="space-y-2" role="status">
+              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                {t('booking:pricing.crewNegotiation.waiting')}
+              </p>
+              {negotiation.requestedCrew !== null && negotiation.requestedTotal !== null && (
+                <p className="text-sm text-neutral-700 dark:text-neutral-200">
+                  {t('booking:pricing.crewNegotiation.option', {
+                    count: negotiation.requestedCrew,
+                    amount: formatMoney(negotiation.requestedTotal, { currency }),
+                  })}
+                </p>
+              )}
+            </div>
+          )}
+
+          {view === 'counter' && negotiation && (
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+                {t('booking:pricing.crewNegotiation.counterTitle')}
+              </h3>
+              <p className="text-sm text-neutral-700 dark:text-neutral-200">
+                {t('booking:pricing.crewNegotiation.counterBody', {
+                  count: negotiation.counterCrew ?? 0,
+                  amount: formatMoney(negotiation.counterTotal ?? null, { currency }),
+                })}
+              </p>
+            </div>
+          )}
 
           {notice?.kind === 'error' && (
             <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-200" role="alert">
@@ -173,26 +367,96 @@ export default function PendingOfferPrompt({
             </p>
           )}
 
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={() => answer('decline')}
-              disabled={busy !== null}
-              className="flex-1 rounded-xl border-2 border-neutral-300 px-4 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-700"
-            >
-              {busy === 'decline' ? t('common:state.declining.label') : t('web:priceConfirm.decline.cta')}
-            </button>
-            <button
-              type="button"
-              onClick={() => answer('accept')}
-              disabled={busy !== null}
-              className="flex-[2] rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {busy === 'accept'
-                ? t('common:state.accepting.label')
-                : t('web:priceConfirm.accept.cta', { amount: formatMoney(offer.total, { currency }) })}
-            </button>
-          </div>
+          {view === 'price' && (
+            <>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => answer('decline')}
+                  disabled={busy !== null}
+                  className="flex-1 rounded-xl border-2 border-neutral-300 px-4 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-700"
+                >
+                  {busy === 'decline' ? t('common:state.declining.label') : t('web:priceConfirm.decline.cta')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => answer('accept')}
+                  disabled={busy !== null}
+                  className="flex-[2] rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {busy === 'accept'
+                    ? t('common:state.accepting.label')
+                    : t('web:priceConfirm.accept.cta', { amount: formatMoney(offer.total, { currency }) })}
+                </button>
+              </div>
+              {canAskSmallerCrew(options, negotiation) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNotice(null)
+                    setPickedCrew(options[0]?.crew ?? null)
+                    setPicking(true)
+                  }}
+                  disabled={busy !== null}
+                  className="w-full rounded-xl px-4 py-2 text-sm font-semibold text-primary-700 underline-offset-2 hover:underline disabled:opacity-50 dark:text-primary-300"
+                >
+                  {t('booking:pricing.crewNegotiation.askAction')}
+                </button>
+              )}
+            </>
+          )}
+
+          {view === 'picker' && (
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => setPicking(false)}
+                disabled={busy !== null}
+                className="flex-1 rounded-xl border-2 border-neutral-300 px-4 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-700"
+              >
+                {t('common:action.back.cta')}
+              </button>
+              <button
+                type="button"
+                onClick={askCrew}
+                disabled={busy !== null || pickedCrew === null}
+                className="flex-[2] rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {busy === 'ask' ? t('common:state.submitting.label') : t('booking:pricing.crewNegotiation.send')}
+              </button>
+            </div>
+          )}
+
+          {view === 'counter' && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => respond('accept')}
+                disabled={busy !== null}
+                className="w-full rounded-xl bg-primary-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {busy === 'accept' ? t('common:state.accepting.label') : t('booking:pricing.crewNegotiation.accept')}
+              </button>
+              <button
+                type="button"
+                onClick={() => respond('original')}
+                disabled={busy !== null}
+                className="w-full rounded-xl border-2 border-primary-600 px-4 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-50 disabled:opacity-50 dark:text-primary-300 dark:hover:bg-neutral-700"
+              >
+                {busy === 'original'
+                  ? t('common:state.accepting.label')
+                  : t('booking:pricing.crewNegotiation.takeOriginal', { amount: formatMoney(offer.total, { currency }) })}
+              </button>
+              <button
+                type="button"
+                onClick={() => respond('search')}
+                disabled={busy !== null}
+                className="w-full rounded-xl border-2 border-neutral-300 px-4 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-700"
+              >
+                {busy === 'search' ? t('common:state.declining.label') : t('booking:pricing.crewNegotiation.backToSearch')}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
