@@ -18,10 +18,13 @@ import {
   assignMoveToMover,
   buildPendingOffer,
   isUnknownAttributeError,
+  minimumCrewOfMove,
+  moverMeetsMinimumCrew,
   movePriceColumns,
   offerColumns,
   offerNeedsClientConfirmation,
   pendingOfferExpired,
+  priceForMoverCrew,
   priceOfferForMover,
 } from '../offer-pricing-server'
 import { CLIENT_CONFIRM_SECONDS, openPendingOffer, parsePendingOffer } from '../pending-offer'
@@ -245,5 +248,53 @@ describe('assignMoveToMover', () => {
     expect(row).toMatchObject({ moverProfileId: 'p1', status: 'mover_accepted', estimatedPrice: 90 })
     expect(row).not.toHaveProperty('pendingOffer')
     expect(row).not.toHaveProperty('approachM')
+  })
+})
+
+describe('crew billing (BACKLOG 27, plan crew/2)', () => {
+  const regular = (extraHelpers: number) => {
+    const quote = quoteMove({ ...INPUT, tier: 'regular', mode: 'scheduled', extraHelpers }, null)
+    return { quote, move: { moveCategory: 'scheduled', estimatedPrice: quote.total, priceBreakdown: serializeBreakdown(quote) } }
+  }
+
+  it('minimumCrewOfMove reads the quote crew; the gate passes unknowns', () => {
+    const { move } = regular(2)
+    expect(minimumCrewOfMove(move)).toBe(2)
+    expect(minimumCrewOfMove({})).toBeNull()
+    expect(moverMeetsMinimumCrew(move, { crewSize: 1 })).toBe(false)
+    expect(moverMeetsMinimumCrew(move, { crewSize: 2 })).toBe(true)
+    expect(moverMeetsMinimumCrew(move, {})).toBe(true)
+    expect(moverMeetsMinimumCrew({}, { crewSize: 1 })).toBe(true)
+  })
+
+  it('priceForMoverCrew bills only the extras the crew brings, and is null when nothing changes', () => {
+    const { quote, move } = regular(2)
+    const partial = priceForMoverCrew({ move, mover: { crewSize: 3 } })!
+    expect(partial.total).toBe(quoteMove({ ...INPUT, tier: 'regular', mode: 'scheduled', extraHelpers: 1 }, null).total)
+    expect(partial.total).toBeLessThan(quote.total)
+    expect(partial.approachM).toBeNull()
+    expect(partial.breakdown.profile).toMatchObject({ extraHelpers: 1, extraHelpersRequested: 2, totalCrew: 3 })
+    expect(priceForMoverCrew({ move, mover: { crewSize: 4 } })).toBeNull()
+    expect(priceForMoverCrew({ move, mover: {} })).toBeNull()
+    const cols = movePriceColumns(partial)
+    expect(cols).toMatchObject({ estimatedPrice: partial.total, crewSize: '3' })
+    expect('approachM' in cols).toBe(false)
+    expect('offerApproachM' in offerColumns(partial)).toBe(false)
+  })
+
+  it('priceOfferForMover applies the crew together with the approach', () => {
+    const quote = quoteMove({ ...INPUT, tier: 'regular', extraHelpers: 2 }, null)
+    const move = { moveCategory: 'instant', priceBreakdown: serializeBreakdown(quote), ...BERLIN }
+    const full = priceOfferForMover({ move, mover: { ...north(1), crewSize: 4 } })!
+    const none = priceOfferForMover({ move, mover: { ...north(1), crewSize: 2 } })!
+    expect(none.breakdown.lines.extraHelpers).toBe(0)
+    expect(none.total).toBeLessThan(full.total)
+  })
+
+  it('a pending offer carries the helper counts', () => {
+    const raw = buildPendingOffer({ requestId: 'r', moverProfileId: 'p', total: 10, previousTotal: 9, approachM: 0, nowMs: 0, extraHelpers: 1, extraHelpersRequested: 3 })
+    expect(parsePendingOffer(raw)).toMatchObject({ extraHelpers: 1, extraHelpersRequested: 3 })
+    const same = buildPendingOffer({ requestId: 'r', moverProfileId: 'p', total: 10, previousTotal: 9, approachM: 0, nowMs: 0, extraHelpers: 2, extraHelpersRequested: 2 })
+    expect(parsePendingOffer(same)?.extraHelpersRequested).toBeUndefined()
   })
 })

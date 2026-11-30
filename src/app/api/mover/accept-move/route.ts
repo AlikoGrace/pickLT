@@ -12,13 +12,17 @@ import {
   buildPendingOffer,
   closeOtherOffers,
   loadPricingOverrides,
+  minimumCrewOfMove,
   movePriceColumns,
   offerNeedsClientConfirmation,
   parsePendingOffer,
   pendingOfferExpired,
+  priceForMoverCrew,
   priceOfferForMover,
   type MoverOffer,
 } from '@/lib/offer-pricing-server'
+import { profileCrewSize } from '@/app/api/crew/crew-size'
+import { crewMeetsMinimum } from '@/lib/pricingEngine'
 import { NextRequest, NextResponse } from 'next/server'
 import { touchWorkDay, type WorkHoursDb } from '@/lib/work-hours-server'
 
@@ -104,19 +108,34 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Crew gate (BACKLOG 27, plan crew/2): the move's minimum crew (tier crew
+    // or what the items need) is a hard gate. Unknown on either side passes.
+    const moverCrew = profileCrewSize(moverProfile)
+    if (!crewMeetsMinimum(moverCrew, minimumCrewOfMove(targetMove))) {
+      return NextResponse.json(
+        { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
+        { status: 409 }
+      )
+    }
+
     // ── The price for THIS mover (plan pricing/8, option B) ──────────────
-    // The offer was priced for this mover's own drive to the pickup. The same
-    // price or a lower one goes through (the client pays the lower amount). A
-    // higher one is the client's to accept: the move is not assigned yet.
-    // An offer row without `offerApproachM` (sent before the feature, or the
-    // column does not exist yet) is accepted at the stored price, as before.
+    // The offer was priced for this mover's own drive to the pickup and their
+    // crew (BACKLOG 27: extra helpers billed only as far as the crew brings
+    // them). The same price or a lower one goes through (the client pays the
+    // lower amount). A higher one is the client's to accept: the move is not
+    // assigned yet. An offer row without `offerApproachM` (sent before the
+    // feature, or the column does not exist yet) is priced for the crew only.
     let priceColumns: Record<string, unknown> | null = null
     const offerApproachM = typeof moveRequest.offerApproachM === 'number' ? moveRequest.offerApproachM : null
-    if (offerApproachM !== null && targetMove.moveCategory === 'instant') {
+    const pricingMover = { ...moverProfile, crewSize: moverCrew }
+    {
       let offer: MoverOffer | null = null
       try {
         const overrides = await loadPricingOverrides(databases, targetMove.countryCode)
-        offer = priceOfferForMover({ move: targetMove, mover: moverProfile, config: overrides, approachM: offerApproachM })
+        offer =
+          (offerApproachM !== null && targetMove.moveCategory === 'instant'
+            ? priceOfferForMover({ move: targetMove, mover: pricingMover, config: overrides, approachM: offerApproachM })
+            : null) ?? priceForMoverCrew({ move: targetMove, mover: pricingMover, config: overrides })
       } catch (e) {
         console.error(`[accept-move] offer price unavailable for request ${requestId} (accepting at the stored price):`, e)
       }
@@ -146,6 +165,8 @@ export async function POST(request: NextRequest) {
           previousTotal: targetMove.estimatedPrice,
           approachM: offer.approachM,
           nowMs,
+          extraHelpers: offer.breakdown.profile.extraHelpers,
+          extraHelpersRequested: offer.breakdown.profile.extraHelpersRequested,
         })
         await databases.updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVE_REQUESTS, requestId, {
           status: AWAITING_CLIENT,

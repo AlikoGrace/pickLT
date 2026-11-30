@@ -17,8 +17,10 @@ import {
   offerNeedsClientConfirmation,
   parsePendingOffer,
   pendingOfferExpired,
+  priceForMoverCrew,
   priceOfferForMover,
 } from '@/lib/offer-pricing-server'
+import { profileCrewSize } from '@/app/api/crew/crew-size'
 import { CLIENT_NO_ANSWER } from '@/lib/pending-offer'
 
 /**
@@ -131,7 +133,13 @@ export async function POST(req: NextRequest) {
       pending.moverProfileId,
     )
     const overrides = await loadPricingOverrides(databases, move.countryCode)
-    const offer = priceOfferForMover({ move, mover: moverProfile, config: overrides, approachM: pending.approachM })
+    // Priced for this mover's distance and crew (BACKLOG 27); a prompt raised
+    // without a measured distance is priced for the crew only.
+    const pricingMover = { ...moverProfile, crewSize: profileCrewSize(moverProfile) }
+    const offer =
+      pending.approachM > 0
+        ? priceOfferForMover({ move, mover: pricingMover, config: overrides, approachM: pending.approachM })
+        : priceForMoverCrew({ move, mover: pricingMover, config: overrides })
     // The client agreed to `pending.total`. If the rates moved in between and the
     // price would now be higher still, the offer is closed rather than charged.
     if (!offer || offerNeedsClientConfirmation(pending.total, offer.total)) return expire('offer.expired')

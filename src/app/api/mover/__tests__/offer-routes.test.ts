@@ -266,6 +266,42 @@ describe('accept-move: the price for this mover', () => {
   })
 })
 
+describe('accept-move: billed by the mover crew (BACKLOG 27, plan crew/2)', () => {
+  /** A Medium (regular) move, minimum crew 2, with two extra helpers asked for. */
+  function seedRegular(extraHelpers = 2) {
+    seed(1)
+    const quote = quoteMove({ ...INPUT, tier: 'regular', extraHelpers }, null)
+    Object.assign(move(), { estimatedPrice: quote.total, priceBreakdown: serializeBreakdown(quote), approachM: null })
+    return quote
+  }
+
+  it('refuses a mover below the minimum crew and leaves the move open', async () => {
+    seedRegular()
+    store.mover_profiles.find((p) => p.$id === 'p_far')!.crewSize = 1
+    store.move_requests.push({ $id: 'r_solo', moveId: 'move_1', moverProfileId: 'p_far', status: 'pending' })
+    as('far')
+    const res = await post(acceptMove, { requestId: 'r_solo', moveId: 'move_1' })
+    expect(res.status).toBe(409)
+    expect((await res.json()).fnCode).toBe('mover.crewTooSmall')
+    expect(move().moverProfileId).toBeNull()
+    expect(request('r_solo').status).toBe('pending')
+  })
+
+  it('assigns a mover with one extra hand at the lower price, without asking the client', async () => {
+    const asked = seedRegular()
+    store.mover_profiles.find((p) => p.$id === 'p_far')!.crewSize = 3
+    store.move_requests.push({ $id: 'r_crew', moveId: 'move_1', moverProfileId: 'p_far', status: 'pending' })
+    as('far')
+    const res = await post(acceptMove, { requestId: 'r_crew', moveId: 'move_1' })
+    expect(res.status).toBe(200)
+    expect((await res.json()).awaitingClient).toBeUndefined()
+    const oneExtra = quoteMove({ ...INPUT, tier: 'regular', extraHelpers: 1 }, null)
+    expect(oneExtra.total).toBeLessThan(asked.total)
+    expect(move()).toMatchObject({ moverProfileId: 'p_far', estimatedPrice: oneExtra.total, crewSize: '3', pendingOffer: null })
+    expect(parseBreakdown(move().priceBreakdown)?.profile).toMatchObject({ extraHelpers: 1, extraHelpersRequested: 2 })
+  })
+})
+
 describe('offer-decision: the client answers', () => {
   /** A farther mover accepted; the prompt is with the client. */
   async function prompt() {

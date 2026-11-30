@@ -11,6 +11,8 @@ import { asTextArray } from '@/lib/move-normalizers'
 import { feeRestricted, residenceBlock } from '@/lib/mover-gates'
 import { feeRestrictedResponse, vettingRefusalResponse } from '@/lib/mover-auth'
 import { loadVettingConfig } from '@/lib/mover-vetting'
+import { profileCrewSize } from '@/app/api/crew/crew-size'
+import { moverMeetsMinimumCrew, priceForMoverCrew } from '@/lib/offer-pricing-server'
 
 // GET /api/mover/available-moves — Get move requests for the authenticated mover
 export async function GET() {
@@ -57,6 +59,7 @@ export async function GET() {
     // Rates for rows booked before the pricing engine (no stored breakdown);
     // engine rows carry their own rates inside `priceBreakdown`.
     const pricingConfig = await loadPricingConfig(databases)
+    const moverCrew = profileCrewSize(moverProfile)
 
     // For each move request, fetch the associated move details
     const movesWithDetails = await Promise.all(
@@ -76,6 +79,13 @@ export async function GET() {
 
           // Skip cancelled moves (client may have cancelled after request was sent)
           if (move.status === 'cancelled_by_client' || move.status === 'cancelled_by_mover') return null
+
+          // Crew gate (BACKLOG 27, plan crew/2): a move whose minimum crew this
+          // mover's crew does not meet is not offered. Unknown passes.
+          const myCrew = { crewSize: moverCrew }
+          if (!moverMeetsMinimumCrew(move, myCrew)) return null
+          // The price billed at this mover's crew (extras they do not bring are not billed).
+          const atCrew = priceForMoverCrew({ move, mover: myCrew, config: pricingConfig })
 
           return {
             requestId: request.$id,
@@ -110,7 +120,7 @@ export async function GET() {
               // The move's own currency (plan currency/0); euro for an older row.
               currency: moveCurrency(move as { currency?: unknown }),
               // What the driver earns: net after the platform fee (plan 7).
-              payout: moverPayoutEur(
+              payout: atCrew ? atCrew.payout : moverPayoutEur(
                 {
                   estimatedPrice: move.estimatedPrice as number | null,
                   finalPrice: move.finalPrice as number | null,
@@ -125,6 +135,8 @@ export async function GET() {
               contactNotes: move.contactNotes,
               crewSize: move.crewSize,
               extraHelpers: move.extraHelpers ?? 0,
+              // The mover's own crew, driver included: the payout above is for it.
+              moverCrewSize: moverCrew,
               moveDate: move.moveDate,
               arrivalWindow: move.arrivalWindow,
               routeDistanceMeters: move.routeDistanceMeters,

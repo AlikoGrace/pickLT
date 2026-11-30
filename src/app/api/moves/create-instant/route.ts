@@ -8,9 +8,9 @@ import { movePermissions, moveRequestPermissions } from '@/lib/doc-permissions'
 import { directAssignmentBlock } from '@/lib/mover-gates'
 import { dailyCapCheck, loadVettingConfig } from '@/lib/mover-vetting'
 import { relId } from '@/lib/notify'
-import { PricingReconcileError } from '@/lib/pricingEngine'
+import { PricingReconcileError, crewMeetsMinimum } from '@/lib/pricingEngine'
 import { BasketCapError, priceMoveFields, quoteColumns, type PricedMove } from '@/lib/pricing-server'
-import { movePriceColumns, offerColumns, priceOfferForMover, type MoverOffer } from '@/lib/offer-pricing-server'
+import { offerColumns, priceForMoverCrew, priceOfferForMover, type MoverOffer } from '@/lib/offer-pricing-server'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
 import { resolveMoveCountryWithLock, scopeLockStatus } from '@/lib/moveCountry'
 import { loadLiveCountries } from '@/lib/live-countries-server'
@@ -149,8 +149,8 @@ export async function POST(req: NextRequest) {
 
     // ── Price it (master D5) ────────────────────────────────
     // The mover is known, so the vehicle line is their class (master D8). The
-    // mover's crew size never changes the price; the crew gate on the list
-    // already kept out anyone too small for the load.
+    // mover's crew decides the gate and the extra helpers billed (BACKLOG 27,
+    // plan crew/2), applied to this quote below.
     let priced: PricedMove
     try {
       priced = await priceMoveFields(
@@ -186,46 +186,50 @@ export async function POST(req: NextRequest) {
     }
     const { classification } = priced
 
+    // Crew gate (BACKLOG 27, plan crew/2), server side: the minimum crew
+    // (tier crew or what the items need, `profile.crew`) is a hard gate. The
+    // list hid movers below it, but the list is a snapshot. The mover's crew is
+    // the stored `crewSize` (driver + active helpers, crew master §4); unknown
+    // passes, so an unsynced row never refuses every two-person job.
+    const moverCrew = profileCrewSize(mover)
+    if (!crewMeetsMinimum(moverCrew, priced.breakdown.profile.crew)) {
+      return NextResponse.json(
+        { error: t('errors:instant.moverCrewTooSmall'), fnCode: 'instant.moverCrewTooSmall' },
+        { status: 400 }
+      )
+    }
+    const pricingMover = { ...mover, crewSize: moverCrew }
+
     // Travel to pickup (plan pricing/8), as `createpriorityrequest` does it:
     // the quote above is the move without a mover; the client has chosen one,
-    // so the price becomes the price for THIS mover. The distance comes from
-    // the mover's own stored position, never from the request body. Without a
-    // usable position the move keeps the price above and is offered at it.
+    // so the price becomes the price for THIS mover: their drive to the pickup
+    // and the extra helpers their crew brings (BACKLOG 27). The distance comes
+    // from the mover's own stored position, never from the request body.
+    // Without a usable position only the crew is applied.
     let offer: MoverOffer | null = null
     try {
-      offer = priceOfferForMover({
-        move: {
-          moveCategory: 'instant',
-          priceBreakdown: priced.columns.priceBreakdown,
-          pickupLatitude,
-          pickupLongitude,
-        },
-        mover,
-        config: priced.config,
-      })
+      const moveForOffer = {
+        moveCategory: 'instant',
+        priceBreakdown: priced.columns.priceBreakdown,
+        pickupLatitude,
+        pickupLongitude,
+      }
+      offer =
+        priceOfferForMover({ move: moveForOffer, mover: pricingMover, config: priced.config }) ??
+        priceForMoverCrew({ move: moveForOffer, mover: pricingMover, config: priced.config })
     } catch (err) {
       // Never refuse a booking over the approach line.
       console.warn('[create-instant] approach pricing skipped:', err)
       offer = null
     }
     const breakdown = offer ? offer.breakdown : priced.breakdown
-    // `pricedAt` and the charged vehicle and crew are unchanged by the approach line.
+    // `pricedAt` is unchanged; the crew and extra helpers are the billed ones.
     const priceColumns = offer
-      ? { ...quoteColumns(breakdown, new Date(priced.columns.pricedAt)), approachM: movePriceColumns(offer).approachM }
+      ? {
+          ...quoteColumns(breakdown, new Date(priced.columns.pricedAt)),
+          ...(typeof offer.approachM === 'number' ? { approachM: offer.approachM } : {}),
+        }
       : priced.columns
-
-    // Crew gate (master D7), server side: the list hid movers whose crew is
-    // smaller than the load requires, but the list is a snapshot. The mover's
-    // crew is the stored `crewSize` (driver + active helpers, crew master §4);
-    // unknown → no gate, so an unsynced row never refuses every two-person job.
-    // Extra helpers are advisory (crew master D3) and do not gate.
-    const moverCrew = profileCrewSize(mover)
-    if (moverCrew !== null && moverCrew < breakdown.profile.requiredCrew) {
-      return NextResponse.json(
-        { error: t('errors:instant.moverUnavailable.error'), fnCode: 'mover.crewTooSmall' },
-        { status: 400 }
-      )
-    }
 
     // Generate a human-readable handle
     const handle = `IM-${Date.now().toString(36).toUpperCase()}`
@@ -334,7 +338,7 @@ export async function POST(req: NextRequest) {
       // The price the client is booked at (plan pricing/8); `approachM` is
       // absent when the mover's distance could not be measured.
       total: breakdown.total,
-      ...(offer ? { approachM: offer.approachM } : {}),
+      ...(offer && typeof offer.approachM === 'number' ? { approachM: offer.approachM } : {}),
       moveType: classification.moveType,
       systemMoveType: classification.systemMoveType,
       countryCode,

@@ -21,7 +21,14 @@ import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { relId, writeNotification } from '@/lib/notify'
 import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, CLIENT_NO_ANSWER, parsePendingOffer, type PendingOffer } from '@/lib/pending-offer'
 import type { PricingConfig } from '@/lib/pricing'
-import { parseBreakdown, repriceApproach, serializeBreakdown, type QuoteBreakdown } from '@/lib/pricingEngine'
+import {
+  crewMeetsMinimum,
+  parseBreakdown,
+  repriceApproach,
+  repriceForCrew,
+  serializeBreakdown,
+  type QuoteBreakdown,
+} from '@/lib/pricingEngine'
 import { loadPricingConfig } from '@/lib/pricing-server'
 
 export { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, parsePendingOffer } from '@/lib/pending-offer'
@@ -61,8 +68,8 @@ export function approachMetres(move: Row | null | undefined, mover: Row | null |
 /** A move's price for one mover. */
 export interface MoverOffer {
   breakdown: QuoteBreakdown
-  /** Straight-line metres from the mover to the pickup address. */
-  approachM: number
+  /** Straight-line metres from the mover to the pickup address; `null` when unknown (crew-only price). */
+  approachM: number | null
   /** What the client pays with this mover, VAT included. */
   total: number
   /** What the mover earns: the total less VAT and less the platform fee. */
@@ -71,9 +78,10 @@ export interface MoverOffer {
 
 /**
  * The offer for this mover: the move's stored quote with the approach line for
- * the mover's distance. `null` when the move has no v3 quote, is not an instant
- * move, or a position is missing; the caller then offers the move at its
- * stored price, as before this feature.
+ * the mover's distance, the vehicle line for the mover's class and the extra
+ * helpers billed for the mover's crew (BACKLOG 27, plan crew/2). `null` when
+ * the move has no v3 quote, is not an instant move, or a position is missing;
+ * the caller then falls back to `priceForMoverCrew`.
  */
 export function priceOfferForMover(args: {
   move: Row | null | undefined
@@ -93,7 +101,7 @@ export function priceOfferForMover(args: {
   if (metres === null) return null
   // The mover's own vehicle class too: a rebroadcast can reach a mover with
   // another vehicle than the move was priced for (P6 pass 2026-11-29).
-  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType)
+  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType, crewSizeOf(mover))
   return {
     breakdown,
     approachM: metres,
@@ -102,13 +110,60 @@ export function priceOfferForMover(args: {
   }
 }
 
+/** The mover's crew size (driver included), or `null` when unknown. */
+export function crewSizeOf(mover: Row | null | undefined): number | null {
+  const n = mover?.crewSize
+  return typeof n === 'number' && Number.isFinite(n) ? n : null
+}
+
+/**
+ * The move's stored price billed for this mover's crew only (BACKLOG 27, plan
+ * crew/2): the extra helpers the mover brings beyond the minimum crew, up to
+ * the number asked for. Any move category. `null` when the move has no v3
+ * quote or the price does not change for this crew (it never rises above the
+ * asked-for quote). `approachM` is the move's stored one.
+ */
+export function priceForMoverCrew(args: {
+  move: Row | null | undefined
+  mover?: Row | null
+  config?: PricingConfig | null
+}): MoverOffer | null {
+  const { move, mover, config } = args
+  const stored = parseBreakdown(move?.priceBreakdown)
+  if (!stored || !move) return null
+  const crewSize = crewSizeOf(mover)
+  if (crewSize === null) return null
+  const breakdown = repriceForCrew(stored, crewSize, config)
+  if (breakdown.total === stored.total && breakdown.profile.extraHelpers === stored.profile.extraHelpers) return null
+  return {
+    breakdown,
+    approachM: typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null,
+    total: breakdown.total,
+    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+  }
+}
+
+/**
+ * The minimum crew of a move (driver included): the stored quote's charged
+ * crew, max(tier crew, what the items need). `null` without a v3 quote.
+ */
+export function minimumCrewOfMove(move: Row | null | undefined): number | null {
+  const crew = parseBreakdown(move?.priceBreakdown)?.profile?.crew
+  return typeof crew === 'number' && Number.isFinite(crew) && crew >= 1 ? crew : null
+}
+
+/** The hard crew gate (BACKLOG 27): an unknown crew or minimum passes. */
+export function moverMeetsMinimumCrew(move: Row | null | undefined, mover: Row | null | undefined): boolean {
+  return crewMeetsMinimum(crewSizeOf(mover), minimumCrewOfMove(move))
+}
+
 /** Columns of a `move_requests` row that carry its price. */
 export function offerColumns(offer: MoverOffer | null | undefined): Row {
   if (!offer) return {}
   return {
     offerTotalCents: Math.round(offer.total * 100),
     offerPayoutCents: Math.round(offer.payout * 100),
-    offerApproachM: offer.approachM,
+    ...(typeof offer.approachM === 'number' ? { offerApproachM: offer.approachM } : {}),
   }
 }
 
@@ -116,16 +171,20 @@ export function offerColumns(offer: MoverOffer | null | undefined): Row {
 export function movePriceColumns(offer: MoverOffer): {
   estimatedPrice: number
   priceBreakdown: string
-  approachM: number
+  approachM?: number
   vehicleType?: string
+  crewSize?: string
 } {
   const vehicleType = offer.breakdown?.profile?.vehicleType
+  const totalCrew = offer.breakdown?.profile?.totalCrew
   return {
     estimatedPrice: offer.total,
     priceBreakdown: serializeBreakdown(offer.breakdown),
-    approachM: offer.approachM,
+    ...(typeof offer.approachM === 'number' ? { approachM: offer.approachM } : {}),
     // The class the move is now priced with: the assigned mover's.
     ...(typeof vehicleType === 'string' && vehicleType ? { vehicleType } : {}),
+    // The crew the move is now billed for (text column, driver included).
+    ...(typeof totalCrew === 'number' && totalCrew >= 1 ? { crewSize: String(totalCrew) } : {}),
   }
 }
 
@@ -163,6 +222,9 @@ export function buildPendingOffer(args: {
   previousTotal: unknown
   approachM: unknown
   nowMs: number
+  /** Extra helpers this mover brings (billed) and, when fewer, the number asked for (BACKLOG 27). */
+  extraHelpers?: unknown
+  extraHelpersRequested?: unknown
 }): string {
   return JSON.stringify({
     requestId: args.requestId,
@@ -172,7 +234,15 @@ export function buildPendingOffer(args: {
     previousTotal: cents(args.previousTotal) / 100,
     approachM: Math.max(0, Math.round(Number(args.approachM) || 0)),
     expiresAt: new Date(args.nowMs + CLIENT_CONFIRM_SECONDS * 1000).toISOString(),
+    ...helperFields(args.extraHelpers, args.extraHelpersRequested),
   })
+}
+
+function helperFields(billed: unknown, requested: unknown): { extraHelpers?: number; extraHelpersRequested?: number } {
+  const b = typeof billed === 'number' && Number.isFinite(billed) ? Math.max(0, Math.floor(billed)) : null
+  const r = typeof requested === 'number' && Number.isFinite(requested) ? Math.max(0, Math.floor(requested)) : null
+  if (b === null) return {}
+  return r !== null && r > b ? { extraHelpers: b, extraHelpersRequested: r } : { extraHelpers: b }
 }
 
 export function pendingOfferExpired(offer: PendingOffer | null | undefined, nowMs: number): boolean {

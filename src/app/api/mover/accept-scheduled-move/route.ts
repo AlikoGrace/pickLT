@@ -3,6 +3,15 @@ import { deviceGateRefusal } from '@/lib/device-gate'
 import { createAdminClient } from '@/lib/appwrite-server'
 import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
+import { profileCrewSize } from '@/app/api/crew/crew-size'
+import {
+  loadPricingOverrides,
+  minimumCrewOfMove,
+  movePriceColumns,
+  offerNeedsClientConfirmation,
+  priceForMoverCrew,
+} from '@/lib/offer-pricing-server'
+import { crewMeetsMinimum } from '@/lib/pricingEngine'
 import { dailyCapRefusal, isErrorResponse, requireServiceReadyMover } from '@/lib/mover-auth'
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { NextRequest, NextResponse } from 'next/server'
@@ -68,9 +77,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: t('errors:move.notAvailable') }, { status: 409 })
     }
 
+    // Crew gate (BACKLOG 27, plan crew/2): the move's minimum crew is a hard
+    // gate. Unknown on either side passes.
+    const moverCrew = profileCrewSize(moverProfile)
+    if (!crewMeetsMinimum(moverCrew, minimumCrewOfMove(move))) {
+      return NextResponse.json(
+        { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
+        { status: 409 }
+      )
+    }
+
+    // The price at this mover's crew: extra helpers the crew does not bring
+    // are not billed. Only ever lower than the agreed price; a failure keeps
+    // the stored price.
+    let priceColumns: Record<string, unknown> = {}
+    try {
+      const overrides = await loadPricingOverrides(databases, move.countryCode)
+      const offer = priceForMoverCrew({ move, mover: { ...moverProfile, crewSize: moverCrew }, config: overrides })
+      if (offer && !offerNeedsClientConfirmation(move.estimatedPrice, offer.total)) {
+        priceColumns = movePriceColumns(offer)
+      }
+    } catch (e) {
+      console.error(`[accept-scheduled-move] crew price unavailable for ${moveId} (stored price kept):`, e)
+    }
+
     // Assign the mover and update status to mover_accepted
     await writeDroppingUnknownAttributes(
       {
+        ...priceColumns,
         moverProfileId: moverProfile.$id,
         status: 'mover_accepted',
         // Vehicle snapshot at assignment (master D13).

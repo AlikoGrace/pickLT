@@ -105,6 +105,8 @@ describe.each([
   })
 
   it('clamps extraHelpers to crew.maxExtraHelpers, bills the line and stores the whole crew', async () => {
+    // A crew big enough to bring every extra helper (BACKLOG 27 bills by the mover's crew).
+    mover = { ...mover, crewSize: 9 }
     const res = await route(req({ ...extra, moveType: 'regular', inventoryItems: { cardboard_boxes: 2 }, extraHelpers: 8, routeDistanceMeters: 10_000 }))
     const b = (await res.json()).breakdown as QuoteBreakdown
     expect(b.profile.extraHelpers).toBe(3)
@@ -125,11 +127,32 @@ describe('create-instant crew gate reads the stored crewSize', () => {
     mover = { ...mover, crewSize: 1, crew_members: [{ role: 'helper' }, { role: 'helper' }] }
     const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { piano: 1 } }))
     expect(res.status).toBe(400)
-    expect((await res.json()).fnCode).toBe('mover.crewTooSmall')
+    expect((await res.json()).fnCode).toBe('instant.moverCrewTooSmall')
+    expect(db.createDocument).not.toHaveBeenCalled()
+  })
+
+  it('refuses a mover below the tier crew even when the items need fewer (BACKLOG 27)', async () => {
+    // Premium tier crew is 3; a sofa needs 1.
+    mover = { ...mover, crewSize: 2 }
+    const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { cardboard_boxes: 2 } }))
+    expect(res.status).toBe(400)
+    expect((await res.json()).fnCode).toBe('instant.moverCrewTooSmall')
+  })
+
+  it('bills only the extra helpers the mover brings (BACKLOG 27)', async () => {
+    // Regular: minimum crew 2; the mover brings 3 people, so 1 of 3 extras.
+    mover = { ...mover, crewSize: 3 }
+    const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'regular', inventoryItems: { cardboard_boxes: 2 }, extraHelpers: 3 }))
+    expect(res.status).toBe(200)
+    const b = (await res.json()).breakdown as QuoteBreakdown
+    expect(b.profile.extraHelpers).toBe(1)
+    expect(b.profile.extraHelpersRequested).toBe(3)
+    expect(b.lines.extraHelpers).toBe(24 * b.profile.billableHours)
+    expect(moveWrite()).toMatchObject({ extraHelpers: 1, crewSize: '3' })
   })
 
   it('falls back to driver + active helpers when crewSize is missing', async () => {
-    mover = { ...mover, crewSize: null, crew_members: [{ role: 'helper', isActive: true }, { role: 'driver' }] }
+    mover = { ...mover, crewSize: null, crew_members: [{ role: 'helper', isActive: true }, { role: 'helper' }, { role: 'driver' }] }
     const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { piano: 1 } }))
     expect(res.status).toBe(200)
   })

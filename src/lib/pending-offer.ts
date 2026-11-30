@@ -34,6 +34,10 @@ export interface PendingOffer {
   approachM: number;
   /** ISO time after which the offer is closed. */
   expiresAt: string;
+  /** Extra helpers this mover brings and is billed for (BACKLOG 27). */
+  extraHelpers?: number;
+  /** The extra helpers the client asked for; present only when this mover brings fewer. */
+  extraHelpersRequested?: number;
 }
 
 /** Tolerant reader for `moves.pendingOffer`: a JSON string or an object; anything unusable is `null`. */
@@ -61,7 +65,15 @@ export function parsePendingOffer(raw: unknown): PendingOffer | null {
     previousTotal: typeof o.previousTotal === 'number' && Number.isFinite(o.previousTotal) ? o.previousTotal : 0,
     approachM: typeof o.approachM === 'number' && Number.isFinite(o.approachM) ? o.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
+    ...helperFields(o.extraHelpers, o.extraHelpersRequested),
   };
+}
+
+function helperFields(billed: unknown, requested: unknown): { extraHelpers?: number; extraHelpersRequested?: number } {
+  const b = typeof billed === 'number' && Number.isFinite(billed) ? Math.max(0, Math.floor(billed)) : null;
+  const r = typeof requested === 'number' && Number.isFinite(requested) ? Math.max(0, Math.floor(requested)) : null;
+  if (b === null) return {};
+  return r !== null && r > b ? { extraHelpers: b, extraHelpersRequested: r } : { extraHelpers: b };
 }
 
 /** The offer the client can still answer, or `null` (none, unreadable, or out of time). */

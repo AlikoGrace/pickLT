@@ -11,6 +11,8 @@ import { NEARBY_MOVES_RADIUS_KM } from '@/lib/service-limits'
 import { loadPricingConfig } from '@/lib/pricing-server'
 import { moverPayoutEur } from '@/lib/moverPayout'
 import { asTextArray } from '@/lib/move-normalizers'
+import { profileCrewSize } from '@/app/api/crew/crew-size'
+import { moverMeetsMinimumCrew, priceForMoverCrew } from '@/lib/offer-pricing-server'
 
 // The radius the empty state and the result count both quote. One constant, so
 // the sentence on screen cannot drift from the query that produced it.
@@ -115,6 +117,8 @@ export async function GET(req: NextRequest) {
 
     // Refine with bounding box, exact haversine distance, exclude mover's own moves, and filter out past moves
     const nowIso = new Date().toISOString()
+    const moverCrew = profileCrewSize(auth.moverProfile)
+    const myCrew = { crewSize: moverCrew }
     const moves = docs.documents
       .filter((doc) => {
         const pLat = doc.pickupLatitude as number
@@ -131,6 +135,8 @@ export async function GET(req: NextRequest) {
         if (docClientId === userId) return false
         // Filter out moves with a past moveDate
         if (doc.moveDate && doc.moveDate < nowIso) return false
+        // Crew gate (BACKLOG 27, plan crew/2): not offered below the minimum crew.
+        if (!moverMeetsMinimumCrew(doc, myCrew)) return false
         // Exact distance check
         return haversineKm(lat, lng, pLat, pLng) <= RADIUS_KM
       })
@@ -150,7 +156,10 @@ export async function GET(req: NextRequest) {
     // assigned — the mover needs enough to price and accept the job, not
     // enough to identify the household. The full record is served by
     // /api/moves/[id]/full, which checks assignment.
-    const result = moves.map((doc) => ({
+    const result = moves.map((doc) => {
+      // The price billed at this mover's crew (extras they do not bring are not billed).
+      const atCrew = priceForMoverCrew({ move: doc, mover: myCrew, config: pricingConfig })
+      return {
         id: doc.$id,
         handle: doc.handle,
         moveType: doc.moveType,
@@ -177,7 +186,7 @@ export async function GET(req: NextRequest) {
         currency: moveCurrency(doc as { currency?: unknown }),
         // What the driver earns: net after the platform fee (plan 7). The
         // customer's gross stays in `estimatedPrice`.
-        payout: moverPayoutEur(
+        payout: atCrew ? atCrew.payout : moverPayoutEur(
           {
             estimatedPrice: doc.estimatedPrice as number | null,
             finalPrice: doc.finalPrice as number | null,
@@ -188,6 +197,8 @@ export async function GET(req: NextRequest) {
         additionalServices: doc.additionalServices || [],
         crewSize: doc.crewSize,
         extraHelpers: doc.extraHelpers ?? 0,
+        // The mover's own crew, driver included: the payout above is for it.
+        moverCrewSize: moverCrew,
         vehicleType: doc.vehicleType,
         moveDate: doc.moveDate,
         arrivalWindow: doc.arrivalWindow,
@@ -206,7 +217,8 @@ export async function GET(req: NextRequest) {
           doc.pickupLatitude as number,
           doc.pickupLongitude as number
         ),
-      }))
+      }
+    })
 
     return NextResponse.json({ moves: result, total: result.length })
   } catch (error) {
