@@ -1,5 +1,5 @@
 {
-  "_note": "Shared pricing v3 fixtures (master plan §6.4). Committed to pickltmobile and pickLT; the TS engine, the JS function mirror and the web port must all reproduce every field of every case exactly. A diff here is a deliberate pricing change — never re-baseline to make a test pass. The six movedna-* cases are MoveDNA §5 with an empty basket, 20 km, 1 h drive (2 billable hours). Regenerated 2026-10-01 (rates trace now includes the volume.custom.* bands read for custom items; no monetary value changed). Regenerated 2026-10-05 (crew master §4: every breakdown gains lines.extraHelpers, profile.extraHelpers and profile.totalCrew — 0 / 0 / crew on the existing cases, no monetary value changed; five extra-helpers / tier cases added; the tier-* cases carry a `classification` block every classifier port must reproduce). Regenerated 2026-11-24 (plan legal/6.web-cleanup W1: every additional service and storage is retired; the rates trace loses storage.perWeek in every case, and the two cases that selected services or storage now price them at nothing). Regenerated 2026-11-26 (plan pricing/8: every breakdown gains lines.approach and profile.approachKm, 0 on the existing cases, no monetary value changed; five approach cases added). Extended 2026-11-30 (plan crew/2, BACKLOG 27): a `quoteForMover` section; the minimum crew (profile.crew) gates the mover and extra helpers are billed only as far as the mover's crew brings them; no quoteMove case changed.",
+  "_note": "Shared pricing v3 fixtures (master plan §6.4). Committed to pickltmobile and pickLT; the TS engine, the JS function mirror and the web port must all reproduce every field of every case exactly. A diff here is a deliberate pricing change — never re-baseline to make a test pass. The six movedna-* cases are MoveDNA §5 with an empty basket, 20 km, 1 h drive (2 billable hours). Regenerated 2026-10-01 (rates trace now includes the volume.custom.* bands read for custom items; no monetary value changed). Regenerated 2026-10-05 (crew master §4: every breakdown gains lines.extraHelpers, profile.extraHelpers and profile.totalCrew — 0 / 0 / crew on the existing cases, no monetary value changed; five extra-helpers / tier cases added; the tier-* cases carry a `classification` block every classifier port must reproduce). Regenerated 2026-11-24 (plan legal/6.web-cleanup W1: every additional service and storage is retired; the rates trace loses storage.perWeek in every case, and the two cases that selected services or storage now price them at nothing). Regenerated 2026-11-26 (plan pricing/8: every breakdown gains lines.approach and profile.approachKm, 0 on the existing cases, no monetary value changed; five approach cases added). Extended 2026-11-30 (plan crew/2, BACKLOG 27): a `quoteForMover` section; the minimum crew (profile.crew) gates the mover and extra helpers are billed only as far as the mover's crew brings them; no quoteMove case changed. Extended 2026-11-30 (plan crew/3): a `shortCrewQuote` section; a crew below the minimum crew (down to the floor, max(1, requiredCrew)) is billed its own labour plus a workload premium of crew.workloadPremiumShare x one helper's labour x the missing helpers; below the floor it is refused (null); no quoteMove or quoteForMover case changed.",
   "_generated": "2026-11-24",
   "_engine": "v3",
   "catalog": [
@@ -5196,6 +5196,1224 @@
         },
         "eligible": true,
         "reason": "ok"
+      }
+    }
+  ],
+  "shortCrewQuote": [
+    {
+      "name": "short-crew-at-minimum-no-premium",
+      "input": {
+        "tier": "premium",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "sofa_3seater": 2,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ]
+      },
+      "crew": 3,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "scheduled",
+          "profile": {
+            "itemCount": 12,
+            "loadedVolumeM3": 5.67,
+            "rawVolumeM3": 4.2,
+            "weightKg": 240,
+            "requiredCrew": 1,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 3,
+            "approachKm": 0,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 168,
+            "extraHelpers": 0,
+            "items": 78,
+            "packing": 65,
+            "handling": 40,
+            "approach": 0,
+            "services": 0,
+            "storage": 0
+          },
+          "operationalSubtotal": 515,
+          "modeMultiplier": 1,
+          "modeAdjustment": 0,
+          "adjustedSubtotal": 515,
+          "platformFee": 41.2,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 556.2,
+          "vatRate": 0.19,
+          "vat": 105.68,
+          "total": 661.88,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "sofa_3seater",
+              "qty": 2,
+              "unitEur": 26.7,
+              "amountEur": 53.4
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "capacityM3.large_truck": 45,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minVehicleRank": 2,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          }
+        },
+        "crew": 3,
+        "minimumCrew": 3,
+        "floorCrew": 1,
+        "missing": 0,
+        "premium": 0
+      }
+    },
+    {
+      "name": "short-crew-one-missing",
+      "input": {
+        "tier": "premium",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "sofa_3seater": 2,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ]
+      },
+      "crew": 2,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "scheduled",
+          "profile": {
+            "itemCount": 12,
+            "loadedVolumeM3": 5.67,
+            "rawVolumeM3": 4.2,
+            "weightKg": 240,
+            "requiredCrew": 1,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 2,
+            "approachKm": 0,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 112,
+            "extraHelpers": 0,
+            "items": 78,
+            "packing": 65,
+            "handling": 40,
+            "approach": 0,
+            "services": 0,
+            "storage": 0,
+            "workloadPremium": 28
+          },
+          "operationalSubtotal": 487,
+          "modeMultiplier": 1,
+          "modeAdjustment": 0,
+          "adjustedSubtotal": 487,
+          "platformFee": 38.96,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 525.96,
+          "vatRate": 0.19,
+          "vat": 99.93,
+          "total": 625.89,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "sofa_3seater",
+              "qty": 2,
+              "unitEur": 26.7,
+              "amountEur": 53.4
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "capacityM3.large_truck": 45,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "crew.workloadPremiumShare": 0.5,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minVehicleRank": 2,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          },
+          "shortCrew": {
+            "minimumCrew": 3,
+            "crew": 2,
+            "premium": 28
+          }
+        },
+        "crew": 2,
+        "minimumCrew": 3,
+        "floorCrew": 1,
+        "missing": 1,
+        "premium": 28
+      }
+    },
+    {
+      "name": "short-crew-two-missing",
+      "input": {
+        "tier": "premium",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "sofa_3seater": 2,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ]
+      },
+      "crew": 1,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "scheduled",
+          "profile": {
+            "itemCount": 12,
+            "loadedVolumeM3": 5.67,
+            "rawVolumeM3": 4.2,
+            "weightKg": 240,
+            "requiredCrew": 1,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 1,
+            "approachKm": 0,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 56,
+            "extraHelpers": 0,
+            "items": 78,
+            "packing": 65,
+            "handling": 40,
+            "approach": 0,
+            "services": 0,
+            "storage": 0,
+            "workloadPremium": 56
+          },
+          "operationalSubtotal": 459,
+          "modeMultiplier": 1,
+          "modeAdjustment": 0,
+          "adjustedSubtotal": 459,
+          "platformFee": 36.72,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 495.72,
+          "vatRate": 0.19,
+          "vat": 94.19,
+          "total": 589.91,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "sofa_3seater",
+              "qty": 2,
+              "unitEur": 26.7,
+              "amountEur": 53.4
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "capacityM3.large_truck": 45,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "crew.workloadPremiumShare": 0.5,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minVehicleRank": 2,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          },
+          "shortCrew": {
+            "minimumCrew": 3,
+            "crew": 1,
+            "premium": 56
+          }
+        },
+        "crew": 1,
+        "minimumCrew": 3,
+        "floorCrew": 1,
+        "missing": 2,
+        "premium": 56
+      }
+    },
+    {
+      "name": "short-crew-at-floor",
+      "input": {
+        "tier": "premium",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "piano": 1,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ]
+      },
+      "crew": 2,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "scheduled",
+          "profile": {
+            "itemCount": 11,
+            "loadedVolumeM3": 2.876,
+            "rawVolumeM3": 2.13,
+            "weightKg": 300,
+            "requiredCrew": 2,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 2,
+            "approachKm": 0,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 112,
+            "extraHelpers": 0,
+            "items": 66.3,
+            "packing": 65,
+            "handling": 40,
+            "approach": 0,
+            "services": 0,
+            "storage": 0,
+            "workloadPremium": 28
+          },
+          "operationalSubtotal": 475.3,
+          "modeMultiplier": 1,
+          "modeAdjustment": 0,
+          "adjustedSubtotal": 475.3,
+          "platformFee": 38.02,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 513.32,
+          "vatRate": 0.19,
+          "vat": 97.53,
+          "total": 610.85,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "piano",
+              "qty": 1,
+              "unitEur": 41.7,
+              "amountEur": 41.7
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "capacityM3.large_truck": 45,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "crew.workloadPremiumShare": 0.5,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minVehicleRank": 2,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          },
+          "shortCrew": {
+            "minimumCrew": 3,
+            "crew": 2,
+            "premium": 28
+          }
+        },
+        "crew": 2,
+        "minimumCrew": 3,
+        "floorCrew": 2,
+        "missing": 1,
+        "premium": 28
+      }
+    },
+    {
+      "name": "short-crew-below-floor-refused",
+      "input": {
+        "tier": "regular",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "piano": 1,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ]
+      },
+      "crew": 1,
+      "expected": null
+    },
+    {
+      "name": "short-crew-extras-requested-not-billed",
+      "input": {
+        "tier": "premium",
+        "mode": "scheduled",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "sofa_3seater": 2,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ],
+        "extraHelpers": 2
+      },
+      "crew": 2,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "scheduled",
+          "profile": {
+            "itemCount": 12,
+            "loadedVolumeM3": 5.67,
+            "rawVolumeM3": 4.2,
+            "weightKg": 240,
+            "requiredCrew": 1,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 2,
+            "approachKm": 0,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1,
+            "extraHelpersRequested": 2
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 112,
+            "extraHelpers": 0,
+            "items": 78,
+            "packing": 65,
+            "handling": 40,
+            "approach": 0,
+            "services": 0,
+            "storage": 0,
+            "workloadPremium": 28
+          },
+          "operationalSubtotal": 487,
+          "modeMultiplier": 1,
+          "modeAdjustment": 0,
+          "adjustedSubtotal": 487,
+          "platformFee": 38.96,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 525.96,
+          "vatRate": 0.19,
+          "vat": 99.93,
+          "total": 625.89,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "sofa_3seater",
+              "qty": 2,
+              "unitEur": 26.7,
+              "amountEur": 53.4
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "capacityM3.large_truck": 45,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "crew.maxExtraHelpers": 3,
+            "crew.workloadPremiumShare": 0.5,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minVehicleRank": 2,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          },
+          "shortCrew": {
+            "minimumCrew": 3,
+            "crew": 2,
+            "premium": 28
+          }
+        },
+        "crew": 2,
+        "minimumCrew": 3,
+        "floorCrew": 1,
+        "missing": 1,
+        "premium": 28
+      }
+    },
+    {
+      "name": "short-crew-instant-with-travel",
+      "input": {
+        "tier": "premium",
+        "mode": "instant",
+        "distanceKm": 20,
+        "durationSeconds": 3600,
+        "basket": {
+          "counts": {
+            "sofa_3seater": 2,
+            "cardboard_boxes": 10
+          },
+          "customItems": []
+        },
+        "catalog": [
+          {
+            "itemId": "sofa_3seater",
+            "name": "Sofa (3-seater)",
+            "category": "living_room",
+            "widthCm": 200,
+            "heightCm": 90,
+            "depthCm": 90,
+            "weightKg": 70,
+            "moveClassificationWeight": 12,
+            "moveTypeMinimum": "regular",
+            "unitPriceEur": 26.7,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "cardboard_boxes",
+            "name": "Cardboard boxes",
+            "category": "boxes",
+            "widthCm": 60,
+            "heightCm": 40,
+            "depthCm": 40,
+            "weightKg": 10,
+            "moveClassificationWeight": 2,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": 2.46,
+            "requiredCrew": 1
+          },
+          {
+            "itemId": "piano",
+            "name": "Piano",
+            "category": "special",
+            "widthCm": 150,
+            "heightCm": 130,
+            "depthCm": 60,
+            "weightKg": 200,
+            "moveClassificationWeight": 25,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.7,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "wardrobe_large",
+            "name": "Wardrobe (large)",
+            "category": "bedroom",
+            "widthCm": 200,
+            "heightCm": 220,
+            "depthCm": 60,
+            "weightKg": 100,
+            "moveClassificationWeight": 18,
+            "moveTypeMinimum": "premium",
+            "unitPriceEur": 41.4,
+            "requiredCrew": 2
+          },
+          {
+            "itemId": "unpriced_lamp",
+            "name": "Lamp (no price yet)",
+            "category": "miscellaneous",
+            "widthCm": 40,
+            "heightCm": 160,
+            "depthCm": 40,
+            "weightKg": 3,
+            "moveClassificationWeight": 1,
+            "moveTypeMinimum": "light",
+            "unitPriceEur": null
+          }
+        ],
+        "approachKm": 20,
+        "vehicleType": "large_truck",
+        "extraHelpers": 1
+      },
+      "crew": 2,
+      "expected": {
+        "quote": {
+          "version": "v3",
+          "currency": "EUR",
+          "tier": "premium",
+          "mode": "instant",
+          "profile": {
+            "itemCount": 12,
+            "loadedVolumeM3": 5.67,
+            "rawVolumeM3": 4.2,
+            "weightKg": 240,
+            "requiredCrew": 1,
+            "crew": 3,
+            "extraHelpers": 0,
+            "totalCrew": 2,
+            "approachKm": 26,
+            "vehicleType": "large_truck",
+            "billableHours": 2,
+            "distanceKm": 20,
+            "durationHours": 1,
+            "extraHelpersRequested": 1
+          },
+          "lines": {
+            "base": 85,
+            "distance": 34,
+            "vehicle": 45,
+            "labor": 112,
+            "extraHelpers": 0,
+            "items": 78,
+            "packing": 65,
+            "handling": 40,
+            "approach": 35.7,
+            "services": 0,
+            "storage": 0,
+            "workloadPremium": 28
+          },
+          "operationalSubtotal": 522.7,
+          "modeMultiplier": 1.1,
+          "modeAdjustment": 52.27,
+          "adjustedSubtotal": 574.97,
+          "platformFee": 46,
+          "discount": 0,
+          "minimumApplied": false,
+          "net": 620.97,
+          "vatRate": 0.19,
+          "vat": 117.98,
+          "total": 738.95,
+          "serviceLines": [],
+          "itemLines": [
+            {
+              "key": "cardboard_boxes",
+              "qty": 10,
+              "unitEur": 2.46,
+              "amountEur": 24.6
+            },
+            {
+              "key": "sofa_3seater",
+              "qty": 2,
+              "unitEur": 26.7,
+              "amountEur": 53.4
+            }
+          ],
+          "rates": {
+            "access.floorSurchargeNoElevator": 15,
+            "approach.freeKm": 5,
+            "approach.maxCharge": 50,
+            "approach.ratePerKm": 0,
+            "approach.roadFactor": 1.3,
+            "crew.m3PerMover": 15,
+            "crew.max": 4,
+            "crew.maxExtraHelpers": 3,
+            "crew.workloadPremiumShare": 0.5,
+            "handling.hoursPerM3": 0.2,
+            "packing.none": 0,
+            "platformFee.fixed": 0,
+            "platformFee.rate": 0.08,
+            "pricing.minimumCharge": 49,
+            "tax.vatRate": 0.19,
+            "tier.premium.basePrice": 85,
+            "tier.premium.crew": 3,
+            "tier.premium.distanceRatePerKm": 1.7,
+            "tier.premium.handlingAllowance": 40,
+            "tier.premium.instantMultiplier": 1.1,
+            "tier.premium.laborRatePerHour": 28,
+            "tier.premium.minimumHours": 2,
+            "tier.premium.packingAllowance": 65,
+            "vehicle.charge.large_truck": 45,
+            "volume.packingFactor": 1.35
+          },
+          "assumptions": {
+            "unpricedItemIds": [],
+            "unknownItemIds": [],
+            "estimated": true
+          },
+          "flags": {
+            "exceedsLargestVehicle": false,
+            "crewCapped": false
+          },
+          "shortCrew": {
+            "minimumCrew": 3,
+            "crew": 2,
+            "premium": 28
+          }
+        },
+        "crew": 2,
+        "minimumCrew": 3,
+        "floorCrew": 1,
+        "missing": 1,
+        "premium": 28
       }
     }
   ]

@@ -12,6 +12,7 @@ import {
   quoteMove,
   requiredCrewFor,
   serializeBreakdown,
+  shortCrewQuote,
   suggestedUnitPriceEur,
   vehicleClassFor,
   billableHoursFor,
@@ -191,6 +192,36 @@ describe('golden fixture — quoteForMover, billed by the mover crew (plan crew/
   })
 })
 
+describe('golden fixture — shortCrewQuote, the short-crew price (plan crew/3)', () => {
+  const raw = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'pricing-golden.json'), 'utf8')) as {
+    shortCrewQuote?: { name: string; crew: number; expected: unknown }[]
+  }
+  const all = raw.shortCrewQuote ?? []
+  const priced = loadGoldenV3('shortCrewQuote')
+  const crewOf = (name: string | undefined) => all.find((c) => c.name === name)?.crew
+
+  it('carries the seven plan cases, one of them refused below the floor', () => {
+    expect(all.length).toBe(7)
+    expect(all.filter((c) => c.expected === null).map((c) => c.name)).toEqual(['short-crew-below-floor-refused'])
+    expect(priced.length).toBe(6)
+  })
+
+  it.each(priced.map((c) => [c.name, c] as const))('%s reproduces exactly', (_name, c) => {
+    const want = c.expected as unknown as { quote: QuoteBreakdown; missing: number; premium: number }
+    const got = shortCrewQuote(c.input, crewOf(c.name))
+    expect(got).not.toBeNull()
+    expect({ ...got!, quote: JSON.parse(serializeBreakdown(got!.quote)) }).toEqual({
+      ...want,
+      quote: JSON.parse(serializeBreakdown(want.quote)),
+    })
+  })
+
+  it('refuses a crew below the floor', () => {
+    const base = priced.find((c) => c.name === 'short-crew-at-floor')!
+    expect(shortCrewQuote(base.input, 1)).toBeNull()
+  })
+})
+
 describe('golden fixture — quoteMove (shared with pickltmobile)', () => {
   const cases = loadGoldenV3()
 
@@ -209,8 +240,8 @@ describe('golden fixture — quoteMove (shared with pickltmobile)', () => {
 // ── 3. Registry parity ───────────────────────────────────────────────────────
 
 describe('registry — PRICING_DEFAULTS', () => {
-  it('is exactly the 70-key v3 registry (master §5 less the retired services and Halteverbot)', () => {
-    expect(Object.keys(PRICING_DEFAULTS)).toHaveLength(70)
+  it('is exactly the 72-key v3 registry (master §5 less the retired services and Halteverbot, plus the crew/3 short-crew keys)', () => {
+    expect(Object.keys(PRICING_DEFAULTS)).toHaveLength(72)
     expect(Object.keys(PRICING_DEFAULTS).filter((k) => k.startsWith('service.') || k.startsWith('storage.'))).toEqual([])
     for (const legacy of ['instant.', 'scheduled.', 'mover.', 'pricing.model', 'pricing.local', 'pricing.volume', 'pricing.access', 'pricing.leadTime']) {
       expect(Object.keys(PRICING_DEFAULTS).filter((k) => k.startsWith(legacy))).toEqual([])

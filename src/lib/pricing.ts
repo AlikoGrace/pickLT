@@ -111,6 +111,13 @@ export const PRICING_DEFAULTS = {
   // Helpers the client may add on top of the charged crew (crew master D2),
   // each billed at the tier labour rate for the billable hours.
   'crew.maxExtraHelpers': 3,
+  // Short-crew fallback (plan crew/3): when a crew below the minimum crew takes
+  // the move, the client pays this share of each missing helper's labour as a
+  // workload premium for the crew that comes (0…1; below 1 the client always
+  // pays less than the full crew). Scheduled moves open to smaller crews this
+  // many hours before the start.
+  'crew.workloadPremiumShare': 0.5,
+  'crew.shortCrewScheduledLeadHours': 24,
 
   // ── Tier classification (crew master D4, lib/classifyMove.ts) ────────────
   // A basket stays Normal (light) while it is at or under every light limit,

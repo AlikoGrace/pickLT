@@ -74,6 +74,8 @@ export const PRICING_DEFAULTS = {
   'crew.m3PerMover': 15,
   'crew.max': 4,
   'crew.maxExtraHelpers': 3,
+  'crew.workloadPremiumShare': 0.5,
+  'crew.shortCrewScheduledLeadHours': 24,
 
   'classify.light.maxPoints': 25,
   'classify.light.maxWeightKg': 200,
@@ -760,9 +762,12 @@ export function repriceApproach(
   const rateOf = (key) =>
     typeof used[key] === 'number' && Number.isFinite(used[key]) ? used[key] : rate(config, key);
 
-  const lines = { ...breakdown.lines, approach: eur(approach) };
-  let profile = { ...breakdown.profile, approachKm: round3(approachKm) };
-  const quotedClass = breakdown.profile.vehicleType;
+  // A crew size reprices the crew from the full minimum crew, so a short-crew
+  // quote (plan crew/3) gets its full labour back first.
+  const base = crewSize !== undefined ? withoutShortCrew(breakdown, rateOf) : breakdown;
+  const lines = { ...base.lines, approach: eur(approach) };
+  let profile = { ...base.profile, approachKm: round3(approachKm) };
+  const quotedClass = base.profile.vehicleType;
   if (isVehicleClass(vehicleType) && vehicleType !== quotedClass) {
     const vehicle = cents(
       trace.maybe(`vehicle.charge.${vehicleType}`) ?? trace.get('vehicle.charge.small_van'),
@@ -773,9 +778,9 @@ export function repriceApproach(
     delete used[`vehicle.charge.${quotedClass}`];
   }
   if (crewSize !== undefined) {
-    profile = crewAdjusted(breakdown, profile, lines, crewSize, rateOf);
+    profile = crewAdjusted(base, profile, lines, crewSize, rateOf);
   }
-  return retotal(breakdown, profile, lines, used, trace, rateOf);
+  return retotal(base, profile, lines, used, trace, rateOf);
 }
 
 /**
@@ -792,9 +797,10 @@ export function repriceForCrew(breakdown, crewSize, config) {
   const used = { ...(breakdown.rates ?? {}) };
   const rateOf = (key) =>
     typeof used[key] === 'number' && Number.isFinite(used[key]) ? used[key] : rate(config, key);
-  const lines = { ...breakdown.lines };
-  const profile = crewAdjusted(breakdown, { ...breakdown.profile }, lines, crewSize, rateOf);
-  return retotal(breakdown, profile, lines, used, trace, rateOf);
+  const full = withoutShortCrew(breakdown, rateOf);
+  const lines = { ...full.lines };
+  const profile = crewAdjusted(full, { ...full.profile }, lines, crewSize, rateOf);
+  return retotal(full, profile, lines, used, trace, rateOf);
 }
 
 /**
@@ -819,6 +825,77 @@ export function billedExtraHelpers(minimumCrew, requested, crewSize) {
   if (typeof crewSize !== 'number' || !Number.isFinite(crewSize)) return asked;
   const spare = Math.floor(crewSize) - Math.floor(nonNegative(minimumCrew));
   return Math.min(asked, Math.max(0, spare));
+}
+
+// ── Short-crew fallback (plan crew/3) ─────────────────────────────────────
+
+/**
+ * The safety floor of a job (plan crew/3): what the items and the load need,
+ * never below one. A crew below it cannot do the move, whatever the price.
+ */
+export function shortCrewFloor(breakdown) {
+  const req = Math.floor(nonNegative(breakdown.profile.requiredCrew));
+  return Math.min(Math.max(1, req), Math.max(1, Math.floor(nonNegative(breakdown.profile.crew))));
+}
+
+/**
+ * The quote billed for a crew of `crewSize` people (driver included), down to
+ * the floor (plan crew/3). At or above the minimum crew this is
+ * `repriceForCrew`. Below it, the labour line is the labour of the crew that
+ * comes (same rate, same billable hours) and a workload premium of
+ * `crew.workloadPremiumShare` x one helper's labour x the missing helpers is
+ * added for them; extra helpers are not billed. `null` below the floor or for
+ * an unknown crew size. Returns { quote, crew, minimumCrew, floorCrew, missing, premium }.
+ */
+export function repriceShortCrew(breakdown, crewSize, config) {
+  if (typeof crewSize !== 'number' || !Number.isFinite(crewSize)) return null;
+  const crew = Math.floor(crewSize);
+  const minimumCrew = breakdown.profile.crew;
+  const floorCrew = shortCrewFloor(breakdown);
+  if (crew < floorCrew) return null;
+  const full = repriceForCrew(breakdown, crew, config);
+  if (crew >= minimumCrew) return { quote: full, crew, minimumCrew, floorCrew, missing: 0, premium: 0 };
+
+  const trace = new RateTrace(config);
+  const used = { ...(full.rates ?? {}) };
+  const rateOf = (key) =>
+    typeof used[key] === 'number' && Number.isFinite(used[key]) ? used[key] : rate(config, key);
+  const laborRate = rateOf(tierKey(full.tier, 'laborRatePerHour'));
+  const hours = full.profile.billableHours;
+  const missing = minimumCrew - crew;
+  const helperLabour = roundHalfUp(laborRate * hours * 100);
+  const share = Math.min(1, Math.max(0, trace.get('crew.workloadPremiumShare')));
+  const premium = roundHalfUp(share * helperLabour * missing);
+  const lines = {
+    ...full.lines,
+    labor: eur(roundHalfUp(crew * laborRate * hours * 100)),
+    workloadPremium: eur(premium),
+  };
+  const profile = { ...full.profile, totalCrew: crew };
+  const quote = {
+    ...retotal(full, profile, lines, used, trace, rateOf),
+    shortCrew: { minimumCrew, crew, premium: eur(premium) },
+  };
+  return { quote, crew, minimumCrew, floorCrew, missing, premium: eur(premium) };
+}
+
+/** `quoteMove`, then `repriceShortCrew` (plan crew/3). `null` below the floor. */
+export function shortCrewQuote(input, crewSize, config) {
+  return repriceShortCrew(quoteMove(input, config), crewSize, config);
+}
+
+/** The same quote with the full minimum crew's labour back and no premium. */
+function withoutShortCrew(breakdown, rateOf) {
+  if (!breakdown.shortCrew && breakdown.lines.workloadPremium === undefined) return breakdown;
+  const out = { ...breakdown };
+  delete out.shortCrew;
+  const lines = { ...breakdown.lines };
+  delete lines.workloadPremium;
+  const laborRate = rateOf(tierKey(breakdown.tier, 'laborRatePerHour'));
+  lines.labor = eur(roundHalfUp(breakdown.profile.crew * laborRate * breakdown.profile.billableHours * 100));
+  out.lines = lines;
+  out.profile = { ...breakdown.profile, totalCrew: breakdown.profile.crew + breakdown.profile.extraHelpers };
+  return out;
 }
 
 function crewAdjusted(breakdown, profile, lines, crewSize, rateOf) {
@@ -1071,7 +1148,7 @@ export function parseBreakdown(raw) {
   if (!b.lines || typeof b.lines !== 'object' || !b.profile || typeof b.profile !== 'object') return null;
   if (typeof b.total !== 'number' || !Number.isFinite(b.total)) return null;
   const extraHelpers = typeof b.profile.extraHelpers === 'number' ? b.profile.extraHelpers : 0;
-  return {
+  const parsed = {
     ...b,
     lines: {
       ...b.lines,
@@ -1103,6 +1180,18 @@ export function parseBreakdown(raw) {
       crewCapped: !!b.flags?.crewCapped,
     },
   };
+  // A short-crew quote (plan crew/3) keeps its record; anything malformed is dropped.
+  const shortCrew = shortCrewOf(b.shortCrew);
+  if (shortCrew) parsed.shortCrew = shortCrew;
+  else delete parsed.shortCrew;
+  return parsed;
+}
+
+/** A stored `shortCrew` record when it is well formed, else `null`. */
+function shortCrewOf(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (![raw.minimumCrew, raw.crew, raw.premium].every((v) => typeof v === 'number' && Number.isFinite(v))) return null;
+  return { minimumCrew: raw.minimumCrew, crew: raw.crew, premium: raw.premium };
 }
 
 // ── Move-row → QuoteInput (function-side only) ─────────────────────────────
