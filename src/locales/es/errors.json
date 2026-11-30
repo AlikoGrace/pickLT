@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "Usa al menos 8 caracteres.",
     "rejected": "No se puede usar esta contraseña. Elige otra."
+  },
+  "crewNegotiation": {
+    "notOpen": "Esta solicitud de equipo ya no está abierta.",
+    "outOfRange": "Ese tamaño de equipo no es posible para esta mudanza.",
+    "oneCounter": "Solo se permite una contrapropuesta."
   }
 }

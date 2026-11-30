@@ -305,5 +305,35 @@
       "title": "Logowanie na nowym telefonie",
       "body": "Na Twoje konto PickLte zalogowano się na nowym telefonie. Jeśli to nie Ty, zmień hasło i skontaktuj się z pomocą techniczną."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Prośba o mniejszą ekipę",
+      "body": "Klient przeprowadzki {{handle}} prosi o ekipę w składzie: {{crew}} za {{amount}} {{currency}}. Otwórz przeprowadzkę, aby odpowiedzieć."
+    },
+    "counter": {
+      "title": "Nowa wielkość ekipy",
+      "body": "Twój przewoźnik może przyjechać w składzie: {{crew}} za {{amount}} {{currency}}. Otwórz przeprowadzkę, aby odpowiedzieć."
+    },
+    "accepted": {
+      "title": "Mniejsza ekipa przyjęta",
+      "body": "Twój przewoźnik przyjął ekipę w składzie: {{crew}} za {{amount}} {{currency}}."
+    },
+    "clientAccepted": {
+      "title": "Wielkość ekipy uzgodniona",
+      "body": "Klient zgodził się na ekipę w składzie: {{crew}} dla przeprowadzki {{handle}}."
+    },
+    "declined": {
+      "title": "Mniejsza ekipa odrzucona",
+      "body": "Twój przewoźnik odmówił mniejszej ekipy. Otwórz przeprowadzkę, aby potwierdzić lub odrzucić pierwotną cenę."
+    },
+    "clientDeclined": {
+      "title": "Wielkość ekipy nieprzyjęta",
+      "body": "Klient nie przyjął Twojej wielkości ekipy. Przeprowadzka {{handle}} nie została Ci przydzielona."
+    },
+    "expired": {
+      "title": "Prośba o ekipę zamknięta",
+      "body": "Brak odpowiedzi na czas dla przeprowadzki {{handle}}."
+    }
   }
 }

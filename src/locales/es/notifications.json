@@ -301,5 +301,35 @@
       "title": "Inicio de sesión en un teléfono nuevo",
       "body": "Se ha iniciado sesión en tu cuenta de PickLte desde un teléfono nuevo. Si no has sido tú, cambia tu contraseña y contacta con soporte."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Equipo reducido solicitado",
+      "body": "El cliente de la mudanza {{handle}} pide un equipo de {{crew}} personas por {{amount}} {{currency}}. Abre la mudanza para responder."
+    },
+    "counter": {
+      "title": "Nuevo tamaño de equipo propuesto",
+      "body": "Tu transportista puede venir con un equipo de {{crew}} personas por {{amount}} {{currency}}. Abre la mudanza para responder."
+    },
+    "accepted": {
+      "title": "Equipo reducido aceptado",
+      "body": "Tu transportista aceptó un equipo de {{crew}} personas por {{amount}} {{currency}}."
+    },
+    "clientAccepted": {
+      "title": "Tamaño de equipo acordado",
+      "body": "El cliente aceptó un equipo de {{crew}} personas para la mudanza {{handle}}."
+    },
+    "declined": {
+      "title": "Equipo reducido rechazado",
+      "body": "Tu transportista rechazó el equipo reducido. Abre la mudanza para confirmar o rechazar el precio original."
+    },
+    "clientDeclined": {
+      "title": "Tamaño de equipo no aceptado",
+      "body": "El cliente no aceptó tu tamaño de equipo. La mudanza {{handle}} no se te asignó."
+    },
+    "expired": {
+      "title": "Solicitud de equipo cerrada",
+      "body": "No hubo respuesta a tiempo para la mudanza {{handle}}."
+    }
   }
 }

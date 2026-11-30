@@ -474,5 +474,10 @@
   "password": {
     "tooShort": "Użyj co najmniej 8 znaków.",
     "rejected": "Nie można użyć tego hasła. Wybierz inne."
+  },
+  "crewNegotiation": {
+    "notOpen": "Ta prośba o ekipę nie jest już otwarta.",
+    "outOfRange": "Taka wielkość ekipy nie jest możliwa dla tej przeprowadzki.",
+    "oneCounter": "Możliwa jest tylko jedna kontrpropozycja."
   }
 }

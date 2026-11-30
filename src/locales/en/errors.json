@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "Use at least 8 characters.",
     "rejected": "This password cannot be used. Choose a different one."
+  },
+  "crewNegotiation": {
+    "notOpen": "This crew request is no longer open.",
+    "outOfRange": "That crew size is not possible for this move.",
+    "oneCounter": "Only one counter is allowed."
   }
 }

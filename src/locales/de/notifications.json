@@ -301,5 +301,35 @@
       "title": "Anmeldung auf einem neuen Telefon",
       "body": "Dein PickLte Konto wurde auf einem neuen Telefon angemeldet. Wenn du das nicht warst, ändere dein Passwort und wende dich an den Support."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Kleinere Crew angefragt",
+      "body": "Der Kunde von Umzug {{handle}} fragt nach einer Crew aus {{crew}} Personen für {{amount}} {{currency}}. Öffnen Sie den Umzug, um zu antworten."
+    },
+    "counter": {
+      "title": "Neue Crewgröße angeboten",
+      "body": "Ihr Umzugshelfer kann mit einer Crew aus {{crew}} Personen für {{amount}} {{currency}} kommen. Öffnen Sie den Umzug, um zu antworten."
+    },
+    "accepted": {
+      "title": "Kleinere Crew angenommen",
+      "body": "Ihr Umzugshelfer hat eine Crew aus {{crew}} Personen für {{amount}} {{currency}} angenommen."
+    },
+    "clientAccepted": {
+      "title": "Crewgröße vereinbart",
+      "body": "Der Kunde ist mit einer Crew aus {{crew}} Personen für Umzug {{handle}} einverstanden."
+    },
+    "declined": {
+      "title": "Kleinere Crew abgelehnt",
+      "body": "Ihr Umzugshelfer hat die kleinere Crew abgelehnt. Öffnen Sie den Umzug, um den ursprünglichen Preis zu bestätigen oder abzulehnen."
+    },
+    "clientDeclined": {
+      "title": "Crewgröße nicht angenommen",
+      "body": "Der Kunde hat Ihre Crewgröße nicht angenommen. Umzug {{handle}} wurde Ihnen nicht zugewiesen."
+    },
+    "expired": {
+      "title": "Crew-Anfrage geschlossen",
+      "body": "Für Umzug {{handle}} kam keine Antwort in der Zeit."
+    }
   }
 }

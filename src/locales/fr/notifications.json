@@ -301,5 +301,35 @@
       "title": "Connexion sur un nouveau téléphone",
       "body": "Votre compte PickLte a été connecté sur un nouveau téléphone. Si ce n'était pas vous, changez votre mot de passe et contactez le support."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Équipe réduite demandée",
+      "body": "Le client du déménagement {{handle}} demande une équipe de {{crew}} personnes pour {{amount}} {{currency}}. Ouvrez le déménagement pour répondre."
+    },
+    "counter": {
+      "title": "Nouvelle taille d’équipe proposée",
+      "body": "Votre déménageur peut venir avec une équipe de {{crew}} personnes pour {{amount}} {{currency}}. Ouvrez le déménagement pour répondre."
+    },
+    "accepted": {
+      "title": "Équipe réduite acceptée",
+      "body": "Votre déménageur a accepté une équipe de {{crew}} personnes pour {{amount}} {{currency}}."
+    },
+    "clientAccepted": {
+      "title": "Taille d’équipe convenue",
+      "body": "Le client a accepté une équipe de {{crew}} personnes pour le déménagement {{handle}}."
+    },
+    "declined": {
+      "title": "Équipe réduite refusée",
+      "body": "Votre déménageur a refusé l’équipe réduite. Ouvrez le déménagement pour confirmer ou refuser le prix initial."
+    },
+    "clientDeclined": {
+      "title": "Taille d’équipe non acceptée",
+      "body": "Le client n’a pas accepté votre taille d’équipe. Le déménagement {{handle}} ne vous a pas été attribué."
+    },
+    "expired": {
+      "title": "Demande d’équipe close",
+      "body": "Pas de réponse à temps pour le déménagement {{handle}}."
+    }
   }
 }

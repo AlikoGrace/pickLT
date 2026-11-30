@@ -1111,6 +1111,9 @@
       },
       "approach": {
         "label": "Anfahrt zur Abholung ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Mehraufwandszuschlag (kleinere Crew)"
       }
     },
     "minimumApplied": {
@@ -1162,6 +1165,43 @@
       "extrasAsked_one": "Der Kunde wünscht {{count}} zusätzlichen Helfer. Sie werden dafür bezahlt, wenn Sie ihn mitbringen.",
       "extrasAsked_other": "Der Kunde wünscht {{count}} zusätzliche Helfer. Sie werden für jeden bezahlt, den Sie mitbringen.",
       "netAtYourCrew": "Sie verdienen {{amount}} mit Ihrem Team von {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Kleinere Crew erlauben",
+        "helper_one": "Wenn keine volle Crew frei ist, kann eine Crew aus {{count}} Person den Umzug für etwa {{amount}} weniger übernehmen.",
+        "helper_other": "Wenn keine volle Crew frei ist, kann eine Crew aus {{count}} Personen den Umzug für etwa {{amount}} weniger übernehmen."
+      },
+      "heading": "Kleinere Crew",
+      "listHelper": "Gerade ist keine volle Crew frei. Diese Umzugshelfer kommen mit weniger Personen und erhalten einen Mehraufwandszuschlag. Sie zahlen trotzdem weniger.",
+      "saving": "Sie sparen {{amount}}",
+      "crewLine_one": "Crew aus {{count}} Person (kleinere Crew, Sie sparen {{amount}})",
+      "crewLine_other": "Crew aus {{count}} Personen (kleinere Crew, Sie sparen {{amount}})",
+      "moverJob_one": "Auftrag mit kleinerer Crew: {{count}} Person statt {{minimum}}, Mehraufwandszuschlag {{premium}} inklusive",
+      "moverJob_other": "Auftrag mit kleinerer Crew: {{count}} Personen statt {{minimum}}, Mehraufwandszuschlag {{premium}} inklusive"
+    },
+    "crewNegotiation": {
+      "askAction": "Kleinere Crew anfragen",
+      "askTitle": "Kleinere Crew anfragen",
+      "askHelper": "Wählen Sie eine Crewgröße. Zu jeder Größe sehen Sie den Preis. Der Umzugshelfer kann annehmen, eine Größe dazwischen vorschlagen oder ablehnen.",
+      "option_one": "Crew aus {{count}} Person: {{amount}}",
+      "option_other": "Crew aus {{count}} Personen: {{amount}}",
+      "send": "Anfrage senden",
+      "waiting": "Warten auf die Antwort des Umzugshelfers",
+      "moverRequestTitle": "Der Kunde fragt nach einer kleineren Crew",
+      "moverRequestBody_one": "Crew aus {{count}} Person für {{amount}}. Sie verdienen {{payout}}.",
+      "moverRequestBody_other": "Crew aus {{count}} Personen für {{amount}}. Sie verdienen {{payout}}.",
+      "accept": "Annehmen",
+      "counter": "Andere Größe vorschlagen",
+      "counterHelper": "Wählen Sie eine Crewgröße zwischen der Anfrage des Kunden und Ihrer Crew.",
+      "decline": "Ablehnen",
+      "counterTitle": "Der Umzugshelfer schlägt eine andere Crewgröße vor",
+      "counterBody_one": "Der Umzugshelfer kann mit einer Crew aus {{count}} Person für {{amount}} kommen.",
+      "counterBody_other": "Der Umzugshelfer kann mit einer Crew aus {{count}} Personen für {{amount}} kommen.",
+      "takeOriginal": "Ursprünglichen Preis nehmen ({{amount}})",
+      "backToSearch": "Anderen Umzugshelfer suchen",
+      "declined": "Der Umzugshelfer hat die kleinere Crew abgelehnt.",
+      "expired": "Keine Antwort in der Zeit."
     }
   },
   "route": {

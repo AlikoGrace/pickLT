@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
     "rejected": "Dieses Passwort kann nicht verwendet werden. Wählen Sie ein anderes."
+  },
+  "crewNegotiation": {
+    "notOpen": "Diese Crew-Anfrage ist nicht mehr offen.",
+    "outOfRange": "Diese Crewgröße ist für diesen Umzug nicht möglich.",
+    "oneCounter": "Es ist nur ein Gegenvorschlag möglich."
   }
 }

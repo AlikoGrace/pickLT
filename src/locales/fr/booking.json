@@ -1112,6 +1112,9 @@
       },
       "approach": {
         "label": "Trajet vers l'enlèvement ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Prime de charge (équipe réduite)"
       }
     },
     "minimumApplied": {
@@ -1163,6 +1166,43 @@
       "extrasAsked_one": "Le client a demandé {{count}} aide supplémentaire. Vous êtes payé pour elle si vous l’amenez.",
       "extrasAsked_other": "Le client a demandé {{count}} aides supplémentaires. Vous êtes payé pour chacune que vous amenez.",
       "netAtYourCrew": "Vous gagnez {{amount}} avec votre équipe de {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Accepter une équipe réduite",
+        "helper_one": "Si aucune équipe complète n’est libre, une équipe de {{count}} personne peut s’en charger pour environ {{amount}} de moins.",
+        "helper_other": "Si aucune équipe complète n’est libre, une équipe de {{count}} personnes peut s’en charger pour environ {{amount}} de moins."
+      },
+      "heading": "Équipe réduite",
+      "listHelper": "Aucune équipe complète n’est libre pour le moment. Ces déménageurs viennent à moins de personnes et touchent une prime de charge. Vous payez quand même moins.",
+      "saving": "Vous économisez {{amount}}",
+      "crewLine_one": "Équipe de {{count}} personne (équipe réduite, vous économisez {{amount}})",
+      "crewLine_other": "Équipe de {{count}} personnes (équipe réduite, vous économisez {{amount}})",
+      "moverJob_one": "Mission en équipe réduite : {{count}} personne au lieu de {{minimum}}, prime de charge de {{premium}} incluse",
+      "moverJob_other": "Mission en équipe réduite : {{count}} personnes au lieu de {{minimum}}, prime de charge de {{premium}} incluse"
+    },
+    "crewNegotiation": {
+      "askAction": "Demander une équipe réduite",
+      "askTitle": "Demander une équipe réduite",
+      "askHelper": "Choisissez une taille d’équipe. Chaque taille affiche son prix. Le déménageur peut accepter, proposer une taille intermédiaire ou refuser.",
+      "option_one": "Équipe de {{count}} personne : {{amount}}",
+      "option_other": "Équipe de {{count}} personnes : {{amount}}",
+      "send": "Envoyer la demande",
+      "waiting": "En attente de la réponse du déménageur",
+      "moverRequestTitle": "Le client demande une équipe réduite",
+      "moverRequestBody_one": "Équipe de {{count}} personne pour {{amount}}. Vous gagnez {{payout}}.",
+      "moverRequestBody_other": "Équipe de {{count}} personnes pour {{amount}}. Vous gagnez {{payout}}.",
+      "accept": "Accepter",
+      "counter": "Proposer une autre taille",
+      "counterHelper": "Choisissez une taille d’équipe entre la demande du client et votre équipe.",
+      "decline": "Refuser",
+      "counterTitle": "Le déménageur propose une autre taille d’équipe",
+      "counterBody_one": "Le déménageur peut venir avec une équipe de {{count}} personne pour {{amount}}.",
+      "counterBody_other": "Le déménageur peut venir avec une équipe de {{count}} personnes pour {{amount}}.",
+      "takeOriginal": "Garder le prix initial ({{amount}})",
+      "backToSearch": "Chercher un autre déménageur",
+      "declined": "Le déménageur a refusé l’équipe réduite.",
+      "expired": "Pas de réponse à temps."
     }
   },
   "route": {

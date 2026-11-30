@@ -301,5 +301,35 @@
       "title": "Yeni bir telefonda oturum açıldı",
       "body": "PickLte hesabınızda yeni bir telefondan oturum açıldı. Bu siz değilseniz şifrenizi değiştirin ve destekle iletişime geçin."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Küçük ekip istendi",
+      "body": "{{handle}} taşımasının müşterisi {{amount}} {{currency}} karşılığında {{crew}} kişilik bir ekip istiyor. Yanıtlamak için taşımayı açın."
+    },
+    "counter": {
+      "title": "Yeni ekip büyüklüğü önerildi",
+      "body": "Nakliyeciniz {{amount}} {{currency}} karşılığında {{crew}} kişilik bir ekiple gelebilir. Yanıtlamak için taşımayı açın."
+    },
+    "accepted": {
+      "title": "Küçük ekip kabul edildi",
+      "body": "Nakliyeciniz {{amount}} {{currency}} karşılığında {{crew}} kişilik bir ekibi kabul etti."
+    },
+    "clientAccepted": {
+      "title": "Ekip büyüklüğü kararlaştırıldı",
+      "body": "Müşteri {{handle}} taşıması için {{crew}} kişilik ekibi kabul etti."
+    },
+    "declined": {
+      "title": "Küçük ekip reddedildi",
+      "body": "Nakliyeciniz küçük ekibi reddetti. İlk fiyatı onaylamak veya reddetmek için taşımayı açın."
+    },
+    "clientDeclined": {
+      "title": "Ekip büyüklüğü kabul edilmedi",
+      "body": "Müşteri ekip büyüklüğünüzü kabul etmedi. {{handle}} taşıması size atanmadı."
+    },
+    "expired": {
+      "title": "Ekip isteği kapandı",
+      "body": "{{handle}} taşıması için zamanında yanıt gelmedi."
+    }
   }
 }

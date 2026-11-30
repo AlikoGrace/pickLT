@@ -1110,6 +1110,9 @@
       },
       "approach": {
         "label": "Rit naar ophaaladres ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Werklasttoeslag (kleinere ploeg)"
       }
     },
     "minimumApplied": {
@@ -1161,6 +1164,43 @@
       "extrasAsked_one": "De klant vroeg {{count}} extra helper. Je wordt ervoor betaald als je die meebrengt.",
       "extrasAsked_other": "De klant vroeg {{count}} extra helpers. Je wordt betaald voor elke helper die je meebrengt.",
       "netAtYourCrew": "Je verdient {{amount}} met je team van {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Kleinere ploeg toestaan",
+        "helper_one": "Als er geen volledige ploeg vrij is, kan een ploeg van {{count}} persoon het doen voor ongeveer {{amount}} minder.",
+        "helper_other": "Als er geen volledige ploeg vrij is, kan een ploeg van {{count}} personen het doen voor ongeveer {{amount}} minder."
+      },
+      "heading": "Kleinere ploeg",
+      "listHelper": "Er is nu geen volledige ploeg vrij. Deze verhuizers komen met minder mensen en krijgen een werklasttoeslag. U betaalt toch minder.",
+      "saving": "U bespaart {{amount}}",
+      "crewLine_one": "Ploeg van {{count}} persoon (kleinere ploeg, u bespaart {{amount}})",
+      "crewLine_other": "Ploeg van {{count}} personen (kleinere ploeg, u bespaart {{amount}})",
+      "moverJob_one": "Klus met kleinere ploeg: {{count}} persoon in plaats van {{minimum}}, werklasttoeslag van {{premium}} inbegrepen",
+      "moverJob_other": "Klus met kleinere ploeg: {{count}} personen in plaats van {{minimum}}, werklasttoeslag van {{premium}} inbegrepen"
+    },
+    "crewNegotiation": {
+      "askAction": "Kleinere ploeg vragen",
+      "askTitle": "Kleinere ploeg vragen",
+      "askHelper": "Kies een ploeggrootte. Bij elke grootte ziet u de prijs. De verhuizer kan accepteren, een grootte daartussen voorstellen of weigeren.",
+      "option_one": "Ploeg van {{count}} persoon: {{amount}}",
+      "option_other": "Ploeg van {{count}} personen: {{amount}}",
+      "send": "Verzoek versturen",
+      "waiting": "Wachten op het antwoord van de verhuizer",
+      "moverRequestTitle": "De klant vraagt om een kleinere ploeg",
+      "moverRequestBody_one": "Ploeg van {{count}} persoon voor {{amount}}. U verdient {{payout}}.",
+      "moverRequestBody_other": "Ploeg van {{count}} personen voor {{amount}}. U verdient {{payout}}.",
+      "accept": "Accepteren",
+      "counter": "Andere grootte voorstellen",
+      "counterHelper": "Kies een ploeggrootte tussen het verzoek van de klant en uw ploeg.",
+      "decline": "Weigeren",
+      "counterTitle": "De verhuizer stelt een andere ploeggrootte voor",
+      "counterBody_one": "De verhuizer kan komen met een ploeg van {{count}} persoon voor {{amount}}.",
+      "counterBody_other": "De verhuizer kan komen met een ploeg van {{count}} personen voor {{amount}}.",
+      "takeOriginal": "Oorspronkelijke prijs nemen ({{amount}})",
+      "backToSearch": "Andere verhuizer zoeken",
+      "declined": "De verhuizer heeft de kleinere ploeg geweigerd.",
+      "expired": "Geen antwoord op tijd."
     }
   },
   "route": {

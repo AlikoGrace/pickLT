@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "Usa almeno 8 caratteri.",
     "rejected": "Questa password non può essere usata. Scegline un'altra."
+  },
+  "crewNegotiation": {
+    "notOpen": "Questa richiesta di squadra non è più aperta.",
+    "outOfRange": "Questa dimensione della squadra non è possibile per questo trasloco.",
+    "oneCounter": "È possibile una sola controproposta."
   }
 }

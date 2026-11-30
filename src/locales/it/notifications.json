@@ -301,5 +301,35 @@
       "title": "Accesso da un nuovo telefono",
       "body": "È stato effettuato l'accesso al tuo account PickLte da un nuovo telefono. Se non sei stato tu, cambia la password e contatta l'assistenza."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Squadra ridotta richiesta",
+      "body": "Il cliente del trasloco {{handle}} chiede una squadra di {{crew}} persone per {{amount}} {{currency}}. Apri il trasloco per rispondere."
+    },
+    "counter": {
+      "title": "Nuova dimensione della squadra proposta",
+      "body": "Il tuo traslocatore può venire con una squadra di {{crew}} persone per {{amount}} {{currency}}. Apri il trasloco per rispondere."
+    },
+    "accepted": {
+      "title": "Squadra ridotta accettata",
+      "body": "Il tuo traslocatore ha accettato una squadra di {{crew}} persone per {{amount}} {{currency}}."
+    },
+    "clientAccepted": {
+      "title": "Dimensione della squadra concordata",
+      "body": "Il cliente ha accettato una squadra di {{crew}} persone per il trasloco {{handle}}."
+    },
+    "declined": {
+      "title": "Squadra ridotta rifiutata",
+      "body": "Il tuo traslocatore ha rifiutato la squadra ridotta. Apri il trasloco per confermare o rifiutare il prezzo originale."
+    },
+    "clientDeclined": {
+      "title": "Dimensione della squadra non accettata",
+      "body": "Il cliente non ha accettato la tua dimensione della squadra. Il trasloco {{handle}} non ti è stato assegnato."
+    },
+    "expired": {
+      "title": "Richiesta di squadra chiusa",
+      "body": "Nessuna risposta in tempo per il trasloco {{handle}}."
+    }
   }
 }

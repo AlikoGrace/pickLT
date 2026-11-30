@@ -301,5 +301,35 @@
       "title": "Ingelogd op een nieuwe telefoon",
       "body": "Er is op een nieuwe telefoon ingelogd op je PickLte account. Was jij dit niet, wijzig dan je wachtwoord en neem contact op met support."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Kleinere ploeg gevraagd",
+      "body": "De klant van verhuizing {{handle}} vraagt om een ploeg van {{crew}} personen voor {{amount}} {{currency}}. Open de verhuizing om te antwoorden."
+    },
+    "counter": {
+      "title": "Nieuwe ploeggrootte aangeboden",
+      "body": "Uw verhuizer kan komen met een ploeg van {{crew}} personen voor {{amount}} {{currency}}. Open de verhuizing om te antwoorden."
+    },
+    "accepted": {
+      "title": "Kleinere ploeg geaccepteerd",
+      "body": "Uw verhuizer heeft een ploeg van {{crew}} personen voor {{amount}} {{currency}} geaccepteerd."
+    },
+    "clientAccepted": {
+      "title": "Ploeggrootte afgesproken",
+      "body": "De klant gaat akkoord met een ploeg van {{crew}} personen voor verhuizing {{handle}}."
+    },
+    "declined": {
+      "title": "Kleinere ploeg geweigerd",
+      "body": "Uw verhuizer heeft de kleinere ploeg geweigerd. Open de verhuizing om de oorspronkelijke prijs te bevestigen of te weigeren."
+    },
+    "clientDeclined": {
+      "title": "Ploeggrootte niet geaccepteerd",
+      "body": "De klant heeft uw ploeggrootte niet geaccepteerd. Verhuizing {{handle}} is niet aan u toegewezen."
+    },
+    "expired": {
+      "title": "Ploegverzoek gesloten",
+      "body": "Er kwam geen antwoord op tijd voor verhuizing {{handle}}."
+    }
   }
 }

@@ -1110,6 +1110,9 @@
       },
       "approach": {
         "label": "Tragitto verso il ritiro ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Supplemento per carico di lavoro (squadra ridotta)"
       }
     },
     "minimumApplied": {
@@ -1161,6 +1164,43 @@
       "extrasAsked_one": "Il cliente ha chiesto {{count}} aiutante extra. Vieni pagato se lo porti.",
       "extrasAsked_other": "Il cliente ha chiesto {{count}} aiutanti extra. Vieni pagato per ognuno che porti.",
       "netAtYourCrew": "Guadagni {{amount}} con la tua squadra di {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Consenti una squadra ridotta",
+        "helper_one": "Se nessuna squadra completa è libera, una squadra di {{count}} persona può occuparsene per circa {{amount}} in meno.",
+        "helper_other": "Se nessuna squadra completa è libera, una squadra di {{count}} persone può occuparsene per circa {{amount}} in meno."
+      },
+      "heading": "Squadra ridotta",
+      "listHelper": "Al momento nessuna squadra completa è libera. Questi traslocatori vengono con meno persone e ricevono un supplemento per carico di lavoro. Paghi comunque meno.",
+      "saving": "Risparmi {{amount}}",
+      "crewLine_one": "Squadra di {{count}} persona (squadra ridotta, risparmi {{amount}})",
+      "crewLine_other": "Squadra di {{count}} persone (squadra ridotta, risparmi {{amount}})",
+      "moverJob_one": "Lavoro con squadra ridotta: {{count}} persona invece di {{minimum}}, supplemento per carico di lavoro di {{premium}} incluso",
+      "moverJob_other": "Lavoro con squadra ridotta: {{count}} persone invece di {{minimum}}, supplemento per carico di lavoro di {{premium}} incluso"
+    },
+    "crewNegotiation": {
+      "askAction": "Chiedi una squadra ridotta",
+      "askTitle": "Chiedi una squadra ridotta",
+      "askHelper": "Scegli la dimensione della squadra. Ogni dimensione mostra il suo prezzo. Il traslocatore può accettare, proporre una dimensione intermedia o rifiutare.",
+      "option_one": "Squadra di {{count}} persona: {{amount}}",
+      "option_other": "Squadra di {{count}} persone: {{amount}}",
+      "send": "Invia richiesta",
+      "waiting": "In attesa della risposta del traslocatore",
+      "moverRequestTitle": "Il cliente chiede una squadra ridotta",
+      "moverRequestBody_one": "Squadra di {{count}} persona per {{amount}}. Guadagni {{payout}}.",
+      "moverRequestBody_other": "Squadra di {{count}} persone per {{amount}}. Guadagni {{payout}}.",
+      "accept": "Accetta",
+      "counter": "Proponi un'altra dimensione",
+      "counterHelper": "Scegli una dimensione tra la richiesta del cliente e la tua squadra.",
+      "decline": "Rifiuta",
+      "counterTitle": "Il traslocatore propone un'altra dimensione della squadra",
+      "counterBody_one": "Il traslocatore può venire con una squadra di {{count}} persona per {{amount}}.",
+      "counterBody_other": "Il traslocatore può venire con una squadra di {{count}} persone per {{amount}}.",
+      "takeOriginal": "Mantieni il prezzo originale ({{amount}})",
+      "backToSearch": "Cerca un altro traslocatore",
+      "declined": "Il traslocatore ha rifiutato la squadra ridotta.",
+      "expired": "Nessuna risposta in tempo."
     }
   },
   "route": {

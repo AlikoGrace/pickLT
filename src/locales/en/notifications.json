@@ -301,5 +301,35 @@
       "title": "Signed in on a new phone",
       "body": "Your PickLte account was signed in on a new phone. If this was not you, change your password and contact support."
     }
+  },
+  "crewNegotiation": {
+    "request": {
+      "title": "Smaller crew requested",
+      "body": "The client of move {{handle}} asks for a crew of {{crew}} for {{amount}} {{currency}}. Open the move to answer."
+    },
+    "counter": {
+      "title": "New crew size offered",
+      "body": "Your mover can come with a crew of {{crew}} for {{amount}} {{currency}}. Open the move to answer."
+    },
+    "accepted": {
+      "title": "Smaller crew accepted",
+      "body": "Your mover accepted a crew of {{crew}} for {{amount}} {{currency}}."
+    },
+    "clientAccepted": {
+      "title": "Crew size agreed",
+      "body": "The client agreed to a crew of {{crew}} for move {{handle}}."
+    },
+    "declined": {
+      "title": "Smaller crew declined",
+      "body": "Your mover declined the smaller crew. Open the move to confirm the original price or decline it."
+    },
+    "clientDeclined": {
+      "title": "Crew size not accepted",
+      "body": "The client did not accept your crew size. Move {{handle}} was not assigned to you."
+    },
+    "expired": {
+      "title": "Crew request closed",
+      "body": "There was no answer in time for move {{handle}}."
+    }
   }
 }

@@ -1110,6 +1110,9 @@
       },
       "approach": {
         "label": "Alım adresine yol ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "İş yükü primi (küçük ekip)"
       }
     },
     "minimumApplied": {
@@ -1161,6 +1164,43 @@
       "extrasAsked_one": "Müşteri {{count}} ek yardımcı istedi. Getirirseniz bunun için ödeme alırsınız.",
       "extrasAsked_other": "Müşteri {{count}} ek yardımcı istedi. Getirdiğiniz her biri için ödeme alırsınız.",
       "netAtYourCrew": "{{crew}} kişilik ekibinizle {{amount}} kazanırsınız"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Daha küçük bir ekibe izin ver",
+        "helper_one": "Tam bir ekip boş değilse, {{count}} kişilik bir ekip bu işi yaklaşık {{amount}} daha ucuza yapabilir.",
+        "helper_other": "Tam bir ekip boş değilse, {{count}} kişilik bir ekip bu işi yaklaşık {{amount}} daha ucuza yapabilir."
+      },
+      "heading": "Küçük ekip",
+      "listHelper": "Şu anda tam bir ekip boş değil. Bu nakliyeciler daha az kişiyle gelir ve iş yükü primi alır. Yine de daha az ödersiniz.",
+      "saving": "{{amount}} tasarruf edersiniz",
+      "crewLine_one": "{{count}} kişilik ekip (küçük ekip, {{amount}} tasarruf)",
+      "crewLine_other": "{{count}} kişilik ekip (küçük ekip, {{amount}} tasarruf)",
+      "moverJob_one": "Küçük ekip işi: {{minimum}} yerine {{count}} kişi, {{premium}} iş yükü primi dahil",
+      "moverJob_other": "Küçük ekip işi: {{minimum}} yerine {{count}} kişi, {{premium}} iş yükü primi dahil"
+    },
+    "crewNegotiation": {
+      "askAction": "Daha küçük bir ekip iste",
+      "askTitle": "Daha küçük bir ekip iste",
+      "askHelper": "Bir ekip büyüklüğü seçin. Her büyüklüğün fiyatı gösterilir. Nakliyeci kabul edebilir, arada bir büyüklük önerebilir veya reddedebilir.",
+      "option_one": "{{count}} kişilik ekip: {{amount}}",
+      "option_other": "{{count}} kişilik ekip: {{amount}}",
+      "send": "İsteği gönder",
+      "waiting": "Nakliyecinin yanıtı bekleniyor",
+      "moverRequestTitle": "Müşteri daha küçük bir ekip istiyor",
+      "moverRequestBody_one": "{{amount}} karşılığında {{count}} kişilik ekip. Kazancınız {{payout}}.",
+      "moverRequestBody_other": "{{amount}} karşılığında {{count}} kişilik ekip. Kazancınız {{payout}}.",
+      "accept": "Kabul et",
+      "counter": "Başka bir büyüklük öner",
+      "counterHelper": "Müşterinin isteği ile kendi ekibiniz arasında bir büyüklük seçin.",
+      "decline": "Reddet",
+      "counterTitle": "Nakliyeci başka bir ekip büyüklüğü öneriyor",
+      "counterBody_one": "Nakliyeci {{amount}} karşılığında {{count}} kişilik bir ekiple gelebilir.",
+      "counterBody_other": "Nakliyeci {{amount}} karşılığında {{count}} kişilik bir ekiple gelebilir.",
+      "takeOriginal": "İlk fiyatı al ({{amount}})",
+      "backToSearch": "Başka bir nakliyeci bul",
+      "declined": "Nakliyeci küçük ekibi reddetti.",
+      "expired": "Zamanında yanıt gelmedi."
     }
   },
   "route": {

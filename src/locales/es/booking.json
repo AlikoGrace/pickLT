@@ -1110,6 +1110,9 @@
       },
       "approach": {
         "label": "Trayecto a la recogida ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Plus por carga de trabajo (equipo reducido)"
       }
     },
     "minimumApplied": {
@@ -1161,6 +1164,43 @@
       "extrasAsked_one": "El cliente pidió {{count}} ayudante adicional. Se te paga si lo llevas.",
       "extrasAsked_other": "El cliente pidió {{count}} ayudantes adicionales. Se te paga por cada uno que lleves.",
       "netAtYourCrew": "Ganas {{amount}} con tu equipo de {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Permitir un equipo reducido",
+        "helper_one": "Si no hay ningún equipo completo libre, un equipo de {{count}} persona puede hacerla por unos {{amount}} menos.",
+        "helper_other": "Si no hay ningún equipo completo libre, un equipo de {{count}} personas puede hacerla por unos {{amount}} menos."
+      },
+      "heading": "Equipo reducido",
+      "listHelper": "Ahora no hay ningún equipo completo libre. Estos transportistas vienen con menos personas y cobran un plus por carga de trabajo. Aun así pagas menos.",
+      "saving": "Ahorras {{amount}}",
+      "crewLine_one": "Equipo de {{count}} persona (equipo reducido, ahorras {{amount}})",
+      "crewLine_other": "Equipo de {{count}} personas (equipo reducido, ahorras {{amount}})",
+      "moverJob_one": "Trabajo con equipo reducido: {{count}} persona en lugar de {{minimum}}, plus por carga de trabajo de {{premium}} incluido",
+      "moverJob_other": "Trabajo con equipo reducido: {{count}} personas en lugar de {{minimum}}, plus por carga de trabajo de {{premium}} incluido"
+    },
+    "crewNegotiation": {
+      "askAction": "Pedir un equipo reducido",
+      "askTitle": "Pedir un equipo reducido",
+      "askHelper": "Elige el tamaño del equipo. Cada tamaño muestra su precio. El transportista puede aceptar, proponer un tamaño intermedio o rechazar.",
+      "option_one": "Equipo de {{count}} persona: {{amount}}",
+      "option_other": "Equipo de {{count}} personas: {{amount}}",
+      "send": "Enviar solicitud",
+      "waiting": "Esperando la respuesta del transportista",
+      "moverRequestTitle": "El cliente pide un equipo reducido",
+      "moverRequestBody_one": "Equipo de {{count}} persona por {{amount}}. Ganas {{payout}}.",
+      "moverRequestBody_other": "Equipo de {{count}} personas por {{amount}}. Ganas {{payout}}.",
+      "accept": "Aceptar",
+      "counter": "Proponer otro tamaño",
+      "counterHelper": "Elige un tamaño de equipo entre lo que pide el cliente y tu equipo.",
+      "decline": "Rechazar",
+      "counterTitle": "El transportista propone otro tamaño de equipo",
+      "counterBody_one": "El transportista puede venir con un equipo de {{count}} persona por {{amount}}.",
+      "counterBody_other": "El transportista puede venir con un equipo de {{count}} personas por {{amount}}.",
+      "takeOriginal": "Quedarme con el precio original ({{amount}})",
+      "backToSearch": "Buscar otro transportista",
+      "declined": "El transportista rechazó el equipo reducido.",
+      "expired": "No hubo respuesta a tiempo."
     }
   },
   "route": {

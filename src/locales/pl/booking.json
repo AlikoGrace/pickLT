@@ -1143,6 +1143,9 @@
       },
       "approach": {
         "label": "Dojazd do odbioru ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Dodatek za obciążenie (mniejsza ekipa)"
       }
     },
     "minimumApplied": {
@@ -1204,6 +1207,55 @@
       "extrasAsked_many": "Klient zamówił {{count}} dodatkowych pomocników. Otrzymasz zapłatę za każdego, którego przywieziesz.",
       "extrasAsked_other": "Klient zamówił {{count}} dodatkowych pomocników. Otrzymasz zapłatę za każdego, którego przywieziesz.",
       "netAtYourCrew": "Zarabiasz {{amount}} z ekipą liczącą {{crew}} os."
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Zezwól na mniejszą ekipę",
+        "helper_one": "Jeśli żadna pełna ekipa nie jest wolna, ekipa licząca {{count}} osobę może to zrobić za około {{amount}} mniej.",
+        "helper_few": "Jeśli żadna pełna ekipa nie jest wolna, ekipa licząca {{count}} osoby może to zrobić za około {{amount}} mniej.",
+        "helper_many": "Jeśli żadna pełna ekipa nie jest wolna, ekipa licząca {{count}} osób może to zrobić za około {{amount}} mniej.",
+        "helper_other": "Jeśli żadna pełna ekipa nie jest wolna, ekipa licząca {{count}} osoby może to zrobić za około {{amount}} mniej."
+      },
+      "heading": "Mniejsza ekipa",
+      "listHelper": "Teraz żadna pełna ekipa nie jest wolna. Ci przewoźnicy przyjeżdżają w mniejszym składzie i dostają dodatek za obciążenie. Nadal płacisz mniej.",
+      "saving": "Oszczędzasz {{amount}}",
+      "crewLine_one": "Ekipa: {{count}} osoba (mniejsza ekipa, oszczędzasz {{amount}})",
+      "crewLine_few": "Ekipa: {{count}} osoby (mniejsza ekipa, oszczędzasz {{amount}})",
+      "crewLine_many": "Ekipa: {{count}} osób (mniejsza ekipa, oszczędzasz {{amount}})",
+      "crewLine_other": "Ekipa: {{count}} osoby (mniejsza ekipa, oszczędzasz {{amount}})",
+      "moverJob_one": "Zlecenie dla mniejszej ekipy: {{count}} osoba zamiast {{minimum}}, dodatek za obciążenie {{premium}} wliczony",
+      "moverJob_few": "Zlecenie dla mniejszej ekipy: {{count}} osoby zamiast {{minimum}}, dodatek za obciążenie {{premium}} wliczony",
+      "moverJob_many": "Zlecenie dla mniejszej ekipy: {{count}} osób zamiast {{minimum}}, dodatek za obciążenie {{premium}} wliczony",
+      "moverJob_other": "Zlecenie dla mniejszej ekipy: {{count}} osoby zamiast {{minimum}}, dodatek za obciążenie {{premium}} wliczony"
+    },
+    "crewNegotiation": {
+      "askAction": "Poproś o mniejszą ekipę",
+      "askTitle": "Poproś o mniejszą ekipę",
+      "askHelper": "Wybierz wielkość ekipy. Przy każdej wielkości widać cenę. Przewoźnik może przyjąć, zaproponować wielkość pośrednią albo odmówić.",
+      "option_one": "Ekipa: {{count}} osoba, {{amount}}",
+      "option_few": "Ekipa: {{count}} osoby, {{amount}}",
+      "option_many": "Ekipa: {{count}} osób, {{amount}}",
+      "option_other": "Ekipa: {{count}} osoby, {{amount}}",
+      "send": "Wyślij prośbę",
+      "waiting": "Czekamy na odpowiedź przewoźnika",
+      "moverRequestTitle": "Klient prosi o mniejszą ekipę",
+      "moverRequestBody_one": "Ekipa: {{count}} osoba za {{amount}}. Zarabiasz {{payout}}.",
+      "moverRequestBody_few": "Ekipa: {{count}} osoby za {{amount}}. Zarabiasz {{payout}}.",
+      "moverRequestBody_many": "Ekipa: {{count}} osób za {{amount}}. Zarabiasz {{payout}}.",
+      "moverRequestBody_other": "Ekipa: {{count}} osoby za {{amount}}. Zarabiasz {{payout}}.",
+      "accept": "Przyjmij",
+      "counter": "Zaproponuj inną wielkość",
+      "counterHelper": "Wybierz wielkość ekipy między prośbą klienta a swoją ekipą.",
+      "decline": "Odmów",
+      "counterTitle": "Przewoźnik proponuje inną wielkość ekipy",
+      "counterBody_one": "Przewoźnik może przyjechać z ekipą: {{count}} osoba, za {{amount}}.",
+      "counterBody_few": "Przewoźnik może przyjechać z ekipą: {{count}} osoby, za {{amount}}.",
+      "counterBody_many": "Przewoźnik może przyjechać z ekipą: {{count}} osób, za {{amount}}.",
+      "counterBody_other": "Przewoźnik może przyjechać z ekipą: {{count}} osoby, za {{amount}}.",
+      "takeOriginal": "Zostań przy pierwotnej cenie ({{amount}})",
+      "backToSearch": "Szukaj innego przewoźnika",
+      "declined": "Przewoźnik odmówił mniejszej ekipy.",
+      "expired": "Brak odpowiedzi na czas."
     }
   },
   "route": {

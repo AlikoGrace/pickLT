@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "Gebruik minstens 8 tekens.",
     "rejected": "Dit wachtwoord kan niet worden gebruikt. Kies een ander."
+  },
+  "crewNegotiation": {
+    "notOpen": "Dit ploegverzoek is niet meer open.",
+    "outOfRange": "Die ploeggrootte is niet mogelijk voor deze verhuizing.",
+    "oneCounter": "Er is maar één tegenvoorstel mogelijk."
   }
 }

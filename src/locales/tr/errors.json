@@ -470,5 +470,10 @@
   "password": {
     "tooShort": "En az 8 karakter kullanın.",
     "rejected": "Bu şifre kullanılamaz. Başka bir şifre seçin."
+  },
+  "crewNegotiation": {
+    "notOpen": "Bu ekip isteği artık açık değil.",
+    "outOfRange": "Bu ekip büyüklüğü bu taşıma için mümkün değil.",
+    "oneCounter": "Yalnızca bir karşı öneri yapılabilir."
   }
 }

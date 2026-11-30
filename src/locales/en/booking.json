@@ -1113,6 +1113,9 @@
       },
       "approach": {
         "label": "Travel to pickup ({{km}})"
+      },
+      "workloadPremium": {
+        "label": "Workload premium (smaller crew)"
       }
     },
     "minimumApplied": {
@@ -1164,6 +1167,43 @@
       "extrasAsked_one": "The client asked for {{count}} extra helper. You are paid for it if you bring it.",
       "extrasAsked_other": "The client asked for {{count}} extra helpers. You are paid for each one you bring.",
       "netAtYourCrew": "You earn {{amount}} with your crew of {{crew}}"
+    },
+    "shortCrew": {
+      "toggle": {
+        "label": "Allow a smaller crew",
+        "helper_one": "If no full crew is free, a crew of {{count}} may do it for about {{amount}} less.",
+        "helper_other": "If no full crew is free, a crew of {{count}} may do it for about {{amount}} less."
+      },
+      "heading": "Smaller crew",
+      "listHelper": "No full crew is free right now. These movers come with fewer people and earn a workload premium. You still pay less.",
+      "saving": "You save {{amount}}",
+      "crewLine_one": "Crew of {{count}} (smaller crew, you save {{amount}})",
+      "crewLine_other": "Crew of {{count}} (smaller crew, you save {{amount}})",
+      "moverJob_one": "Smaller crew job: {{count}} person instead of {{minimum}}, workload premium {{premium}} included",
+      "moverJob_other": "Smaller crew job: {{count}} people instead of {{minimum}}, workload premium {{premium}} included"
+    },
+    "crewNegotiation": {
+      "askAction": "Ask for a smaller crew",
+      "askTitle": "Ask for a smaller crew",
+      "askHelper": "Pick a crew size. Each size shows its price. The mover can accept, suggest a size in between, or decline.",
+      "option_one": "Crew of {{count}}: {{amount}}",
+      "option_other": "Crew of {{count}}: {{amount}}",
+      "send": "Send request",
+      "waiting": "Waiting for the mover to answer",
+      "moverRequestTitle": "The client asks for a smaller crew",
+      "moverRequestBody_one": "Crew of {{count}} for {{amount}}. You earn {{payout}}.",
+      "moverRequestBody_other": "Crew of {{count}} for {{amount}}. You earn {{payout}}.",
+      "accept": "Accept",
+      "counter": "Suggest another size",
+      "counterHelper": "Pick a crew size between the client's ask and your crew.",
+      "decline": "Decline",
+      "counterTitle": "The mover suggests another crew size",
+      "counterBody_one": "The mover can come with a crew of {{count}} for {{amount}}.",
+      "counterBody_other": "The mover can come with a crew of {{count}} for {{amount}}.",
+      "takeOriginal": "Take the original price ({{amount}})",
+      "backToSearch": "Find another mover",
+      "declined": "The mover declined the smaller crew.",
+      "expired": "No answer in time."
     }
   },
   "route": {
