@@ -131,10 +131,28 @@ describe('create-instant crew gate reads the stored crewSize', () => {
     expect(db.createDocument).not.toHaveBeenCalled()
   })
 
-  it('refuses a mover below the tier crew even when the items need fewer (BACKLOG 27)', async () => {
-    // Premium tier crew is 3; a sofa needs 1.
+  it('refuses a mover below the tier crew when the client did not allow a smaller crew (BACKLOG 27)', async () => {
+    // Premium tier crew is 3; boxes need 1.
+    mover = { ...mover, crewSize: 2 }
+    const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { cardboard_boxes: 2 }, allowSmallerCrew: false }))
+    expect(res.status).toBe(400)
+    expect((await res.json()).fnCode).toBe('instant.moverCrewTooSmall')
+  })
+
+  it('books a smaller crew the client picked at the short-crew price and starts the fallback (plan crew/3)', async () => {
     mover = { ...mover, crewSize: 2 }
     const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { cardboard_boxes: 2 } }))
+    expect(res.status).toBe(200)
+    const b = (await res.json()).breakdown as QuoteBreakdown
+    expect(b.shortCrew).toMatchObject({ minimumCrew: 3, crew: 2 })
+    expect(b.lines.workloadPremium).toBeGreaterThan(0)
+    expect(moveWrite()).toMatchObject({ crewSize: '2', allowSmallerCrew: true })
+    expect(typeof moveWrite().shortCrewActiveAt).toBe('string')
+  })
+
+  it('never books a crew below the floor the items need (plan crew/3)', async () => {
+    mover = { ...mover, crewSize: 1 }
+    const res = await createInstant(req({ moverProfileId: 'mp_1', moveType: 'premium', inventoryItems: { piano: 1 } }))
     expect(res.status).toBe(400)
     expect((await res.json()).fnCode).toBe('instant.moverCrewTooSmall')
   })

@@ -11,6 +11,7 @@ import {
   assignMoveToMover,
   buildPendingOffer,
   closeOtherOffers,
+  crewFitOf,
   loadPricingOverrides,
   minimumCrewOfMove,
   movePriceColumns,
@@ -19,10 +20,11 @@ import {
   pendingOfferExpired,
   priceForMoverCrew,
   priceOfferForMover,
+  priceShortCrewForMover,
+  shortCrewFallbackActive,
   type MoverOffer,
 } from '@/lib/offer-pricing-server'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
-import { crewMeetsMinimum } from '@/lib/pricingEngine'
 import { NextRequest, NextResponse } from 'next/server'
 import { touchWorkDay, type WorkHoursDb } from '@/lib/work-hours-server'
 
@@ -110,8 +112,11 @@ export async function POST(request: NextRequest) {
 
     // Crew gate (BACKLOG 27, plan crew/2): the move's minimum crew (tier crew
     // or what the items need) is a hard gate. Unknown on either side passes.
+    // A smaller crew (plan crew/3) only once the fallback is active for this
+    // move, the client allows it, and never below the floor.
     const moverCrew = profileCrewSize(moverProfile)
-    if (!crewMeetsMinimum(moverCrew, minimumCrewOfMove(targetMove))) {
+    const crewFit = crewFitOf(targetMove, { crewSize: moverCrew }, shortCrewFallbackActive(targetMove))
+    if (!crewFit) {
       return NextResponse.json(
         { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
         { status: 409 }
@@ -132,8 +137,9 @@ export async function POST(request: NextRequest) {
       let offer: MoverOffer | null = null
       try {
         const overrides = await loadPricingOverrides(databases, targetMove.countryCode)
-        offer =
-          (offerApproachM !== null && targetMove.moveCategory === 'instant'
+        offer = crewFit === 'short'
+          ? priceShortCrewForMover({ move: targetMove, mover: pricingMover, config: overrides, approachM: offerApproachM })
+          : (offerApproachM !== null && targetMove.moveCategory === 'instant'
             ? priceOfferForMover({ move: targetMove, mover: pricingMover, config: overrides, approachM: offerApproachM })
             : null) ?? priceForMoverCrew({ move: targetMove, mover: pricingMover, config: overrides })
       } catch (e) {
@@ -214,6 +220,13 @@ export async function POST(request: NextRequest) {
         })
       }
       if (offer) priceColumns = movePriceColumns(offer)
+    }
+    // A smaller crew is never assigned at the full-crew price (plan crew/3).
+    if (crewFit === 'short' && !priceColumns) {
+      return NextResponse.json(
+        { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
+        { status: 409 }
+      )
     }
 
     // Another mover's price that may be with the client, as read before the assignment clears it.

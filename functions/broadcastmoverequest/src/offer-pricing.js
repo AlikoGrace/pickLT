@@ -10,7 +10,7 @@
  * `pricing-engine.js` beside it.
  */
 
-import { GLOBAL_PRICING_SCOPE, crewMeetsMinimum, parseBreakdown, repriceApproach, repriceForCrew, serializeBreakdown, toPricingConfig } from './pricing-engine.js';
+import { GLOBAL_PRICING_SCOPE, crewMeetsMinimum, parseBreakdown, rate, repriceApproach, repriceForCrew, repriceShortCrew, serializeBreakdown, shortCrewFloor, toPricingConfig } from './pricing-engine.js';
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -105,6 +105,130 @@ export function minimumCrewOfMove(move) {
 /** The hard crew gate (BACKLOG 27): an unknown crew or minimum passes. */
 export function moverMeetsMinimumCrew(move, mover) {
   return crewMeetsMinimum(crewSizeOf(mover), minimumCrewOfMove(move));
+}
+
+// ── Short-crew fallback (plan crew/3) ───────────────────────────────────────
+
+/**
+ * The safety floor of a move (driver included): what the items and the load
+ * need, never below one. `null` without a v3 quote.
+ */
+export function floorCrewOfMove(move) {
+  const stored = parseBreakdown(move?.priceBreakdown);
+  return stored ? shortCrewFloor(stored) : null;
+}
+
+/** The client's consent to a smaller crew: on unless they switched it off (`allowSmallerCrew`, default true). */
+export function smallerCrewAllowed(move) {
+  return move?.allowSmallerCrew !== false;
+}
+
+/**
+ * Wall-clock start of a scheduled move in the platform zone, or `null`
+ * (mirror of the `scheduledStartMs` the conflict checks use).
+ */
+export function scheduledStartMsOf(move, tz) {
+  if (!move?.moveDate) return null;
+  const base = new Date(move.moveDate);
+  if (isNaN(base.getTime())) return null;
+  const m = /^\s*(\d{1,2}):(\d{2})\s*(AM|PM)?\s*$/i.exec(move.arrivalWindow || '');
+  if (!m) return base.getTime();
+  let h = parseInt(m[1], 10);
+  const mins = parseInt(m[2], 10);
+  if (mins > 59) return base.getTime();
+  const period = (m[3] || '').toUpperCase();
+  if (period) {
+    if (h < 1 || h > 12) return base.getTime();
+    if (period === 'PM' && h !== 12) h += 12;
+    if (period === 'AM' && h === 12) h = 0;
+  } else if (h > 23) return base.getTime();
+  const isMidnight = base.getUTCHours() === 0 && base.getUTCMinutes() === 0 && base.getUTCSeconds() === 0;
+  if (!isMidnight) return base.getTime();
+  const zone = tz || 'Europe/Berlin';
+  const wallAsUtc = Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), 0, h * 60 + mins);
+  const offset = (t) => {
+    // 'en-US' is a fixed parsing anchor for `formatToParts`, never shown.
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    });
+    const parts = {};
+    for (const p of dtf.formatToParts(new Date(t))) if (p.type !== 'literal') parts[p.type] = +p.value;
+    return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute, parts.second) - t;
+  };
+  const guess = wallAsUtc - offset(wallAsUtc);
+  return wallAsUtc - offset(guess);
+}
+
+/**
+ * Whether crews below the minimum crew may take this move now (plan crew/3).
+ * Never when the client switched it off. Instant: once the full-crew search
+ * has ended (`moves.shortCrewActiveAt`, written by broadcastmoverequest or by
+ * the client pinning a smaller crew). Scheduled: from
+ * `crew.shortCrewScheduledLeadHours` before the start.
+ */
+export function shortCrewFallbackActive(move, { nowMs = Date.now(), config, tz } = {}) {
+  if (!move || !smallerCrewAllowed(move)) return false;
+  if (move.moveCategory === 'instant') return typeof move.shortCrewActiveAt === 'string' && move.shortCrewActiveAt !== '';
+  if (move.moveCategory !== 'scheduled') return false;
+  const start = scheduledStartMsOf(move, tz);
+  if (start === null) return false;
+  const leadHours = Math.max(0, rate(config, 'crew.shortCrewScheduledLeadHours'));
+  return nowMs >= start - leadHours * 3600 * 1000;
+}
+
+/**
+ * How a mover's crew fits a move: `'full'` (at least the minimum crew, or the
+ * crew or the minimum is unknown), `'short'` (below the minimum, at or above
+ * the floor, and the fallback is active) or `null` (cannot take it).
+ */
+export function crewFitOf(move, mover, fallbackActive) {
+  if (moverMeetsMinimumCrew(move, mover)) return 'full';
+  const crew = crewSizeOf(mover);
+  const floor = floorCrewOfMove(move);
+  if (fallbackActive && crew !== null && floor !== null && crew >= floor) return 'short';
+  return null;
+}
+
+/**
+ * The short-crew price of the move for this mover (plan crew/3): the stored
+ * quote (with this mover's approach and vehicle for an instant move) billed
+ * for the mover's crew with the workload premium. Same shape as
+ * `priceOfferForMover`; `null` when the crew is unknown, at or above the
+ * minimum, or below the floor.
+ */
+export function priceShortCrewForMover({ move, mover, config, approachM }) {
+  const stored = parseBreakdown(move?.priceBreakdown);
+  const crew = crewSizeOf(mover);
+  if (!stored || crew === null || crew >= stored.profile.crew) return null;
+  let base = stored;
+  let metres = typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null;
+  if (move.moveCategory === 'instant' && stored.mode === 'instant') {
+    const m = typeof approachM === 'number' && Number.isFinite(approachM) ? Math.max(0, Math.round(approachM)) : approachMetres(move, mover);
+    if (m !== null) {
+      base = repriceApproach(stored, m / 1000, config, mover?.vehicleType, crew);
+      metres = m;
+    }
+  }
+  const short = repriceShortCrew(base, crew, config);
+  if (!short) return null;
+  return {
+    breakdown: short.quote,
+    approachM: metres,
+    total: short.quote.total,
+    payout: Math.round((short.quote.net - short.quote.platformFee) * 100) / 100,
+    shortCrew: { minimumCrew: short.minimumCrew, crew: short.crew, premium: short.premium },
+  };
+}
+
+/**
+ * The price of the move for this mover, whichever way their crew fits:
+ * `priceShortCrewForMover` for a short crew, else the crew/2 offer (approach
+ * when known, else the crew alone). `null` when nothing changes or no quote.
+ */
+export function priceForMover({ move, mover, config, approachM, fit }) {
+  if (fit === 'short') return priceShortCrewForMover({ move, mover, config, approachM });
+  return priceOfferForMover({ move, mover, config, approachM }) ?? priceForMoverCrew({ move, mover, config });
 }
 
 /** Columns of a `move_requests` row that carry its price. */

@@ -8,9 +8,9 @@ import { movePermissions, moveRequestPermissions } from '@/lib/doc-permissions'
 import { directAssignmentBlock } from '@/lib/mover-gates'
 import { dailyCapCheck, loadVettingConfig } from '@/lib/mover-vetting'
 import { relId } from '@/lib/notify'
-import { PricingReconcileError, crewMeetsMinimum } from '@/lib/pricingEngine'
+import { PricingReconcileError, crewMeetsMinimum, shortCrewFloor } from '@/lib/pricingEngine'
 import { BasketCapError, priceMoveFields, quoteColumns, type PricedMove } from '@/lib/pricing-server'
-import { offerColumns, priceForMoverCrew, priceOfferForMover, type MoverOffer } from '@/lib/offer-pricing-server'
+import { offerColumns, priceForMoverCrew, priceOfferForMover, priceShortCrewForMover, type MoverOffer } from '@/lib/offer-pricing-server'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
 import { resolveMoveCountryWithLock, scopeLockStatus } from '@/lib/moveCountry'
 import { loadLiveCountries } from '@/lib/live-countries-server'
@@ -75,7 +75,10 @@ export async function POST(req: NextRequest) {
       routeDurationSeconds,
       pickupCountryCode,
       dropoffCountryCode,
+      allowSmallerCrew: allowSmallerCrewRaw,
     } = body
+    // The client's consent to a smaller crew (plan crew/3); on unless switched off.
+    const allowSmallerCrew = allowSmallerCrewRaw !== false
 
     if (!moverProfileId) {
       return NextResponse.json({ error: 'moverProfileId is required' }, { status: 400 })
@@ -191,8 +194,16 @@ export async function POST(req: NextRequest) {
     // list hid movers below it, but the list is a snapshot. The mover's crew is
     // the stored `crewSize` (driver + active helpers, crew master §4); unknown
     // passes, so an unsynced row never refuses every two-person job.
+    // A smaller crew (plan crew/3) may be picked when the client allows it, down
+    // to the floor the items need: picking one is the client's consent and
+    // starts the short-crew fallback for this move.
     const moverCrew = profileCrewSize(mover)
-    if (!crewMeetsMinimum(moverCrew, priced.breakdown.profile.crew)) {
+    const shortPick =
+      allowSmallerCrew &&
+      typeof moverCrew === 'number' &&
+      moverCrew < priced.breakdown.profile.crew &&
+      moverCrew >= shortCrewFloor(priced.breakdown)
+    if (!shortPick && !crewMeetsMinimum(moverCrew, priced.breakdown.profile.crew)) {
       return NextResponse.json(
         { error: t('errors:instant.moverCrewTooSmall'), fnCode: 'instant.moverCrewTooSmall' },
         { status: 400 }
@@ -214,13 +225,21 @@ export async function POST(req: NextRequest) {
         pickupLatitude,
         pickupLongitude,
       }
-      offer =
-        priceOfferForMover({ move: moveForOffer, mover: pricingMover, config: priced.config }) ??
-        priceForMoverCrew({ move: moveForOffer, mover: pricingMover, config: priced.config })
+      offer = shortPick
+        ? priceShortCrewForMover({ move: moveForOffer, mover: pricingMover, config: priced.config })
+        : priceOfferForMover({ move: moveForOffer, mover: pricingMover, config: priced.config }) ??
+          priceForMoverCrew({ move: moveForOffer, mover: pricingMover, config: priced.config })
     } catch (err) {
       // Never refuse a booking over the approach line.
       console.warn('[create-instant] approach pricing skipped:', err)
       offer = null
+    }
+    // A smaller crew is never booked at the full-crew price.
+    if (shortPick && !offer) {
+      return NextResponse.json(
+        { error: t('errors:instant.moverCrewTooSmall'), fnCode: 'instant.moverCrewTooSmall' },
+        { status: 400 }
+      )
     }
     const breakdown = offer ? offer.breakdown : priced.breakdown
     // `pricedAt` is unchanged; the crew and extra helpers are the billed ones.
@@ -288,6 +307,10 @@ export async function POST(req: NextRequest) {
 
         termsAccepted: true,
         privacyAccepted: true,
+        // Plan crew/3: the client's consent, and the fallback started by
+        // picking a smaller crew. Dropped silently before the schema script.
+        allowSmallerCrew,
+        ...(shortPick ? { shortCrewActiveAt: new Date().toISOString() } : {}),
       },
       (data) =>
         databases.createDocument(

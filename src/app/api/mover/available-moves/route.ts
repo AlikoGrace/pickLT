@@ -12,7 +12,7 @@ import { feeRestricted, residenceBlock } from '@/lib/mover-gates'
 import { feeRestrictedResponse, vettingRefusalResponse } from '@/lib/mover-auth'
 import { loadVettingConfig } from '@/lib/mover-vetting'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
-import { moverMeetsMinimumCrew, priceForMoverCrew } from '@/lib/offer-pricing-server'
+import { crewFitOf, priceForMoverCrew, priceShortCrewForMover, shortCrewFallbackActive } from '@/lib/offer-pricing-server'
 
 // GET /api/mover/available-moves — Get move requests for the authenticated mover
 export async function GET() {
@@ -82,10 +82,14 @@ export async function GET() {
 
           // Crew gate (BACKLOG 27, plan crew/2): a move whose minimum crew this
           // mover's crew does not meet is not offered. Unknown passes.
+          // A smaller crew sees it once the short-crew fallback is active (plan crew/3).
           const myCrew = { crewSize: moverCrew }
-          if (!moverMeetsMinimumCrew(move, myCrew)) return null
-          // The price billed at this mover's crew (extras they do not bring are not billed).
-          const atCrew = priceForMoverCrew({ move, mover: myCrew, config: pricingConfig })
+          const fit = crewFitOf(move, myCrew, shortCrewFallbackActive(move, { config: pricingConfig }))
+          if (!fit) return null
+          // The price billed at this mover's crew (extras they do not bring are
+          // not billed; a smaller crew is priced with the workload premium).
+          const short = fit === 'short' ? priceShortCrewForMover({ move, mover: myCrew, config: pricingConfig }) : null
+          const atCrew = short ?? priceForMoverCrew({ move, mover: myCrew, config: pricingConfig })
 
           return {
             requestId: request.$id,
@@ -137,6 +141,8 @@ export async function GET() {
               extraHelpers: move.extraHelpers ?? 0,
               // The mover's own crew, driver included: the payout above is for it.
               moverCrewSize: moverCrew,
+              // A smaller crew's job (plan crew/3): their crew, the minimum, the premium.
+              shortCrewOffer: short?.shortCrew ? { ...short.shortCrew, total: short.total, payout: short.payout } : null,
               moveDate: move.moveDate,
               arrivalWindow: move.arrivalWindow,
               routeDistanceMeters: move.routeDistanceMeters,

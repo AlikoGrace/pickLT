@@ -113,6 +113,8 @@ export async function POST(req: NextRequest) {
       // Country hint from the geocoder (C2)
       pickupCountryCode,
       dropoffCountryCode,
+      // Plan crew/3: the client's consent to a smaller crew (on unless switched off).
+      allowSmallerCrew,
     } = body
 
     // Retired services (plan legal/1.scope-lock S1) never reach a new row or its quote.
@@ -298,6 +300,11 @@ export async function POST(req: NextRequest) {
         // Legal
         termsAccepted: true,
         privacyAccepted: true,
+
+        // Plan crew/3: a smaller crew may take the move from the lead time
+        // before the start unless the client switched it off. Dropped silently
+        // before the schema script.
+        allowSmallerCrew: allowSmallerCrew !== false,
       },
       (data) =>
         databases.createDocument(

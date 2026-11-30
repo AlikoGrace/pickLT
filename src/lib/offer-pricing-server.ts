@@ -20,15 +20,18 @@ import { unknownAttributeOf, writeDroppingUnknownAttributes } from '@/lib/appwri
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { relId, writeNotification } from '@/lib/notify'
 import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, CLIENT_NO_ANSWER, parsePendingOffer, type PendingOffer } from '@/lib/pending-offer'
-import type { PricingConfig } from '@/lib/pricing'
+import { rate, type PricingConfig } from '@/lib/pricing'
 import {
   crewMeetsMinimum,
   parseBreakdown,
   repriceApproach,
   repriceForCrew,
+  repriceShortCrew,
   serializeBreakdown,
+  shortCrewFloor,
   type QuoteBreakdown,
 } from '@/lib/pricingEngine'
+import { scheduledStartAt } from '@/lib/schedule-timing'
 import { loadPricingConfig } from '@/lib/pricing-server'
 
 export { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, parsePendingOffer } from '@/lib/pending-offer'
@@ -74,6 +77,8 @@ export interface MoverOffer {
   total: number
   /** What the mover earns: the total less VAT and less the platform fee. */
   payout: number
+  /** Present only on a short-crew price (plan crew/3). */
+  shortCrew?: { minimumCrew: number; crew: number; premium: number }
 }
 
 /**
@@ -155,6 +160,98 @@ export function minimumCrewOfMove(move: Row | null | undefined): number | null {
 /** The hard crew gate (BACKLOG 27): an unknown crew or minimum passes. */
 export function moverMeetsMinimumCrew(move: Row | null | undefined, mover: Row | null | undefined): boolean {
   return crewMeetsMinimum(crewSizeOf(mover), minimumCrewOfMove(move))
+}
+
+// ── Short-crew fallback (plan crew/3; port of offer-pricing.js) ──────────────
+
+/** The safety floor of a move (driver included); `null` without a v3 quote. */
+export function floorCrewOfMove(move: Row | null | undefined): number | null {
+  const stored = parseBreakdown(move?.priceBreakdown)
+  return stored ? shortCrewFloor(stored) : null
+}
+
+/** The client's consent to a smaller crew: on unless they switched it off. */
+export function smallerCrewAllowed(move: Row | null | undefined): boolean {
+  return move?.allowSmallerCrew !== false
+}
+
+/**
+ * Whether crews below the minimum crew may take this move now. Never when the
+ * client switched it off. Instant: once `moves.shortCrewActiveAt` is set.
+ * Scheduled: from `crew.shortCrewScheduledLeadHours` before the start.
+ */
+export function shortCrewFallbackActive(
+  move: Row | null | undefined,
+  opts: { nowMs?: number; config?: PricingConfig | null } = {},
+): boolean {
+  if (!move || !smallerCrewAllowed(move)) return false
+  if (move.moveCategory === 'instant') return typeof move.shortCrewActiveAt === 'string' && move.shortCrewActiveAt !== ''
+  if (move.moveCategory !== 'scheduled') return false
+  const start = scheduledStartAt(
+    {
+      moveDate: typeof move.moveDate === 'string' ? move.moveDate : null,
+      arrivalWindow: typeof move.arrivalWindow === 'string' ? move.arrivalWindow : null,
+    },
+    PLATFORM_TZ,
+  )
+  if (start === null) return false
+  const leadHours = Math.max(0, rate(opts.config, 'crew.shortCrewScheduledLeadHours'))
+  return (opts.nowMs ?? Date.now()) >= start - leadHours * 3600 * 1000
+}
+
+export type CrewFit = 'full' | 'short' | null
+
+/** `'full'` (meets the minimum, or unknown), `'short'` (fallback active, at or above the floor) or `null`. */
+export function crewFitOf(move: Row | null | undefined, mover: Row | null | undefined, fallbackActive: boolean): CrewFit {
+  if (moverMeetsMinimumCrew(move, mover)) return 'full'
+  const crew = crewSizeOf(mover)
+  const floor = floorCrewOfMove(move)
+  if (fallbackActive && crew !== null && floor !== null && crew >= floor) return 'short'
+  return null
+}
+
+/** The short-crew price for this mover's crew (with their approach for an instant move); `null` when not short. */
+export function priceShortCrewForMover(args: {
+  move: Row | null | undefined
+  mover?: Row | null
+  config?: PricingConfig | null
+  approachM?: number | null
+}): MoverOffer | null {
+  const { move, mover, config, approachM } = args
+  const stored = parseBreakdown(move?.priceBreakdown)
+  const crew = crewSizeOf(mover)
+  if (!move || !stored || crew === null || crew >= stored.profile.crew) return null
+  let base = stored
+  let metres: number | null = typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null
+  if (move.moveCategory === 'instant' && stored.mode === 'instant') {
+    const m =
+      typeof approachM === 'number' && Number.isFinite(approachM) ? Math.max(0, Math.round(approachM)) : approachMetres(move, mover)
+    if (m !== null) {
+      base = repriceApproach(stored, m / 1000, config, mover?.vehicleType, crew)
+      metres = m
+    }
+  }
+  const short = repriceShortCrew(base, crew, config)
+  if (!short) return null
+  return {
+    breakdown: short.quote,
+    approachM: metres,
+    total: short.quote.total,
+    payout: Math.round((short.quote.net - short.quote.platformFee) * 100) / 100,
+    shortCrew: { minimumCrew: short.minimumCrew, crew: short.crew, premium: short.premium },
+  }
+}
+
+/** The price for this mover whichever way their crew fits (short-crew price, else the crew/2 offer). */
+export function priceForMover(args: {
+  move: Row | null | undefined
+  mover?: Row | null
+  config?: PricingConfig | null
+  approachM?: number | null
+  fit: CrewFit
+}): MoverOffer | null {
+  if (args.fit === 'short') return priceShortCrewForMover(args)
+  return priceOfferForMover(args) ?? priceForMoverCrew(args)
 }
 
 /** Columns of a `move_requests` row that carry its price. */

@@ -237,6 +237,9 @@ export default async ({ req, res, log, error }) => {
       paymentMethod: asText(moveData.paymentMethod),
       termsAccepted: moveData.termsAccepted ?? null,
       privacyAccepted: moveData.privacyAccepted ?? null,
+      // The client's consent to a smaller crew (plan crew/3); the column
+      // defaults to true, so it is written only when the client sent it.
+      ...(typeof moveData.allowSmallerCrew === 'boolean' ? { allowSmallerCrew: moveData.allowSmallerCrew } : {}),
     };
 
     // Pickup country (plan wave-2026-10/4 C2): reverse-geocoded from the
@@ -305,11 +308,11 @@ export default async ({ req, res, log, error }) => {
     Object.assign(data, quoteColumns(breakdown, new Date().toISOString()));
 
     // Create the move document
-    const move = await databases.createDocument(
+    const createMove = (d) => databases.createDocument(
       DATABASE_ID,
       MOVES_COLLECTION,
       ID.unique(),
-      data,
+      d,
       [
         // clientId is the client's Appwrite auth account id (users.$id ===
         // account.$id), so it is directly usable as Role.user(...). The client
@@ -321,6 +324,16 @@ export default async ({ req, res, log, error }) => {
         Permission.delete(Role.user(clientId)),
       ]
     );
+    let move;
+    try {
+      move = await createMove(data);
+    } catch (e) {
+      // Before the plan crew/3 schema: the same move without the toggle.
+      const msg = String((e && e.message) || '');
+      if (!('allowSmallerCrew' in data) || !/unknown attribute|invalid document structure|attribute not found|unknown column/i.test(msg)) throw e;
+      delete data.allowSmallerCrew;
+      move = await createMove(data);
+    }
 
     // Create initial status history entry
     await databases.createDocument(

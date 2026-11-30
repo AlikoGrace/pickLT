@@ -5,13 +5,14 @@ import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
 import {
+  crewFitOf,
   loadPricingOverrides,
-  minimumCrewOfMove,
   movePriceColumns,
   offerNeedsClientConfirmation,
-  priceForMoverCrew,
+  priceForMover,
+  shortCrewFallbackActive,
 } from '@/lib/offer-pricing-server'
-import { crewMeetsMinimum } from '@/lib/pricingEngine'
+import type { PricingConfig } from '@/lib/pricing'
 import { dailyCapRefusal, isErrorResponse, requireServiceReadyMover } from '@/lib/mover-auth'
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { NextRequest, NextResponse } from 'next/server'
@@ -79,8 +80,17 @@ export async function POST(request: NextRequest) {
 
     // Crew gate (BACKLOG 27, plan crew/2): the move's minimum crew is a hard
     // gate. Unknown on either side passes.
+    // A smaller crew (plan crew/3) may take it from the lead time before the
+    // start, when the client allows it, never below the floor.
     const moverCrew = profileCrewSize(moverProfile)
-    if (!crewMeetsMinimum(moverCrew, minimumCrewOfMove(move))) {
+    let overrides: PricingConfig = {}
+    try {
+      overrides = await loadPricingOverrides(databases, move.countryCode)
+    } catch (e) {
+      console.error(`[accept-scheduled-move] pricing config unavailable for ${moveId}:`, e)
+    }
+    const crewFit = crewFitOf(move, { crewSize: moverCrew }, shortCrewFallbackActive(move, { config: overrides }))
+    if (!crewFit) {
       return NextResponse.json(
         { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
         { status: 409 }
@@ -92,13 +102,19 @@ export async function POST(request: NextRequest) {
     // the stored price.
     let priceColumns: Record<string, unknown> = {}
     try {
-      const overrides = await loadPricingOverrides(databases, move.countryCode)
-      const offer = priceForMoverCrew({ move, mover: { ...moverProfile, crewSize: moverCrew }, config: overrides })
+      const offer = priceForMover({ move, mover: { ...moverProfile, crewSize: moverCrew }, config: overrides, fit: crewFit })
       if (offer && !offerNeedsClientConfirmation(move.estimatedPrice, offer.total)) {
         priceColumns = movePriceColumns(offer)
       }
     } catch (e) {
       console.error(`[accept-scheduled-move] crew price unavailable for ${moveId} (stored price kept):`, e)
+    }
+    // A smaller crew is never assigned at the full-crew price (plan crew/3).
+    if (crewFit === 'short' && !priceColumns.priceBreakdown) {
+      return NextResponse.json(
+        { error: t('errors:mover.crewTooSmall'), fnCode: 'mover.crewTooSmall' },
+        { status: 409 }
+      )
     }
 
     // Assign the mover and update status to mover_accepted

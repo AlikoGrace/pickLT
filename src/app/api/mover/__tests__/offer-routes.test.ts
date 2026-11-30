@@ -302,6 +302,41 @@ describe('accept-move: billed by the mover crew (BACKLOG 27, plan crew/2)', () =
   })
 })
 
+describe('accept-move: short-crew fallback (plan crew/3)', () => {
+  function seedShort(extra: Doc = {}) {
+    seed(1)
+    const quote = quoteMove({ ...INPUT, tier: 'regular' }, null)
+    Object.assign(move(), { estimatedPrice: quote.total, priceBreakdown: serializeBreakdown(quote), approachM: null, ...extra })
+    store.mover_profiles.find((p) => p.$id === 'p_far')!.crewSize = 1
+    store.move_requests.push({ $id: 'r_solo', moveId: 'move_1', moverProfileId: 'p_far', status: 'pending' })
+    as('far')
+    return quote
+  }
+
+  it('refuses a smaller crew before the fallback is active', async () => {
+    seedShort()
+    const res = await post(acceptMove, { requestId: 'r_solo', moveId: 'move_1' })
+    expect((await res.json()).fnCode).toBe('mover.crewTooSmall')
+  })
+
+  it('assigns a smaller crew at the short-crew price once the fallback is active, without asking the client', async () => {
+    const full = seedShort({ shortCrewActiveAt: new Date().toISOString() })
+    const res = await post(acceptMove, { requestId: 'r_solo', moveId: 'move_1' })
+    expect(res.status).toBe(200)
+    expect((await res.json()).awaitingClient).toBeUndefined()
+    const stored = parseBreakdown(move().priceBreakdown)!
+    expect(stored.shortCrew).toMatchObject({ minimumCrew: 2, crew: 1 })
+    expect(move()).toMatchObject({ moverProfileId: 'p_far', crewSize: '1' })
+    expect(move().estimatedPrice).toBeLessThan(full.total)
+  })
+
+  it('refuses a smaller crew when the client switched it off', async () => {
+    seedShort({ shortCrewActiveAt: new Date().toISOString(), allowSmallerCrew: false })
+    const res = await post(acceptMove, { requestId: 'r_solo', moveId: 'move_1' })
+    expect((await res.json()).fnCode).toBe('mover.crewTooSmall')
+  })
+})
+
 describe('offer-decision: the client answers', () => {
   /** A farther mover accepted; the prompt is with the client. */
   async function prompt() {

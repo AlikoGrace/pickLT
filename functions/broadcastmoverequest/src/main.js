@@ -14,7 +14,7 @@ import {
   requiredCrewFor,
   toPricingConfig,
 } from './pricing-engine.js';
-import { minimumCrewOfMove, offerColumns, priceForMoverCrew, priceOfferForMover } from './offer-pricing.js';
+import { crewFitOf, minimumCrewOfMove, offerColumns, priceForMover, priceForMoverCrew, priceOfferForMover, shortCrewFallbackActive, smallerCrewAllowed } from './offer-pricing.js';
 import { AWAITING_CLIENT, CLIENT_NO_ANSWER, isUnknownAttributeError } from './pending-offer.js';
 
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
@@ -190,6 +190,36 @@ export function minimumCrewFor(move, requiredCrew, config) {
   const stored = minimumCrewOfMove(move) ?? 1;
   const tierCrew = isServiceTier(move?.moveType) ? Math.max(1, Math.floor(rate(config, `tier.${move.moveType}.crew`))) : 1;
   return Math.max(stored, tierCrew, requiredCrew);
+}
+
+// ── Short-crew fallback (plan crew/3) ─────────────────────────────────────
+//
+// The full-crew search is over when nobody with the minimum crew is left to
+// ask, or when this many rounds (the chosen mover's priority window and the
+// rebroadcasts, each a distinct `sentAt` on the move's requests) ran out with
+// no acceptance. Then, if the client allows it, smaller crews are asked too.
+export const FULL_CREW_ROUNDS = 2;
+
+/** Whether the full-crew search has ended without an acceptance. */
+export function fullCrewSearchEnded({ fullCandidates, priorRounds }) {
+  return fullCandidates === 0 || priorRounds >= FULL_CREW_ROUNDS;
+}
+
+/** Distinct broadcast rounds already made for a move (one `sentAt` per round). */
+export function countRounds(requests) {
+  return new Set((requests || []).map((r) => r.sentAt).filter(Boolean)).size;
+}
+
+/**
+ * The smaller crews to ask (plan crew/3): crews below the minimum crew, never
+ * below the floor, bigger crews first (proximity order kept among equals).
+ */
+export function shortCrewCandidates(pool, move, minimumCrew) {
+  return pool
+    .map((m, i) => ({ m, i }))
+    .filter(({ m }) => typeof m.crewSize === 'number' && m.crewSize < minimumCrew && crewFitOf(move, m, true) === 'short')
+    .sort((a, b) => b.m.crewSize - a.m.crewSize || a.i - b.i)
+    .map(({ m }) => m);
 }
 
 // Haversine distance in km
@@ -528,6 +558,7 @@ export default async ({ req, res, log, error }) => {
       : 1;
     const minimumCrew = minimumCrewFor(move, requiredCrew, overrides);
 
+    const crewPool = candidates;
     let crewGated = false;
     if (minimumCrew > 1 && candidates.length > 0) {
       const crewed = candidates.filter(m => crewEligible(m, minimumCrew));
@@ -536,16 +567,49 @@ export default async ({ req, res, log, error }) => {
         crewGated = true;
       }
       if (crewed.length === 0) {
-        error(`broadcast: no candidate mover has the ${minimumCrew} people move ${moveId} needs; nobody offered`);
+        log(`broadcast: no candidate mover has the ${minimumCrew} people move ${moveId} needs`);
       }
       candidates = crewed;
+    }
+
+    // ── Short-crew fallback (plan crew/3) ───────────────────────────────────
+    // When the full-crew search has ended with no acceptance and the client
+    // allows a smaller crew, crews below the minimum (never below the floor)
+    // are asked too, bigger crews first, each offer priced for their crew with
+    // the workload premium. The moment is recorded on the move
+    // (`shortCrewActiveAt`): acceptmove only lets a smaller crew in after it.
+    let shortCrewRound = false;
+    let fallbackActive = shortCrewFallbackActive(move, { config: overrides });
+    const shortPool = minimumCrew > 1 && smallerCrewAllowed(move) ? shortCrewCandidates(crewPool, move, minimumCrew) : [];
+    if (!fallbackActive && shortPool.length > 0 && move.moveCategory === 'instant') {
+      const history = await databases
+        .listDocuments(DATABASE_ID, MOVE_REQUESTS_COLLECTION, [Query.equal('moveId', moveId), Query.limit(100)])
+        .then((r) => r.documents || [])
+        .catch(() => []);
+      if (fullCrewSearchEnded({ fullCandidates: candidates.length, priorRounds: countRounds(history) })) {
+        try {
+          const shortCrewActiveAt = new Date().toISOString();
+          await databases.updateDocument(DATABASE_ID, MOVES_COLLECTION, moveId, { shortCrewActiveAt });
+          move.shortCrewActiveAt = shortCrewActiveAt;
+          fallbackActive = true;
+          log(`broadcast: full-crew search for move ${moveId} ended; smaller crews are asked too`);
+        } catch (e) {
+          // Before the schema script: no fallback, exactly as before.
+          if (!isUnknownAttributeError(e)) error(`broadcast: short-crew fallback not recorded for ${moveId}: ${e.message}`);
+        }
+      }
+    }
+    if (fallbackActive && shortPool.length > 0) {
+      const asked = new Set(candidates.map((m) => m.$id));
+      candidates = [...candidates, ...shortPool.filter((m) => !asked.has(m.$id))];
+      shortCrewRound = true;
     }
 
     const nearbyMovers = candidates.slice(0, MAX_MOVERS);
 
     if (nearbyMovers.length === 0) {
       log(`No nearby movers found for move ${moveId}`);
-      return res.json({ success: true, requestsSent: 0, vehicleGated, feeGated, countryGated, requiredCrew, minimumCrew, crewGated, message: 'No nearby movers available' });
+      return res.json({ success: true, requestsSent: 0, vehicleGated, feeGated, countryGated, requiredCrew, minimumCrew, crewGated, shortCrewRound, message: 'No nearby movers available' });
     }
 
     const now = new Date();
@@ -577,7 +641,11 @@ export default async ({ req, res, log, error }) => {
       try {
         // The approach and the crew for this mover; without a position, the
         // crew alone (BACKLOG 27: extra helpers billed as far as they bring them).
-        offer = priceOfferForMover({ move, mover, config: overrides }) ?? priceForMoverCrew({ move, mover, config: overrides });
+        // A smaller crew (plan crew/3) is offered the short-crew price for their crew.
+        const fit = crewFitOf(move, mover, fallbackActive);
+        offer = (fit === 'short' ? priceForMover({ move, mover, config: overrides, fit }) : null)
+          ?? priceOfferForMover({ move, mover, config: overrides })
+          ?? priceForMoverCrew({ move, mover, config: overrides });
       } catch (e) {
         error(`broadcast: offer price skipped for mover ${mover.$id}: ${e.message}`);
       }
@@ -612,6 +680,7 @@ export default async ({ req, res, log, error }) => {
       requiredCrew,
       minimumCrew,
       crewGated,
+      shortCrewRound,
       moversNotified: nearbyMovers.map(m => ({ id: m.$id, distanceKm: Math.round(m.distanceKm * 10) / 10 })),
     });
   } catch (err) {

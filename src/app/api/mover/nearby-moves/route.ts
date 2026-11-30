@@ -12,7 +12,7 @@ import { loadPricingConfig } from '@/lib/pricing-server'
 import { moverPayoutEur } from '@/lib/moverPayout'
 import { asTextArray } from '@/lib/move-normalizers'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
-import { moverMeetsMinimumCrew, priceForMoverCrew } from '@/lib/offer-pricing-server'
+import { crewFitOf, priceForMoverCrew, priceShortCrewForMover, shortCrewFallbackActive } from '@/lib/offer-pricing-server'
 
 // The radius the empty state and the result count both quote. One constant, so
 // the sentence on screen cannot drift from the query that produced it.
@@ -119,6 +119,10 @@ export async function GET(req: NextRequest) {
     const nowIso = new Date().toISOString()
     const moverCrew = profileCrewSize(auth.moverProfile)
     const myCrew = { crewSize: moverCrew }
+    // The market's rates: the short-crew lead time (plan crew/3) and the
+    // payout for rows booked before the pricing engine.
+    const pricingConfig = await loadPricingConfig(databases)
+    const fitOf = (doc: Record<string, unknown>) => crewFitOf(doc, myCrew, shortCrewFallbackActive(doc, { config: pricingConfig }))
     const moves = docs.documents
       .filter((doc) => {
         const pLat = doc.pickupLatitude as number
@@ -135,8 +139,9 @@ export async function GET(req: NextRequest) {
         if (docClientId === userId) return false
         // Filter out moves with a past moveDate
         if (doc.moveDate && doc.moveDate < nowIso) return false
-        // Crew gate (BACKLOG 27, plan crew/2): not offered below the minimum crew.
-        if (!moverMeetsMinimumCrew(doc, myCrew)) return false
+        // Crew gate (BACKLOG 27, plan crew/2): not offered below the minimum
+        // crew, unless the short-crew fallback is active (plan crew/3).
+        if (!fitOf(doc)) return false
         // Exact distance check
         return haversineKm(lat, lng, pLat, pLng) <= RADIUS_KM
       })
@@ -145,20 +150,16 @@ export async function GET(req: NextRequest) {
       `[nearby-moves] after filtering: ${moves.length} moves within ${RADIUS_KM}km`
     )
 
-    // Rates for rows booked before the pricing engine (no stored breakdown);
-    // engine rows carry their own rates inside `priceBreakdown`.
-    const pricingConfig = moves.some((doc) => !doc.priceBreakdown)
-      ? await loadPricingConfig(databases)
-      : null
-
     // Pre-acceptance projection. Street addresses, exact coordinates and the
     // client's free-text notes are deliberately withheld until a mover is
     // assigned — the mover needs enough to price and accept the job, not
     // enough to identify the household. The full record is served by
     // /api/moves/[id]/full, which checks assignment.
     const result = moves.map((doc) => {
-      // The price billed at this mover's crew (extras they do not bring are not billed).
-      const atCrew = priceForMoverCrew({ move: doc, mover: myCrew, config: pricingConfig })
+      // The price billed at this mover's crew (extras they do not bring are
+      // not billed; a smaller crew is priced with the workload premium).
+      const short = fitOf(doc) === 'short' ? priceShortCrewForMover({ move: doc, mover: myCrew, config: pricingConfig }) : null
+      const atCrew = short ?? priceForMoverCrew({ move: doc, mover: myCrew, config: pricingConfig })
       return {
         id: doc.$id,
         handle: doc.handle,
@@ -199,6 +200,8 @@ export async function GET(req: NextRequest) {
         extraHelpers: doc.extraHelpers ?? 0,
         // The mover's own crew, driver included: the payout above is for it.
         moverCrewSize: moverCrew,
+        // A smaller crew's job (plan crew/3): their crew, the minimum, the premium.
+        shortCrewOffer: short?.shortCrew ? { ...short.shortCrew, total: short.total, payout: short.payout } : null,
         vehicleType: doc.vehicleType,
         moveDate: doc.moveDate,
         arrivalWindow: doc.arrivalWindow,
