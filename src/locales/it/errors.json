@@ -240,6 +240,7 @@
     "notAuthorized": "Non autorizzato per questo trasloco",
     "notAvailable": "Questo trasloco non è disponibile per l’accettazione",
     "notCancellable": "Questo trasloco non può più essere annullato ({{stage}}). Le tue cose potrebbero essere già in viaggio: contatta direttamente il tuo traslocatore.",
+    "notCancellableMover": "Questo trasloco non può più essere annullato ({{stage}}). Contatta l'assistenza per lasciare un lavoro in questa fase.",
     "notCancellableUnknownStage": "Questo trasloco non può più essere annullato. Le tue cose potrebbero essere già in viaggio: contatta direttamente il tuo traslocatore.",
     "notFound": "Trasloco non trovato",
     "notReschedulable": "Questo trasloco non può più essere riprogrammato. Il suo stato è cambiato: ricarica il trasloco.",

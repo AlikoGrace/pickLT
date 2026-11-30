@@ -240,6 +240,7 @@
     "notAuthorized": "Bu taşınma için yetkiniz yok",
     "notAvailable": "Bu taşınma kabul edilebilir durumda değil",
     "notCancellable": "Bu taşınma artık iptal edilemez ({{stage}}). Eşyalarınız yola çıkmış olabilir. Lütfen doğrudan nakliyecinizle iletişime geçin.",
+    "notCancellableMover": "Bu taşıma artık iptal edilemez ({{stage}}). Bu aşamada bir işten çekilmek için lütfen destek ile iletişime geçin.",
     "notCancellableUnknownStage": "Bu taşınma artık iptal edilemez. Eşyalarınız yola çıkmış olabilir. Lütfen doğrudan nakliyecinizle iletişime geçin.",
     "notFound": "Taşınma bulunamadı",
     "notReschedulable": "Bu taşınmanın tarihi artık değiştirilemez. Durumu değişti. Lütfen taşınmayı yeniden yükleyin.",

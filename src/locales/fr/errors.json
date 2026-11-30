@@ -240,6 +240,7 @@
     "notAuthorized": "Non autorisé pour ce déménagement",
     "notAvailable": "Ce déménagement n’est pas disponible à l’acceptation",
     "notCancellable": "Ce déménagement ne peut plus être annulé ({{stage}}). Vos affaires sont peut-être déjà en cours de transport. Contactez directement votre déménageur.",
+    "notCancellableMover": "Ce déménagement ne peut plus être annulé ({{stage}}). Veuillez contacter le support pour vous retirer d'une mission à ce stade.",
     "notCancellableUnknownStage": "Ce déménagement ne peut plus être annulé. Vos affaires sont peut-être déjà en cours de transport. Contactez directement votre déménageur.",
     "notFound": "Déménagement introuvable",
     "notReschedulable": "Ce déménagement ne peut plus être reprogrammé. Son statut a changé. Veuillez recharger le déménagement.",

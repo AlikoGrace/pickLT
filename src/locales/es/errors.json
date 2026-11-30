@@ -240,6 +240,7 @@
     "notAuthorized": "No tienes autorización para esta mudanza",
     "notAvailable": "Esta mudanza no está disponible para aceptarla",
     "notCancellable": "Esta mudanza ya no se puede cancelar ({{stage}}). Puede que tus objetos ya estén en tránsito; ponte en contacto directamente con tu transportista.",
+    "notCancellableMover": "Esta mudanza ya no se puede cancelar ({{stage}}). Ponte en contacto con soporte para dejar un trabajo en esta fase.",
     "notCancellableUnknownStage": "Esta mudanza ya no se puede cancelar. Puede que tus objetos ya estén en tránsito; ponte en contacto directamente con tu transportista.",
     "notFound": "Mudanza no encontrada",
     "notReschedulable": "Esta mudanza ya no se puede reprogramar. Su estado ha cambiado; vuelve a cargar la mudanza.",

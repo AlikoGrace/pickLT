@@ -240,6 +240,7 @@
     "notAuthorized": "Geen rechten voor deze verhuizing",
     "notAvailable": "Deze verhuizing kan niet worden geaccepteerd",
     "notCancellable": "Deze verhuizing kan niet meer worden geannuleerd ({{stage}}). Je spullen zijn mogelijk al onderweg. Neem rechtstreeks contact op met je verhuizer.",
+    "notCancellableMover": "Deze verhuizing kan niet meer worden geannuleerd ({{stage}}). Neem contact op met support om in deze fase een opdracht terug te geven.",
     "notCancellableUnknownStage": "Deze verhuizing kan niet meer worden geannuleerd. Je spullen zijn mogelijk al onderweg. Neem rechtstreeks contact op met je verhuizer.",
     "notFound": "Verhuizing niet gevonden",
     "notReschedulable": "Deze verhuizing kan niet meer worden verzet. De status is gewijzigd. Laad de verhuizing opnieuw.",

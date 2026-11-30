@@ -240,6 +240,7 @@
     "notAuthorized": "Keine Berechtigung für diesen Umzug",
     "notAvailable": "Dieser Umzug kann nicht angenommen werden",
     "notCancellable": "Dieser Umzug kann nicht mehr storniert werden ({{stage}}). Ihre Sachen sind möglicherweise bereits unterwegs. Bitte wenden Sie sich direkt an Ihren Umzugsprofi.",
+    "notCancellableMover": "Dieser Umzug kann nicht mehr storniert werden ({{stage}}). Bitte wenden Sie sich an den Support, wenn Sie einen Auftrag in dieser Phase abgeben möchten.",
     "notCancellableUnknownStage": "Dieser Umzug kann nicht mehr storniert werden. Ihre Sachen sind möglicherweise bereits unterwegs. Bitte wenden Sie sich direkt an Ihren Umzugsprofi.",
     "notFound": "Umzug nicht gefunden",
     "notReschedulable": "Der Termin dieses Umzugs kann nicht mehr geändert werden. Der Status hat sich geändert, bitte laden Sie den Umzug neu.",

@@ -240,6 +240,7 @@
     "notAuthorized": "Not authorized for this move",
     "notAvailable": "This move is not available for acceptance",
     "notCancellable": "This move can no longer be cancelled ({{stage}}). Your items may already be in transit, so please contact your mover directly.",
+    "notCancellableMover": "This move can no longer be cancelled ({{stage}}). Please contact support to step away from a job at this stage.",
     "notCancellableUnknownStage": "This move can no longer be cancelled. Your items may already be in transit, so please contact your mover directly.",
     "notFound": "Move not found",
     "notReschedulable": "This move can no longer be rescheduled. Its status has changed, so please reload the move.",

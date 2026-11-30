@@ -244,6 +244,7 @@
     "notAuthorized": "Brak uprawnień do tej przeprowadzki",
     "notAvailable": "Tej przeprowadzki nie można przyjąć",
     "notCancellable": "Tej przeprowadzki nie można już anulować ({{stage}}). Twoje rzeczy mogą być już w transporcie. Skontaktuj się bezpośrednio ze swoim przewoźnikiem.",
+    "notCancellableMover": "Tej przeprowadzki nie można już anulować ({{stage}}). Skontaktuj się z pomocą techniczną, aby zrezygnować ze zlecenia na tym etapie.",
     "notCancellableUnknownStage": "Tej przeprowadzki nie można już anulować. Twoje rzeczy mogą być już w transporcie. Skontaktuj się bezpośrednio ze swoim przewoźnikiem.",
     "notFound": "Nie znaleziono przeprowadzki",
     "notReschedulable": "Nie można już zmienić terminu tej przeprowadzki. Jej status się zmienił. Odśwież przeprowadzkę.",
