@@ -23,7 +23,7 @@ import { homeTypeAndMoveTypeBadge, moveTypeLabel } from '@/lib/move-subtitle'
 import { useTranslation } from 'react-i18next'
 import { arrivalWindowLabel, floorLevelLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 import { moverPayoutEur } from '@/lib/moverPayout'
-import { crewLabel } from '@/components/mover/crewLabel'
+import { crewLabel, offerCrewLines } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 
 interface NearbyMove {
@@ -58,6 +58,8 @@ interface NearbyMove {
   /** Total charged crew (driver + helpers). */
   crewSize: string | number | null
   extraHelpers?: number | null
+  /** The signed-in mover's own crew, driver included: `payout` is for it (BACKLOG 27). */
+  moverCrewSize?: number | null
   vehicleType: string | null
   moveDate: string | null
   arrivalWindow: string | null
@@ -97,6 +99,19 @@ const AvailableMovesPage = () => {
   // same arithmetic client-side if an older response lacks the field.
   const earnings = (m: NearbyMove): number =>
     typeof m.payout === 'number' && Number.isFinite(m.payout) ? m.payout : moverPayoutEur(m)
+  // The crew the mover must bring and the client's extra helpers (BACKLOG 27);
+  // without a quote, the charged crew as before.
+  const crewText = (m: NearbyMove): string => {
+    const lines = offerCrewLines(t, m)
+    return lines.length > 0 ? lines.join('. ') : (crewLabel(t, m) ?? '-')
+  }
+  const earnsAtCrew = (m: NearbyMove): string | null =>
+    typeof m.moverCrewSize === 'number' && offerCrewLines(t, m).length > 0
+      ? t('booking:pricing.moverCrew.netAtYourCrew', {
+          amount: formatMoneyRounded(earnings(m), { currency: moveCurrency(m) }),
+          crew: m.moverCrewSize,
+        })
+      : null
 
   // 1. Fetch the mover's stored profile coordinates as an immediate fallback
   useEffect(() => {
@@ -385,8 +400,13 @@ const AvailableMovesPage = () => {
                           {t('moves:itemCount', { count: selectedMove.totalItemCount })}
                         </span>
                         <span className="text-xs px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 rounded-full">
-                          {crewLabel(t, selectedMove) ?? '-'}
+                          {crewText(selectedMove)}
                         </span>
+                        {earnsAtCrew(selectedMove) && (
+                          <span className="text-xs px-2 py-0.5 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded-full">
+                            {earnsAtCrew(selectedMove)}
+                          </span>
+                        )}
                         {selectedMove.vehicleType && (
                           <span className="text-xs px-2 py-0.5 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 rounded-full">
                             {vehicleTypeLabel(t, selectedMove.vehicleType)}
@@ -502,8 +522,13 @@ const AvailableMovesPage = () => {
                       </span>
                       <span className="text-xs px-2.5 py-1 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 rounded-full flex items-center gap-1">
                         <UsersIcon className="w-3 h-3" />
-                        {crewLabel(t, move) ?? '-'}
+                        {crewText(move)}
                       </span>
+                      {earnsAtCrew(move) && (
+                        <span className="text-xs px-2.5 py-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded-full">
+                          {earnsAtCrew(move)}
+                        </span>
+                      )}
                       {move.vehicleType && (
                         <span className="text-xs px-2.5 py-1 bg-neutral-100 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 rounded-full flex items-center gap-1">
                           <TruckIcon className="w-3 h-3" />

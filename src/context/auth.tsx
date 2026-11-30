@@ -73,6 +73,8 @@ export type User = {
     // Why the driver was rejected or suspended, and when (plan legal/10, D5).
     verificationReason?: string | null
     verificationDecidedAt?: string | null
+    /** Driver + active helpers (crew master §4); null when unknown. */
+    crewSize?: number | null
   }
 }
 

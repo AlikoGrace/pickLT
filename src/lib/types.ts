@@ -53,6 +53,8 @@ export interface MoverProfileDoc extends AppwriteDoc {
   currentLatitude: number | null
   currentLongitude: number | null
   locationUpdatedAt?: string | null
+  /** Driver + active helpers (crew master §4); null on rows before the sync. */
+  crewSize?: number | null
   languages: string[]
   // Vehicle entity pointer + rental confirmation (master §4.3). Optional:
   // rows written before the schema change carry none of them.

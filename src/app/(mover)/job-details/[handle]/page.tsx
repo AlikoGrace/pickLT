@@ -46,7 +46,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import DropJobButton from '@/components/mover/DropJobButton'
 import { RELEASABLE_STATUSES, RELEASED_STATUS, WITHDRAWABLE_STATUSES } from '@/lib/mover-release'
 import type { TFunction } from 'i18next'
-import { crewLabel } from '@/components/mover/crewLabel'
+import { crewLabel, netAtCrew, offerCrewLines } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 import { installHeaders } from '@/lib/install-id'
@@ -553,17 +553,25 @@ export default function MoverMoveDetailsPage() {
   // The itemised v3 estimate stored with the row (pricing master D13); null on
   // moves booked before the engine — those show the plain total only.
   const moveBreakdown = parseBreakdown(move.priceBreakdown)
-  // "Crew: driver + N helpers" from the total `crewSize` (crew master §5).
-  const crewText = crewLabel(t, move)
+  // An open job (not yet this mover's): the crew they must bring and the
+  // client's extra helpers, and the pay billed for their own crew (BACKLOG 27,
+  // plan crew/2). An assigned job: "Crew: driver + N helpers" from the billed
+  // `crewSize` (crew master §5).
+  const myCrew = user?.moverDetails?.crewSize ?? null
+  const openOffer = !isAssignedMover && offerCrewLines(t, move).length > 0
+  const crewText = openOffer ? offerCrewLines(t, move).join('. ') : crewLabel(t, move)
 
   // Drivers see what they EARN — net after the platform fee (plan 7, owner
   // decision 2026-10-02). `totalPrice` stays the customer's gross for the
   // breakdown card and the "Customer pays" line.
-  const payout = moverPayoutEur({
-    estimatedPrice: totalPrice,
-    finalPrice,
-    priceBreakdown: moveBreakdown,
-  })
+  const payoutAtCrew = openOffer ? netAtCrew(move, myCrew) : null
+  const payout =
+    payoutAtCrew ??
+    moverPayoutEur({
+      estimatedPrice: totalPrice,
+      finalPrice,
+      priceBreakdown: moveBreakdown,
+    })
   const payoutHelper = t('booking:pricing.payout.helper', {
     rate: formatPercent(payoutRatesFrom(moveBreakdown).feeRate),
   })
@@ -622,6 +630,11 @@ export default function MoverMoveDetailsPage() {
             {formatMoney(payout, { currency })}
           </p>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">{payoutHelper}</p>
+          {payoutAtCrew !== null && myCrew !== null && (
+            <p className="text-xs text-green-700 dark:text-green-300 mt-0.5">
+              {t('booking:pricing.moverCrew.netAtYourCrew', { amount: formatMoney(payoutAtCrew, { currency }), crew: myCrew })}
+            </p>
+          )}
         </div>
       </div>
 

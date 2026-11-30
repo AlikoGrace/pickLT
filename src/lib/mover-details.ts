@@ -44,6 +44,13 @@ export function moverDetailsOf(moverProfile: MoverProfileDoc): MoverDetails {
     feeStanding: moverProfile.feeStanding ?? 'ok',
     verificationReason: moverProfile.verificationReason?.trim() || null,
     verificationDecidedAt: moverProfile.verificationDecidedAt ?? null,
+    // The driver's own crew: the offers' crew gate and "you earn" (BACKLOG 27).
+    crewSize:
+      typeof moverProfile.crewSize === 'number' && Number.isFinite(moverProfile.crewSize) && moverProfile.crewSize >= 1
+        ? Math.round(moverProfile.crewSize)
+        : Array.isArray(moverProfile.crew_members)
+          ? 1 + moverProfile.crew_members.filter((m) => m.role !== 'driver' && m.isActive !== false).length
+          : null,
   }
 }
 

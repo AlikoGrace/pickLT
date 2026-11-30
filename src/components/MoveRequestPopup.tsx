@@ -32,7 +32,7 @@ import { moveSubtitle, moveTypeAndCategoryValue, requestCategoryAndType } from '
 import { Trans, useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatSeconds, formatWeightKg } from '@/lib/format'
-import { crewLabel } from '@/components/mover/crewLabel'
+import { crewLabel, netAtCrew, offerCrewLines } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { installHeaders } from '@/lib/install-id'
 import QueueNoticeOffer from '@/components/mover/QueueNoticeOffer'
@@ -655,8 +655,12 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
     if (!incoming || feeBlocked) return null
 
     const move = incoming.move
-    // `crewSize` is the total charged crew — shown as "driver + N helpers", no +1.
-    const crewText = move ? crewLabel(t, move) : null
+    // The crew this mover must bring (the minimum crew) and the client's extra
+    // helpers, from the stored quote (BACKLOG 27, plan crew/2). Without a quote,
+    // the total charged crew as before ("driver + N helpers", no +1).
+    const crewLines = move ? offerCrewLines(t, move) : []
+    const crewText = crewLines.length > 0 ? crewLines.join('. ') : move ? crewLabel(t, move) : null
+    const myCrew = user?.moverDetails?.crewSize ?? null
 
     // Build gallery images from the move
     const galleryImages: string[] = []
@@ -673,7 +677,14 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
     // the move's stored price, as before.
     const payout = offerPayout(incoming)
     const approachKm = offerApproachKm(incoming)
-    const earnings = payout ?? (move?.estimatedPrice != null ? move.estimatedPrice : null)
+    // The offer's payout is priced for this mover's crew; without one, the
+    // stored quote billed for the crew, else the stored price as before.
+    const earnings =
+      payout ?? (move ? netAtCrew(move, myCrew) : null) ?? (move?.estimatedPrice != null ? move.estimatedPrice : null)
+    const earningsAtCrew =
+      earnings !== null && myCrew !== null && move && offerCrewLines(t, move).length > 0
+        ? t('booking:pricing.moverCrew.netAtYourCrew', { amount: formatMoney(earnings, { currency: moveCurrency(move) }), crew: myCrew })
+        : null
     // The offer is in the move's own currency (plan currency/0).
     const currency = moveCurrency(move)
     const offerNote =
@@ -855,6 +866,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
                     {formatMoney(earnings, { compact: true, currency })}
                   </span>
                 </div>
+                {earningsAtCrew && <p className="mt-1 text-xs text-green-700/90 dark:text-green-300/90">{earningsAtCrew}</p>}
                 {offerNote}
               </div>
             )}
