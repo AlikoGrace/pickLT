@@ -54,6 +54,7 @@ export function AuthGate({ children, redirectBack, fallback }: AuthGateProps) {
       packingMaterials: moveSearch.packingMaterials,
       arrivalWindow: moveSearch.arrivalWindow,
       extraHelpers: moveSearch.extraHelpers,
+      allowSmallerCrew: moveSearch.allowSmallerCrew,
       vehicleType: moveSearch.vehicleType,
       additionalServices: moveSearch.additionalServices,
       storageWeeks: moveSearch.storageWeeks,

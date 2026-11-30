@@ -34,6 +34,7 @@ import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
 import { isPhoneFallbackOpen } from '@/lib/call-state'
 import { parseBreakdown } from '@/lib/pricingEngine'
+import { clientShortCrewLine } from '@/lib/short-crew-display'
 import { useTranslation } from 'react-i18next'
 import { claimMoveCancellation, markMoveCancellationExplained } from '@/lib/cancellation-alerts'
 
@@ -610,6 +611,8 @@ const InstantMovePage = () => {
   const breakdown = parseBreakdown(moveData?.priceBreakdown)
   // Every amount of this move is in the move's own currency (plan currency/0).
   const currency = moveCurrency({ currency: moveData?.currency ?? breakdown?.currency })
+  // A smaller crew is coming (plan crew/3): "Crew of N (smaller crew, you save X)".
+  const shortCrewText = clientShortCrewLine(t, breakdown, currency)
   const itemCount = moveData?.totalItemCount || 0
   const pickupDisplay = moveData?.pickupLocation || t('booking:pickup.label')
   const dropoffDisplay = moveData?.dropoffLocation || t('booking:dropoff.label')
@@ -781,7 +784,7 @@ const InstantMovePage = () => {
           </div>
           <div className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
             <HugeiconsIcon icon={UserMultiple02Icon} size={14} strokeWidth={1.5} />
-            <span>{crewLabel(t, { crewSize: mover.crewSize })}</span>
+            <span>{shortCrewText ?? crewLabel(t, { crewSize: mover.crewSize })}</span>
           </div>
         </div>
 

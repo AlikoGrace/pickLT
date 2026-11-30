@@ -33,6 +33,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { formatSeconds, formatWeightKg } from '@/lib/format'
 import { crewLabel, netAtCrew, offerCrewLines } from '@/components/mover/crewLabel'
+import { shortCrewJob, shortCrewJobLine } from '@/lib/short-crew-display'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { installHeaders } from '@/lib/install-id'
 import QueueNoticeOffer from '@/components/mover/QueueNoticeOffer'
@@ -62,6 +63,8 @@ interface MoveDetails {
   /** Helpers the client added on top of the tier (crew master D2). */
   extraHelpers?: number | null
   priceBreakdown?: string | null
+  /** Whether the client allows a smaller crew (plan crew/3); absent = allowed. */
+  allowSmallerCrew?: boolean | null
   vehicleType: string | null
   coverPhotoId: string | null
   galleryPhotoIds: string[]
@@ -658,9 +661,18 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
     // The crew this mover must bring (the minimum crew) and the client's extra
     // helpers, from the stored quote (BACKLOG 27, plan crew/2). Without a quote,
     // the total charged crew as before ("driver + N helpers", no +1).
-    const crewLines = move ? offerCrewLines(t, move) : []
-    const crewText = crewLines.length > 0 ? crewLines.join('. ') : move ? crewLabel(t, move) : null
     const myCrew = user?.moverDetails?.crewSize ?? null
+    // A smaller crew's offer (plan crew/3): only sent once the short-crew
+    // fallback is active; it says so instead of asking for the minimum crew.
+    const shortJob = shortCrewJob(move, myCrew)
+    const crewLines = shortJob ? [] : move ? offerCrewLines(t, move) : []
+    const crewText = shortJob
+      ? shortCrewJobLine(t, shortJob, moveCurrency(move))
+      : crewLines.length > 0
+        ? crewLines.join('. ')
+        : move
+          ? crewLabel(t, move)
+          : null
 
     // Build gallery images from the move
     const galleryImages: string[] = []
@@ -680,9 +692,12 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
     // The offer's payout is priced for this mover's crew; without one, the
     // stored quote billed for the crew, else the stored price as before.
     const earnings =
-      payout ?? (move ? netAtCrew(move, myCrew) : null) ?? (move?.estimatedPrice != null ? move.estimatedPrice : null)
+      payout ??
+      (shortJob ? shortJob.payout : null) ??
+      (move ? netAtCrew(move, myCrew) : null) ??
+      (move?.estimatedPrice != null ? move.estimatedPrice : null)
     const earningsAtCrew =
-      earnings !== null && myCrew !== null && move && offerCrewLines(t, move).length > 0
+      earnings !== null && myCrew !== null && move && (shortJob !== null || offerCrewLines(t, move).length > 0)
         ? t('booking:pricing.moverCrew.netAtYourCrew', { amount: formatMoney(earnings, { currency: moveCurrency(move) }), crew: myCrew })
         : null
     // The offer is in the move's own currency (plan currency/0).

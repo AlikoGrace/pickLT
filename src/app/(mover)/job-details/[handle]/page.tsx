@@ -47,6 +47,7 @@ import DropJobButton from '@/components/mover/DropJobButton'
 import { RELEASABLE_STATUSES, RELEASED_STATUS, WITHDRAWABLE_STATUSES } from '@/lib/mover-release'
 import type { TFunction } from 'i18next'
 import { crewLabel, netAtCrew, offerCrewLines } from '@/components/mover/crewLabel'
+import { shortCrewJob, shortCrewJobLine } from '@/lib/short-crew-display'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 import { installHeaders } from '@/lib/install-id'
@@ -126,6 +127,8 @@ interface MoveData {
   dropoffLongitude: number | null
   /** `moves.priceBreakdown` — v3 JSON written by the server; null on older rows. */
   priceBreakdown?: string | null
+  /** Whether the client allows a smaller crew (plan crew/3); absent = allowed. */
+  allowSmallerCrew?: boolean | null
   paymentMethod: string | null
   isBusinessMove: boolean
   companyName: string
@@ -257,6 +260,7 @@ function docToMoveData(doc: any): MoveData {
     companyName: doc.companyName ?? '',
     vatId: doc.vatId ?? '',
     priceBreakdown: doc.priceBreakdown ?? null,
+    allowSmallerCrew: typeof doc.allowSmallerCrew === 'boolean' ? doc.allowSmallerCrew : null,
   }
 }
 
@@ -558,13 +562,21 @@ export default function MoverMoveDetailsPage() {
   // plan crew/2). An assigned job: "Crew: driver + N helpers" from the billed
   // `crewSize` (crew master §5).
   const myCrew = user?.moverDetails?.crewSize ?? null
-  const openOffer = !isAssignedMover && offerCrewLines(t, move).length > 0
-  const crewText = openOffer ? offerCrewLines(t, move).join('. ') : crewLabel(t, move)
+  // A smaller crew's job (plan crew/3): an open one priced for this mover's
+  // crew, or an assigned one booked short. It says so instead of asking for
+  // the minimum crew, and pays the short-crew price.
+  const shortJob = shortCrewJob(move, isAssignedMover ? null : myCrew)
+  const openOffer = !isAssignedMover && (shortJob !== null || offerCrewLines(t, move).length > 0)
+  const crewText = shortJob
+    ? shortCrewJobLine(t, shortJob, currency)
+    : openOffer
+      ? offerCrewLines(t, move).join('. ')
+      : crewLabel(t, move)
 
   // Drivers see what they EARN — net after the platform fee (plan 7, owner
   // decision 2026-10-02). `totalPrice` stays the customer's gross for the
   // breakdown card and the "Customer pays" line.
-  const payoutAtCrew = openOffer ? netAtCrew(move, myCrew) : null
+  const payoutAtCrew = openOffer ? (shortJob ? shortJob.payout : netAtCrew(move, myCrew)) : null
   const payout =
     payoutAtCrew ??
     moverPayoutEur({

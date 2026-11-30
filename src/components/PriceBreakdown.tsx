@@ -123,7 +123,8 @@ export function breakdownRows(t: TFunction, b: QuoteBreakdown): BreakdownRow[] {
       key: 'labor',
       label: t('booking:pricing.line.labor.label', {
         defaultValue: 'Crew labour ({{crew}} × {{rate}} × {{hours}})',
-        crew: formatNumber(profile.crew),
+        // A short-crew quote (plan crew/3) bills the crew that comes.
+        crew: formatNumber(b.shortCrew ? b.shortCrew.crew : profile.crew),
         rate: money(b.rates[`tier.${b.tier}.laborRatePerHour`] ?? 0),
         hours: formatNumber(profile.billableHours, { maximumFractionDigits: 2 }) + ' h',
       }),
@@ -139,6 +140,12 @@ export function breakdownRows(t: TFunction, b: QuoteBreakdown): BreakdownRow[] {
         hours: formatNumber(profile.billableHours, { maximumFractionDigits: 2 }) + ' h',
       }),
       amount: lines.extraHelpers ?? 0,
+    },
+    {
+      // The smaller crew's workload premium (plan crew/3); zero rows are dropped.
+      key: 'workloadPremium',
+      label: t('booking:pricing.line.workloadPremium.label', { defaultValue: 'Workload premium (smaller crew)' }),
+      amount: lines.workloadPremium ?? 0,
     },
     {
       key: 'items',

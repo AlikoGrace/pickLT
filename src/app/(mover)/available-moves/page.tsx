@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next'
 import { arrivalWindowLabel, floorLevelLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 import { moverPayoutEur } from '@/lib/moverPayout'
 import { crewLabel, offerCrewLines } from '@/components/mover/crewLabel'
+import { shortCrewJob, shortCrewJobLine, type ShortCrewOfferWire } from '@/lib/short-crew-display'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 
 interface NearbyMove {
@@ -60,6 +61,8 @@ interface NearbyMove {
   extraHelpers?: number | null
   /** The signed-in mover's own crew, driver included: `payout` is for it (BACKLOG 27). */
   moverCrewSize?: number | null
+  /** A smaller crew's job (plan crew/3); `payout` is then the short-crew pay. */
+  shortCrewOffer?: ShortCrewOfferWire | null
   vehicleType: string | null
   moveDate: string | null
   arrivalWindow: string | null
@@ -101,12 +104,16 @@ const AvailableMovesPage = () => {
     typeof m.payout === 'number' && Number.isFinite(m.payout) ? m.payout : moverPayoutEur(m)
   // The crew the mover must bring and the client's extra helpers (BACKLOG 27);
   // without a quote, the charged crew as before.
+  // A smaller crew's job (plan crew/3) says so instead of asking for the
+  // minimum crew; its payout already carries the workload premium.
   const crewText = (m: NearbyMove): string => {
+    const short = shortCrewJob(m, m.moverCrewSize)
+    if (short) return shortCrewJobLine(t, short, moveCurrency(m))
     const lines = offerCrewLines(t, m)
     return lines.length > 0 ? lines.join('. ') : (crewLabel(t, m) ?? '-')
   }
   const earnsAtCrew = (m: NearbyMove): string | null =>
-    typeof m.moverCrewSize === 'number' && offerCrewLines(t, m).length > 0
+    typeof m.moverCrewSize === 'number' && (shortCrewJob(m, m.moverCrewSize) !== null || offerCrewLines(t, m).length > 0)
       ? t('booking:pricing.moverCrew.netAtYourCrew', {
           amount: formatMoneyRounded(earnings(m), { currency: moveCurrency(m) }),
           crew: m.moverCrewSize,

@@ -26,6 +26,7 @@ import { Fragment, useCallback, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { SectionHeading, SectionSubheading } from '@/components/listings/SectionHeading'
 import PriceBreakdown from '@/components/PriceBreakdown'
+import SmallerCrewToggle from '@/components/booking/SmallerCrewToggle'
 import { useQuoteCurrency } from '@/components/DisplayCurrency'
 import { catalogForMarket } from '@/lib/currency'
 import { crewLabel } from '@/components/mover/crewLabel'
@@ -116,6 +117,8 @@ const Page = () => {
     avoidEveningDelivery,
     // Step 7
     extraHelpers,
+    allowSmallerCrew,
+    setAllowSmallerCrew,
     vehicleType,
     truckAccess,
     heavyItems,
@@ -314,6 +317,8 @@ const Page = () => {
           customItems: basket.customItems,
           totalItemCount,
           extraHelpers,
+          // Consent to a smaller crew if no full crew is free (plan crew/3).
+          allowSmallerCrew,
           packingServiceLevel,
           packingMaterials: Array.isArray(packingMaterials) ? packingMaterials : [],
           packingNotes,
@@ -366,7 +371,7 @@ const Page = () => {
     dropoffApartmentUnit, moveDate, moveType, homeType, floorLevel, elevatorAvailable,
     parkingSituation, pickupArrangeHaltverbot, dropoffFloorLevel, dropoffElevatorAvailable,
     dropoffParkingSituation, dropoffArrangeHaltverbot, packingServiceLevel, packingMaterials,
-    packingNotes, arrivalWindow, flexibility, extraHelpers, vehicleType, additionalServices,
+    packingNotes, arrivalWindow, flexibility, extraHelpers, allowSmallerCrew, vehicleType, additionalServices,
     storageWeeks, contactInfo, routeInfo, routeDistanceMeters,
     routeDurationSeconds, paymentMethod, pickupCountryCode, dropoffCountryCode, reset, router, t,
   ])
@@ -772,6 +777,14 @@ const Page = () => {
                 )}
           </div>
         )}
+
+        {/* Consent to a smaller crew if no full crew is free (plan crew/3) */}
+        <SmallerCrewToggle
+          value={allowSmallerCrew}
+          onChange={setAllowSmallerCrew}
+          quote={quote}
+          config={pricingConfig}
+        />
 
         {paymentMethod && (
           <>

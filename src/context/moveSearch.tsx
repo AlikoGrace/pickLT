@@ -239,6 +239,8 @@ type MoveSearchState = {
   // Step 7 - Crew & Vehicle
   /** Helpers added on top of the tier crew, 0…`crew.maxExtraHelpers` (crew master D2). */
   extraHelpers: number
+  /** Consent to a smaller crew when no full crew is free (plan crew/3, default true). */
+  allowSmallerCrew: boolean
   vehicleType: VehicleType | null
   truckAccess: TruckAccess | null
   heavyItems: HeavyItem[]
@@ -324,6 +326,7 @@ type MoveSearchActions = {
 
   // Step 7 actions
   setExtraHelpers: (count: number) => void
+  setAllowSmallerCrew: (allow: boolean) => void
   setVehicleType: (type: VehicleType | null) => void
   setTruckAccess: (access: TruckAccess | null) => void
   toggleHeavyItem: (itemId: string) => void
@@ -411,6 +414,7 @@ const defaultState: MoveSearchState = {
 
   // Step 7
   extraHelpers: 0,
+  allowSmallerCrew: true,
   vehicleType: null,
   truckAccess: null,
   heavyItems: [],
@@ -503,6 +507,7 @@ const MoveSearchContext = createContext<MoveSearchState & MoveSearchActions>({
 
   // Step 7
   setExtraHelpers: () => {},
+  setAllowSmallerCrew: () => {},
   setVehicleType: () => {},
   setTruckAccess: () => {},
   toggleHeavyItem: () => {},
@@ -591,6 +596,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
 
   // Step 7 state
   const [extraHelpers, setExtraHelpersState] = useState<number>(defaultState.extraHelpers)
+  const [allowSmallerCrew, setAllowSmallerCrew] = useState<boolean>(defaultState.allowSmallerCrew)
   const [vehicleType, setVehicleType] = useState<VehicleType | null>(defaultState.vehicleType)
   const [truckAccess, setTruckAccess] = useState<TruckAccess | null>(defaultState.truckAccess)
   const [heavyItems, setHeavyItems] = useState<HeavyItem[]>(defaultState.heavyItems)
@@ -662,6 +668,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
     if (saved.avoidLunchBreak != null) setAvoidLunchBreak(saved.avoidLunchBreak as boolean)
     if (saved.avoidEveningDelivery != null) setAvoidEveningDelivery(saved.avoidEveningDelivery as boolean)
     if (typeof saved.extraHelpers === 'number') setExtraHelpersState(Math.max(0, Math.floor(saved.extraHelpers)))
+    if (typeof saved.allowSmallerCrew === 'boolean') setAllowSmallerCrew(saved.allowSmallerCrew)
     if (saved.vehicleType) setVehicleType(saved.vehicleType as VehicleType)
     if (saved.truckAccess) setTruckAccess(saved.truckAccess as TruckAccess)
     if (saved.heavyItems) setHeavyItems(saved.heavyItems as HeavyItem[])
@@ -755,6 +762,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
         avoidLunchBreak,
         avoidEveningDelivery,
         extraHelpers,
+        allowSmallerCrew,
         vehicleType,
         truckAccess,
         heavyItems,
@@ -799,7 +807,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
     inventory, customItems,
     packingServiceLevel, packingMaterials, customMaterials, packingBoxQuantities, packingNotes,
     arrivalWindow, flexibility, preferEarliestArrival, avoidLunchBreak, avoidEveningDelivery,
-    extraHelpers, vehicleType, truckAccess, heavyItems, customHeavyItems,
+    extraHelpers, allowSmallerCrew, vehicleType, truckAccess, heavyItems, customHeavyItems,
     additionalServices, storageWeeks,
     coverPhotoId, galleryPhotoIds,
     contactInfo, legalConsent,
@@ -975,6 +983,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
     setAvoidEveningDelivery(defaultState.avoidEveningDelivery)
     // Step 7
     setExtraHelpersState(defaultState.extraHelpers)
+    setAllowSmallerCrew(defaultState.allowSmallerCrew)
     setVehicleType(defaultState.vehicleType)
     setTruckAccess(defaultState.truckAccess)
     setHeavyItems(defaultState.heavyItems)
@@ -1044,6 +1053,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
 
         // Step 7 state
         extraHelpers,
+        allowSmallerCrew,
         vehicleType,
         truckAccess,
         heavyItems,
@@ -1121,6 +1131,7 @@ export const MoveSearchProvider = ({ children }: { children: React.ReactNode }) 
 
         // Step 7 actions
         setExtraHelpers,
+        setAllowSmallerCrew,
         setVehicleType,
         setTruckAccess,
         toggleHeavyItem,

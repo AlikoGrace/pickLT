@@ -38,6 +38,7 @@ import { isPriceConfirmed } from '@/components/PriceBreakdown'
 import MoveRouteMap from '@/components/MoveRouteMap'
 import { toCoordinate } from '@/lib/route-caption'
 import { parseBreakdown } from '@/lib/pricingEngine'
+import { clientShortCrewLine } from '@/lib/short-crew-display'
 import { homeTypeLabel, moveSubtitle, moveTypeLabel } from '@/lib/move-subtitle'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
@@ -542,6 +543,8 @@ export default function MoveDetailsPage() {
   // Every amount of this move is in the move's own currency (plan currency/0);
   // a locally kept move without one shows the user's own.
   const currency = move.currency ?? breakdown?.currency
+  // A smaller crew is doing this move (plan crew/3): "Crew of N (smaller crew, you save X)".
+  const shortCrewText = clientShortCrewLine(t, breakdown, currency)
 
   const pickupDisplay = pickupStreetAddress || pickupLocation || t('booking:pickup.fallback.label')
   const dropoffDisplay = dropoffStreetAddress || dropoffLocation || t('booking:dropoff.fallback.label')
@@ -759,8 +762,12 @@ export default function MoveDetailsPage() {
             {!isInstant && (
               <InfoRow icon={TruckIcon} label={t('booking:field.vehicle.label')} value={vehicleTypeLabel(t, vehicleType)} />
             )}
-            {!isInstant && (
-              <InfoRow icon={UsersIcon} label={t('booking:crew.label')} value={crewLabel(t, { crewSize }) ?? t('common:value.standard.label')} />
+            {(!isInstant || shortCrewText) && (
+              <InfoRow
+                icon={UsersIcon}
+                label={t('booking:crew.label')}
+                value={shortCrewText ?? crewLabel(t, { crewSize }) ?? t('common:value.standard.label')}
+              />
             )}
             {arrivalWindow && (
               <InfoRow icon={CalendarIcon} label={t('booking:arrivalWindow.label')} value={arrivalWindowLabel(t, arrivalWindow)} />
