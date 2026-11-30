@@ -38,6 +38,21 @@ export interface PendingOffer {
   extraHelpers?: number;
   /** The extra helpers the client asked for; present only when this mover brings fewer. */
   extraHelpersRequested?: number;
+  /** A crew negotiation on this price (plan crew/3); absent when none was asked for. */
+  negotiation?: CrewNegotiationState;
+}
+
+/** The crew negotiation on a price prompt, as the server writes it (plan crew/3). */
+export interface CrewNegotiationState {
+  id: string;
+  /** pending (mover answers), countered (client answers), accepted, declined, expired. */
+  status: string;
+  round: number;
+  requestedCrew: number | null;
+  requestedTotal: number | null;
+  counterCrew?: number;
+  counterTotal?: number;
+  expiresAt: string | null;
 }
 
 /** Tolerant reader for `moves.pendingOffer`: a JSON string or an object; anything unusable is `null`. */
@@ -66,7 +81,28 @@ export function parsePendingOffer(raw: unknown): PendingOffer | null {
     approachM: typeof o.approachM === 'number' && Number.isFinite(o.approachM) ? o.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
     ...helperFields(o.extraHelpers, o.extraHelpersRequested),
+    ...negotiationField(o.negotiation),
   };
+}
+
+function negotiationField(raw: unknown): { negotiation?: CrewNegotiationState } {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const r = raw as Record<string, unknown>;
+  if (typeof r.id !== 'string' || !r.id || typeof r.status !== 'string') return {};
+  const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+  const n: CrewNegotiationState = {
+    id: r.id,
+    status: r.status,
+    round: num(r.round) ?? 1,
+    requestedCrew: num(r.requestedCrew),
+    requestedTotal: num(r.requestedTotal),
+    expiresAt: typeof r.expiresAt === 'string' ? r.expiresAt : null,
+  };
+  const counterCrew = num(r.counterCrew);
+  const counterTotal = num(r.counterTotal);
+  if (counterCrew !== null) n.counterCrew = counterCrew;
+  if (counterTotal !== null) n.counterTotal = counterTotal;
+  return { negotiation: n };
 }
 
 function helperFields(billed: unknown, requested: unknown): { extraHelpers?: number; extraHelpersRequested?: number } {

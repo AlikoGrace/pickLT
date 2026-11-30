@@ -99,7 +99,43 @@ export function parsePendingOffer(raw) {
     approachM: typeof v.approachM === 'number' && Number.isFinite(v.approachM) ? v.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
     ...helperFields(v.extraHelpers, v.extraHelpersRequested),
+    ...negotiationField(v.negotiation),
   };
+}
+
+/**
+ * The crew negotiation on a price prompt (plan crew/3), as the apps read it
+ * from `moves.pendingOffer.negotiation`: `{ id, status, round, requestedCrew,
+ * requestedTotal, counterCrew?, counterTotal?, expiresAt }`. Dropped when
+ * malformed.
+ */
+function negotiationField(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  if (typeof raw.id !== 'string' || !raw.id || typeof raw.status !== 'string') return {};
+  const num = (x) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+  const n = {
+    id: raw.id,
+    status: raw.status,
+    round: num(raw.round) ?? 1,
+    requestedCrew: num(raw.requestedCrew),
+    requestedTotal: num(raw.requestedTotal),
+    expiresAt: typeof raw.expiresAt === 'string' ? raw.expiresAt : null,
+  };
+  if (num(raw.counterCrew) !== null) n.counterCrew = num(raw.counterCrew);
+  if (num(raw.counterTotal) !== null) n.counterTotal = num(raw.counterTotal);
+  return { negotiation: n };
+}
+
+/**
+ * The prompt JSON with a negotiation state laid on it and the prompt's
+ * deadline moved to `expiresAt` (plan crew/3): the client keeps the higher
+ * price on offer while a negotiation step is open, and gets a fresh window to
+ * answer it when the negotiation ends without agreement.
+ */
+export function withNegotiation(pendingOfferRaw, negotiation, expiresAtIso) {
+  const p = parsePendingOffer(pendingOfferRaw);
+  if (!p) return null;
+  return JSON.stringify({ ...p, expiresAt: expiresAtIso || p.expiresAt, negotiation });
 }
 
 export function pendingOfferExpired(offer, nowMs) {

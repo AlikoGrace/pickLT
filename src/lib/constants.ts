@@ -22,6 +22,8 @@ export const APPWRITE = {
     // Slug ids, stable across environments like the tax statements.
     VEHICLES: process.env.APPWRITE_COLLECTION_VEHICLES || 'vehicles',
     VEHICLE_EVENTS: process.env.APPWRITE_COLLECTION_VEHICLE_EVENTS || 'vehicle_events',
+    // Crew negotiation on a higher price (plan crew/3); server-only rows.
+    CREW_NEGOTIATIONS: process.env.APPWRITE_COLLECTION_CREW_NEGOTIATIONS || 'crew_negotiations',
   },
 
   // Cloud Functions

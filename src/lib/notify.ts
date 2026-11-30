@@ -31,6 +31,10 @@ export type NotifyType =
   | 'vehicle_verified'
   | 'vehicle_rejected'
   | 'vehicle_confirmation_required'
+  // Crew negotiation on a higher price (plan crew/3); `system` fallback until the enum is widened.
+  | 'crew_request'
+  | 'crew_counter'
+  | 'crew_answer'
   // Fee balance (plan fees/0.master.md §11): i18nKey `fees.*`, params
   // `{ amount, currency, dueDate }`; `system` fallback until the enum is widened.
   | 'fee_due'

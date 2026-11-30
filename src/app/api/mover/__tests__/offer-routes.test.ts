@@ -52,6 +52,10 @@ vi.mock('@/lib/mover-auth', () => ({
     userId: h.session.userId,
     moverProfile: h.store.mover_profiles.find((p) => p.$id === h.session.profileId),
   }),
+  requireVerifiedMover: async () => ({
+    userId: h.session.userId,
+    moverProfile: h.store.mover_profiles.find((p) => p.$id === h.session.profileId),
+  }),
   dailyCapRefusal: async () => null,
   isErrorResponse: () => false,
 }))
@@ -65,6 +69,9 @@ vi.mock('@/lib/notify', () => ({
 
 import { POST as acceptMove } from '../accept-move/route'
 import { POST as offerDecision } from '../../moves/offer-decision/route'
+import { POST as clientCrew } from '../../moves/crew-negotiation/route'
+import { POST as moverCrew } from '../crew-negotiation/route'
+import { priceForCrewSize } from '@/lib/offer-pricing-server'
 import { offerColumns, priceOfferForMover } from '@/lib/offer-pricing-server'
 import { parsePendingOffer } from '@/lib/pending-offer'
 import { parseBreakdown, quoteMove, serializeBreakdown, type QuoteInput } from '@/lib/pricingEngine'
@@ -452,5 +459,94 @@ describe('offer-decision: the client answers', () => {
     expect((await post(offerDecision, { moveId: 'move_1', decision: 'maybe' })).status).toBe(400)
     expect((await post(offerDecision, { decision: 'accept' })).status).toBe(400)
     expect(request('r_far').status).toBe('awaiting_client')
+  })
+})
+
+describe('crew negotiation (plan crew/3, web port)', () => {
+  /** A Medium move agreed at a crew of 2; the crew of 5 asks a higher price (extras restored). */
+  async function promptFromFive() {
+    seed(1)
+    const asked = quoteMove({ ...INPUT, tier: 'regular', extraHelpers: 2 }, null)
+    const agreed = quoteMove({ ...INPUT, tier: 'regular', extraHelpers: 0 }, null)
+    Object.assign(move(), { estimatedPrice: agreed.total, priceBreakdown: serializeBreakdown({ ...asked, total: asked.total }), approachM: null })
+    // Store the quote billed for a crew of 2 (no extras) as the agreed price.
+    const { repriceForCrew } = await import('@/lib/pricingEngine')
+    const atTwo = repriceForCrew(asked, 2)
+    Object.assign(move(), { estimatedPrice: atTwo.total, priceBreakdown: serializeBreakdown(atTwo) })
+    store.mover_profiles.find((p) => p.$id === 'p_far')!.crewSize = 5
+    store.move_requests.push({ $id: 'r5', moveId: 'move_1', moverProfileId: 'p_far', status: 'pending' })
+    store.crew_negotiations = []
+    as('far')
+    const res = await post(acceptMove, { requestId: 'r5', moveId: 'move_1' })
+    const body = await res.json()
+    expect(body.awaitingClient).toBe(true)
+    approach = parsePendingOffer(move().pendingOffer)!.approachM
+    promptMove = { ...move() }
+    return body.total as number
+  }
+  let approach = 0
+  let promptMove: Doc = {}
+  const neg = () => store.crew_negotiations[0]
+  const priceAt = (crew: number) =>
+    priceForCrewSize({ move: promptMove, mover: store.mover_profiles.find((p) => p.$id === 'p_far'), crew, config: {}, approachM: approach })!
+
+  beforeEach(() => {
+    db.createDocument.mockReset().mockImplementation(async (_d: string, col: string, id: string, data: Doc) => {
+      const row = { $id: id, $createdAt: new Date().toISOString(), ...data }
+      ;(store[col] ??= []).push(row)
+      return row
+    })
+  })
+
+  it('options, ask, mover accepts: assigned at the engine price for the asked crew', async () => {
+    const high = await promptFromFive()
+    session.userId = 'client_1'
+    const opts = await (await post(clientCrew, { moveId: 'move_1', action: 'options' })).json()
+    expect(opts.options.map((o: Doc) => o.crew)).toEqual([1, 2, 3])
+    for (const o of opts.options) expect(o.total).toBeLessThan(high)
+    const ask = await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 3 })).json()
+    expect(ask.ok).toBe(true)
+    expect(neg()).toMatchObject({ status: 'pending', requestedCrew: 3 })
+    expect(parsePendingOffer(move().pendingOffer)!.negotiation).toMatchObject({ status: 'pending', requestedCrew: 3 })
+    expect(notifications.some((n) => n.type === 'crew_request')).toBe(true)
+
+    as('far')
+    const status = await (await post(moverCrew, { negotiationId: neg().$id, action: 'status' })).json()
+    expect(status.counterOptions.map((o: Doc) => o.crew)).toEqual([4])
+    const res = await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'accept' })).json()
+    expect(res).toMatchObject({ ok: true, crew: 3 })
+    expect(move()).toMatchObject({ moverProfileId: 'p_far', estimatedPrice: priceAt(3).total, crewSize: '3' })
+    expect(neg()).toMatchObject({ status: 'accepted', agreedCrew: 3 })
+  })
+
+  it('counter then client accepts; only one counter; range and owner refusals', async () => {
+    await promptFromFive()
+    session.userId = 'client_1'
+    await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 1 })
+    expect((await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 2 })).json()).fnCode).toBe('crewNegotiation.notOpen')
+    as('mid')
+    expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'accept' })).json()).fnCode).toBe('request.notOwned')
+    as('far')
+    expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 5 })).json()).fnCode).toBe('crewNegotiation.outOfRange')
+    const counter = await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 2 })).json()
+    expect(counter.ok).toBe(true)
+    expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 3 })).json()).fnCode).toBe('crewNegotiation.notOpen')
+    session.userId = 'client_1'
+    const res = await (await post(clientCrew, { moveId: 'move_1', action: 'respond', decision: 'accept' })).json()
+    expect(res).toMatchObject({ ok: true, crew: 2 })
+    expect(move()).toMatchObject({ moverProfileId: 'p_far', estimatedPrice: priceAt(2).total, crewSize: '2' })
+  })
+
+  it('mover declines: the higher price is back with the client; original confirms it through offer-decision', async () => {
+    await promptFromFive()
+    session.userId = 'client_1'
+    await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 2 })
+    as('far')
+    await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'decline' })
+    expect(parsePendingOffer(move().pendingOffer)!.negotiation!.status).toBe('declined')
+    session.userId = 'client_1'
+    const res = await (await post(clientCrew, { moveId: 'move_1', action: 'respond', decision: 'original' })).json()
+    expect(res).toMatchObject({ ok: true, action: 'clientAccept' })
+    expect(move().moverProfileId).toBe('p_far')
   })
 })

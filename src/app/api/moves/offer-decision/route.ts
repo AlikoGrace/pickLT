@@ -22,6 +22,7 @@ import {
 } from '@/lib/offer-pricing-server'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
 import { CLIENT_NO_ANSWER } from '@/lib/pending-offer'
+import { closeOpenNegotiations } from '@/lib/crew-negotiation-server'
 
 /**
  * POST /api/moves/offer-decision
@@ -86,6 +87,9 @@ export async function POST(req: NextRequest) {
         .catch(() => {})
       return refuse('offer.notPending')
     }
+
+    // The client answered the higher price itself: any crew negotiation on it ends (plan crew/3).
+    await closeOpenNegotiations(databases, pending.requestId)
 
     if (decision === 'decline') {
       await closePendingOffer({

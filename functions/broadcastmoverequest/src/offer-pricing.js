@@ -231,6 +231,31 @@ export function priceForMover({ move, mover, config, approachM, fit }) {
   return priceOfferForMover({ move, mover, config, approachM }) ?? priceForMoverCrew({ move, mover, config });
 }
 
+/**
+ * The move's price for this mover coming with a crew of `crew` people (plan
+ * crew/3, crew negotiation): the mover's offer as if their crew were `crew`.
+ * At or above the minimum crew it is the crew/2 price (extra helpers billed as
+ * far as that crew brings them), below it the short-crew price; never below the
+ * floor (`null`). Always returns an offer when the move has a v3 quote.
+ */
+export function priceForCrewSize({ move, mover, crew, config, approachM }) {
+  const stored = parseBreakdown(move?.priceBreakdown);
+  if (!stored || typeof crew !== 'number' || !Number.isFinite(crew)) return null;
+  const size = Math.floor(crew);
+  if (size < shortCrewFloor(stored)) return null;
+  const asCrew = { ...(mover || {}), crewSize: size };
+  if (size < stored.profile.crew) return priceShortCrewForMover({ move, mover: asCrew, config, approachM });
+  const offer = priceOfferForMover({ move, mover: asCrew, config, approachM });
+  if (offer) return offer;
+  const breakdown = repriceForCrew(stored, size, config);
+  return {
+    breakdown,
+    approachM: typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null,
+    total: breakdown.total,
+    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+  };
+}
+
 /** Columns of a `move_requests` row that carry its price. */
 export function offerColumns(offer) {
   if (!offer) return {};
