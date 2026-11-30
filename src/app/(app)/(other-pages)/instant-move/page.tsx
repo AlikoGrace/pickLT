@@ -815,6 +815,7 @@ const InstantMovePage = () => {
               hasCounterpart={!!moveData?.moverProfileId}
               counterpartName={mover.name}
               fallbackName={t('web:call.party.mover')}
+              showPresence
               className="flex-1 !py-2"
             />
             {/* Phone line: a live move only, folded away under the in-app call (calls plan 4). */}

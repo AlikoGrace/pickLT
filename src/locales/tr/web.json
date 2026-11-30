@@ -2065,6 +2065,14 @@
     },
     "empty": {
       "body": "Henüz mesaj yok. Taşınmanızı planlamak için yazın."
+    },
+    "presence": {
+      "online": {
+        "label": "Çevrimiçi"
+      },
+      "offline": {
+        "label": "Çevrimdışı"
+      }
     }
   },
   "service": {

@@ -2065,6 +2065,14 @@
     },
     "empty": {
       "body": "Nog geen berichten. Stuur een bericht om je verhuizing af te stemmen."
+    },
+    "presence": {
+      "online": {
+        "label": "Online"
+      },
+      "offline": {
+        "label": "Offline"
+      }
     }
   },
   "service": {

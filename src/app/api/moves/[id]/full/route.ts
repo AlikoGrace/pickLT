@@ -9,6 +9,7 @@ import { isOnJob, type JobMove } from '@/lib/mover-position'
 import { PLATFORM_TZ } from '@/lib/constants'
 import { Query } from 'node-appwrite'
 import { isOfferedMover, type OfferRequestRow } from '@/lib/move-offer'
+import { chatPresence } from '@/lib/chat-presence'
 
 /**
  * GET /api/moves/[id]/full
@@ -142,6 +143,9 @@ export async function GET(
         // not for a booking days away, and not after the move has ended.
         currentLatitude: showMoverPosition ? moverProfile.currentLatitude ?? null : null,
         currentLongitude: showMoverPosition ? moverProfile.currentLongitude ?? null : null,
+        // The chat header's online / offline (BACKLOG 19): derived here so the
+        // position timestamp itself never leaves the server.
+        presence: chatPresence(moverProfile),
       } : null,
     }
 

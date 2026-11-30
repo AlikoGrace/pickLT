@@ -1028,6 +1028,7 @@ export default function MoveDetailsPage() {
                 hasCounterpart={hasMoverAssigned}
                 counterpartName={moverInfo.name}
                 fallbackName={t('web:call.party.mover')}
+                showPresence
                 className="mb-4 w-full"
               />
               {/* Report the move or the mover (plan legal/11, DSA notice and action) */}

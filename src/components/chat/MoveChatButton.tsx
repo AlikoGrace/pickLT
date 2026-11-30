@@ -19,6 +19,7 @@ import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { ChatBubbleLeftRightIcon, FlagIcon, PaperAirplaneIcon, PhoneIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import ReportDialog from '@/components/reports/ReportDialog'
 import { withDayDividers } from '@/lib/chat-days'
+import { asChatPresence, CHAT_PRESENCE_POLL_MS, type ChatPresence } from '@/lib/chat-presence'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -32,6 +33,12 @@ interface Props {
   counterpartName: string | null | undefined
   /** The role word used when nobody can be named ("Client", "Your mover"). */
   fallbackName: string
+  /**
+   * Client side: show the mover's real presence under the name (BACKLOG 19),
+   * refreshed every minute while the panel is open. The mover side leaves it
+   * off: nobody can know whether the client is online.
+   */
+  showPresence?: boolean
   className?: string
 }
 
@@ -46,6 +53,7 @@ export default function MoveChatButton({
   hasCounterpart,
   counterpartName,
   fallbackName,
+  showPresence = false,
   className = '',
 }: Props) {
   const { t } = useTranslation()
@@ -63,6 +71,28 @@ export default function MoveChatButton({
   const [reportingId, setReportingId] = useState<string | null>(null)
 
   const enabled = !!moveId && !!authId && hasCounterpart
+  const [presence, setPresence] = useState<ChatPresence>('unknown')
+
+  // The mover's presence while the panel is open: now, then every minute. A
+  // failed refresh keeps the last value; nothing is shown until the first one.
+  useEffect(() => {
+    if (!open || !showPresence || !enabled || !moveId) return
+    let cancelled = false
+    const load = () => {
+      fetch(`/api/moves/${encodeURIComponent(moveId)}/full`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!cancelled && data) setPresence(asChatPresence(data?.mover?.presence))
+        })
+        .catch(() => undefined)
+    }
+    load()
+    const timer = setInterval(load, CHAT_PRESENCE_POLL_MS)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+  }, [open, showPresence, enabled, moveId])
   const closed = isConversationClosed(moveStatus)
 
   // The chat is a modal dialog, which makes everything outside it inert: an
@@ -150,7 +180,22 @@ export default function MoveChatButton({
         <div className="fixed inset-y-0 right-0 flex w-full max-w-md">
           <DialogPanel className="flex h-full w-full flex-col bg-white shadow-xl dark:bg-neutral-900">
             <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 dark:border-neutral-700">
-              <DialogTitle className="text-base font-semibold text-neutral-900 dark:text-white">{name}</DialogTitle>
+              <div className="min-w-0">
+                <DialogTitle className="truncate text-base font-semibold text-neutral-900 dark:text-white">{name}</DialogTitle>
+                {showPresence && presence !== 'unknown' && (
+                  <p
+                    className={`mt-0.5 flex items-center gap-1.5 text-xs ${
+                      presence === 'online' ? 'text-green-600 dark:text-green-400' : 'text-neutral-500 dark:text-neutral-400'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 rounded-full ${presence === 'online' ? 'bg-green-500' : 'bg-neutral-400'}`}
+                    />
+                    {presence === 'online' ? t('web:chat.presence.online.label') : t('web:chat.presence.offline.label')}
+                  </p>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}

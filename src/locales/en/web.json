@@ -2065,6 +2065,14 @@
     },
     "empty": {
       "body": "No messages yet. Write to coordinate your move."
+    },
+    "presence": {
+      "online": {
+        "label": "Online"
+      },
+      "offline": {
+        "label": "Offline"
+      }
     }
   },
   "service": {

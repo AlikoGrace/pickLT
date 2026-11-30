@@ -2065,6 +2065,14 @@
     },
     "empty": {
       "body": "Aucun message pour l’instant. Écrivez pour organiser votre déménagement."
+    },
+    "presence": {
+      "online": {
+        "label": "En ligne"
+      },
+      "offline": {
+        "label": "Hors ligne"
+      }
     }
   },
   "service": {

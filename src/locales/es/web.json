@@ -2065,6 +2065,14 @@
     },
     "empty": {
       "body": "Aún no hay mensajes. Escribe para coordinar tu mudanza."
+    },
+    "presence": {
+      "online": {
+        "label": "En línea"
+      },
+      "offline": {
+        "label": "Desconectado"
+      }
     }
   },
   "service": {
