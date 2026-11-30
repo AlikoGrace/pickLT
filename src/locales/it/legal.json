@@ -7,29 +7,37 @@
     "terms": "Confermo i dati e accetto i <0>termini e condizioni</0>"
   },
   "governingLanguage": {
-    "notice": "Questo documento è una traduzione. È fornita a solo scopo informativo; in caso di discrepanze prevale la versione inglese."
+    "notice": "Questo testo è una traduzione fornita per Sua comodità. Se le versioni linguistiche differiscono, si applica la versione tedesca."
   },
   "help": {
     "faq": {
-      "contactSupport": {
-        "answer": "Puoi contattare il nostro team di assistenza tramite l’opzione «Contattaci» disponibile nell’app.",
-        "question": "Come contatto l’assistenza?"
+      "about": {
+        "what": {
+          "question": "Che cos'è PickLte?",
+          "answer": "PickLte è una piattaforma che mette in contatto chi ha bisogno di un trasloco con traslocatori indipendenti. Lei descrive il trasloco, vede il prezzo, e un traslocatore lo accetta."
+        },
+        "who": {
+          "question": "Chi esegue il mio trasloco?",
+          "answer": "Un traslocatore indipendente, non PickLte. Il Suo contratto di trasloco è con il traslocatore che accetta la Sua richiesta. PickLte procura il contatto e mette a disposizione la prenotazione, il tracciamento e il pagamento."
+        },
+        "where": {
+          "question": "Dove è disponibile PickLte?",
+          "answer": "In Germania, per traslochi che iniziano e terminano in Germania. I traslocatori usano furgoni e piccoli autocarri fino a 3,5 tonnellate."
+        }
       },
-      "manageNotifications": {
-        "answer": "Apri Profilo → Notifiche per scegliere quali avvisi ricevere.",
-        "question": "Come gestisco le notifiche?"
-      },
-      "reportIssue": {
-        "answer": "Usa la sezione «Aiuto e supporto» del tuo profilo per segnalare eventuali problemi.",
-        "question": "Come segnalo un problema?"
-      },
-      "resetPassword": {
-        "answer": "Tocca «Password dimenticata» nella schermata di accesso e segui le istruzioni per reimpostare la password via e-mail.",
-        "question": "Come reimposto la password?"
-      },
-      "updateInfo": {
-        "answer": "Apri Profilo → Modifica profilo per aggiornare i tuoi dati personali in qualsiasi momento.",
-        "question": "Come posso aggiornare i miei dati?"
+      "account": {
+        "password": {
+          "question": "Ho dimenticato la password.",
+          "answer": "Scelga «Password dimenticata» nella pagina di accesso. Riceverà un codice per e-mail per impostare una nuova password."
+        },
+        "language": {
+          "question": "Come cambio la lingua?",
+          "answer": "Sul sito web con il menu delle lingue in alto nella pagina, nelle app in Profilo. Sono disponibili otto lingue."
+        },
+        "delete": {
+          "question": "Come elimino il mio account?",
+          "answer": "Nelle app in Profilo, sul sito web nelle impostazioni del Suo account. Prima Le verrà chiesto di accedere di nuovo. L'eliminazione è possibile quando non ha alcun trasloco in corso o prenotato. I Suoi dati personali sono allora cancellati o resi anonimi. I dettagli si trovano nell'informativa sulla privacy."
+        }
       }
     }
   },
@@ -38,25 +46,62 @@
   },
   "privacy": {
     "effectiveDate": {
-      "label": "Data di entrata in vigore: {{date}}",
-      "value": "20 dicembre 2024"
+      "label": "Ultimo aggiornamento: {{date}}",
+      "value": "24 novembre 2026"
     },
+    "intro": "La presente informativa spiega quali dati personali sono trattati quando usa il sito web PickLte e le app PickLte e PickLte Mover, per quale finalità e quali diritti Le spettano.",
     "section": {
-      "informationCollection": {
-        "body": "Raccogliamo le informazioni essenziali per migliorare la tua esperienza. Sono compresi i dati che fornisci direttamente, come quelli dell’account, e le informazioni raccolte tramite analisi di utilizzo e cookie.",
-        "title": "1. Raccolta delle informazioni"
+      "controller": {
+        "title": "1. Chi è il titolare",
+        "body": "Il titolare del trattamento ai sensi del Regolamento generale sulla protezione dei dati (GDPR) è la società indicata nelle note legali. Può contattarci per qualsiasi questione relativa alla privacy tramite i recapiti ivi indicati."
       },
-      "informationSetting": {
-        "body": "Hai il pieno controllo dei tuoi dati. Gestisci le preferenze sulla privacy, aggiorna i dati personali e personalizza le impostazioni in base alle tue esigenze.",
-        "title": "3. Impostazioni delle informazioni"
+      "data": {
+        "title": "2. Quali dati trattiamo",
+        "body": "• Account: nome, indirizzo e-mail, numero di telefono, foto del profilo, lingua, e se Lei è cliente o traslocatore. Se accede con Google, riceviamo da Google il Suo nome, il Suo indirizzo e-mail e la Sua immagine del profilo.\n• Traslochi: indirizzi di ritiro e di consegna, data e ora, elenco degli oggetti, dettagli sull'accesso e sui piani, note, foto degli oggetti, il nome di un'azienda per un trasloco aziendale, il prezzo e lo stato del trasloco.\n• Per i traslocatori, inoltre: una Sua foto, una foto della Sua patente di guida, il Suo indirizzo e i Suoi dati fiscali, i Suoi veicoli con targa, massa complessiva a pieno carico e foto, i periodi di noleggio, le persone della Sua squadra, i Suoi guadagni e le commissioni della piattaforma.\n• Posizione: si veda la sezione 4.\n• Comunicazione: i messaggi di chat tra cliente e traslocatore relativi a un trasloco e, per le chiamate nell'app, chi ha chiamato chi, quando e per quanto tempo. Le chiamate non sono registrate.\n• Pagamento: importo, momento, metodo e stato di un pagamento. I dati della carta vanno direttamente al fornitore di servizi di pagamento e non sono conservati da noi.\n• Dispositivo e utilizzo: il token per le notifiche push del Suo dispositivo, la versione dell'app, il sistema operativo e i log tecnici con l'indirizzo IP e l'ora di una richiesta.\n• Le recensioni che Lei lascia o riceve."
       },
-      "informationUsage": {
-        "body": "Le informazioni raccolte vengono utilizzate per migliorare i nostri servizi, offrire consigli personalizzati e garantire un’esperienza senza interruzioni. Non condividiamo i tuoi dati senza il tuo consenso esplicito.",
-        "title": "2. Utilizzo delle informazioni"
+      "purposes": {
+        "title": "3. Perché li trattiamo e su quale base giuridica",
+        "body": "• Per gestire il Suo account e per procurare e gestire i traslochi tra clienti e traslocatori: esecuzione di un contratto, art. 6, par. 1, lett. b), GDPR.\n• Per verificare i documenti dei traslocatori prima della loro ammissione, per prevenire abusi e frodi, per mantenere sicura la piattaforma e per individuare e correggere gli errori: il nostro legittimo interesse a una piattaforma sicura e funzionante, art. 6, par. 1, lett. f), GDPR.\n• Per adempiere agli obblighi previsti dalla normativa fiscale e commerciale, compresa la comunicazione dei redditi dei traslocatori all'autorità fiscale ai sensi della legge sulla trasparenza fiscale delle piattaforme (DAC7): obbligo legale, art. 6, par. 1, lett. c), GDPR.\n• Per usare la posizione, la fotocamera, la libreria di foto e le notifiche del Suo dispositivo: il Suo consenso, art. 6, par. 1, lett. a), GDPR, che Lei presta o revoca nelle impostazioni del Suo dispositivo."
       },
-      "securityMeasures": {
-        "body": "Diamo priorità alla sicurezza dei tuoi dati con protocolli di sicurezza avanzati, metodi di crittografia e verifiche periodiche per proteggerli da accessi non autorizzati o violazioni.",
-        "title": "4. Misure di sicurezza"
+      "location": {
+        "title": "4. Posizione",
+        "body": "La posizione di un traslocatore è rilevata soltanto mentre il traslocatore è online o impegnato in un incarico. Un cliente vede la posizione di un traslocatore solo per il proprio trasloco e mentre tale trasloco è in corso. Prima di allora, i clienti che cercano un traslocatore vedono soltanto posizioni approssimative.\n\nQuando un traslocatore va offline e non è impegnato in un incarico, la posizione memorizzata è cancellata. Non è conservata alcuna cronologia dei percorsi.\n\nI clienti possono consentire all'app di usare la loro posizione per compilare l'indirizzo di ritiro. Ciò è facoltativo."
+      },
+      "photos": {
+        "title": "5. Foto e documenti",
+        "body": "Le foto di un trasloco possono essere visualizzate soltanto dal cliente, dal traslocatore che ha accettato il trasloco e dai traslocatori ai quali è mostrata la richiesta aperta. Sono fornite tramite link che scadono dopo breve tempo.\n\nLe patenti di guida e gli altri documenti dei traslocatori possono essere visualizzati soltanto dal traslocatore e dal personale che li esamina."
+      },
+      "recipients": {
+        "title": "6. Chi riceve i dati",
+        "body": "L'altra parte di un trasloco riceve quanto è necessario per eseguirlo. Il cliente vede il nome, la foto, il veicolo e le recensioni del traslocatore e, durante il trasloco, la posizione del traslocatore. Il traslocatore vede il nome del cliente, gli indirizzi, gli oggetti e le foto. I numeri di telefono sono trasmessi soltanto dove ciò è necessario per un trasloco accettato. Le chiamate possono essere effettuate nell'app senza rivelare alcun numero.\n\nCi avvaliamo di fornitori di servizi che trattano dati per nostro conto e in base a un contratto:\n\n• Appwrite: database, archiviazione di file, accesso e invio delle notifiche, con hosting a Francoforte, Germania.\n• Vercel: hosting del sito web.\n• Stripe: elaborazione dei pagamenti e versamenti. Stripe è a sua volta titolare del trattamento per una parte di queste operazioni.\n• Mapbox: mappe, ricerca di indirizzi e calcolo dei percorsi.\n• Google: accesso con Google e invio delle notifiche push (Firebase Cloud Messaging).\n• LiveKit: trasmissione delle chiamate nell'app.\n• Sentry: segnalazioni di errori, conservate nell'UE, dalle quali i dati personali sono rimossi prima dell'invio.\n\nTrasmettiamo dati alle autorità dove la legge lo richiede, in particolare i dati sui redditi dei traslocatori all'Ufficio federale centrale delle imposte.\n\nAlcuni di questi fornitori hanno sede negli Stati Uniti o possono trattare dati in tale paese. In tal caso il trasferimento si basa sul Quadro UE-USA per la protezione dei dati personali o sulle clausole contrattuali tipo della Commissione europea.\n\nNon vendiamo dati personali e non li usiamo per la pubblicità di terzi."
+      },
+      "cookies": {
+        "title": "7. Cookie e archiviazione locale sul sito web",
+        "body": "• Un cookie di sessione mantiene attivo il Suo accesso.\n• Un cookie della lingua ricorda la lingua che ha scelto.\n• L'archiviazione locale del browser conserva una prenotazione che ha iniziato, in modo che non vada persa quando ricarica la pagina.\n\nQuesti elementi sono necessari al funzionamento del sito web. Il sito web non usa cookie pubblicitari né strumenti di analisi che tracciano i visitatori da un sito web all'altro. Il monitoraggio degli errori di Sentry registra gli errori tecnici."
+      },
+      "retention": {
+        "title": "8. Per quanto tempo conserviamo i dati",
+        "body": "• Dati dell'account: finché l'account esiste.\n• Dopo l'eliminazione del Suo account: il Suo profilo, le foto, i documenti, gli indirizzi, i messaggi e i dati del dispositivo sono cancellati o resi anonimi. I traslochi completati restano come registrazioni anonime senza il Suo nome.\n• Dati che la normativa fiscale e commerciale ci impone di conservare, come fatture, registrazioni dei pagamenti e i dati identificativi e fiscali dei traslocatori: fino a dieci anni, conservati separatamente con accesso limitato, poi cancellati.\n• Log tecnici: per un breve periodo, secondo quanto necessario per la sicurezza e la risoluzione dei problemi."
+      },
+      "rights": {
+        "title": "9. I Suoi diritti",
+        "body": "Ai sensi del GDPR Lei ha il diritto di:\n\n• ottenere informazioni sui Suoi dati e una loro copia,\n• far rettificare i dati inesatti,\n• far cancellare i dati o farne limitare il trattamento,\n• ricevere in un formato portabile i dati che ha fornito,\n• opporsi al trattamento che si basa sui nostri legittimi interessi,\n• revocare un consenso in qualsiasi momento con effetto per il futuro.\n\nPer esercitare un diritto, scriva ai recapiti indicati nelle note legali. Ha inoltre il diritto di proporre reclamo a un'autorità di controllo per la protezione dei dati, in particolare a quella del Suo luogo di residenza."
+      },
+      "deletion": {
+        "title": "10. Eliminazione del Suo account",
+        "body": "Può eliminare il Suo account autonomamente: nelle app in Profilo, sul sito web nelle impostazioni del Suo account. Per sicurezza Le viene chiesto di accedere di nuovo poco prima. L'eliminazione è possibile quando nessun trasloco è in corso o prenotato e, per i traslocatori, quando nessuna commissione della piattaforma è ancora dovuta e nessun versamento è in sospeso."
+      },
+      "security": {
+        "title": "11. Sicurezza",
+        "body": "I dati sono trasmessi in forma cifrata. L'accesso ai dati è limitato in base al ruolo: ogni utente raggiunge soltanto i propri dati e i traslochi a cui partecipa. L'accesso del personale è limitato a quanto richiesto dal compito ed è registrato."
+      },
+      "automated": {
+        "title": "12. Trattamento automatizzato",
+        "body": "Il prezzo di un trasloco e la selezione dei traslocatori mostrati per una richiesta sono calcolati automaticamente in base ai dati del trasloco. Nessuna decisione che produca effetti giuridici nei Suoi confronti è presa unicamente con mezzi automatizzati. L'ammissione di un traslocatore è decisa da una persona.\n\nLa piattaforma non è destinata a persone di età inferiore a 18 anni."
+      },
+      "changes": {
+        "title": "13. Modifiche alla presente informativa",
+        "body": "Aggiorniamo la presente informativa quando cambiano la piattaforma o la legge. La versione vigente è sempre disponibile in questa pagina."
       }
     }
   },

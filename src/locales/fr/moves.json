@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Déménageur en route"
     },
+    "noMoverFound": {
+      "label": "Aucun déménageur trouvé"
+    },
     "paid": {
       "label": "Payé"
     },

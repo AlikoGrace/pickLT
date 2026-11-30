@@ -389,6 +389,9 @@
     "moverEnRoute": {
       "label": "Przewoźnik w drodze"
     },
+    "noMoverFound": {
+      "label": "Nie znaleziono przewoźnika"
+    },
     "paid": {
       "label": "Opłacona"
     },

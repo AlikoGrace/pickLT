@@ -118,7 +118,8 @@
       "label": "E-mail"
     },
     "fullName": {
-      "label": "Nom complet"
+      "label": "Nom complet",
+      "placeholder": "Saisissez votre nom complet"
     },
     "gender": {
       "label": "Genre",
@@ -379,5 +380,8 @@
     "loadFailed": "Vos appareils n'ont pas pu être chargés.",
     "removeFailed": "L'appareil n'a pas pu être retiré. Veuillez réessayer.",
     "reinstallNote": "Réinstaller l'application ou vider le navigateur compte comme un nouvel appareil."
+  },
+  "confirmProfile": {
+    "title": "Confirmer le profil"
   }
 }

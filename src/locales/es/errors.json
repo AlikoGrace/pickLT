@@ -155,6 +155,10 @@
       "paymentMethodNotFound": "Esa tarjeta ya no existe en nuestro proveedor de pagos.",
       "unauthenticated": "Vuelve a iniciar sesión para eliminar esta tarjeta.",
       "userNotFound": "No se pudo cargar tu cuenta. Vuelve a iniciar sesión."
+    },
+    "edit": {
+      "invalid": "Revisa la fecha de caducidad y el nombre de la tarjeta.",
+      "failed": "No se pudo actualizar la tarjeta. Inténtalo más tarde."
     }
   },
   "crew": {
@@ -452,5 +456,17 @@
     "codeExpired": "Este código ha caducado. Pide uno nuevo.",
     "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo en 15 minutos.",
     "notFound": "Este teléfono ya no está en tu cuenta."
+  },
+  "otp": {
+    "cooldown": "Acabamos de enviar un código. Espera un minuto antes de pedir otro.",
+    "wrongCode": "Ese código no es correcto. Revísalo e inténtalo de nuevo.",
+    "expired": "Este código ha caducado. Pide uno nuevo.",
+    "tooManyAttempts": "Demasiados intentos. Pide un código nuevo.",
+    "notRequested": "No se ha solicitado ningún código. Pide uno nuevo.",
+    "invalidFormat": "Introduce el código de 6 dígitos."
+  },
+  "password": {
+    "tooShort": "Usa al menos 8 caracteres.",
+    "rejected": "No se puede usar esta contraseña. Elige otra."
   }
 }

@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Umzugsprofi unterwegs"
     },
+    "noMoverFound": {
+      "label": "Kein Umzugsprofi gefunden"
+    },
     "paid": {
       "label": "Bezahlt"
     },

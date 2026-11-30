@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Qualsiasi dettaglio utile al nostro team per accedere al luogo",
+    "helper": "Qualsiasi dettaglio che aiuti il traslocatore ad accedere al luogo",
     "label": "Note di accesso (facoltative)",
     "placeholder": "es. corridoio stretto, scale ripide, cantiere all’ingresso",
     "shortLabel": "Note di accesso"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "A che piano si trova l’indirizzo di consegna?"
-    },
-    "floor1": {
-      "option": "1° piano"
-    },
-    "floor2": {
-      "option": "2° piano"
-    },
-    "floor3": {
-      "option": "3° piano"
-    },
-    "floor4": {
-      "option": "4° piano"
     },
     "floor5plus": {
       "option": "5° piano o superiore"

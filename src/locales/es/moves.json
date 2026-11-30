@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Transportista en camino"
     },
+    "noMoverFound": {
+      "label": "No se encontró transportista"
+    },
     "paid": {
       "label": "Pagada"
     },

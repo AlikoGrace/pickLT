@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Verhuizer onderweg"
     },
+    "noMoverFound": {
+      "label": "Geen verhuizer gevonden"
+    },
     "paid": {
       "label": "Betaald"
     },

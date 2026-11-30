@@ -7,29 +7,37 @@
     "terms": "Confirmo los datos y acepto los <0>términos y condiciones</0>"
   },
   "governingLanguage": {
-    "notice": "Este documento es una traducción. Se ofrece únicamente a título informativo; en caso de discrepancia, prevalecerá la versión en inglés."
+    "notice": "Este texto es una traducción facilitada para su comodidad. Si las versiones lingüísticas difieren, se aplica la versión alemana."
   },
   "help": {
     "faq": {
-      "contactSupport": {
-        "answer": "Puedes ponerte en contacto con nuestro equipo de soporte a través de la opción «Contacto» disponible en la aplicación.",
-        "question": "¿Cómo contacto con el soporte?"
+      "about": {
+        "what": {
+          "question": "¿Qué es PickLte?",
+          "answer": "PickLte es una plataforma que pone en contacto a personas que necesitan una mudanza con transportistas independientes. Usted describe la mudanza, ve el precio y un transportista la acepta."
+        },
+        "who": {
+          "question": "¿Quién realiza mi mudanza?",
+          "answer": "Un transportista independiente, no PickLte. Su contrato de mudanza es con el transportista que acepta su solicitud. PickLte facilita el contacto y proporciona la reserva, el seguimiento y el pago."
+        },
+        "where": {
+          "question": "¿Dónde está disponible PickLte?",
+          "answer": "En Alemania, para mudanzas que empiezan y terminan en Alemania. Los transportistas utilizan furgonetas y camiones pequeños de hasta 3,5 toneladas."
+        }
       },
-      "manageNotifications": {
-        "answer": "Abre Perfil → Notificaciones para controlar qué avisos recibes.",
-        "question": "¿Cómo gestiono las notificaciones?"
-      },
-      "reportIssue": {
-        "answer": "Usa la sección «Ayuda y soporte» de tu perfil para informar de cualquier problema que encuentres.",
-        "question": "¿Cómo informo de un problema?"
-      },
-      "resetPassword": {
-        "answer": "Toca «He olvidado mi contraseña» en la pantalla de inicio de sesión y sigue las instrucciones para restablecerla por correo electrónico.",
-        "question": "¿Cómo restablezco mi contraseña?"
-      },
-      "updateInfo": {
-        "answer": "Abre Perfil → Editar perfil para actualizar tus datos personales en cualquier momento.",
-        "question": "¿Cómo puedo actualizar mis datos?"
+      "account": {
+        "password": {
+          "question": "He olvidado mi contraseña.",
+          "answer": "Elija «He olvidado mi contraseña» en la página de inicio de sesión. Recibirá un código por correo electrónico para establecer una nueva contraseña."
+        },
+        "language": {
+          "question": "¿Cómo cambio el idioma?",
+          "answer": "En el sitio web, con el menú de idiomas de la parte superior de la página, y en las aplicaciones, en Perfil. Hay ocho idiomas disponibles."
+        },
+        "delete": {
+          "question": "¿Cómo elimino mi cuenta?",
+          "answer": "En las aplicaciones, en Perfil, y en el sitio web, en los ajustes de su cuenta. Antes se le pedirá que vuelva a iniciar sesión. La eliminación es posible cuando no tiene ninguna mudanza en curso o reservada. Sus datos personales se eliminan o se anonimizan entonces. Los detalles figuran en la política de privacidad."
+        }
       }
     }
   },
@@ -38,25 +46,62 @@
   },
   "privacy": {
     "effectiveDate": {
-      "label": "Fecha de entrada en vigor: {{date}}",
-      "value": "20 de diciembre de 2024"
+      "label": "Última actualización: {{date}}",
+      "value": "24 de noviembre de 2026"
     },
+    "intro": "Esta política explica qué datos personales se tratan cuando utiliza el sitio web de PickLte y las aplicaciones PickLte y PickLte Mover, con qué finalidad y qué derechos tiene usted.",
     "section": {
-      "informationCollection": {
-        "body": "Recopilamos la información esencial para mejorar tu experiencia. Esto incluye los datos que facilitas directamente, como los de tu cuenta, así como la información obtenida mediante análisis de uso y cookies.",
-        "title": "1. Recopilación de información"
+      "controller": {
+        "title": "1. Quién es el responsable",
+        "body": "El responsable del tratamiento en el sentido del Reglamento General de Protección de Datos (RGPD) es la empresa indicada en el aviso legal. Puede dirigirse a nosotros para cualquier cuestión de privacidad a través de los datos de contacto que allí figuran."
       },
-      "informationSetting": {
-        "body": "Tienes el control total de tus datos. Gestiona tus preferencias de privacidad, actualiza tus datos personales y adapta la configuración a tus necesidades.",
-        "title": "3. Configuración de la información"
+      "data": {
+        "title": "2. Qué datos tratamos",
+        "body": "• Cuenta: nombre, dirección de correo electrónico, número de teléfono, foto de perfil, idioma, y si usted es cliente o transportista. Si inicia sesión con Google, recibimos de Google su nombre, su dirección de correo electrónico y su imagen de perfil.\n• Mudanzas: direcciones de recogida y de entrega, fecha y hora, la lista de objetos, datos sobre el acceso y las plantas, notas, fotos de los objetos, el nombre de una empresa en una mudanza profesional, el precio y el estado de la mudanza.\n• Además, en el caso de los transportistas: una foto suya, una foto de su permiso de conducir, su dirección y sus datos fiscales, sus vehículos con matrícula, masa máxima autorizada y fotos, los periodos de alquiler, las personas de su equipo, sus ingresos y las comisiones de la plataforma.\n• Ubicación: véase el apartado 4.\n• Comunicación: los mensajes de chat entre cliente y transportista relativos a una mudanza y, en las llamadas dentro de la aplicación, quién llamó a quién, cuándo y durante cuánto tiempo. Las llamadas no se graban.\n• Pago: importe, momento, método y estado de un pago. Los datos de la tarjeta van directamente al proveedor de pagos y nosotros no los almacenamos.\n• Dispositivo y uso: el token de notificaciones push de su dispositivo, la versión de la aplicación, el sistema operativo y los registros técnicos con la dirección IP y la hora de una solicitud.\n• Las valoraciones que usted da o recibe."
       },
-      "informationUsage": {
-        "body": "La información recopilada se utiliza para mejorar nuestros servicios, ofrecer recomendaciones personalizadas y garantizar una experiencia fluida. No compartimos tus datos sin tu consentimiento explícito.",
-        "title": "2. Uso de la información"
+      "purposes": {
+        "title": "3. Por qué los tratamos y con qué base jurídica",
+        "body": "• Para gestionar su cuenta y para facilitar y tramitar mudanzas entre clientes y transportistas: ejecución de un contrato, art. 6, apartado 1, letra b), del RGPD.\n• Para comprobar los documentos de los transportistas antes de su admisión, para prevenir el uso indebido y el fraude, para mantener la seguridad de la plataforma y para detectar y corregir errores: nuestro interés legítimo en una plataforma segura y que funcione, art. 6, apartado 1, letra f), del RGPD.\n• Para cumplir obligaciones de la legislación fiscal y mercantil, incluida la comunicación de los ingresos de los transportistas a la autoridad tributaria conforme a la Ley de transparencia fiscal de las plataformas (DAC7): obligación legal, art. 6, apartado 1, letra c), del RGPD.\n• Para utilizar la ubicación, la cámara, la galería de fotos y las notificaciones de su dispositivo: su consentimiento, art. 6, apartado 1, letra a), del RGPD, que usted otorga o retira en los ajustes de su dispositivo."
       },
-      "securityMeasures": {
-        "body": "Damos prioridad a la seguridad de tus datos con protocolos de seguridad avanzados, métodos de cifrado y auditorías periódicas para protegerlos frente a accesos no autorizados o filtraciones.",
-        "title": "4. Medidas de seguridad"
+      "location": {
+        "title": "4. Ubicación",
+        "body": "La posición de un transportista se registra únicamente mientras el transportista está conectado o en un trabajo. Un cliente ve la posición de un transportista solo para su propia mudanza y mientras esa mudanza está en curso. Antes de eso, los clientes que buscan un transportista solo ven posiciones aproximadas.\n\nCuando un transportista se desconecta y no está en un trabajo, la posición almacenada se elimina. No se conserva un historial de rutas.\n\nLos clientes pueden permitir que la aplicación utilice su ubicación para rellenar la dirección de recogida. Esto es opcional."
+      },
+      "photos": {
+        "title": "5. Fotos y documentos",
+        "body": "Las fotos de una mudanza solo pueden verlas el cliente, el transportista que aceptó la mudanza y los transportistas a los que se muestra la solicitud abierta. Se entregan mediante enlaces que caducan al cabo de poco tiempo.\n\nLos permisos de conducir y otros documentos de los transportistas solo pueden verlos el propio transportista y el personal que los revisa."
+      },
+      "recipients": {
+        "title": "6. Quién recibe los datos",
+        "body": "La otra parte de una mudanza recibe lo necesario para llevarla a cabo. El cliente ve el nombre, la foto, el vehículo y las valoraciones del transportista y, durante la mudanza, la posición del transportista. El transportista ve el nombre del cliente, las direcciones, los objetos y las fotos. Los números de teléfono solo se transmiten cuando es necesario para una mudanza aceptada. Las llamadas pueden realizarse en la aplicación sin revelar ningún número.\n\nRecurrimos a proveedores de servicios que tratan datos por encargo nuestro y con arreglo a un contrato:\n\n• Appwrite: base de datos, almacenamiento de archivos, inicio de sesión y envío de notificaciones, alojado en Fráncfort, Alemania.\n• Vercel: alojamiento del sitio web.\n• Stripe: procesamiento de pagos y abonos. Stripe es a su vez responsable del tratamiento para una parte de estas operaciones.\n• Mapbox: mapas, búsqueda de direcciones y cálculo de rutas.\n• Google: inicio de sesión con Google y envío de notificaciones push (Firebase Cloud Messaging).\n• LiveKit: transmisión de las llamadas dentro de la aplicación.\n• Sentry: informes de errores, almacenados en la UE, de los que se eliminan los datos personales antes de enviarlos.\n\nTransmitimos datos a las autoridades cuando la ley lo exige, en particular los datos de ingresos de los transportistas a la Oficina Federal Central de Impuestos.\n\nAlgunos de estos proveedores tienen su sede en Estados Unidos o pueden tratar datos allí. En ese caso, la transferencia se basa en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea.\n\nNo vendemos datos personales ni los utilizamos para publicidad de terceros."
+      },
+      "cookies": {
+        "title": "7. Cookies y almacenamiento local en el sitio web",
+        "body": "• Una cookie de sesión mantiene su sesión iniciada.\n• Una cookie de idioma recuerda el idioma que ha elegido.\n• El almacenamiento local del navegador conserva una reserva que usted ha iniciado para que no se pierda al recargar la página.\n\nEstos elementos son necesarios para que el sitio web funcione. El sitio web no utiliza cookies publicitarias ni herramientas de análisis que rastreen a los visitantes entre sitios web. La supervisión de errores de Sentry registra errores técnicos."
+      },
+      "retention": {
+        "title": "8. Cuánto tiempo conservamos los datos",
+        "body": "• Datos de la cuenta: mientras exista la cuenta.\n• Después de que elimine su cuenta: su perfil, sus fotos, documentos, direcciones, mensajes y datos del dispositivo se eliminan o se anonimizan. Las mudanzas finalizadas permanecen como registros anónimos sin su nombre.\n• Datos que la legislación fiscal y mercantil nos obliga a conservar, como facturas, justificantes de pago y los datos de identidad y fiscales de los transportistas: hasta diez años, almacenados por separado con acceso restringido, y después eliminados.\n• Registros técnicos: durante un periodo breve, según sea necesario para la seguridad y la resolución de incidencias."
+      },
+      "rights": {
+        "title": "9. Sus derechos",
+        "body": "Conforme al RGPD, usted tiene derecho a:\n\n• obtener información sobre sus datos y una copia de ellos,\n• que se rectifiquen los datos inexactos,\n• que se supriman los datos o se limite su tratamiento,\n• recibir en un formato portable los datos que haya facilitado,\n• oponerse al tratamiento que se base en nuestros intereses legítimos,\n• retirar un consentimiento en cualquier momento con efectos para el futuro.\n\nPara ejercer un derecho, escriba a los datos de contacto del aviso legal. También tiene derecho a presentar una reclamación ante una autoridad de control en materia de protección de datos, en particular la de su lugar de residencia."
+      },
+      "deletion": {
+        "title": "10. Eliminación de su cuenta",
+        "body": "Puede eliminar su cuenta usted mismo: en las aplicaciones, en Perfil, y en el sitio web, en los ajustes de su cuenta. Por seguridad, se le pide que vuelva a iniciar sesión poco antes. La eliminación es posible cuando no hay ninguna mudanza en curso o reservada y, en el caso de los transportistas, cuando no hay ninguna comisión de la plataforma pendiente de pago ni ningún abono pendiente."
+      },
+      "security": {
+        "title": "11. Seguridad",
+        "body": "Los datos se transmiten cifrados. El acceso a los datos está limitado por función: cada usuario accede únicamente a sus propios datos y a las mudanzas en las que participa. El acceso del personal se limita a lo que la tarea requiere y queda registrado."
+      },
+      "automated": {
+        "title": "12. Tratamiento automatizado",
+        "body": "El precio de una mudanza y la selección de transportistas que se muestran para una solicitud se calculan automáticamente a partir de los datos de la mudanza. No se adopta ninguna decisión con efectos jurídicos para usted únicamente por medios automatizados. La admisión de un transportista la decide una persona.\n\nLa plataforma no está destinada a menores de 18 años."
+      },
+      "changes": {
+        "title": "13. Cambios en esta política",
+        "body": "Actualizamos esta política cuando cambian la plataforma o la ley. La versión vigente está siempre disponible en esta página."
       }
     }
   },

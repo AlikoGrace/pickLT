@@ -155,6 +155,10 @@
       "paymentMethodNotFound": "Diese Karte ist bei unserem Zahlungsanbieter nicht mehr vorhanden.",
       "unauthenticated": "Bitte melden Sie sich erneut an, um diese Karte zu entfernen.",
       "userNotFound": "Ihr Konto konnte nicht geladen werden. Bitte melden Sie sich erneut an."
+    },
+    "edit": {
+      "invalid": "Prüfen Sie das Ablaufdatum und den Namen auf der Karte.",
+      "failed": "Die Karte konnte nicht aktualisiert werden. Versuchen Sie es später erneut."
     }
   },
   "crew": {
@@ -452,5 +456,17 @@
     "codeExpired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
     "tooManyAttempts": "Zu viele Versuche. Versuche es in 15 Minuten erneut.",
     "notFound": "Dieses Telefon ist nicht mehr mit deinem Konto verbunden."
+  },
+  "otp": {
+    "cooldown": "Gerade wurde ein Code gesendet. Warten Sie eine Minute, bevor Sie einen neuen anfordern.",
+    "wrongCode": "Dieser Code ist nicht richtig. Prüfen Sie ihn und versuchen Sie es erneut.",
+    "expired": "Dieser Code ist abgelaufen. Fordern Sie einen neuen an.",
+    "tooManyAttempts": "Zu viele Versuche. Fordern Sie einen neuen Code an.",
+    "notRequested": "Es wurde kein Code angefordert. Fordern Sie einen neuen an.",
+    "invalidFormat": "Geben Sie den 6-stelligen Code ein."
+  },
+  "password": {
+    "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
+    "rejected": "Dieses Passwort kann nicht verwendet werden. Wählen Sie ein anderes."
   }
 }

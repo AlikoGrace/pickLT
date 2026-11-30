@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Ekibimizin adrese erişmesine yardımcı olacak tüm ayrıntılar",
+    "helper": "Nakliyecinin adrese ulaşmasına yardımcı olacak her şey",
     "label": "Erişim notları (isteğe bağlı)",
     "placeholder": "örn. dar koridor, dik merdiven, girişte inşaat",
     "shortLabel": "Erişim notları"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "Teslim adresi hangi katta?"
-    },
-    "floor1": {
-      "option": "1. kat"
-    },
-    "floor2": {
-      "option": "2. kat"
-    },
-    "floor3": {
-      "option": "3. kat"
-    },
-    "floor4": {
-      "option": "4. kat"
     },
     "floor5plus": {
       "option": "5. kat ve üzeri"

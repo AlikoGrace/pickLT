@@ -275,6 +275,12 @@ const STATUS_PUSH_TYPE = {
   cancelled_by_mover: 'move_cancelled',
 };
 
+/** Read access on a status-history row: the move's client only. */
+export function historyPermissions(move) {
+  const clientId = relId(move && move.clientId);
+  return clientId ? [Permission.read(Role.user(clientId))] : [];
+}
+
 export default async ({ req, res, log, error }) => {
   // Keep-warm ping (scheduled trigger): short-circuit before any work so the
   // container stays hot. Every phase advance is a tap the mover waits on in
@@ -439,8 +445,9 @@ export default async ({ req, res, log, error }) => {
       changedAt: nowIso,
       note: note || null,
     },
-    // Server-only audit trail — no client in any app reads this collection.
-    []);
+    // The move's client reads these rows for the tracking timeline's step
+    // times (BACKLOG 20); nobody else can.
+    historyPermissions(move));
 
     // Notify the client. Every transition the client cares about now maps to a
     // pushable type — the granular steps used to fall through to `system`

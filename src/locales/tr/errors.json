@@ -155,6 +155,10 @@
       "paymentMethodNotFound": "Bu kart ödeme sağlayıcımızda artık mevcut değil.",
       "unauthenticated": "Bu kartı kaldırmak için lütfen tekrar giriş yapın.",
       "userNotFound": "Hesabınız yüklenemedi. Lütfen tekrar giriş yapın."
+    },
+    "edit": {
+      "invalid": "Son kullanma tarihini ve kart üzerindeki adı kontrol edin.",
+      "failed": "Kart güncellenemedi. Daha sonra tekrar deneyin."
     }
   },
   "crew": {
@@ -452,5 +456,17 @@
     "codeExpired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
     "tooManyAttempts": "Çok fazla deneme. 15 dakika sonra tekrar deneyin.",
     "notFound": "Bu telefon artık hesabınızda kayıtlı değil."
+  },
+  "otp": {
+    "cooldown": "Az önce bir kod gönderildi. Yeni bir kod istemeden önce bir dakika bekleyin.",
+    "wrongCode": "Bu kod doğru değil. Kontrol edip tekrar deneyin.",
+    "expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
+    "tooManyAttempts": "Çok fazla deneme. Yeni bir kod isteyin.",
+    "notRequested": "Kod istenmedi. Yeni bir kod isteyin.",
+    "invalidFormat": "6 haneli kodu girin."
+  },
+  "password": {
+    "tooShort": "En az 8 karakter kullanın.",
+    "rejected": "Bu şifre kullanılamaz. Başka bir şifre seçin."
   }
 }

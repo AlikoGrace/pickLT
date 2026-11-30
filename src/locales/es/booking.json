@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Cualquier detalle que ayude a nuestro equipo a acceder al lugar",
+    "helper": "Cualquier detalle que ayude a la empresa de mudanzas a acceder al lugar",
     "label": "Notas de acceso (opcional)",
     "placeholder": "p. ej., pasillo estrecho, escaleras empinadas, obras en la entrada",
     "shortLabel": "Notas de acceso"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "¿En qué planta está la dirección de entrega?"
-    },
-    "floor1": {
-      "option": "1.ª planta"
-    },
-    "floor2": {
-      "option": "2.ª planta"
-    },
-    "floor3": {
-      "option": "3.ª planta"
-    },
-    "floor4": {
-      "option": "4.ª planta"
     },
     "floor5plus": {
       "option": "5.ª planta o superior"

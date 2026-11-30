@@ -118,7 +118,8 @@
       "label": "E-posta"
     },
     "fullName": {
-      "label": "Ad soyad"
+      "label": "Ad soyad",
+      "placeholder": "Adınızı ve soyadınızı girin"
     },
     "gender": {
       "label": "Cinsiyet",
@@ -379,5 +380,8 @@
     "loadFailed": "Cihazlarınız yüklenemedi.",
     "removeFailed": "Cihaz kaldırılamadı. Lütfen tekrar deneyin.",
     "reinstallNote": "Uygulamayı yeniden yüklemek veya tarayıcıyı temizlemek yeni bir cihaz sayılır."
+  },
+  "confirmProfile": {
+    "title": "Profili onayla"
   }
 }

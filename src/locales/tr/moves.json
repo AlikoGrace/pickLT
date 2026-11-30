@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Nakliyeci yolda"
     },
+    "noMoverFound": {
+      "label": "Nakliyeci bulunamadı"
+    },
     "paid": {
       "label": "Ödendi"
     },

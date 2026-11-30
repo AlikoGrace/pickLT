@@ -118,7 +118,8 @@
       "label": "Correo electrónico"
     },
     "fullName": {
-      "label": "Nombre completo"
+      "label": "Nombre completo",
+      "placeholder": "Introduce tu nombre completo"
     },
     "gender": {
       "label": "Género",
@@ -379,5 +380,8 @@
     "loadFailed": "No se han podido cargar tus dispositivos.",
     "removeFailed": "No se ha podido quitar el dispositivo. Inténtalo de nuevo.",
     "reinstallNote": "Reinstalar la app o borrar los datos del navegador cuenta como un dispositivo nuevo."
+  },
+  "confirmProfile": {
+    "title": "Confirmar perfil"
   }
 }

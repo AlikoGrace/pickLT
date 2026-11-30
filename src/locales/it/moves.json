@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Traslocatore in arrivo"
     },
+    "noMoverFound": {
+      "label": "Nessun traslocatore trovato"
+    },
     "paid": {
       "label": "Pagato"
     },

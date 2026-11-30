@@ -7,29 +7,37 @@
     "terms": "Bilgilerin doğruluğunu onaylıyor, <0>şartlar ve koşulları</0> kabul ediyorum"
   },
   "governingLanguage": {
-    "notice": "Bu belge bir çeviridir. Yalnızca bilgilendirme amaçlıdır; herhangi bir uyuşmazlık durumunda İngilizce sürüm geçerlidir."
+    "notice": "Bu metin size kolaylık sağlamak amacıyla hazırlanmış bir çeviridir. Dil sürümleri arasında fark olması halinde Almanca sürüm geçerlidir."
   },
   "help": {
     "faq": {
-      "contactSupport": {
-        "answer": "Destek ekibimize uygulamadaki “Bize ulaşın” seçeneğinden ulaşabilirsiniz.",
-        "question": "Destek ekibine nasıl ulaşırım?"
+      "about": {
+        "what": {
+          "question": "PickLte nedir?",
+          "answer": "PickLte, taşınmaya ihtiyacı olan kişileri bağımsız nakliyecilerle buluşturan bir platformdur. Taşınmayı tarif edersiniz, fiyatı görürsünüz ve bir nakliyeci talebi kabul eder."
+        },
+        "who": {
+          "question": "Taşınmamı kim gerçekleştirir?",
+          "answer": "PickLte değil, bağımsız bir nakliyeci. Taşınma sözleşmeniz, talebinizi kabul eden nakliyeciyle kurulur. PickLte iletişimin kurulmasına aracılık eder ve rezervasyon, takip ve ödeme imkanlarını sağlar."
+        },
+        "where": {
+          "question": "PickLte nerede kullanılabilir?",
+          "answer": "Almanya'da, Almanya'da başlayıp Almanya'da biten taşınmalar için. Nakliyeciler 3,5 tona kadar panelvan ve küçük kamyonlar kullanır."
+        }
       },
-      "manageNotifications": {
-        "answer": "Hangi uyarıları alacağınızı belirlemek için Profil → Bildirimler bölümünü açın.",
-        "question": "Bildirimleri nasıl yönetirim?"
-      },
-      "reportIssue": {
-        "answer": "Karşılaştığınız sorunları bildirmek için profilinizdeki “Yardım ve destek” bölümünü kullanın.",
-        "question": "Bir sorunu nasıl bildiririm?"
-      },
-      "resetPassword": {
-        "answer": "Giriş ekranında “Şifremi unuttum” seçeneğine dokunun ve şifrenizi e-posta ile sıfırlamak için yönergeleri izleyin.",
-        "question": "Şifremi nasıl sıfırlarım?"
-      },
-      "updateInfo": {
-        "answer": "Kişisel bilgilerinizi istediğiniz zaman güncellemek için Profil → Profili düzenle bölümünü açın.",
-        "question": "Bilgilerimi nasıl güncellerim?"
+      "account": {
+        "password": {
+          "question": "Şifremi unuttum.",
+          "answer": "Giriş sayfasında \"Şifremi unuttum\" seçeneğini seçin. Yeni bir şifre belirlemek için e-postayla bir kod alırsınız."
+        },
+        "language": {
+          "question": "Dili nasıl değiştiririm?",
+          "answer": "Web sitesinde sayfanın üst kısmındaki dil menüsünden, uygulamalarda Profil altından. Sekiz dil mevcuttur."
+        },
+        "delete": {
+          "question": "Hesabımı nasıl silerim?",
+          "answer": "Uygulamalarda Profil altında, web sitesinde hesap ayarlarınızda. Önce yeniden giriş yapmanız istenir. Silme, devam eden veya rezerve edilmiş bir taşınmanız olmadığında mümkündür. Kişisel verileriniz bunun ardından silinir veya anonim hale getirilir; ayrıntılar gizlilik politikasında yer alır."
+        }
       }
     }
   },
@@ -38,25 +46,62 @@
   },
   "privacy": {
     "effectiveDate": {
-      "label": "Yürürlük tarihi: {{date}}",
-      "value": "20 Aralık 2024"
+      "label": "Son güncelleme: {{date}}",
+      "value": "24 Kasım 2026"
     },
+    "intro": "Bu politika, PickLte web sitesini ve PickLte ile PickLte Mover uygulamalarını kullandığınızda hangi kişisel verilerin hangi amaçla işlendiğini ve hangi haklara sahip olduğunuzu açıklar.",
     "section": {
-      "informationCollection": {
-        "body": "Deneyiminizi geliştirmek için gerekli bilgileri topluyoruz. Buna hesap bilgileri gibi doğrudan sağladığınız bilgilerin yanı sıra kullanım analizleri ve çerezler yoluyla elde edilen bilgiler dâhildir.",
-        "title": "1. Bilgi toplama"
+      "controller": {
+        "title": "1. Sorumlu kim",
+        "body": "Genel Veri Koruma Tüzüğü (GDPR) anlamında veri sorumlusu, künyede belirtilen şirkettir. Gizlilikle ilgili her konuda orada verilen iletişim bilgileri üzerinden bize ulaşabilirsiniz."
       },
-      "informationSetting": {
-        "body": "Verileriniz üzerinde tam denetime sahipsiniz. Gizlilik tercihlerinizi yönetebilir, kişisel bilgilerinizi güncelleyebilir ve ayarlarınızı ihtiyaçlarınıza göre özelleştirebilirsiniz.",
-        "title": "3. Bilgi ayarları"
+      "data": {
+        "title": "2. Hangi verileri işliyoruz",
+        "body": "• Hesap: ad, e-posta adresi, telefon numarası, profil fotoğrafı, dil ve müşteri mi nakliyeci mi olduğunuz. Google ile giriş yaparsanız Google'dan adınızı, e-posta adresinizi ve profil resminizi alırız.\n• Taşınmalar: alım ve teslim adresleri, tarih ve saat, eşya listesi, erişim ve katlara ilişkin bilgiler, notlar, eşyaların fotoğrafları, ticari bir taşınmada şirket adı, taşınmanın fiyatı ve durumu.\n• Nakliyeciler için ayrıca: kendi fotoğrafınız, sürücü belgenizin fotoğrafı, adresiniz ve vergi bilgileriniz, plakası, azami yüklü ağırlığı ve fotoğraflarıyla araçlarınız, kiralama süreleri, ekibinizdeki kişiler, kazançlarınız ve platform ücretleri.\n• Konum: bkz. bölüm 4.\n• İletişim: bir taşınmaya ilişkin müşteri ile nakliyeci arasındaki sohbet mesajları ve uygulama içi aramalarda kimin kimi, ne zaman ve ne kadar süreyle aradığı. Aramalar kaydedilmez.\n• Ödeme: bir ödemenin tutarı, zamanı, yöntemi ve durumu. Kart bilgileri doğrudan ödeme hizmeti sağlayıcısına gider ve tarafımızca saklanmaz.\n• Cihaz ve kullanım: cihazınızın anlık bildirim belirteci (token), uygulama sürümü, işletim sistemi ve bir isteğin IP adresi ile zamanını içeren teknik kayıtlar.\n• Verdiğiniz veya aldığınız değerlendirmeler."
       },
-      "informationUsage": {
-        "body": "Toplanan bilgiler hizmetlerimizi iyileştirmek, kişiselleştirilmiş öneriler sunmak ve kesintisiz bir deneyim sağlamak için kullanılır. Verilerinizi açık rızanız olmadan paylaşmayız.",
-        "title": "2. Bilgilerin kullanımı"
+      "purposes": {
+        "title": "3. Verileri neden ve hangi hukuki dayanakla işliyoruz",
+        "body": "• Hesabınızı yönetmek ve müşteriler ile nakliyeciler arasındaki taşınmalara aracılık edip bunları yürütmek için: bir sözleşmenin ifası, GDPR madde 6(1)(b).\n• Nakliyecilerin belgelerini kabul edilmelerinden önce kontrol etmek, kötüye kullanımı ve dolandırıcılığı önlemek, platformu güvenli tutmak ve hataları bulup gidermek için: güvenli ve çalışan bir platforma ilişkin meşru menfaatimiz, GDPR madde 6(1)(f).\n• Nakliyecilerin gelirlerinin Platform Vergi Şeffaflığı Kanunu (DAC7) uyarınca vergi idaresine bildirilmesi dahil, vergi ve ticaret hukukundan doğan yükümlülükleri yerine getirmek için: hukuki yükümlülük, GDPR madde 6(1)(c).\n• Cihazınızın konumunu, kamerasını, fotoğraf arşivini ve bildirimlerini kullanmak için: cihazınızın ayarlarından verdiğiniz veya geri aldığınız rızanız, GDPR madde 6(1)(a)."
       },
-      "securityMeasures": {
-        "body": "Verilerinizin güvenliğine öncelik veriyoruz: yetkisiz erişime ve ihlallere karşı korumak için gelişmiş güvenlik protokolleri, şifreleme yöntemleri ve düzenli denetimler kullanıyoruz.",
-        "title": "4. Güvenlik önlemleri"
+      "location": {
+        "title": "4. Konum",
+        "body": "Bir nakliyecinin konumu yalnızca nakliyeci çevrimiçiyken veya bir işteyken kaydedilir. Müşteri bir nakliyecinin konumunu yalnızca kendi taşınması için ve o taşınma devam ederken görür. Bundan önce, nakliyeci arayan müşteriler yalnızca yaklaşık konumları görür.\n\nNakliyeci çevrimdışı olduğunda ve bir işte olmadığında, saklanan konum silinir. Güzergah geçmişi tutulmaz.\n\nMüşteriler, alım adresini doldurmak için uygulamanın konumlarını kullanmasına izin verebilir. Bu isteğe bağlıdır."
+      },
+      "photos": {
+        "title": "5. Fotoğraflar ve belgeler",
+        "body": "Bir taşınmanın fotoğraflarını yalnızca müşteri, taşınmayı kabul eden nakliyeci ve açık talebin gösterildiği nakliyeciler görüntüleyebilir. Fotoğraflar, kısa süre sonra geçerliliğini yitiren bağlantılar üzerinden iletilir.\n\nNakliyecilerin sürücü belgelerini ve diğer belgelerini yalnızca nakliyecinin kendisi ve bunları inceleyen personel görüntüleyebilir."
+      },
+      "recipients": {
+        "title": "6. Verileri kimler alır",
+        "body": "Bir taşınmanın diğer tarafı, taşınmanın gerçekleştirilmesi için gerekli olanı alır. Müşteri nakliyecinin adını, fotoğrafını, aracını ve değerlendirmelerini, taşınma sırasında da nakliyecinin konumunu görür. Nakliyeci müşterinin adını, adresleri, eşyaları ve fotoğrafları görür. Telefon numaraları yalnızca kabul edilmiş bir taşınma için gerekli olduğunda iletilir; aramalar uygulama içinde numara açıklanmadan yapılabilir.\n\nVerileri bizim adımıza ve sözleşmeye dayalı olarak işleyen hizmet sağlayıcılardan yararlanırız:\n\n• Appwrite: veritabanı, dosya depolama, giriş ve bildirimlerin iletilmesi; Almanya, Frankfurt'ta barındırılır.\n• Vercel: web sitesinin barındırılması.\n• Stripe: ödeme işlemleri ve ödeme aktarımları. Stripe, bu işlemenin bir bölümü bakımından kendisi veri sorumlusudur.\n• Mapbox: haritalar, adres arama ve rota hesaplama.\n• Google: Google ile giriş ve anlık bildirimlerin iletilmesi (Firebase Cloud Messaging).\n• LiveKit: uygulama içi aramaların iletimi.\n• Sentry: AB'de saklanan ve gönderilmeden önce kişisel bilgilerden arındırılan hata raporları.\n\nKanunun gerektirdiği durumlarda verileri makamlara iletiriz; özellikle nakliyecilerin gelir verilerini Federal Merkezi Vergi Dairesi'ne.\n\nBu sağlayıcılardan bazıları Amerika Birleşik Devletleri'nde yerleşiktir veya verileri orada işleyebilir. Bu durumda aktarım, AB-ABD Veri Gizliliği Çerçevesi'ne (Data Privacy Framework) veya Avrupa Komisyonu'nun standart sözleşme maddelerine dayanır.\n\nKişisel verileri satmayız ve üçüncü tarafların reklamları için kullanmayız."
+      },
+      "cookies": {
+        "title": "7. Web sitesinde çerezler ve yerel depolama",
+        "body": "• Bir oturum çerezi oturumunuzu açık tutar.\n• Bir dil çerezi seçtiğiniz dili hatırlar.\n• Tarayıcının yerel depolaması, başladığınız bir rezervasyonu sayfayı yeniden yüklediğinizde kaybolmaması için saklar.\n\nBunlar web sitesinin çalışması için zorunludur. Web sitesi reklam çerezi kullanmaz ve ziyaretçileri web siteleri arasında izleyen analiz araçları kullanmaz. Sentry ile yapılan hata izleme teknik hataları kaydeder."
+      },
+      "retention": {
+        "title": "8. Verileri ne kadar süre saklıyoruz",
+        "body": "• Hesap verileri: hesap var olduğu sürece.\n• Hesabınızı sildikten sonra: profiliniz, fotoğraflarınız, belgeleriniz, adresleriniz, mesajlarınız ve cihaz verileriniz silinir veya anonim hale getirilir. Tamamlanmış taşınmalar, adınız olmaksızın anonim kayıtlar olarak kalır.\n• Faturalar, ödeme kayıtları ve nakliyecilerin kimlik ve vergi bilgileri gibi, vergi ve ticaret hukukunun saklamamızı zorunlu kıldığı veriler: on yıla kadar, kısıtlı erişimle ayrı olarak saklanır, ardından silinir.\n• Teknik kayıtlar: güvenlik ve sorun giderme için gerektiği ölçüde, kısa bir süre boyunca."
+      },
+      "rights": {
+        "title": "9. Haklarınız",
+        "body": "GDPR uyarınca şu haklara sahipsiniz:\n\n• verileriniz hakkında bilgi ve bunların bir kopyasını almak,\n• yanlış verilerin düzeltilmesini sağlamak,\n• verilerin silinmesini veya işlenmesinin kısıtlanmasını sağlamak,\n• sağladığınız verileri taşınabilir bir biçimde almak,\n• meşru menfaatlerimize dayanan işlemeye itiraz etmek,\n• verdiğiniz bir rızayı ileriye dönük olarak istediğiniz zaman geri almak.\n\nBir hakkınızı kullanmak için künyedeki iletişim bilgilerine yazın. Ayrıca bir veri koruma denetim makamına, özellikle ikamet ettiğiniz yerdeki makama şikayette bulunma hakkına sahipsiniz."
+      },
+      "deletion": {
+        "title": "10. Hesabınızı silme",
+        "body": "Hesabınızı kendiniz silebilirsiniz: uygulamalarda Profil altında, web sitesinde hesap ayarlarınızda. Güvenlik nedeniyle, bundan kısa süre önce yeniden giriş yapmanız istenir. Silme, devam eden veya rezerve edilmiş bir taşınma bulunmadığında ve nakliyeciler bakımından ödenmemiş platform ücreti ile bekleyen bir ödeme aktarımı olmadığında mümkündür."
+      },
+      "security": {
+        "title": "11. Güvenlik",
+        "body": "Veriler şifrelenmiş olarak iletilir. Verilere erişim role göre sınırlandırılmıştır: her kullanıcı yalnızca kendi verilerine ve yer aldığı taşınmalara erişir. Personelin erişimi görevin gerektirdiğiyle sınırlıdır ve kayıt altına alınır."
+      },
+      "automated": {
+        "title": "12. Otomatik işleme",
+        "body": "Bir taşınmanın fiyatı ve bir talep için gösterilen nakliyecilerin seçimi, taşınmanın bilgilerine göre otomatik olarak hesaplanır. Sizin üzerinizde hukuki sonuç doğuran hiçbir karar yalnızca otomatik yollarla alınmaz. Bir nakliyecinin kabulüne bir insan karar verir.\n\nPlatform 18 yaşından küçük kişilere yönelik değildir."
+      },
+      "changes": {
+        "title": "13. Bu politikadaki değişiklikler",
+        "body": "Platform veya kanun değiştiğinde bu politikayı güncelleriz. Güncel sürüme her zaman bu sayfadan ulaşılabilir."
       }
     }
   },

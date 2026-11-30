@@ -118,7 +118,8 @@
       "label": "E-mail"
     },
     "fullName": {
-      "label": "Volledige naam"
+      "label": "Volledige naam",
+      "placeholder": "Vul je volledige naam in"
     },
     "gender": {
       "label": "Geslacht",
@@ -379,5 +380,8 @@
     "loadFailed": "Je apparaten konden niet worden geladen.",
     "removeFailed": "Het apparaat kon niet worden verwijderd. Probeer het opnieuw.",
     "reinstallNote": "De app opnieuw installeren of de browser wissen telt als een nieuw apparaat."
+  },
+  "confirmProfile": {
+    "title": "Profiel bevestigen"
   }
 }

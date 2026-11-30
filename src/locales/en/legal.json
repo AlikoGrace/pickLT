@@ -7,29 +7,37 @@
     "terms": "I confirm the details and agree to the <0>terms & conditions</0>"
   },
   "governingLanguage": {
-    "notice": "This document is provided in English. Translations are offered for convenience only; in case of any discrepancy, the English version governs."
+    "notice": "This text is a translation for your convenience. If the language versions differ, the German version applies."
   },
   "help": {
     "faq": {
-      "contactSupport": {
-        "answer": "You can reach our support team via the \"Contact Us\" option available in the app.",
-        "question": "How do I contact support?"
+      "about": {
+        "what": {
+          "question": "What is PickLte?",
+          "answer": "PickLte is a platform that connects people who need a move with independent movers. You describe the move, see the price, and a mover accepts it."
+        },
+        "who": {
+          "question": "Who carries out my move?",
+          "answer": "An independent mover, not PickLte. Your contract for the move is with the mover who accepts your request. PickLte arranges the contact and provides booking, tracking and payment."
+        },
+        "where": {
+          "question": "Where is PickLte available?",
+          "answer": "In Germany, for moves that start and end in Germany. Movers use vans and small trucks of up to 3.5 tonnes."
+        }
       },
-      "manageNotifications": {
-        "answer": "Open Profile → Notifications to control which alerts you receive.",
-        "question": "How do I manage notifications?"
-      },
-      "reportIssue": {
-        "answer": "Use the \"Help & Support\" section in your profile to report any issues you encounter.",
-        "question": "How do I report an issue?"
-      },
-      "resetPassword": {
-        "answer": "Tap \"Forgot Password\" on the login screen and follow the instructions to reset your password via email.",
-        "question": "How do I reset my password?"
-      },
-      "updateInfo": {
-        "answer": "Open Profile → Edit Profile to update your personal details at any time.",
-        "question": "How can I update my information?"
+      "account": {
+        "password": {
+          "question": "I forgot my password.",
+          "answer": "Choose \"Forgot password\" on the sign-in page. You receive a code by email to set a new password."
+        },
+        "language": {
+          "question": "How do I change the language?",
+          "answer": "On the website with the language menu at the top of the page, in the apps under Profile. Eight languages are available."
+        },
+        "delete": {
+          "question": "How do I delete my account?",
+          "answer": "In the apps under Profile, on the website in your account settings. You will be asked to sign in again first. Deletion is possible when you have no move under way or booked. Your personal data is then deleted or made anonymous; details are in the privacy policy."
+        }
       }
     }
   },
@@ -38,25 +46,62 @@
   },
   "privacy": {
     "effectiveDate": {
-      "label": "Effective Date: {{date}}",
-      "value": "December 20, 2024"
+      "label": "Last updated: {{date}}",
+      "value": "November 24, 2026"
     },
+    "intro": "This policy explains which personal data is processed when you use the PickLte website and the PickLte and PickLte Mover apps, for what purpose, and what rights you have.",
     "section": {
-      "informationCollection": {
-        "body": "We collect essential information to enhance your experience. This includes details you provide directly, such as account data, as well as information gathered through usage analytics and cookies.",
-        "title": "1. Information Collection"
+      "controller": {
+        "title": "1. Who is responsible",
+        "body": "The controller within the meaning of the General Data Protection Regulation (GDPR) is the company named in the imprint. You can reach us on any privacy matter through the contact details given there."
       },
-      "informationSetting": {
-        "body": "You have full control over your data. Manage your privacy preferences, update personal details, and customize your settings to match your needs.",
-        "title": "3. Information Setting"
+      "data": {
+        "title": "2. What data we process",
+        "body": "• Account: name, email address, phone number, profile photo, language, and whether you are a client or a mover. If you sign in with Google we receive your name, email address and profile picture from Google.\n• Moves: pickup and drop-off addresses, date and time, the list of items, details of access and floors, notes, photos of the items, a company name for a business move, the price and the status of the move.\n• Movers in addition: a photo of yourself, a photo of your driving licence, your address and tax details, your vehicles with registration, permissible gross weight and photos, rental periods, the people in your crew, your earnings and the platform fees.\n• Location: see section 4.\n• Communication: the chat messages between client and mover for a move, and for in-app calls who called whom, when and for how long. Calls are not recorded.\n• Payment: amount, time, method and status of a payment. Card details go directly to the payment provider and are not stored by us.\n• Device and usage: the push notification token of your device, the app version, the operating system, and technical logs with the IP address and the time of a request.\n• Reviews you give or receive."
       },
-      "informationUsage": {
-        "body": "The information collected is used to improve our services, provide personalized recommendations, and ensure a seamless experience. We do not share your data without your explicit consent.",
-        "title": "2. Information Usage"
+      "purposes": {
+        "title": "3. Why we process it, and on what legal basis",
+        "body": "• To run your account and to arrange and handle moves between clients and movers: performance of a contract, Art. 6 (1) (b) GDPR.\n• To check the documents of movers before they are admitted, to prevent misuse and fraud, to keep the platform secure and to find and fix errors: our legitimate interest in a safe and working platform, Art. 6 (1) (f) GDPR.\n• To meet obligations under tax and commercial law, including the reporting of the income of movers to the tax authority under the Platform Tax Transparency Act (DAC7): legal obligation, Art. 6 (1) (c) GDPR.\n• To use the location, the camera, the photo library and notifications of your device: your consent, Art. 6 (1) (a) GDPR, which you give or withdraw in the settings of your device."
       },
-      "securityMeasures": {
-        "body": "We prioritize your data's safety with advanced security protocols, encryption methods, and regular audits to protect against unauthorized access or breaches.",
-        "title": "4. Security Measures"
+      "location": {
+        "title": "4. Location",
+        "body": "A mover's position is recorded only while the mover is online or on a job. A client sees the position of a mover only for their own move while that move is under way. Before that, clients looking for a mover see approximate positions only.\n\nWhen a mover goes offline and is not on a job, the stored position is deleted. A history of routes is not kept.\n\nClients can allow the app to use their location to fill in the pickup address. This is optional."
+      },
+      "photos": {
+        "title": "5. Photos and documents",
+        "body": "Photos of a move can be viewed only by the client, by the mover who accepted the move, and by movers to whom the open request is shown. They are delivered through links that expire after a short time.\n\nDriving licences and other documents of movers can be viewed only by the mover and by the staff who review them."
+      },
+      "recipients": {
+        "title": "6. Who receives data",
+        "body": "The other party to a move receives what is needed to carry it out. The client sees the name, photo, vehicle and reviews of the mover and, during the move, the mover's position. The mover sees the name of the client, the addresses, the items and the photos. Phone numbers are passed on only where this is needed for an accepted move; calls can be made in the app without revealing a number.\n\nWe use service providers who process data on our behalf and under contract:\n\n• Appwrite: database, file storage, sign-in and delivery of notifications, hosted in Frankfurt, Germany.\n• Vercel: hosting of the website.\n• Stripe: payment processing and payouts. Stripe is itself a controller for part of this processing.\n• Mapbox: maps, address search and route calculation.\n• Google: sign-in with Google and delivery of push notifications (Firebase Cloud Messaging).\n• LiveKit: transmission of in-app calls.\n• Sentry: error reports, stored in the EU, with personal details removed before they are sent.\n\nWe pass data to authorities where the law requires it, in particular income data of movers to the Federal Central Tax Office.\n\nSome of these providers are based in the United States or may process data there. In that case the transfer rests on the EU-US Data Privacy Framework or on the standard contractual clauses of the European Commission.\n\nWe do not sell personal data and do not use it for advertising by third parties."
+      },
+      "cookies": {
+        "title": "7. Cookies and local storage on the website",
+        "body": "• A session cookie keeps you signed in.\n• A language cookie remembers the language you chose.\n• The browser's local storage keeps a booking you have started so that it is not lost when you reload the page.\n\nThese are necessary for the website to work. The website uses no advertising cookies and no analytics that track visitors across websites. Error monitoring by Sentry records technical errors."
+      },
+      "retention": {
+        "title": "8. How long we keep data",
+        "body": "• Account data: for as long as the account exists.\n• After you delete your account: your profile, photos, documents, addresses, messages and device data are deleted or made anonymous. Completed moves remain as anonymous records without your name.\n• Data that tax and commercial law require us to keep, such as invoices, payment records and the identity and tax details of movers: up to ten years, stored separately with restricted access, then deleted.\n• Technical logs: for a short period, as needed for security and troubleshooting."
+      },
+      "rights": {
+        "title": "9. Your rights",
+        "body": "Under the GDPR you have the right to:\n\n• obtain information about your data and a copy of it,\n• have incorrect data corrected,\n• have data deleted or its processing restricted,\n• receive data you provided in a portable format,\n• object to processing that rests on our legitimate interests,\n• withdraw a consent at any time with effect for the future.\n\nTo exercise a right, write to the contact details in the imprint. You also have the right to complain to a data protection supervisory authority, in particular the one at your place of residence."
+      },
+      "deletion": {
+        "title": "10. Deleting your account",
+        "body": "You can delete your account yourself: in the apps under Profile, on the website in your account settings. For security you are asked to sign in again shortly beforehand. Deletion is possible once no move is under way or booked and, for movers, no platform fee is outstanding and no payout is pending."
+      },
+      "security": {
+        "title": "11. Security",
+        "body": "Data is transmitted in encrypted form. Access to data is limited by role: each user reaches only their own data and the moves they take part in. Staff access is restricted to what the task requires and is logged."
+      },
+      "automated": {
+        "title": "12. Automated processing",
+        "body": "The price of a move and the selection of movers shown for a request are calculated automatically from the details of the move. No decision with legal effect on you is taken solely by automated means. The admission of a mover is decided by a person.\n\nThe platform is not intended for persons under 18."
+      },
+      "changes": {
+        "title": "13. Changes to this policy",
+        "body": "We update this policy when the platform or the law changes. The current version is always available on this page."
       }
     }
   },

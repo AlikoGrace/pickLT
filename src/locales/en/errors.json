@@ -155,6 +155,10 @@
       "paymentMethodNotFound": "That card no longer exists at our payment provider.",
       "unauthenticated": "Please sign in again to remove this card.",
       "userNotFound": "Your account could not be loaded. Please sign in again."
+    },
+    "edit": {
+      "invalid": "Check the expiry date and the name on the card.",
+      "failed": "The card could not be updated. Try again later."
     }
   },
   "crew": {
@@ -452,5 +456,17 @@
     "codeExpired": "This code has expired. Ask for a new one.",
     "tooManyAttempts": "Too many attempts. Try again in 15 minutes.",
     "notFound": "This phone is no longer on your account."
+  },
+  "otp": {
+    "cooldown": "A code was just sent. Wait a minute before asking for a new one.",
+    "wrongCode": "That code is not right. Check it and try again.",
+    "expired": "This code has expired. Ask for a new one.",
+    "tooManyAttempts": "Too many attempts. Ask for a new code.",
+    "notRequested": "No code was requested. Ask for a new one.",
+    "invalidFormat": "Enter the 6-digit code."
+  },
+  "password": {
+    "tooShort": "Use at least 8 characters.",
+    "rejected": "This password cannot be used. Choose a different one."
   }
 }

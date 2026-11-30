@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Alle details die ons team helpen om op de locatie te komen",
+    "helper": "Alles wat de verhuizer helpt om op de locatie te komen",
     "label": "Toegangsnotities (optioneel)",
     "placeholder": "bijv. smalle gang, steile trap, werkzaamheden bij de ingang",
     "shortLabel": "Toegangsnotities"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "Op welke verdieping ligt het afleveradres?"
-    },
-    "floor1": {
-      "option": "1e verdieping"
-    },
-    "floor2": {
-      "option": "2e verdieping"
-    },
-    "floor3": {
-      "option": "3e verdieping"
-    },
-    "floor4": {
-      "option": "4e verdieping"
     },
     "floor5plus": {
       "option": "5e verdieping of hoger"

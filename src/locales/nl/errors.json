@@ -155,6 +155,10 @@
       "paymentMethodNotFound": "Die kaart bestaat niet meer bij onze betaalprovider.",
       "unauthenticated": "Log opnieuw in om deze kaart te verwijderen.",
       "userNotFound": "Je account kon niet worden geladen. Log opnieuw in."
+    },
+    "edit": {
+      "invalid": "Controleer de vervaldatum en de naam op de kaart.",
+      "failed": "De kaart kon niet worden bijgewerkt. Probeer het later opnieuw."
     }
   },
   "crew": {
@@ -452,5 +456,17 @@
     "codeExpired": "Deze code is verlopen. Vraag een nieuwe aan.",
     "tooManyAttempts": "Te veel pogingen. Probeer het over 15 minuten opnieuw.",
     "notFound": "Deze telefoon staat niet meer op je account."
+  },
+  "otp": {
+    "cooldown": "Er is net een code verstuurd. Wacht een minuut voordat je een nieuwe aanvraagt.",
+    "wrongCode": "Die code klopt niet. Controleer hem en probeer het opnieuw.",
+    "expired": "Deze code is verlopen. Vraag een nieuwe aan.",
+    "tooManyAttempts": "Te veel pogingen. Vraag een nieuwe code aan.",
+    "notRequested": "Er is geen code aangevraagd. Vraag een nieuwe aan.",
+    "invalidFormat": "Voer de code van 6 cijfers in."
+  },
+  "password": {
+    "tooShort": "Gebruik minstens 8 tekens.",
+    "rejected": "Dit wachtwoord kan niet worden gebruikt. Kies een ander."
   }
 }

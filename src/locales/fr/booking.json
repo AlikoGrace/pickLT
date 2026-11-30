@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Toute précision utile à notre équipe pour accéder au lieu",
+    "helper": "Toute précision qui aide le déménageur à accéder au lieu",
     "label": "Notes d'accès (facultatif)",
     "placeholder": "ex. couloir étroit, escalier raide, travaux à l'entrée",
     "shortLabel": "Notes d'accès"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "À quel étage se trouve l'adresse de livraison ?"
-    },
-    "floor1": {
-      "option": "1er étage"
-    },
-    "floor2": {
-      "option": "2e étage"
-    },
-    "floor3": {
-      "option": "3e étage"
-    },
-    "floor4": {
-      "option": "4e étage"
     },
     "floor5plus": {
       "option": "5e étage ou plus"

@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Any details that will help our team access the location",
+    "helper": "Anything that helps the mover reach the location",
     "label": "Access notes (optional)",
     "placeholder": "e.g., narrow corridor, steep stairs, construction at entrance",
     "shortLabel": "Access notes"
@@ -428,24 +428,12 @@
     "dropoff": {
       "helper": "Which floor is the drop-off address on?"
     },
-    "floor1": {
-      "option": "1st Floor"
-    },
-    "floor2": {
-      "option": "2nd Floor"
-    },
-    "floor3": {
-      "option": "3rd Floor"
-    },
-    "floor4": {
-      "option": "4th Floor"
-    },
     "floor5plus": {
-      "option": "5th+ Floor"
+      "option": "5th+ floor"
     },
     "ground": {
       "label": "Ground floor",
-      "option": "Ground Floor"
+      "option": "Ground floor"
     },
     "label": "Floor level",
     "numbered": {

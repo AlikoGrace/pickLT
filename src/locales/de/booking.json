@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Alle Angaben, die unserem Team den Zugang erleichtern",
+    "helper": "Alles, was dem Umzugsunternehmen den Zugang erleichtert",
     "label": "Zugangshinweise (optional)",
     "placeholder": "z. B. enger Flur, steile Treppe, Baustelle am Eingang",
     "shortLabel": "Zugangshinweise"
@@ -427,18 +427,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "In welcher Etage liegt die Zieladresse?"
-    },
-    "floor1": {
-      "option": "1. Etage"
-    },
-    "floor2": {
-      "option": "2. Etage"
-    },
-    "floor3": {
-      "option": "3. Etage"
-    },
-    "floor4": {
-      "option": "4. Etage"
     },
     "floor5plus": {
       "option": "5. Etage oder höher"

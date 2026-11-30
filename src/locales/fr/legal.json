@@ -7,29 +7,37 @@
     "terms": "Je confirme les informations et j’accepte les <0>conditions générales</0>"
   },
   "governingLanguage": {
-    "notice": "Ce document est une traduction. Elle est fournie à titre informatif uniquement ; en cas de divergence, la version anglaise fait foi."
+    "notice": "Ce texte est une traduction fournie pour votre commodité. Si les versions linguistiques diffèrent, la version allemande s'applique."
   },
   "help": {
     "faq": {
-      "contactSupport": {
-        "answer": "Vous pouvez joindre notre équipe d’assistance via l’option « Nous contacter » disponible dans l’application.",
-        "question": "Comment contacter l’assistance ?"
+      "about": {
+        "what": {
+          "question": "Qu'est-ce que PickLte ?",
+          "answer": "PickLte est une plateforme qui met en relation les personnes qui ont besoin d'un déménagement avec des déménageurs indépendants. Vous décrivez le déménagement, vous voyez le prix, et un déménageur l'accepte."
+        },
+        "who": {
+          "question": "Qui réalise mon déménagement ?",
+          "answer": "Un déménageur indépendant, et non PickLte. Votre contrat de déménagement est conclu avec le déménageur qui accepte votre demande. PickLte assure la mise en relation et fournit la réservation, le suivi et le paiement."
+        },
+        "where": {
+          "question": "Où PickLte est-elle disponible ?",
+          "answer": "En Allemagne, pour les déménagements qui commencent et se terminent en Allemagne. Les déménageurs utilisent des fourgons et des petits camions de 3,5 tonnes au maximum."
+        }
       },
-      "manageNotifications": {
-        "answer": "Ouvrez Profil → Notifications pour choisir les alertes que vous recevez.",
-        "question": "Comment gérer les notifications ?"
-      },
-      "reportIssue": {
-        "answer": "Utilisez la section « Aide et assistance » de votre profil pour signaler tout problème rencontré.",
-        "question": "Comment signaler un problème ?"
-      },
-      "resetPassword": {
-        "answer": "Appuyez sur « Mot de passe oublié » sur l’écran de connexion et suivez les instructions pour réinitialiser votre mot de passe par e-mail.",
-        "question": "Comment réinitialiser mon mot de passe ?"
-      },
-      "updateInfo": {
-        "answer": "Ouvrez Profil → Modifier le profil pour mettre à jour vos informations personnelles à tout moment.",
-        "question": "Comment mettre à jour mes informations ?"
+      "account": {
+        "password": {
+          "question": "J'ai oublié mon mot de passe.",
+          "answer": "Choisissez « Mot de passe oublié » sur la page de connexion. Vous recevez un code par e-mail pour définir un nouveau mot de passe."
+        },
+        "language": {
+          "question": "Comment changer de langue ?",
+          "answer": "Sur le site web, avec le menu des langues en haut de la page, dans les applications sous Profil. Huit langues sont disponibles."
+        },
+        "delete": {
+          "question": "Comment supprimer mon compte ?",
+          "answer": "Dans les applications sous Profil, sur le site web dans les paramètres de votre compte. Il vous sera d'abord demandé de vous reconnecter. La suppression est possible lorsque vous n'avez aucun déménagement en cours ou réservé. Vos données à caractère personnel sont alors supprimées ou anonymisées. Les détails figurent dans la politique de confidentialité."
+        }
       }
     }
   },
@@ -38,25 +46,62 @@
   },
   "privacy": {
     "effectiveDate": {
-      "label": "Date d’entrée en vigueur : {{date}}",
-      "value": "20 décembre 2024"
+      "label": "Dernière mise à jour : {{date}}",
+      "value": "24 novembre 2026"
     },
+    "intro": "La présente politique explique quelles données à caractère personnel sont traitées lorsque vous utilisez le site web PickLte et les applications PickLte et PickLte Mover, à quelle fin, et quels sont vos droits.",
     "section": {
-      "informationCollection": {
-        "body": "Nous collectons les informations essentielles pour améliorer votre expérience. Cela comprend les données que vous fournissez directement, telles que les informations de votre compte, ainsi que celles recueillies par les analyses d’utilisation et les cookies.",
-        "title": "1. Collecte des informations"
+      "controller": {
+        "title": "1. Qui est responsable",
+        "body": "Le responsable du traitement au sens du règlement général sur la protection des données (RGPD) est la société indiquée dans les mentions légales. Vous pouvez nous joindre pour toute question relative à la protection des données aux coordonnées qui y figurent."
       },
-      "informationSetting": {
-        "body": "Vous gardez le contrôle total de vos données. Gérez vos préférences de confidentialité, mettez à jour vos informations personnelles et adaptez vos paramètres à vos besoins.",
-        "title": "3. Paramètres des informations"
+      "data": {
+        "title": "2. Quelles données nous traitons",
+        "body": "• Compte : nom, adresse e-mail, numéro de téléphone, photo de profil, langue, et votre qualité de client ou de déménageur. Si vous vous connectez avec Google, nous recevons de Google votre nom, votre adresse e-mail et votre image de profil.\n• Déménagements : adresses d'enlèvement et de livraison, date et heure, liste des objets, informations sur l'accès et les étages, remarques, photos des objets, nom de la société pour un déménagement professionnel, prix et statut du déménagement.\n• Pour les déménageurs, en outre : une photo de vous, une photo de votre permis de conduire, votre adresse et vos informations fiscales, vos véhicules avec immatriculation, poids total autorisé en charge et photos, les périodes de location, les personnes de votre équipe, vos revenus et les frais de plateforme.\n• Localisation : voir la section 4.\n• Communication : les messages de chat entre le client et le déménageur concernant un déménagement et, pour les appels dans l'application, qui a appelé qui, quand et pendant combien de temps. Les appels ne sont pas enregistrés.\n• Paiement : montant, moment, moyen et statut d'un paiement. Les données de carte sont transmises directement au prestataire de paiement et ne sont pas conservées par nous.\n• Appareil et utilisation : le jeton de notification push de votre appareil, la version de l'application, le système d'exploitation, et les journaux techniques avec l'adresse IP et l'heure d'une requête.\n• Les avis que vous donnez ou recevez."
       },
-      "informationUsage": {
-        "body": "Les informations collectées servent à améliorer nos services, à proposer des recommandations personnalisées et à garantir une expérience fluide. Nous ne partageons pas vos données sans votre consentement explicite.",
-        "title": "2. Utilisation des informations"
+      "purposes": {
+        "title": "3. Pourquoi nous les traitons et sur quelle base juridique",
+        "body": "• Pour gérer votre compte et pour mettre en relation clients et déménageurs et traiter leurs déménagements : exécution d'un contrat, art. 6, paragraphe 1, point b), du RGPD.\n• Pour vérifier les documents des déménageurs avant leur admission, pour prévenir les abus et la fraude, pour assurer la sécurité de la plateforme et pour détecter et corriger les erreurs : notre intérêt légitime à disposer d'une plateforme sûre et fonctionnelle, art. 6, paragraphe 1, point f), du RGPD.\n• Pour respecter les obligations du droit fiscal et commercial, y compris la déclaration des revenus des déménageurs à l'administration fiscale en vertu de la loi sur la transparence fiscale des plateformes (DAC7) : obligation légale, art. 6, paragraphe 1, point c), du RGPD.\n• Pour utiliser la localisation, la caméra, la photothèque et les notifications de votre appareil : votre consentement, art. 6, paragraphe 1, point a), du RGPD, que vous donnez ou retirez dans les réglages de votre appareil."
       },
-      "securityMeasures": {
-        "body": "La sécurité de vos données est notre priorité : protocoles de sécurité avancés, méthodes de chiffrement et audits réguliers protègent vos informations contre les accès non autorisés et les violations.",
-        "title": "4. Mesures de sécurité"
+      "location": {
+        "title": "4. Localisation",
+        "body": "La position d'un déménageur n'est enregistrée que lorsque le déménageur est en ligne ou en mission. Un client ne voit la position d'un déménageur que pour son propre déménagement, pendant que ce déménagement est en cours. Avant cela, les clients qui recherchent un déménageur ne voient que des positions approximatives.\n\nLorsqu'un déménageur passe hors ligne et n'est pas en mission, la position enregistrée est supprimée. Aucun historique des trajets n'est conservé.\n\nLes clients peuvent autoriser l'application à utiliser leur localisation pour renseigner l'adresse d'enlèvement. Cela est facultatif."
+      },
+      "photos": {
+        "title": "5. Photos et documents",
+        "body": "Les photos d'un déménagement ne peuvent être consultées que par le client, par le déménageur qui a accepté le déménagement et par les déménageurs auxquels la demande ouverte est présentée. Elles sont fournies au moyen de liens qui expirent après un court délai.\n\nLes permis de conduire et les autres documents des déménageurs ne peuvent être consultés que par le déménageur et par le personnel chargé de les examiner."
+      },
+      "recipients": {
+        "title": "6. Qui reçoit des données",
+        "body": "L'autre partie à un déménagement reçoit ce qui est nécessaire à sa réalisation. Le client voit le nom, la photo, le véhicule et les avis du déménageur et, pendant le déménagement, la position du déménageur. Le déménageur voit le nom du client, les adresses, les objets et les photos. Les numéros de téléphone ne sont transmis que lorsque cela est nécessaire pour un déménagement accepté. Les appels peuvent être passés dans l'application sans révéler de numéro.\n\nNous faisons appel à des prestataires de services qui traitent des données pour notre compte et sur la base d'un contrat :\n\n• Appwrite : base de données, stockage de fichiers, connexion et envoi de notifications, hébergé à Francfort, en Allemagne.\n• Vercel : hébergement du site web.\n• Stripe : traitement des paiements et versements. Stripe est lui-même responsable du traitement pour une partie de ces opérations.\n• Mapbox : cartes, recherche d'adresses et calcul d'itinéraires.\n• Google : connexion avec Google et envoi de notifications push (Firebase Cloud Messaging).\n• LiveKit : transmission des appels dans l'application.\n• Sentry : rapports d'erreurs, conservés dans l'UE, dont les informations personnelles sont retirées avant l'envoi.\n\nNous transmettons des données aux autorités lorsque la loi l'exige, en particulier les données de revenus des déménageurs à l'Office fédéral central des impôts.\n\nCertains de ces prestataires sont établis aux États-Unis ou peuvent y traiter des données. Dans ce cas, le transfert repose sur le cadre de protection des données UE-États-Unis ou sur les clauses contractuelles types de la Commission européenne.\n\nNous ne vendons pas de données à caractère personnel et ne les utilisons pas pour la publicité de tiers."
+      },
+      "cookies": {
+        "title": "7. Cookies et stockage local sur le site web",
+        "body": "• Un cookie de session vous maintient connecté.\n• Un cookie de langue mémorise la langue que vous avez choisie.\n• Le stockage local du navigateur conserve une réservation que vous avez commencée afin qu'elle ne soit pas perdue lorsque vous rechargez la page.\n\nCes éléments sont nécessaires au fonctionnement du site web. Le site web n'utilise ni cookies publicitaires ni outils d'analyse qui suivent les visiteurs d'un site web à l'autre. La surveillance des erreurs par Sentry enregistre les erreurs techniques."
+      },
+      "retention": {
+        "title": "8. Combien de temps nous conservons les données",
+        "body": "• Données du compte : aussi longtemps que le compte existe.\n• Après la suppression de votre compte : votre profil, vos photos, vos documents, vos adresses, vos messages et les données de votre appareil sont supprimés ou anonymisés. Les déménagements terminés subsistent sous forme d'enregistrements anonymes sans votre nom.\n• Données que le droit fiscal et commercial nous impose de conserver, telles que les factures, les justificatifs de paiement et les données d'identité et fiscales des déménageurs : jusqu'à dix ans, conservées séparément avec un accès restreint, puis supprimées.\n• Journaux techniques : pendant une courte durée, selon les besoins de la sécurité et du dépannage."
+      },
+      "rights": {
+        "title": "9. Vos droits",
+        "body": "En vertu du RGPD, vous avez le droit :\n\n• d'obtenir des informations sur vos données ainsi qu'une copie de celles-ci,\n• de faire rectifier les données inexactes,\n• de faire effacer des données ou d'en faire limiter le traitement,\n• de recevoir dans un format portable les données que vous avez fournies,\n• de vous opposer à un traitement qui repose sur nos intérêts légitimes,\n• de retirer un consentement à tout moment avec effet pour l'avenir.\n\nPour exercer un droit, écrivez aux coordonnées figurant dans les mentions légales. Vous avez également le droit d'introduire une réclamation auprès d'une autorité de contrôle de la protection des données, en particulier celle de votre lieu de résidence."
+      },
+      "deletion": {
+        "title": "10. Suppression de votre compte",
+        "body": "Vous pouvez supprimer vous-même votre compte : dans les applications sous Profil, sur le site web dans les paramètres de votre compte. Par sécurité, il vous est demandé de vous reconnecter peu avant. La suppression est possible dès lors qu'aucun déménagement n'est en cours ou réservé et, pour les déménageurs, qu'aucuns frais de plateforme ne restent dus et qu'aucun versement n'est en attente."
+      },
+      "security": {
+        "title": "11. Sécurité",
+        "body": "Les données sont transmises sous forme chiffrée. L'accès aux données est limité en fonction du rôle : chaque utilisateur n'accède qu'à ses propres données et aux déménagements auxquels il participe. L'accès du personnel est limité à ce que la tâche exige et il est journalisé."
+      },
+      "automated": {
+        "title": "12. Traitement automatisé",
+        "body": "Le prix d'un déménagement et la sélection des déménageurs présentés pour une demande sont calculés automatiquement à partir des informations relatives au déménagement. Aucune décision produisant des effets juridiques à votre égard n'est prise uniquement par des moyens automatisés. L'admission d'un déménageur est décidée par une personne.\n\nLa plateforme n'est pas destinée aux personnes de moins de 18 ans."
+      },
+      "changes": {
+        "title": "13. Modifications de la présente politique",
+        "body": "Nous mettons à jour la présente politique lorsque la plateforme ou la loi change. La version en vigueur est toujours disponible sur cette page."
       }
     }
   },

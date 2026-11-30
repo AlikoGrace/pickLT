@@ -118,7 +118,8 @@
       "label": "E-Mail"
     },
     "fullName": {
-      "label": "Vollständiger Name"
+      "label": "Vollständiger Name",
+      "placeholder": "Geben Sie Ihren vollständigen Namen ein"
     },
     "gender": {
       "label": "Geschlecht",
@@ -379,5 +380,8 @@
     "loadFailed": "Deine Geräte konnten nicht geladen werden.",
     "removeFailed": "Das Gerät konnte nicht entfernt werden. Bitte versuche es erneut.",
     "reinstallNote": "Wenn du die App neu installierst oder den Browser leerst, gilt das als neues Gerät."
+  },
+  "confirmProfile": {
+    "title": "Profil bestätigen"
   }
 }

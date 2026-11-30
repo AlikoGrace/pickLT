@@ -1,6 +1,6 @@
 {
   "accessNotes": {
-    "helper": "Wszelkie informacje, które ułatwią naszej ekipie dostęp do miejsca",
+    "helper": "Wszystko, co ułatwi przewoźnikowi dotarcie na miejsce",
     "label": "Uwagi dotyczące dostępu (opcjonalnie)",
     "placeholder": "np. wąski korytarz, strome schody, remont przy wejściu",
     "shortLabel": "Uwagi dotyczące dostępu"
@@ -429,18 +429,6 @@
   "floorLevel": {
     "dropoff": {
       "helper": "Na którym piętrze znajduje się adres dostawy?"
-    },
-    "floor1": {
-      "option": "1. piętro"
-    },
-    "floor2": {
-      "option": "2. piętro"
-    },
-    "floor3": {
-      "option": "3. piętro"
-    },
-    "floor4": {
-      "option": "4. piętro"
     },
     "floor5plus": {
       "option": "5. piętro lub wyżej"

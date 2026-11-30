@@ -118,7 +118,8 @@
       "label": "E-mail"
     },
     "fullName": {
-      "label": "Imię i nazwisko"
+      "label": "Imię i nazwisko",
+      "placeholder": "Wpisz imię i nazwisko"
     },
     "gender": {
       "label": "Płeć",
@@ -379,5 +380,8 @@
     "loadFailed": "Nie udało się wczytać Twoich urządzeń.",
     "removeFailed": "Nie udało się usunąć urządzenia. Spróbuj ponownie.",
     "reinstallNote": "Ponowna instalacja aplikacji lub wyczyszczenie przeglądarki liczy się jako nowe urządzenie."
+  },
+  "confirmProfile": {
+    "title": "Potwierdź profil"
   }
 }

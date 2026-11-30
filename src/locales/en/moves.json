@@ -381,6 +381,9 @@
     "moverEnRoute": {
       "label": "Mover on the Way"
     },
+    "noMoverFound": {
+      "label": "No mover found"
+    },
     "paid": {
       "label": "Paid"
     },
