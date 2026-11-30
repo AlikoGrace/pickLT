@@ -45,6 +45,8 @@ export interface MotionTrackOptions {
   teleportGapMs?: number;
   /** How long a turn of the heading takes (ms), capped by the glide. */
   turnMs?: number;
+  /** Snap a glide to the route when both ends are this close to it (m). */
+  snapM?: number;
 }
 
 const DEFAULTS: Required<MotionTrackOptions> = {
@@ -55,6 +57,7 @@ const DEFAULTS: Required<MotionTrackOptions> = {
   teleportM: 1_000,
   teleportGapMs: 60_000,
   turnMs: 800,
+  snapM: 30,
 };
 
 interface Segment {
@@ -62,6 +65,8 @@ interface Segment {
   to: MotionPose;
   start: number;
   duration: number;
+  /** Set when the glide follows the route: distances along it (m). */
+  along?: { from: number; to: number };
 }
 
 const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -98,6 +103,70 @@ export function lerpHeading(a: number, b: number, t: number): number {
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+// ── Route geometry (smooth marker W5: snap to the planned route) ─────────────
+
+type LatLng = { latitude: number; longitude: number };
+
+/** A route prepared for projection: its points and the distance (m) to each. */
+export interface PreparedRoute {
+  points: LatLng[];
+  cumM: number[];
+  lengthM: number;
+}
+
+export function prepareRoute(points: LatLng[] | null | undefined): PreparedRoute | null {
+  const pts = (points ?? []).filter((p) => p && Number.isFinite(p.latitude) && Number.isFinite(p.longitude));
+  if (pts.length < 2) return null;
+  const cumM = [0];
+  for (let i = 1; i < pts.length; i += 1) cumM.push(cumM[i - 1] + distanceM(pts[i - 1], pts[i]));
+  return { points: pts, cumM, lengthM: cumM[cumM.length - 1] };
+}
+
+/**
+ * The closest point of the route to `p`: its distance along the route and how
+ * far `p` is from it (m). Flat-earth maths around `p` (fine at street scale).
+ */
+export function projectOnRoute(route: PreparedRoute, p: LatLng): { alongM: number; offsetM: number } {
+  const kx = 111_320 * Math.cos(toRad(p.latitude));
+  const ky = 110_540;
+  let best = { alongM: 0, offsetM: Infinity };
+  for (let i = 1; i < route.points.length; i += 1) {
+    const a = route.points[i - 1];
+    const b = route.points[i];
+    const ax = (a.longitude - p.longitude) * kx;
+    const ay = (a.latitude - p.latitude) * ky;
+    const bx = (b.longitude - p.longitude) * kx;
+    const by = (b.latitude - p.latitude) * ky;
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    const t = len2 > 0 ? clamp(-(ax * dx + ay * dy) / len2, 0, 1) : 0;
+    const cx = ax + dx * t;
+    const cy = ay + dy * t;
+    const offsetM = Math.sqrt(cx * cx + cy * cy);
+    if (offsetM < best.offsetM) {
+      best = { alongM: route.cumM[i - 1] + (route.cumM[i] - route.cumM[i - 1]) * t, offsetM };
+    }
+  }
+  return best;
+}
+
+/** The point `alongM` metres along the route, with the route's bearing there. */
+export function pointAlongRoute(route: PreparedRoute, alongM: number): LatLng & { bearing: number } {
+  const d = clamp(alongM, 0, route.lengthM);
+  let i = 1;
+  while (i < route.cumM.length - 1 && route.cumM[i] < d) i += 1;
+  const a = route.points[i - 1];
+  const b = route.points[i];
+  const span = route.cumM[i] - route.cumM[i - 1];
+  const t = span > 0 ? (d - route.cumM[i - 1]) / span : 0;
+  return {
+    latitude: a.latitude + (b.latitude - a.latitude) * t,
+    longitude: a.longitude + (b.longitude - a.longitude) * t,
+    bearing: bearingDeg(a, b),
+  };
+}
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 export class MotionTrack {
@@ -105,9 +174,19 @@ export class MotionTrack {
   private segment: Segment | null = null;
   private pose: MotionPose | null = null;
   private last: MotionFix | null = null;
+  private route: PreparedRoute | null = null;
 
   constructor(options: MotionTrackOptions = {}) {
     this.opts = { ...DEFAULTS, ...options };
+  }
+
+  /**
+   * The planned route the truck drives along (W5), or null for straight
+   * glides. A glide follows it when both ends lie within `snapM` of it and the
+   * new fix is ahead along it; otherwise (off route, U-turn) it stays straight.
+   */
+  setRoute(points: LatLng[] | null | undefined): void {
+    this.route = prepareRoute(points);
   }
 
   /**
@@ -162,6 +241,16 @@ export class MotionTrack {
         start: fix.receivedAt,
         duration: clamp(gap, o.minGlideMs, o.maxGlideMs),
       };
+      if (this.route) {
+        const a = projectOnRoute(this.route, from);
+        const b = projectOnRoute(this.route, to);
+        if (a.offsetM <= o.snapM && b.offsetM <= o.snapM && b.alongM > a.alongM) {
+          this.segment.along = { from: a.alongM, to: b.alongM };
+          // End on the road too, so the glide that follows starts there.
+          const end = pointAlongRoute(this.route, b.alongM);
+          this.segment.to = { latitude: end.latitude, longitude: end.longitude, heading: end.bearing };
+        }
+      }
     }
     this.last = fix;
     return true;
@@ -180,6 +269,13 @@ export class MotionTrack {
     const t = clamp(elapsed / seg.duration, 0, 1);
     const turnT = clamp(elapsed / Math.min(this.opts.turnMs, seg.duration), 0, 1);
     const { from, to } = seg;
+    if (seg.along && this.route) {
+      // Along the streets: constant speed over the route's own distance, and
+      // the truck faces the way the road runs.
+      const at = pointAlongRoute(this.route, seg.along.from + (seg.along.to - seg.along.from) * t);
+      const heading = from.heading !== null ? lerpHeading(from.heading, at.bearing, turnT) : at.bearing;
+      return { latitude: at.latitude, longitude: at.longitude, heading };
+    }
     let heading: number | null = to.heading;
     if (from.heading !== null && to.heading !== null) heading = lerpHeading(from.heading, to.heading, turnT);
     else if (to.heading === null) heading = from.heading;

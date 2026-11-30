@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { MotionTrack, bearingDeg, distanceM, lerpHeading } from '../motion-track';
+import { MotionTrack, bearingDeg, distanceM, lerpHeading, pointAlongRoute, prepareRoute, projectOnRoute } from '../motion-track';
 
 // Kumasi, ~111 m per 0.001° of latitude.
 const A = { latitude: 6.6900, longitude: -1.6200 };
@@ -97,5 +97,55 @@ describe('MotionTrack (plan maps/smooth-mover-marker)', () => {
     tr.jumpTo({ ...north(40), heading: 180 });
     expect(tr.isAnimating(11_000)).toBe(false);
     expect(tr.sample(11_000)).toEqual({ ...north(40), heading: 180 });
+  });
+});
+
+describe('snap to the planned route (smooth marker W5)', () => {
+  // An L-shaped street: east along lat 52.5 for ~680 m, then north ~555 m.
+  const corner = { latitude: 52.5, longitude: 13.41 };
+  const route = [{ latitude: 52.5, longitude: 13.4 }, corner, { latitude: 52.505, longitude: 13.41 }];
+  const start = { latitude: 52.5, longitude: 13.405 }; // on the first leg
+  const end = { latitude: 52.503, longitude: 13.41 }; // on the second leg
+
+  it('projection and walking along the route', () => {
+    const r = prepareRoute(route)!;
+    const p = projectOnRoute(r, { latitude: 52.5001, longitude: 13.41 });
+    expect(p.offsetM).toBeLessThan(15);
+    const mid = pointAlongRoute(r, r.cumM[1]);
+    expect(mid.latitude).toBeCloseTo(corner.latitude, 6);
+    expect(mid.longitude).toBeCloseTo(corner.longitude, 6);
+  });
+
+  it('a glide around the corner follows the streets, not the diagonal', () => {
+    const track = new MotionTrack();
+    track.setRoute(route);
+    track.push({ ...start, receivedAt: 0 });
+    track.push({ ...end, receivedAt: 10_000 });
+    // Half-way in time is half-way along the route: near the corner, far from
+    // the straight line's midpoint.
+    const half = track.sample(15_000)!;
+    const straightMid = { latitude: (start.latitude + end.latitude) / 2, longitude: (start.longitude + end.longitude) / 2 };
+    expect(distanceM(half, corner)).toBeLessThan(60);
+    expect(distanceM(half, straightMid)).toBeGreaterThan(100);
+    // Facing along the road it is on (east, then north).
+    const early = track.sample(11_500)!;
+    expect(early.heading).not.toBeNull();
+    expect(Math.abs(((early.heading ?? 0) - 90 + 540) % 360 - 180)).toBeLessThan(20);
+    expect(track.sample(20_000)).toMatchObject({ latitude: expect.closeTo(end.latitude, 6), longitude: expect.closeTo(end.longitude, 6) });
+  });
+
+  it('off the route or going backwards: a straight glide', () => {
+    const off = new MotionTrack();
+    off.setRoute(route);
+    off.push({ latitude: 52.4995, longitude: 13.405, receivedAt: 0 }); // ~55 m south of the road
+    off.push({ ...end, receivedAt: 10_000 });
+    const mid = off.sample(15_000)!;
+    expect(mid.latitude).toBeCloseTo((52.4995 + end.latitude) / 2, 6);
+
+    const back = new MotionTrack();
+    back.setRoute(route);
+    back.push({ ...end, receivedAt: 0 });
+    back.push({ ...start, receivedAt: 10_000 });
+    expect(back.sample(15_000)!.latitude).toBeCloseTo((start.latitude + end.latitude) / 2, 6);
   });
 });

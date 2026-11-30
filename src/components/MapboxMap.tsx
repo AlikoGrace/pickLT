@@ -457,6 +457,8 @@ export const MapboxMap = ({
     const key = `${pickupCoordinates.latitude},${pickupCoordinates.longitude}-${dropoffCoordinates.latitude},${dropoffCoordinates.longitude}`
     if (key === routeCoordsKeyRef.current) return
     routeCoordsKeyRef.current = key
+    // The truck glides straight until the new route is in.
+    moverTrackRef.current.setRoute(null)
 
     const getRoute = async () => {
       try {
@@ -471,6 +473,11 @@ export const MapboxMap = ({
           const duration = data.routes[0].duration
 
           onRouteCalculatedRef.current?.({ distance, duration })
+
+          // The gliding truck follows the drawn route when it is on it
+          // (smooth marker W5; straight glides elsewhere, e.g. to the pickup).
+          const line = (route?.coordinates ?? []) as [number, number][]
+          moverTrackRef.current.setRoute(line.map(([longitude, latitude]) => ({ latitude, longitude })))
 
           // Update existing source data or create new source + layer
           const existingSource = map.current?.getSource('route') as mapboxgl.GeoJSONSource | undefined
