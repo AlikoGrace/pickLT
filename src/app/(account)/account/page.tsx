@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/context/auth'
 import DeleteAccountSection from '@/components/DeleteAccountSection'
+import CameraCaptureModal from '@/components/CameraCaptureModal'
 import { account } from '@/lib/appwrite'
 import { compressImage } from '@/utils/compressImage'
 import Avatar from '@/shared/Avatar'
@@ -88,9 +89,16 @@ export default function AccountPage() {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Gallery or camera (BACKLOG 29): both end here.
+  const [cameraOpen, setCameraOpen] = useState(false)
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-    if (!file) return
+    // Cleared so picking the same file again still fires a change.
+    e.target.value = ''
+    if (file) void uploadPhoto(file)
+  }
+
+  const uploadPhoto = async (file: File) => {
 
     if (!file.type.startsWith('image/')) {
       setError(t('errors:upload.notAnImage'))
@@ -412,6 +420,15 @@ export default function AccountPage() {
               onChange={handlePhotoUpload}
               className="hidden"
             />
+            <CameraCaptureModal
+              open={cameraOpen}
+              facingMode="user"
+              onCapture={(file) => {
+                setCameraOpen(false)
+                void uploadPhoto(file)
+              }}
+              onClose={() => setCameraOpen(false)}
+            />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100 break-words">
@@ -425,6 +442,15 @@ export default function AccountPage() {
                 {user.phone}
               </p>
             )}
+            <button
+              type="button"
+              onClick={() => setCameraOpen(true)}
+              disabled={isUploading}
+              className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline disabled:opacity-50"
+            >
+              <CameraIcon className="h-4 w-4" />
+              {t('booking:photos.takePhoto.cta')}
+            </button>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { useQuoteCurrency } from '@/components/DisplayCurrency'
 import { usePricingConfig } from '@/hooks/usePricingConfig'
 import { useMoveSearch } from '@/context/moveSearch'
 import { compressImage } from '@/utils/compressImage'
+import CameraPhotoButton from '@/components/CameraPhotoButton'
 import { Divider } from '@/shared/divider'
 import { ImageAdd02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -52,30 +53,34 @@ const Page = () => {
     router.push('/add-listing/7')
   }
 
+  // An upload and a camera shot take the same path (BACKLOG 29).
+  const readAsDataUrl = async (file: File, onRead: (dataUrl: string) => void) => {
+    const compressed = await compressImage(file)
+    const reader = new FileReader()
+    reader.onloadend = () => onRead(reader.result as string)
+    reader.readAsDataURL(compressed)
+  }
+
+  const addCoverPhoto = (file: File) =>
+    readAsDataUrl(file, (url) => {
+      setCoverPhotoId(url)
+    })
+
+  const addGalleryPhoto = (file: File) =>
+    readAsDataUrl(file, (url) => {
+      addGalleryPhotoId(url)
+    })
+
   const handleCoverPhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-    if (file) {
-      const compressed = await compressImage(file)
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setCoverPhotoId(reader.result as string)
-      }
-      reader.readAsDataURL(compressed)
-    }
+    e.target.value = ''
+    if (file) await addCoverPhoto(file)
   }
 
   const handleGalleryPhotosChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files
-    if (files) {
-      for (const file of Array.from(files)) {
-        const compressed = await compressImage(file)
-        const reader = new FileReader()
-        reader.onloadend = () => {
-          addGalleryPhotoId(reader.result as string)
-        }
-        reader.readAsDataURL(compressed)
-      }
-    }
+    const files = Array.from(e.target.files ?? [])
+    e.target.value = ''
+    for (const file of files) await addGalleryPhoto(file)
   }
 
   return (
@@ -150,6 +155,7 @@ const Page = () => {
                 </div>
               </div>
             )}
+            {!coverPhotoId && <CameraPhotoButton className="mt-3" onPhoto={(file) => void addCoverPhoto(file)} />}
           </div>
         </div>
 
@@ -217,6 +223,7 @@ const Page = () => {
                 </p>
               </div>
             </div>
+            <CameraPhotoButton className="mt-3" onPhoto={(file) => void addGalleryPhoto(file)} />
           </div>
         </div>
 
