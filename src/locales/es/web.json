@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte es una plataforma de servicios de mudanza. Describes tu mudanza, comparas transportistas y reservas el que quieras, para pisos, oficinas y objetos sueltos por toda Europa.",
-      "title": "👋 Quiénes somos."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Cuenta de cliente"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Soporte"
     },
-    "tagline": "Reserva transportistas para pisos, oficinas y objetos por toda Europa."
+    "tagline": "La plataforma para reservar transportistas independientes en Alemania."
   },
   "home": {
     "hero": {
       "imageAlt": "Transportistas llevando cajas a una casa nueva",
-      "subtitle": "Transportistas de confianza para los grandes momentos.",
+      "subtitle": "Reserva un transportista independiente para tu mudanza dentro de Alemania.",
       "title": "Una mudanza sin estrés, siempre."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "¡Hola de nuevo, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "Cómo funciona",
+      "subtitle": "PickLte te pone en contacto con transportistas independientes, que realizan la mudanza.",
+      "step": {
+        "describe": {
+          "title": "Describe tu mudanza",
+          "body": "Indica las dos direcciones, tus objetos y cuándo quieres mudarte. Ves el precio completo, IVA incluido, antes de enviar la solicitud."
+        },
+        "accept": {
+          "title": "Un transportista acepta",
+          "body": "Los transportistas independientes de PickLte ven tu solicitud. Quien la acepta realiza tu mudanza, y tu contrato de mudanza es con él."
+        },
+        "pay": {
+          "title": "Sigue y paga",
+          "body": "Sigue a tu transportista en tiempo real y escríbele en la app. Después de la mudanza le pagas con tarjeta o en efectivo."
+        }
+      },
+      "learnMore": {
+        "cta": "Más sobre cómo funciona PickLte"
+      }
+    },
+    "apps": {
+      "title": "PickLte en tu móvil",
+      "body": "Con la app PickLte reservas una mudanza, sigues a tu transportista y pagas.",
+      "mover": "Los transportistas aceptan y realizan mudanzas con la app PickLte Mover.",
+      "appStore": {
+        "a11y": "Descargar en el App Store"
+      },
+      "playStore": {
+        "a11y": "Disponible en Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Elegir transportista"
   },
   "seo": {
-    "about": {
-      "description": "PickLte es una plataforma de servicios de mudanza para pisos, oficinas y objetos por toda Europa.",
-      "title": "Quiénes somos"
-    },
     "accountBilling": {
       "description": "Gestiona tus pagos y abonos",
       "title": "Cuenta - Pagos y abonos"
@@ -1859,7 +1881,7 @@
       "title": "Contacto"
     },
     "default": {
-      "description": "PickLte: tu plataforma de servicios de mudanza de confianza",
+      "description": "PickLte, la plataforma para reservar transportistas independientes.",
       "keywords": "PickLte, mudanzas, transportistas, traslados, Umzug",
       "title": "PickLte - Múdate mejor con PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "He olvidado mi contraseña"
     },
     "home": {
-      "description": "Reserva transportistas verificados para pisos, oficinas y objetos por toda Europa.",
+      "description": "Reserva transportistas independientes para tu mudanza dentro de Alemania.",
       "title": "Inicio"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Descubre los artículos más destacados sobre todos los temas de la vida. Escribe tus historias y compártelas",
+    "blurb": "PickLte te pone en contacto con transportistas independientes para tu mudanza dentro de Alemania.",
     "getStarted": {
       "cta": "Empezar"
     },
-    "search": {
-      "a11y": "Buscar artículos",
-      "placeholder": "Escribe y pulsa intro"
+    "bookMove": {
+      "label": "Reservar una mudanza"
+    },
+    "contact": {
+      "label": "Contacto"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Cualquier detalle que ayude al transportista a acceder al lugar"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Aún no hay mensajes. Escribe para coordinar tu mudanza."
+    }
+  },
+  "service": {
+    "title": "Cómo funciona PickLte",
+    "nav": {
+      "label": "Cómo funciona PickLte"
+    },
+    "platform": {
+      "heading": "Qué es PickLte"
+    },
+    "contract": {
+      "heading": "Con quién es tu contrato"
+    },
+    "scope": {
+      "heading": "Qué se puede reservar"
+    },
+    "booking": {
+      "heading": "Cómo funciona una reserva"
+    },
+    "more": {
+      "body": "Más detalles:"
     }
   }
 }

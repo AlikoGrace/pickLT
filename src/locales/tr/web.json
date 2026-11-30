@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte bir taşımacılık hizmetleri platformudur. Taşınmanızı anlatırsınız, nakliyecileri karşılaştırırsınız ve istediğinizi seçersiniz (Avrupa genelinde daireler, ofisler ve tekil eşyalar için).",
-      "title": "👋 Hakkımızda."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Müşteri hesabı"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Destek"
     },
-    "tagline": "Avrupa genelinde daireler, ofisler ve eşyalar için nakliyeci ayırtın."
+    "tagline": "Almanya'da bağımsız nakliyeci ayırtma platformu."
   },
   "home": {
     "hero": {
       "imageAlt": "Yeni bir eve kutu taşıyan nakliyeciler",
-      "subtitle": "Hayatın büyük anları için güvenilir nakliyeciler.",
+      "subtitle": "Almanya içindeki taşınmanız için bağımsız bir nakliyeci ayırtın.",
       "title": "Her seferinde stressiz bir taşınma."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Tekrar hoş geldiniz, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "Nasıl çalışır",
+      "subtitle": "PickLte sizi taşınmayı gerçekleştiren bağımsız nakliyecilerle buluşturur.",
+      "step": {
+        "describe": {
+          "title": "Taşınmanızı anlatın",
+          "body": "İki adresi, eşyalarınızı ve ne zaman taşınmak istediğinizi girin. Talebi göndermeden önce KDV dahil tam fiyatı görürsünüz."
+        },
+        "accept": {
+          "title": "Bir nakliyeci kabul eder",
+          "body": "PickLte'deki bağımsız nakliyeciler talebinizi görür. Talebi kabul eden nakliyeci taşınmanızı gerçekleştirir ve taşınma sözleşmeniz onunla kurulur."
+        },
+        "pay": {
+          "title": "Takip edin ve ödeyin",
+          "body": "Nakliyecinizi canlı takip edin ve uygulamada ona mesaj yazın. Taşınmadan sonra ödemeyi nakliyeciye kartla veya nakit olarak yaparsınız."
+        }
+      },
+      "learnMore": {
+        "cta": "PickLte'nin nasıl çalıştığı hakkında daha fazlası"
+      }
+    },
+    "apps": {
+      "title": "Telefonunuzda PickLte",
+      "body": "PickLte uygulamasıyla taşınma ayırtın, nakliyecinizi takip edin ve ödeme yapın.",
+      "mover": "Nakliyeciler taşınmaları PickLte Mover uygulamasıyla kabul eder ve gerçekleştirir.",
+      "appStore": {
+        "a11y": "App Store'dan indirin"
+      },
+      "playStore": {
+        "a11y": "Google Play'den alın"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Nakliyeci seçin"
   },
   "seo": {
-    "about": {
-      "description": "PickLte, Avrupa genelinde daireler, ofisler ve eşyalar için bir taşımacılık hizmetleri platformudur.",
-      "title": "Hakkımızda"
-    },
     "accountBilling": {
       "description": "Ödemelerinizi ve hakedişlerinizi yönetin",
       "title": "Hesap - Ödemeler ve hakedişler"
@@ -1859,7 +1881,7 @@
       "title": "Bize ulaşın"
     },
     "default": {
-      "description": "PickLte - Güvenilir taşımacılık hizmeti platformunuz",
+      "description": "PickLte, bağımsız nakliyeci ayırtma platformu.",
       "keywords": "PickLte, taşınma, nakliye, nakliyeci, evden eve nakliyat, Umzug",
       "title": "PickLte - PickLte ile daha akıllı taşının"
     },
@@ -1868,19 +1890,21 @@
       "title": "Parolamı unuttum"
     },
     "home": {
-      "description": "Avrupa genelinde daireler, ofisler ve eşyalar için doğrulanmış nakliyeci ayırtın.",
+      "description": "Almanya içindeki taşınmanız için bağımsız nakliyeciler ayırtın.",
       "title": "Ana sayfa"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Hayatın her konusunda öne çıkan makaleleri keşfedin. Kendi hikâyelerinizi yazın ve paylaşın",
+    "blurb": "PickLte, Almanya içindeki taşınmanız için sizi bağımsız nakliyecilerle buluşturur.",
     "getStarted": {
       "cta": "Başla"
     },
-    "search": {
-      "a11y": "Makale ara",
-      "placeholder": "Yazıp enter tuşuna basın"
+    "bookMove": {
+      "label": "Taşınma ayırtın"
+    },
+    "contact": {
+      "label": "İletişim"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Nakliyecinin adrese erişmesine yardımcı olacak tüm ayrıntılar"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Henüz mesaj yok. Taşınmanızı planlamak için yazın."
+    }
+  },
+  "service": {
+    "title": "PickLte nasıl çalışır",
+    "nav": {
+      "label": "PickLte nasıl çalışır"
+    },
+    "platform": {
+      "heading": "PickLte nedir"
+    },
+    "contract": {
+      "heading": "Sözleşmeniz kiminle kurulur"
+    },
+    "scope": {
+      "heading": "Neler ayırtılabilir"
+    },
+    "booking": {
+      "heading": "Bir rezervasyon nasıl işler"
+    },
+    "more": {
+      "body": "Daha fazla ayrıntı:"
     }
   }
 }

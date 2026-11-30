@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte est une plateforme de services de déménagement. Vous décrivez votre déménagement, comparez les déménageurs et réservez celui de votre choix, pour des appartements, des bureaux et des objets isolés partout en Europe.",
-      "title": "👋 À propos."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Compte client"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Assistance"
     },
-    "tagline": "Réservez des déménageurs pour vos appartements, vos bureaux et vos affaires partout en Europe."
+    "tagline": "La plateforme pour réserver des déménageurs indépendants en Allemagne."
   },
   "home": {
     "hero": {
       "imageAlt": "Des déménageurs portant des cartons dans un nouveau logement",
-      "subtitle": "Des déménageurs de confiance pour les grands moments de la vie.",
+      "subtitle": "Réservez un déménageur indépendant pour votre déménagement en Allemagne.",
       "title": "Un déménagement sans stress, à chaque fois."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Bon retour, {{name}} !"
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "subtitle": "PickLte vous met en relation avec des déménageurs indépendants, qui réalisent le déménagement.",
+      "step": {
+        "describe": {
+          "title": "Décrivez votre déménagement",
+          "body": "Indiquez les deux adresses, vos objets et la date souhaitée. Vous voyez le prix complet, TVA comprise, avant d'envoyer la demande."
+        },
+        "accept": {
+          "title": "Un déménageur accepte",
+          "body": "Les déménageurs indépendants inscrits sur PickLte voient votre demande. Celui qui l'accepte réalise votre déménagement, et votre contrat de déménagement est conclu avec lui."
+        },
+        "pay": {
+          "title": "Suivez et payez",
+          "body": "Suivez votre déménageur en temps réel et écrivez-lui dans l'application. Après le déménagement, vous le payez par carte ou en espèces."
+        }
+      },
+      "learnMore": {
+        "cta": "En savoir plus sur le fonctionnement de PickLte"
+      }
+    },
+    "apps": {
+      "title": "PickLte sur votre téléphone",
+      "body": "Avec l'application PickLte, réservez un déménagement, suivez votre déménageur et payez.",
+      "mover": "Les déménageurs acceptent et réalisent les déménagements avec l'application PickLte Mover.",
+      "appStore": {
+        "a11y": "Télécharger dans l'App Store"
+      },
+      "playStore": {
+        "a11y": "Disponible sur Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Choisir un déménageur"
   },
   "seo": {
-    "about": {
-      "description": "PickLte est une plateforme de services de déménagement pour appartements, bureaux et objets partout en Europe.",
-      "title": "À propos"
-    },
     "accountBilling": {
       "description": "Gérez vos paiements et vos versements",
       "title": "Compte - Paiements et versements"
@@ -1859,7 +1881,7 @@
       "title": "Nous contacter"
     },
     "default": {
-      "description": "PickLte - Votre plateforme de services de déménagement de confiance",
+      "description": "PickLte, la plateforme pour réserver des déménageurs indépendants.",
       "keywords": "PickLte, déménagement, déménageurs, relocation, Umzug",
       "title": "PickLte - Déménagez plus intelligemment avec PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "Mot de passe oublié"
     },
     "home": {
-      "description": "Réservez des déménageurs vérifiés pour vos appartements, vos bureaux et vos affaires partout en Europe.",
+      "description": "Réservez des déménageurs indépendants pour votre déménagement en Allemagne.",
       "title": "Accueil"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Découvrez les articles les plus remarquables sur tous les sujets de la vie. Écrivez vos histoires et partagez-les",
+    "blurb": "PickLte vous met en relation avec des déménageurs indépendants pour votre déménagement en Allemagne.",
     "getStarted": {
       "cta": "Commencer"
     },
-    "search": {
-      "a11y": "Rechercher des articles",
-      "placeholder": "Tapez puis appuyez sur Entrée"
+    "bookMove": {
+      "label": "Réserver un déménagement"
+    },
+    "contact": {
+      "label": "Contact"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Tout ce qui aide le déménageur à accéder au lieu"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Aucun message pour l’instant. Écrivez pour organiser votre déménagement."
+    }
+  },
+  "service": {
+    "title": "Comment fonctionne PickLte",
+    "nav": {
+      "label": "Comment fonctionne PickLte"
+    },
+    "platform": {
+      "heading": "Ce qu'est PickLte"
+    },
+    "contract": {
+      "heading": "Avec qui vous concluez le contrat"
+    },
+    "scope": {
+      "heading": "Ce qui peut être réservé"
+    },
+    "booking": {
+      "heading": "Comment se déroule une réservation"
+    },
+    "more": {
+      "body": "Plus de détails :"
     }
   }
 }

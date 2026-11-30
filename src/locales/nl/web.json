@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte is een platform voor verhuisdiensten. Je beschrijft je verhuizing, vergelijkt verhuizers en boekt degene die je wilt, voor appartementen, kantoren en losse spullen in heel Europa.",
-      "title": "👋 Over ons."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Klantaccount"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Support"
     },
-    "tagline": "Boek verhuizers voor appartementen, kantoren en spullen in heel Europa."
+    "tagline": "Het platform om zelfstandige verhuizers in Duitsland te boeken."
   },
   "home": {
     "hero": {
       "imageAlt": "Verhuizers dragen dozen een nieuwe woning binnen",
-      "subtitle": "Vertrouwde verhuizers voor de grote momenten in je leven.",
+      "subtitle": "Boek een zelfstandige verhuizer voor je verhuizing binnen Duitsland.",
       "title": "Elke verhuizing zonder stress."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Welkom terug, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "Zo werkt het",
+      "subtitle": "PickLte brengt je in contact met zelfstandige verhuizers, die de verhuizing uitvoeren.",
+      "step": {
+        "describe": {
+          "title": "Beschrijf je verhuizing",
+          "body": "Vul beide adressen, je spullen en het gewenste moment in. Je ziet de volledige prijs, inclusief btw, voordat je de aanvraag verstuurt."
+        },
+        "accept": {
+          "title": "Een verhuizer accepteert",
+          "body": "Zelfstandige verhuizers op PickLte zien je aanvraag. Wie hem accepteert, voert je verhuizing uit, en je overeenkomst voor de verhuizing sluit je met die verhuizer."
+        },
+        "pay": {
+          "title": "Volg en betaal",
+          "body": "Volg je verhuizer live en stuur berichten in de app. Na de verhuizing betaal je de verhuizer met je kaart of contant."
+        }
+      },
+      "learnMore": {
+        "cta": "Meer over hoe PickLte werkt"
+      }
+    },
+    "apps": {
+      "title": "PickLte op je telefoon",
+      "body": "Met de PickLte app boek je een verhuizing, volg je je verhuizer en betaal je.",
+      "mover": "Verhuizers accepteren en voeren verhuizingen uit met de PickLte Mover app.",
+      "appStore": {
+        "a11y": "Download in de App Store"
+      },
+      "playStore": {
+        "a11y": "Ontdek het op Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Verhuizer kiezen"
   },
   "seo": {
-    "about": {
-      "description": "PickLte is een platform voor verhuisdiensten voor appartementen, kantoren en spullen in heel Europa.",
-      "title": "Over ons"
-    },
     "accountBilling": {
       "description": "Beheer je betalingen en uitbetalingen",
       "title": "Account - Betalingen en uitbetalingen"
@@ -1859,7 +1881,7 @@
       "title": "Neem contact op"
     },
     "default": {
-      "description": "PickLte - Jouw vertrouwde platform voor verhuisdiensten",
+      "description": "PickLte, het platform om zelfstandige verhuizers te boeken.",
       "keywords": "PickLte, verhuizen, verhuizers, verhuisservice, Umzug",
       "title": "PickLte - Slimmer verhuizen met PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "Wachtwoord vergeten"
     },
     "home": {
-      "description": "Boek geverifieerde verhuizers voor appartementen, kantoren en spullen in heel Europa.",
+      "description": "Boek zelfstandige verhuizers voor je verhuizing binnen Duitsland.",
       "title": "Start"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Ontdek de meest bijzondere artikelen over alle facetten van het leven. Schrijf je eigen verhalen en deel ze",
+    "blurb": "PickLte brengt je in contact met zelfstandige verhuizers voor je verhuizing binnen Duitsland.",
     "getStarted": {
       "cta": "Aan de slag"
     },
-    "search": {
-      "a11y": "Zoek naar artikelen",
-      "placeholder": "Typ en druk op enter"
+    "bookMove": {
+      "label": "Verhuizing boeken"
+    },
+    "contact": {
+      "label": "Contact"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Alles wat de verhuizer helpt om op de locatie te komen"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Nog geen berichten. Stuur een bericht om je verhuizing af te stemmen."
+    }
+  },
+  "service": {
+    "title": "Zo werkt PickLte",
+    "nav": {
+      "label": "Zo werkt PickLte"
+    },
+    "platform": {
+      "heading": "Wat PickLte is"
+    },
+    "contract": {
+      "heading": "Met wie je de overeenkomst sluit"
+    },
+    "scope": {
+      "heading": "Wat je kunt boeken"
+    },
+    "booking": {
+      "heading": "Zo verloopt een boeking"
+    },
+    "more": {
+      "body": "Meer details:"
     }
   }
 }

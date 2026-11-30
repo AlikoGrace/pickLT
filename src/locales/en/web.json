@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte is a moving-services platform. You describe your move, compare movers, and book the one you want, for apartments, offices, and individual belongings across Europe.",
-      "title": "👋 About Us."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Client account"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Support"
     },
-    "tagline": "Book movers for apartments, offices, and belongings across Europe."
+    "tagline": "The platform for booking independent movers within Germany."
   },
   "home": {
     "hero": {
       "imageAlt": "Movers carrying boxes into a new home",
-      "subtitle": "Trusted movers for life’s big moments.",
+      "subtitle": "Book an independent mover for your move within Germany.",
       "title": "A stress-free move, every time."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Welcome back, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "subtitle": "PickLte connects you with independent movers who carry out the move.",
+      "step": {
+        "describe": {
+          "title": "Describe your move",
+          "body": "Enter both addresses, your items and when you want to move. You see the full price, including VAT, before you send the request."
+        },
+        "accept": {
+          "title": "A mover accepts",
+          "body": "Independent movers on PickLte see your request. The mover who accepts it carries out your move, and your contract for the move is with them."
+        },
+        "pay": {
+          "title": "Follow and pay",
+          "body": "Follow your mover live and message them in the app. After the move you pay the mover by card or in cash."
+        }
+      },
+      "learnMore": {
+        "cta": "More about how PickLte works"
+      }
+    },
+    "apps": {
+      "title": "PickLte on your phone",
+      "body": "Book a move, follow your mover and pay with the PickLte app.",
+      "mover": "Movers accept and carry out moves with the PickLte Mover app.",
+      "appStore": {
+        "a11y": "Download on the App Store"
+      },
+      "playStore": {
+        "a11y": "Get it on Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Select Mover"
   },
   "seo": {
-    "about": {
-      "description": "PickLte is a moving-services platform for apartments, offices, and belongings across Europe.",
-      "title": "About Us"
-    },
     "accountBilling": {
       "description": "Manage your payments and payouts",
       "title": "Account - Payments & Payouts"
@@ -1859,7 +1881,7 @@
       "title": "Contact Us"
     },
     "default": {
-      "description": "PickLte - Your trusted moving service platform",
+      "description": "PickLte, the platform for booking independent movers.",
       "keywords": "PickLte, Moving, Movers, Relocation, Umzug",
       "title": "PickLte - Move smarter with PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "Forgot Password"
     },
     "home": {
-      "description": "Book verified movers for apartments, offices and belongings across Europe.",
+      "description": "Book independent movers for your move within Germany.",
       "title": "Home"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Discover the most outstanding articles on all topics of life. Write your stories and share them",
+    "blurb": "PickLte connects you with independent movers for your move within Germany.",
     "getStarted": {
       "cta": "Get Started"
     },
-    "search": {
-      "a11y": "Search for articles",
-      "placeholder": "Type and press enter"
+    "bookMove": {
+      "label": "Book a move"
+    },
+    "contact": {
+      "label": "Contact"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Anything that helps the mover reach the location"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "No messages yet. Write to coordinate your move."
+    }
+  },
+  "service": {
+    "title": "How PickLte works",
+    "nav": {
+      "label": "How PickLte works"
+    },
+    "platform": {
+      "heading": "What PickLte is"
+    },
+    "contract": {
+      "heading": "Who your contract is with"
+    },
+    "scope": {
+      "heading": "What can be booked"
+    },
+    "booking": {
+      "heading": "How a booking works"
+    },
+    "more": {
+      "body": "More details:"
     }
   }
 }

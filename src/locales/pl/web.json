@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte to platforma usług przeprowadzkowych. Opisujesz swoją przeprowadzkę, porównujesz przewoźników i rezerwujesz tego, którego chcesz, dla mieszkań, biur i pojedynczych rzeczy w całej Europie.",
-      "title": "👋 O nas."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Konto klienta"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Wsparcie"
     },
-    "tagline": "Rezerwuj przewoźników do mieszkań, biur i rzeczy w całej Europie."
+    "tagline": "Platforma do rezerwacji niezależnych przewoźników w Niemczech."
   },
   "home": {
     "hero": {
       "imageAlt": "Przewoźnicy wnoszący kartony do nowego domu",
-      "subtitle": "Zaufani przewoźnicy na ważne chwile.",
+      "subtitle": "Zarezerwuj niezależnego przewoźnika na przeprowadzkę na terenie Niemiec.",
       "title": "Przeprowadzka bez stresu, za każdym razem."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Witaj ponownie, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "Jak to działa",
+      "subtitle": "PickLte kontaktuje Cię z niezależnymi przewoźnikami, którzy wykonują przeprowadzkę.",
+      "step": {
+        "describe": {
+          "title": "Opisz przeprowadzkę",
+          "body": "Podaj oba adresy, swoje rzeczy i termin przeprowadzki. Pełną cenę z VAT widzisz przed wysłaniem zlecenia."
+        },
+        "accept": {
+          "title": "Przewoźnik przyjmuje zlecenie",
+          "body": "Niezależni przewoźnicy w PickLte widzą Twoje zlecenie. Ten, kto je przyjmie, wykonuje przeprowadzkę, a umowę o przeprowadzkę zawierasz z nim."
+        },
+        "pay": {
+          "title": "Śledź i zapłać",
+          "body": "Śledź przewoźnika na żywo i pisz do niego w aplikacji. Po przeprowadzce płacisz mu kartą lub gotówką."
+        }
+      },
+      "learnMore": {
+        "cta": "Więcej o tym, jak działa PickLte"
+      }
+    },
+    "apps": {
+      "title": "PickLte w telefonie",
+      "body": "W aplikacji PickLte zarezerwujesz przeprowadzkę, będziesz śledzić przewoźnika i zapłacisz.",
+      "mover": "Przewoźnicy przyjmują i wykonują przeprowadzki w aplikacji PickLte Mover.",
+      "appStore": {
+        "a11y": "Pobierz w App Store"
+      },
+      "playStore": {
+        "a11y": "Pobierz z Google Play"
+      }
     }
   },
   "instant": {
@@ -1872,10 +1898,6 @@
     "title": "Wybierz przewoźnika"
   },
   "seo": {
-    "about": {
-      "description": "PickLte to platforma usług przeprowadzkowych dla mieszkań, biur i rzeczy w całej Europie.",
-      "title": "O nas"
-    },
     "accountBilling": {
       "description": "Zarządzaj swoimi płatnościami i wypłatami",
       "title": "Konto: płatności i wypłaty"
@@ -1889,7 +1911,7 @@
       "title": "Kontakt"
     },
     "default": {
-      "description": "PickLte: zaufana platforma usług przeprowadzkowych",
+      "description": "PickLte, platforma do rezerwacji niezależnych przewoźników.",
       "keywords": "PickLte, przeprowadzki, przewoźnicy, relokacja, Umzug",
       "title": "PickLte: przeprowadzaj się mądrzej z PickLte"
     },
@@ -1898,19 +1920,21 @@
       "title": "Nie pamiętam hasła"
     },
     "home": {
-      "description": "Rezerwuj zweryfikowanych przewoźników do mieszkań, biur i rzeczy w całej Europie.",
+      "description": "Zarezerwuj niezależnych przewoźników na przeprowadzkę na terenie Niemiec.",
       "title": "Strona główna"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Odkrywaj najciekawsze artykuły na wszystkie tematy życia. Pisz swoje historie i dziel się nimi",
+    "blurb": "PickLte kontaktuje Cię z niezależnymi przewoźnikami na przeprowadzkę na terenie Niemiec.",
     "getStarted": {
       "cta": "Zaczynajmy"
     },
-    "search": {
-      "a11y": "Szukaj artykułów",
-      "placeholder": "Wpisz i naciśnij enter"
+    "bookMove": {
+      "label": "Zarezerwuj przeprowadzkę"
+    },
+    "contact": {
+      "label": "Kontakt"
     }
   },
   "signup": {
@@ -1970,6 +1994,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Wszelkie informacje, które ułatwią przewoźnikowi dotarcie na miejsce"
     }
   },
   "priceConfirm": {
@@ -2038,6 +2065,27 @@
     },
     "empty": {
       "body": "Brak wiadomości. Napisz, aby uzgodnić szczegóły przeprowadzki."
+    }
+  },
+  "service": {
+    "title": "Jak działa PickLte",
+    "nav": {
+      "label": "Jak działa PickLte"
+    },
+    "platform": {
+      "heading": "Czym jest PickLte"
+    },
+    "contract": {
+      "heading": "Z kim zawierasz umowę"
+    },
+    "scope": {
+      "heading": "Co można zarezerwować"
+    },
+    "booking": {
+      "heading": "Jak przebiega rezerwacja"
+    },
+    "more": {
+      "body": "Więcej szczegółów:"
     }
   }
 }

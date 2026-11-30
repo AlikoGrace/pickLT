@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte ist eine Plattform für Umzugsdienstleistungen. Sie beschreiben Ihren Umzug, vergleichen Umzugsprofis und buchen den, den Sie möchten, für Wohnungen, Büros und einzelne Gegenstände in ganz Europa.",
-      "title": "👋 Über uns."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Kundenkonto"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Support"
     },
-    "tagline": "Umzugsprofis buchen: für Wohnungen, Büros und Umzugsgut in ganz Europa."
+    "tagline": "Die Plattform für die Buchung selbstständiger Umzugsunternehmer in Deutschland."
   },
   "home": {
     "hero": {
       "imageAlt": "Umzugsprofis tragen Kartons in ein neues Zuhause",
-      "subtitle": "Geprüfte Umzugsprofis für die großen Momente im Leben.",
+      "subtitle": "Buchen Sie einen selbstständigen Umzugsunternehmer für Ihren Umzug innerhalb Deutschlands.",
       "title": "Ein stressfreier Umzug. Jedes Mal."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Willkommen zurück, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "So funktioniert es",
+      "subtitle": "PickLte bringt Sie mit selbstständigen Umzugsunternehmern zusammen, die den Umzug durchführen.",
+      "step": {
+        "describe": {
+          "title": "Umzug beschreiben",
+          "body": "Geben Sie beide Adressen, Ihre Gegenstände und den gewünschten Termin ein. Den vollständigen Preis inklusive Mehrwertsteuer sehen Sie, bevor Sie die Anfrage senden."
+        },
+        "accept": {
+          "title": "Ein Umzugsunternehmer nimmt an",
+          "body": "Selbstständige Umzugsunternehmer auf PickLte sehen Ihre Anfrage. Wer sie annimmt, führt Ihren Umzug durch, und Ihr Vertrag über den Umzug kommt mit ihm zustande."
+        },
+        "pay": {
+          "title": "Verfolgen und bezahlen",
+          "body": "Verfolgen Sie Ihren Umzugsunternehmer live und schreiben Sie ihm in der App. Nach dem Umzug bezahlen Sie ihn per Karte oder in bar."
+        }
+      },
+      "learnMore": {
+        "cta": "Mehr dazu, wie PickLte funktioniert"
+      }
+    },
+    "apps": {
+      "title": "PickLte auf dem Smartphone",
+      "body": "Mit der PickLte App buchen Sie einen Umzug, verfolgen Ihren Umzugsunternehmer und bezahlen.",
+      "mover": "Umzugsunternehmer nehmen Umzüge mit der App PickLte Mover an und führen sie durch.",
+      "appStore": {
+        "a11y": "Laden im App Store"
+      },
+      "playStore": {
+        "a11y": "Jetzt bei Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Umzugsprofi auswählen"
   },
   "seo": {
-    "about": {
-      "description": "PickLte ist eine Plattform für Umzugsdienstleistungen für Wohnungen, Büros und Umzugsgut in ganz Europa.",
-      "title": "Über uns"
-    },
     "accountBilling": {
       "description": "Verwalten Sie Ihre Zahlungen und Auszahlungen",
       "title": "Konto: Zahlungen & Auszahlungen"
@@ -1859,7 +1881,7 @@
       "title": "Kontakt"
     },
     "default": {
-      "description": "PickLte: Ihre Plattform für zuverlässige Umzugsdienstleistungen",
+      "description": "PickLte, die Plattform für die Buchung selbstständiger Umzugsunternehmer.",
       "keywords": "PickLte, Umzug, Umzugsunternehmen, Umzugsprofi, Möbeltransport, Umzugsservice",
       "title": "PickLte: klüger umziehen mit PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "Passwort vergessen"
     },
     "home": {
-      "description": "Buchen Sie geprüfte Umzugsprofis für Wohnungen, Büros und Umzugsgut in ganz Europa.",
+      "description": "Buchen Sie selbstständige Umzugsunternehmer für Ihren Umzug innerhalb Deutschlands.",
       "title": "Startseite"
     },
     "titleTemplate": "%s | PickLte"
   },
   "sidebar": {
-    "blurb": "Entdecken Sie die herausragendsten Artikel zu allen Themen des Lebens. Schreiben Sie Ihre Geschichten und teilen Sie sie",
+    "blurb": "PickLte bringt Sie mit selbstständigen Umzugsunternehmern für Ihren Umzug innerhalb Deutschlands zusammen.",
     "getStarted": {
       "cta": "Loslegen"
     },
-    "search": {
-      "a11y": "Nach Artikeln suchen",
-      "placeholder": "Tippen und Enter drücken"
+    "bookMove": {
+      "label": "Umzug buchen"
+    },
+    "contact": {
+      "label": "Kontakt"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Alles, was dem Umzugsunternehmer den Zugang erleichtert"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Noch keine Nachrichten. Schreiben Sie, um Ihren Umzug abzustimmen."
+    }
+  },
+  "service": {
+    "title": "So funktioniert PickLte",
+    "nav": {
+      "label": "So funktioniert PickLte"
+    },
+    "platform": {
+      "heading": "Was PickLte ist"
+    },
+    "contract": {
+      "heading": "Mit wem Sie den Vertrag schließen"
+    },
+    "scope": {
+      "heading": "Was gebucht werden kann"
+    },
+    "booking": {
+      "heading": "So läuft eine Buchung ab"
+    },
+    "more": {
+      "body": "Weitere Einzelheiten:"
     }
   }
 }

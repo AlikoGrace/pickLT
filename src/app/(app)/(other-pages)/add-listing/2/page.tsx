@@ -110,7 +110,7 @@ const Page = () => {
         {/* Access Notes */}
         <FormItem
           label={t('booking:accessNotes.label')}
-          desccription={t('booking:accessNotes.helper')}
+          desccription={t('web:wizard.accessNotes.helper')}
         >
           <Textarea
             name="accessNotes"

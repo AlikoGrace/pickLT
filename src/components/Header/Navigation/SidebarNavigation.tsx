@@ -7,12 +7,8 @@ import { Link } from '@/shared/link'
 import SocialsList from '@/shared/SocialsList'
 import { Disclosure, DisclosureButton, DisclosurePanel, useClose } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
-import { Search01Icon } from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
 import clsx from 'clsx'
-import Form from 'next/form'
-import { useRouter } from 'next/navigation'
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageDropdown from '../LanguageDropdown'
 
@@ -25,24 +21,6 @@ interface Props {
 const SidebarNavigation: React.FC<Props> = ({ data, currencies, languages }) => {
   const { t } = useTranslation()
   const handleClose = useClose()
-  const router = useRouter()
-
-  // Prefetch the next step to improve performance
-  useEffect(() => {
-    router.prefetch('/add-listing/1')
-  }, [router])
-
-  // Handle form submission
-  const handleSubmitForm = async (formData: FormData) => {
-    const formObject = Object.fromEntries(formData.entries())
-    // Handle form submission logic here
-    console.log('Form submitted:', formObject)
-    const searchQuery = formObject.search as string
-    // Close the popover
-    handleClose()
-    // Redirect to the search page
-    router.push('/add-listing/1' + (searchQuery ? `?q=${encodeURIComponent(searchQuery)}` : ''))
-  }
 
   const _renderMenuChild = (
     item: TNavigationItem,
@@ -99,27 +77,6 @@ const SidebarNavigation: React.FC<Props> = ({ data, currencies, languages }) => 
     )
   }
 
-  const renderSearchForm = () => {
-    return (
-      <Form className="flex-1 text-neutral-900 dark:text-neutral-200" action={handleSubmitForm}>
-        <div className="flex h-full items-center gap-x-2.5 rounded-xl bg-neutral-50 px-3 py-3 dark:bg-white/5">
-          <HugeiconsIcon icon={Search01Icon} size={24} color="currentColor" strokeWidth={1.5} />
-          <input
-            type="search"
-            name="search"
-            autoFocus
-            autoComplete="off"
-            aria-label={t('web:sidebar.search.a11y')}
-            data-autofocus
-            placeholder={t('web:sidebar.search.placeholder')}
-            className="w-full border-none bg-transparent focus:ring-0 focus:outline-hidden sm:text-sm"
-          />
-        </div>
-        <input type="submit" hidden value="" />
-      </Form>
-    )
-  }
-
   return (
     <div>
       <span>{t('web:sidebar.blurb')}</span>
@@ -127,7 +84,6 @@ const SidebarNavigation: React.FC<Props> = ({ data, currencies, languages }) => 
       <div className="mt-4 flex items-center justify-between">
         <SocialsList itemClass="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full text-xl" />
       </div>
-      <div className="mt-5">{renderSearchForm()}</div>
       <ul className="flex flex-col gap-y-1 px-2 py-6">{data?.map(_renderItem)}</ul>
       <Divider className="mb-6" />
 

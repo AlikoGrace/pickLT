@@ -1,9 +1,14 @@
 // Sentry v11 ships its build wrapper from the /config subpath.
 import { withSentryConfig } from '@sentry/nextjs/config'
 
+import { REMOVED_ROUTE_REDIRECTS } from './removed-routes.mjs'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  async redirects() {
+    return REMOVED_ROUTE_REDIRECTS
+  },
   // The driver's live profile subscription (plan pickltmobile/.agent/plans/
   // migration/1 T2) needs the mover_profiles collection id in the browser.
   // It is an id, not a secret: derive it from the server variable so no

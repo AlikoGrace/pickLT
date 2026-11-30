@@ -20,7 +20,10 @@ const getNavigation = (t: TFunction, legal: LegalContent['nav']): {
   // The platform arranges moves between clients and independent movers and
   // offers no services of its own, so the footer lists no "solutions" or
   // company pages (plan legal/6.web-cleanup).
-  support: [{ name: legal.help, href: '/help' }],
+  support: [
+    { name: t('web:service.nav.label'), href: '/service' },
+    { name: legal.help, href: '/help' },
+  ],
   legal: [
     { name: legal.terms, href: '/terms' },
     { name: legal.privacy, href: '/privacy' },

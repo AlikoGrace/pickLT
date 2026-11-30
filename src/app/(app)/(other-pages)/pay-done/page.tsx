@@ -270,7 +270,7 @@ const PayDoneContent = () => {
             {t('common:action.backToHome.cta')}
           </ButtonPrimary>
           {move && (
-            <ButtonPrimary href={`/stay-listings/${move.handle}`} className="bg-neutral-800 hover:bg-neutral-700">
+            <ButtonPrimary href={`/move-details/${move.handle}`} className="bg-neutral-800 hover:bg-neutral-700">
               <HugeiconsIcon icon={Location01Icon} size={20} strokeWidth={1.5} />
               {t('web:payDone.viewDetails.cta')}
             </ButtonPrimary>

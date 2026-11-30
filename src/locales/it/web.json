@@ -1,10 +1,4 @@
 {
-  "about": {
-    "hero": {
-      "subtitle": "PickLte è una piattaforma di servizi di trasloco. Descrivi il tuo trasloco, confronta i traslocatori e prenota quello che preferisci, per appartamenti, uffici e singoli oggetti in tutta Europa.",
-      "title": "👋 Chi siamo."
-    }
-  },
   "account": {
     "clientType": {
       "label": "Account cliente"
@@ -164,12 +158,12 @@
     "support": {
       "title": "Assistenza"
     },
-    "tagline": "Prenota traslocatori per appartamenti, uffici e oggetti in tutta Europa."
+    "tagline": "La piattaforma per prenotare traslocatori indipendenti in Germania."
   },
   "home": {
     "hero": {
       "imageAlt": "Traslocatori che portano scatoloni in una nuova casa",
-      "subtitle": "Traslocatori di fiducia per i grandi momenti della vita.",
+      "subtitle": "Prenota un traslocatore indipendente per il tuo trasloco in Germania.",
       "title": "Un trasloco senza stress, ogni volta."
     },
     "moverBanner": {
@@ -223,6 +217,38 @@
     },
     "welcomeBack": {
       "label": "Bentornato, {{name}}!"
+    },
+    "howItWorks": {
+      "title": "Come funziona",
+      "subtitle": "PickLte ti mette in contatto con traslocatori indipendenti, che eseguono il trasloco.",
+      "step": {
+        "describe": {
+          "title": "Descrivi il trasloco",
+          "body": "Inserisci i due indirizzi, i tuoi oggetti e quando vuoi traslocare. Vedi il prezzo completo, IVA inclusa, prima di inviare la richiesta."
+        },
+        "accept": {
+          "title": "Un traslocatore accetta",
+          "body": "I traslocatori indipendenti su PickLte vedono la tua richiesta. Chi la accetta esegue il tuo trasloco, e il tuo contratto di trasloco è con lui."
+        },
+        "pay": {
+          "title": "Segui e paga",
+          "body": "Segui il tuo traslocatore in tempo reale e scrivigli nell'app. Dopo il trasloco lo paghi con carta o in contanti."
+        }
+      },
+      "learnMore": {
+        "cta": "Scopri di più su come funziona PickLte"
+      }
+    },
+    "apps": {
+      "title": "PickLte sul tuo telefono",
+      "body": "Con l'app PickLte prenoti un trasloco, segui il tuo traslocatore e paghi.",
+      "mover": "I traslocatori accettano ed eseguono i traslochi con l'app PickLte Mover.",
+      "appStore": {
+        "a11y": "Scarica su App Store"
+      },
+      "playStore": {
+        "a11y": "Disponibile su Google Play"
+      }
     }
   },
   "instant": {
@@ -1842,10 +1868,6 @@
     "title": "Scegli il traslocatore"
   },
   "seo": {
-    "about": {
-      "description": "PickLte è una piattaforma di servizi di trasloco per appartamenti, uffici e oggetti in tutta Europa.",
-      "title": "Chi siamo"
-    },
     "accountBilling": {
       "description": "Gestisci i tuoi pagamenti e accrediti",
       "title": "Account - Pagamenti e accrediti"
@@ -1859,7 +1881,7 @@
       "title": "Contattaci"
     },
     "default": {
-      "description": "PickLte - La tua piattaforma di servizi di trasloco di fiducia",
+      "description": "PickLte, la piattaforma per prenotare traslocatori indipendenti.",
       "keywords": "PickLte, Trasloco, Traslochi, Traslocatori, Trasferimento, Umzug",
       "title": "PickLte - Trasloca meglio con PickLte"
     },
@@ -1868,19 +1890,21 @@
       "title": "Password dimenticata"
     },
     "home": {
-      "description": "Prenota traslocatori verificati per appartamenti, uffici e oggetti in tutta Europa.",
+      "description": "Prenota traslocatori indipendenti per il tuo trasloco in Germania.",
       "title": "Home"
     },
     "titleTemplate": "%s - PickLte"
   },
   "sidebar": {
-    "blurb": "Scopri gli articoli più interessanti su tutti i temi della vita. Scrivi le tue storie e condividile",
+    "blurb": "PickLte ti mette in contatto con traslocatori indipendenti per il tuo trasloco in Germania.",
     "getStarted": {
       "cta": "Inizia"
     },
-    "search": {
-      "a11y": "Cerca articoli",
-      "placeholder": "Scrivi e premi invio"
+    "bookMove": {
+      "label": "Prenota un trasloco"
+    },
+    "contact": {
+      "label": "Contatti"
     }
   },
   "signup": {
@@ -1940,6 +1964,9 @@
     },
     "stepTotal": {
       "label": "/{{total}}"
+    },
+    "accessNotes": {
+      "helper": "Qualsiasi dettaglio utile al traslocatore per accedere al luogo"
     }
   },
   "priceConfirm": {
@@ -2008,6 +2035,27 @@
     },
     "empty": {
       "body": "Ancora nessun messaggio. Scrivi per organizzare il trasloco."
+    }
+  },
+  "service": {
+    "title": "Come funziona PickLte",
+    "nav": {
+      "label": "Come funziona PickLte"
+    },
+    "platform": {
+      "heading": "Che cos'è PickLte"
+    },
+    "contract": {
+      "heading": "Con chi è il tuo contratto"
+    },
+    "scope": {
+      "heading": "Che cosa si può prenotare"
+    },
+    "booking": {
+      "heading": "Come funziona una prenotazione"
+    },
+    "more": {
+      "body": "Maggiori dettagli:"
     }
   }
 }
