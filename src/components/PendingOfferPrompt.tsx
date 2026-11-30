@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { formatDistanceKm, formatMoney } from '@/lib/format'
 import { openPendingOffer, parsePendingOffer, priceIncrease, secondsLeft } from '@/lib/pending-offer'
+import { helperShortfall, helperShortfallMessage } from '@/lib/crew-shortfall'
 
 /** `m:ss`, the same in every language. */
 export function formatCountdown(totalSeconds: number): string {
@@ -157,6 +158,13 @@ export default function PendingOfferPrompt({
             </div>
           </dl>
 
+          {(() => {
+            // This mover brings fewer extra helpers than asked; those are not billed (BACKLOG 27).
+            const short = helperShortfallMessage(helperShortfall(offer))
+            return short ? (
+              <p className="text-xs text-amber-700 dark:text-amber-400">{t(short.key, short.params)}</p>
+            ) : null
+          })()}
           <p className="text-xs text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.helper')}</p>
 
           {notice?.kind === 'error' && (

@@ -1891,11 +1891,7 @@
     "selectFirst": {
       "cta": "Umzugsprofi auswählen"
     },
-    "title": "Umzugsprofi auswählen",
-    "crewShortfall": {
-      "helper_one": "Dieser Umzugsunternehmer gibt ein Team von {{moverCrew}} an. Der Preis gilt für {{count}} Person, Fahrer eingeschlossen.",
-      "helper_other": "Dieser Umzugsunternehmer gibt ein Team von {{moverCrew}} an. Der Preis gilt für {{count}} Personen, Fahrer eingeschlossen."
-    }
+    "title": "Umzugsprofi auswählen"
   },
   "seo": {
     "accountBilling": {

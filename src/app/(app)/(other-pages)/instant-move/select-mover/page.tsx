@@ -12,7 +12,7 @@ import PriceBreakdown from '@/components/PriceBreakdown'
 import { useQuoteCurrency } from '@/components/DisplayCurrency'
 import { cardPaymentsAvailable, catalogForMarket } from '@/lib/currency'
 import { crewLabel } from '@/components/mover/crewLabel'
-import { crewShortfall } from '@/lib/crew-shortfall'
+import { helperShortfall, helperShortfallMessage } from '@/lib/crew-shortfall'
 import ExtraHelpersStepper from '@/components/booking/ExtraHelpersStepper'
 import { basketItemCount, serializeBasket } from '@/components/inventory/basket'
 import { toClassifyCustom } from '@/components/inventory/selector-logic'
@@ -96,8 +96,8 @@ interface MoverWithQuote {
   vehicleName: string
   vehiclePlate: string
   crewSize: number
-  /** Listed crew smaller than the crew the price assumes (BACKLOG 27). */
-  crewShort: { moverCrew: number; pricedCrew: number } | null
+  /** Extra helpers asked for that this mover does not bring and that are not billed (BACKLOG 27). */
+  helpersShort: ReturnType<typeof helperShortfallMessage>
   capacityM3: number
   yearsExperience: number
   languages: string[]
@@ -305,14 +305,16 @@ const SelectMoverPage = () => {
   // exceeds: a vehicle that cannot hold the load, or a crew smaller than the
   // load requires (master D7). The server repeats both the quote and the crew
   // check on confirm, so this list is a preview, not the authority.
-  const { moversWithPrices, hiddenForCrew, hiddenForCapacity, loadedVolumeM3 } = useMemo(() => {
-    const empty = { moversWithPrices: [] as MoverWithQuote[], hiddenForCrew: 0, hiddenForCapacity: 0, loadedVolumeM3: 0 }
+  const { moversWithPrices, hiddenForCrew, hiddenForCapacity, loadedVolumeM3, minimumCrew } = useMemo(() => {
+    const empty = { moversWithPrices: [] as MoverWithQuote[], hiddenForCrew: 0, hiddenForCapacity: 0, loadedVolumeM3: 0, minimumCrew: 0 }
     if (!quoteInput || apiMovers.length === 0) return empty
 
     const distanceKm = kmFromMeters(routeDistance)
     let hiddenForCrew = 0
     let hiddenForCapacity = 0
     let loadedVolumeM3 = 0
+    // The minimum crew (tier crew or what the items need) is a hard gate.
+    let minimumCrew = 0
     const priced: MoverWithQuote[] = []
 
     for (const mover of apiMovers) {
@@ -328,6 +330,7 @@ const SelectMoverPage = () => {
           : null
       const { quote, eligible } = quoteForMover(quoteInput, { vehicleType, crewSize, distanceKm: approachKm }, pricingConfig)
       loadedVolumeM3 = quote.profile.loadedVolumeM3
+      minimumCrew = quote.profile.crew
 
       if (!moverFitsLoad(quote.profile.loadedVolumeM3, { vehicleType, vehicleCapacity: mover.vehicleCapacity }, pricingConfig)) {
         hiddenForCapacity += 1
@@ -353,8 +356,8 @@ const SelectMoverPage = () => {
         vehicleName: [mover.vehicleBrand, mover.vehicleModel].filter(Boolean).join(' ') || vehicleLabel(t, vehicleType),
         vehiclePlate: mover.vehiclePlateNumber || '',
         crewSize,
-        // Only a crew the mover actually listed counts; an unknown one is not "one".
-        crewShort: crewShortfall(typeof mover.crewSize === 'number' ? mover.crewSize : null, quote.profile.totalCrew),
+        // The price is billed for this mover's crew (BACKLOG 27, plan crew/2).
+        helpersShort: helperShortfallMessage(helperShortfall(quote.profile)),
         capacityM3: moverCapacityM3({ vehicleType, vehicleCapacity: mover.vehicleCapacity }, pricingConfig),
         yearsExperience: mover.yearsExperience || 0,
         languages: mover.languages || ['German'],
@@ -374,7 +377,7 @@ const SelectMoverPage = () => {
 
     // Cheapest first; at the same price the server's order stands (certified
     // first inside a distance band, then nearer: plan legal/7 V2).
-    return { moversWithPrices: sortMoversForDisplay(priced), hiddenForCrew, hiddenForCapacity, loadedVolumeM3 }
+    return { moversWithPrices: sortMoversForDisplay(priced), hiddenForCrew, hiddenForCapacity, loadedVolumeM3, minimumCrew }
   }, [quoteInput, apiMovers, pricingConfig, routeDistance, t])
 
   // The mark goes to the first certified mover in the list when there is one.
@@ -616,10 +619,12 @@ const SelectMoverPage = () => {
               t('web:selectMover.capacityTooSmall.helper', { count: hiddenForCapacity, volume: formatVolumeM3(loadedVolumeM3) })}
             {hiddenForCapacity > 0 && hiddenForCrew > 0 && ' '}
             {hiddenForCrew > 0 &&
-              t('booking:pricing.crewTooSmall.helper', {
-                defaultValue: '{{count}} movers hidden: crew too small for this load',
-                count: hiddenForCrew,
-              })}
+              (hiddenForCapacity === 0 && minimumCrew > 0
+                ? t('booking:pricing.crewTooSmall.all', { count: minimumCrew })
+                : t('booking:pricing.crewTooSmall.helper', {
+                    defaultValue: '{{count}} movers hidden: crew too small for this load',
+                    count: hiddenForCrew,
+                  }))}
           </p>
         )}
         <div className="flex gap-3">
@@ -847,12 +852,9 @@ const SelectMoverPage = () => {
                       {/* `crewSize` already counts the driver (nearby API: crew members + 1). */}
                       {crewLabel(t, { crewSize: mover.crewSize })}
                     </span>
-                    {mover.crewShort && (
+                    {mover.helpersShort && (
                       <span className="basis-full text-amber-700 dark:text-amber-400">
-                        {t('web:selectMover.crewShortfall.helper', {
-                          count: mover.crewShort.pricedCrew,
-                          moverCrew: mover.crewShort.moverCrew,
-                        })}
+                        {t(mover.helpersShort.key, mover.helpersShort.params)}
                       </span>
                     )}
                     <span className="text-neutral-400">

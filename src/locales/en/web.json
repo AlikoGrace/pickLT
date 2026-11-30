@@ -1891,11 +1891,7 @@
     "selectFirst": {
       "cta": "Select a mover"
     },
-    "title": "Select Mover",
-    "crewShortfall": {
-      "helper_one": "This mover lists a crew of {{moverCrew}}. The price is for {{count}} person, driver included.",
-      "helper_other": "This mover lists a crew of {{moverCrew}}. The price is for {{count}} people, driver included."
-    }
+    "title": "Select Mover"
   },
   "seo": {
     "accountBilling": {

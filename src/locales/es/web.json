@@ -1891,11 +1891,7 @@
     "selectFirst": {
       "cta": "Selecciona un transportista"
     },
-    "title": "Elegir transportista",
-    "crewShortfall": {
-      "helper_one": "Este transportista indica un equipo de {{moverCrew}}. El precio es para {{count}} persona, conductor incluido.",
-      "helper_other": "Este transportista indica un equipo de {{moverCrew}}. El precio es para {{count}} personas, conductor incluido."
-    }
+    "title": "Elegir transportista"
   },
   "seo": {
     "accountBilling": {

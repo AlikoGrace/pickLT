@@ -1,20 +1,49 @@
 /**
- * Select-mover crew hint (BACKLOG 27). The price a client sees is computed for
- * the crew the move needs (the tier's crew or what the items need, plus any
- * extra helpers the client asked for). A listed mover can bring fewer people:
- * the card then says so, so the client is not told "driver + 2 helpers" by the
- * price while the mover lists one helper.
+ * Extra helpers the chosen mover does not bring (BACKLOG 27, plan crew/2). The
+ * price is billed for the mover's own crew: the client asked for some extra
+ * helpers, the mover brings fewer, and the missing ones are not charged. The
+ * engine records the asked-for count as `profile.extraHelpersRequested` only
+ * when fewer are billed.
  *
- * Returns the two crew sizes (driver included) when the mover's crew is known
- * and smaller than the priced crew, else null.
+ * Returns the counts when the mover brings fewer than asked, else null.
  */
-export function crewShortfall(
-  moverCrew: number | null | undefined,
-  pricedCrew: number | null | undefined,
-): { moverCrew: number; pricedCrew: number } | null {
-  if (typeof moverCrew !== 'number' || !Number.isFinite(moverCrew) || moverCrew < 1) return null
-  if (typeof pricedCrew !== 'number' || !Number.isFinite(pricedCrew)) return null
-  const mover = Math.floor(moverCrew)
-  const priced = Math.floor(pricedCrew)
-  return mover < priced ? { moverCrew: mover, pricedCrew: priced } : null
+export interface HelperShortfall {
+  /** Extra helpers billed (the mover brings them). */
+  billed: number
+  /** Extra helpers the client asked for. */
+  requested: number
+  /** Asked for but not brought, and not charged. */
+  missing: number
+}
+
+export function helperShortfall(
+  profile: { extraHelpers?: unknown; extraHelpersRequested?: unknown } | null | undefined,
+): HelperShortfall | null {
+  const requested = profile?.extraHelpersRequested
+  if (typeof requested !== 'number' || !Number.isFinite(requested)) return null
+  const billedRaw = profile?.extraHelpers
+  const billed = typeof billedRaw === 'number' && Number.isFinite(billedRaw) ? Math.max(0, Math.floor(billedRaw)) : 0
+  const asked = Math.floor(requested)
+  return asked > billed ? { billed, requested: asked, missing: asked - billed } : null
+}
+
+/**
+ * The i18n key and params of the client-facing line, or null. Keys:
+ * booking:pricing.crewShortfall.partial (the mover brings some) and
+ * booking:pricing.crewShortfall.none (the mover brings none).
+ */
+export function helperShortfallMessage(
+  shortfall: HelperShortfall | null,
+): { key: string; params: { count: number; billed: number; requested: number } } | null {
+  if (!shortfall) return null
+  if (shortfall.billed > 0) {
+    return {
+      key: 'booking:pricing.crewShortfall.partial',
+      params: { count: shortfall.missing, billed: shortfall.billed, requested: shortfall.requested },
+    }
+  }
+  return {
+    key: 'booking:pricing.crewShortfall.none',
+    params: { count: shortfall.requested, billed: 0, requested: shortfall.requested },
+  }
 }

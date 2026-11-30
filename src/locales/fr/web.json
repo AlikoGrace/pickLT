@@ -1891,11 +1891,7 @@
     "selectFirst": {
       "cta": "Sélectionnez un déménageur"
     },
-    "title": "Choisir un déménageur",
-    "crewShortfall": {
-      "helper_one": "Ce déménageur indique une équipe de {{moverCrew}}. Le prix est calculé pour {{count}} personne, chauffeur compris.",
-      "helper_other": "Ce déménageur indique une équipe de {{moverCrew}}. Le prix est calculé pour {{count}} personnes, chauffeur compris."
-    }
+    "title": "Choisir un déménageur"
   },
   "seo": {
     "accountBilling": {

@@ -1891,11 +1891,7 @@
     "selectFirst": {
       "cta": "Bir nakliyeci seçin"
     },
-    "title": "Nakliyeci seçin",
-    "crewShortfall": {
-      "helper_one": "Bu nakliyecinin ekibi {{moverCrew}} kişi. Fiyat, sürücü dahil {{count}} kişi içindir.",
-      "helper_other": "Bu nakliyecinin ekibi {{moverCrew}} kişi. Fiyat, sürücü dahil {{count}} kişi içindir."
-    }
+    "title": "Nakliyeci seçin"
   },
   "seo": {
     "accountBilling": {
