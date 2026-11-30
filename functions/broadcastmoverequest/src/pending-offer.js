@@ -52,7 +52,7 @@ export function offerNeedsClientConfirmation(agreedTotal, offerTotal) {
 }
 
 /** The JSON kept in `moves.pendingOffer` while the client is being asked. */
-export function buildPendingOffer({ requestId, moverProfileId, moverName, total, previousTotal, approachM, nowMs }) {
+export function buildPendingOffer({ requestId, moverProfileId, moverName, total, previousTotal, approachM, nowMs, extraHelpers, extraHelpersRequested }) {
   return JSON.stringify({
     requestId,
     moverProfileId,
@@ -61,7 +61,17 @@ export function buildPendingOffer({ requestId, moverProfileId, moverName, total,
     previousTotal: cents(previousTotal) / 100,
     approachM: Math.max(0, Math.round(Number(approachM) || 0)),
     expiresAt: new Date(nowMs + CLIENT_CONFIRM_SECONDS * 1000).toISOString(),
+    // Extra helpers this mover brings (billed) and, when fewer, the number the
+    // client asked for (BACKLOG 27, plan crew/2), so the prompt can say so.
+    ...helperFields(extraHelpers, extraHelpersRequested),
   });
+}
+
+function helperFields(billed, requested) {
+  const b = typeof billed === 'number' && Number.isFinite(billed) ? Math.max(0, Math.floor(billed)) : null;
+  const r = typeof requested === 'number' && Number.isFinite(requested) ? Math.max(0, Math.floor(requested)) : null;
+  if (b === null) return {};
+  return r !== null && r > b ? { extraHelpers: b, extraHelpersRequested: r } : { extraHelpers: b };
 }
 
 /** Tolerant reader: a string from the wire or an object; anything unusable is `null`. */
@@ -88,6 +98,7 @@ export function parsePendingOffer(raw) {
     previousTotal: typeof v.previousTotal === 'number' && Number.isFinite(v.previousTotal) ? v.previousTotal : 0,
     approachM: typeof v.approachM === 'number' && Number.isFinite(v.approachM) ? v.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
+    ...helperFields(v.extraHelpers, v.extraHelpersRequested),
   };
 }
 

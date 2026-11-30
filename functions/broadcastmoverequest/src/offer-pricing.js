@@ -10,7 +10,7 @@
  * `pricing-engine.js` beside it.
  */
 
-import { GLOBAL_PRICING_SCOPE, parseBreakdown, repriceApproach, serializeBreakdown, toPricingConfig } from './pricing-engine.js';
+import { GLOBAL_PRICING_SCOPE, crewMeetsMinimum, parseBreakdown, repriceApproach, repriceForCrew, serializeBreakdown, toPricingConfig } from './pricing-engine.js';
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -39,11 +39,12 @@ export function approachMetres(move, mover) {
 
 /**
  * The offer for this mover: the move's stored quote with the approach line for
- * the mover's distance and the vehicle line for the mover's own class (a
+ * the mover's distance, the vehicle line for the mover's own class (a
  * rebroadcast can reach a mover with another vehicle than the one the move was
- * priced for; P6 pass 2026-11-29). `null` when the move has no v3 quote, is
- * not an instant move, or a position is missing; the caller then offers the
- * move at its stored price, as before this feature.
+ * priced for; P6 pass 2026-11-29) and the extra helpers billed for the mover's
+ * crew (BACKLOG 27, plan crew/2). `null` when the move has no v3 quote, is
+ * not an instant move, or a position is missing; the caller then falls back to
+ * `priceForMoverCrew`.
  */
 export function priceOfferForMover({ move, mover, config, approachM }) {
   if (!move || move.moveCategory !== 'instant') return null;
@@ -51,7 +52,7 @@ export function priceOfferForMover({ move, mover, config, approachM }) {
   if (!stored || stored.mode !== 'instant') return null;
   const metres = typeof approachM === 'number' && Number.isFinite(approachM) ? Math.max(0, Math.round(approachM)) : approachMetres(move, mover);
   if (metres === null) return null;
-  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType);
+  const breakdown = repriceApproach(stored, metres / 1000, config, mover?.vehicleType, crewSizeOf(mover));
   return {
     breakdown,
     approachM: metres,
@@ -61,25 +62,73 @@ export function priceOfferForMover({ move, mover, config, approachM }) {
   };
 }
 
+/** The mover's crew size (driver included), or `null` when unknown. */
+function crewSizeOf(mover) {
+  const n = mover?.crewSize;
+  return typeof n === 'number' && Number.isFinite(n) ? n : null;
+}
+
+/**
+ * The move's stored price billed for this mover's crew only (BACKLOG 27, plan
+ * crew/2): the extra helpers the mover brings beyond the minimum crew, up to
+ * the number asked for. Any move category. `null` when the move has no v3
+ * quote or the price does not change for this crew (it never rises above the
+ * asked-for quote). Same shape as `priceOfferForMover`; `approachM` is the
+ * move's stored one.
+ */
+export function priceForMoverCrew({ move, mover, config }) {
+  const stored = parseBreakdown(move?.priceBreakdown);
+  if (!stored) return null;
+  const crewSize = crewSizeOf(mover);
+  if (crewSize === null) return null;
+  const breakdown = repriceForCrew(stored, crewSize, config);
+  if (breakdown.total === stored.total && breakdown.profile.extraHelpers === stored.profile.extraHelpers) return null;
+  return {
+    breakdown,
+    approachM: typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null,
+    total: breakdown.total,
+    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+  };
+}
+
+/**
+ * The minimum crew of a move (driver included): the stored quote's charged
+ * crew, max(tier crew, what the items need). `null` when the move has no v3
+ * quote; the caller then gates on what it can compute, or not at all.
+ */
+export function minimumCrewOfMove(move) {
+  const stored = parseBreakdown(move?.priceBreakdown);
+  const crew = stored?.profile?.crew;
+  return typeof crew === 'number' && Number.isFinite(crew) && crew >= 1 ? crew : null;
+}
+
+/** The hard crew gate (BACKLOG 27): an unknown crew or minimum passes. */
+export function moverMeetsMinimumCrew(move, mover) {
+  return crewMeetsMinimum(crewSizeOf(mover), minimumCrewOfMove(move));
+}
+
 /** Columns of a `move_requests` row that carry its price. */
 export function offerColumns(offer) {
   if (!offer) return {};
   return {
     offerTotalCents: Math.round(offer.total * 100),
     offerPayoutCents: Math.round(offer.payout * 100),
-    offerApproachM: offer.approachM,
+    ...(typeof offer.approachM === 'number' ? { offerApproachM: offer.approachM } : {}),
   };
 }
 
 /** Columns of a `moves` row when this offer becomes the price of the move. */
 export function movePriceColumns(offer) {
   const vehicleType = offer.breakdown?.profile?.vehicleType;
+  const totalCrew = offer.breakdown?.profile?.totalCrew;
   return {
     estimatedPrice: offer.total,
     priceBreakdown: serializeBreakdown(offer.breakdown),
-    approachM: offer.approachM,
+    ...(typeof offer.approachM === 'number' ? { approachM: offer.approachM } : {}),
     // The class the move is now priced with: the assigned mover's.
     ...(typeof vehicleType === 'string' && vehicleType ? { vehicleType } : {}),
+    // The crew the move is now billed for (text column, driver included).
+    ...(typeof totalCrew === 'number' && totalCrew >= 1 ? { crewSize: String(totalCrew) } : {}),
   };
 }
 

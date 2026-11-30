@@ -4,14 +4,17 @@ import { countryMatches, countryToIso2, moverCountryCode } from './country-code.
 import { compareCandidates, filterUnderDailyCap, isCertified, loadVettingConfig, residenceAllowsWork } from './vetting.js';
 import {
   GLOBAL_PRICING_SCOPE,
+  crewMeetsMinimum,
+  isServiceTier,
   loadedVolumeM3,
   moverCapacityM3,
   parseCustomItems,
   parseInventory,
+  rate,
   requiredCrewFor,
   toPricingConfig,
 } from './pricing-engine.js';
-import { offerColumns, priceOfferForMover } from './offer-pricing.js';
+import { minimumCrewOfMove, offerColumns, priceForMoverCrew, priceOfferForMover } from './offer-pricing.js';
 import { AWAITING_CLIENT, CLIENT_NO_ANSWER, isUnknownAttributeError } from './pending-offer.js';
 
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
@@ -169,15 +172,24 @@ async function loadOverrides(databases, error, countryCode) {
 
 /**
  * The crew gate's eligibility rule — the same one `quoteForMover` applies in
- * the client's instant list (master D7): a mover whose declared crew is smaller
- * than what the job needs is not offered it. An unknown crew size passes, so a
- * profile written before the column existed is not silently excluded.
+ * the client's instant list: a mover whose declared crew is smaller than the
+ * job's minimum crew is not offered it (BACKLOG 27, a hard gate). An unknown
+ * crew size passes, so a profile written before the column existed is not
+ * silently excluded.
  */
-export function crewEligible(mover, requiredCrew) {
-  // Same rule as `quoteForMover` in pricing-engine: an unknown crew size (null,
-  // undefined, unparseable) is not "one mover" — it passes.
-  const crewSize = typeof mover.crewSize === 'number' ? mover.crewSize : NaN;
-  return !Number.isFinite(crewSize) || crewSize >= requiredCrew;
+export function crewEligible(mover, minimumCrew) {
+  return crewMeetsMinimum(mover?.crewSize, minimumCrew);
+}
+
+/**
+ * The minimum crew of a move (driver included, BACKLOG 27): the largest of the
+ * stored quote's charged crew, the tier's crew and what the items need. Tier
+ * helpers are minimums (owner 2026-10-05); extra helpers never count here.
+ */
+export function minimumCrewFor(move, requiredCrew, config) {
+  const stored = minimumCrewOfMove(move) ?? 1;
+  const tierCrew = isServiceTier(move?.moveType) ? Math.max(1, Math.floor(rate(config, `tier.${move.moveType}.crew`))) : 1;
+  return Math.max(stored, tierCrew, requiredCrew);
 }
 
 // Haversine distance in km
@@ -497,14 +509,15 @@ export default async ({ req, res, log, error }) => {
       }
     }
 
-    // ── Crew gate (pricing master plan D7) ─────────────────────────────────
+    // ── Crew gate (pricing master plan D7; hard since BACKLOG 27) ───────────
     //
-    // The job's crew requirement comes from the load (m³ per mover) and the
-    // heaviest item's `requiredCrew` — the same `requiredCrewFor` the engine
-    // prices with, so a mover is hidden here exactly when the client's instant
-    // list hides them. The mover's actual crew never changes the price; it
-    // only decides eligibility. Same degradation rule as the capacity gate:
-    // never empty a non-empty pool — fall back to the largest crews and log.
+    // The minimum crew is the tier's crew or what the load and the heaviest
+    // item need (`requiredCrewFor`, the function the engine prices with),
+    // whichever is larger: tier helpers are minimums (owner 2026-10-05). A
+    // mover below it is not offered the move, exactly as `quoteForMover` hides
+    // them in the client's list. Unlike the capacity gate there is no fallback:
+    // the owner made the minimum crew a hard gate (plan crew/2). Extra helpers
+    // stay advisory and are billed per mover (see `priceOfferForMover`).
     const requiredCrew = catalog.length > 0
       ? requiredCrewFor(
           { counts: parseInventory(move.inventoryItems), customItems: parseCustomItems(move.customItems) },
@@ -513,32 +526,26 @@ export default async ({ req, res, log, error }) => {
           overrides,
         )
       : 1;
+    const minimumCrew = minimumCrewFor(move, requiredCrew, overrides);
 
     let crewGated = false;
-    if (requiredCrew > 1 && candidates.length > 0) {
-      const crewed = candidates.filter(m => crewEligible(m, requiredCrew));
-      if (crewed.length > 0) {
-        if (crewed.length < candidates.length) {
-          log(`crew gate: ${candidates.length - crewed.length}/${candidates.length} movers dropped (crew < ${requiredCrew})`);
-        }
-        candidates = crewed;
+    if (minimumCrew > 1 && candidates.length > 0) {
+      const crewed = candidates.filter(m => crewEligible(m, minimumCrew));
+      if (crewed.length < candidates.length) {
+        log(`crew gate: ${candidates.length - crewed.length}/${candidates.length} movers dropped (crew < ${minimumCrew})`);
         crewGated = true;
-      } else {
-        candidates = [...candidates].sort(
-          (a, b) => (Number(b.crewSize) || 0) - (Number(a.crewSize) || 0)
-        );
-        error(
-          `broadcast: no candidate mover has the ${requiredCrew} movers move ${moveId} needs; ` +
-          `falling back to the ${Math.min(candidates.length, MAX_MOVERS)} largest crews`
-        );
       }
+      if (crewed.length === 0) {
+        error(`broadcast: no candidate mover has the ${minimumCrew} people move ${moveId} needs; nobody offered`);
+      }
+      candidates = crewed;
     }
 
     const nearbyMovers = candidates.slice(0, MAX_MOVERS);
 
     if (nearbyMovers.length === 0) {
       log(`No nearby movers found for move ${moveId}`);
-      return res.json({ success: true, requestsSent: 0, vehicleGated, feeGated, countryGated, requiredCrew, crewGated, message: 'No nearby movers available' });
+      return res.json({ success: true, requestsSent: 0, vehicleGated, feeGated, countryGated, requiredCrew, minimumCrew, crewGated, message: 'No nearby movers available' });
     }
 
     const now = new Date();
@@ -568,7 +575,9 @@ export default async ({ req, res, log, error }) => {
       // a move without a v3 quote, and when the schema is not applied yet.
       let offer = null;
       try {
-        offer = priceOfferForMover({ move, mover, config: overrides });
+        // The approach and the crew for this mover; without a position, the
+        // crew alone (BACKLOG 27: extra helpers billed as far as they bring them).
+        offer = priceOfferForMover({ move, mover, config: overrides }) ?? priceForMoverCrew({ move, mover, config: overrides });
       } catch (e) {
         error(`broadcast: offer price skipped for mover ${mover.$id}: ${e.message}`);
       }
@@ -589,7 +598,7 @@ export default async ({ req, res, log, error }) => {
     log(
       `Broadcast ${requests.length} move requests for move ${moveId} ` +
       `(load ${loadM3} m³, capacity gate ${capacityGated ? 'applied' : 'not applied'}, ` +
-      `crew ${requiredCrew}, crew gate ${crewGated ? 'applied' : 'not applied'})`
+      `crew ${minimumCrew}, crew gate ${crewGated ? 'applied' : 'not applied'})`
     );
 
     return res.json({
@@ -601,6 +610,7 @@ export default async ({ req, res, log, error }) => {
       feeGated,
       countryGated,
       requiredCrew,
+      minimumCrew,
       crewGated,
       moversNotified: nearbyMovers.map(m => ({ id: m.$id, distanceKm: Math.round(m.distanceKm * 10) / 10 })),
     });
