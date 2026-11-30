@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Try a different filter to see your other moves."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "You're on another move",
+        "body": "Let this client know you will head their way once your current job is done?"
+      },
+      "send": {
+        "cta": "Send message"
+      },
+      "sendFailed": {
+        "title": "Message didn't send",
+        "body": "The client was not notified. You can message them from the job screen."
+      }
     }
   },
   "moverCard": {

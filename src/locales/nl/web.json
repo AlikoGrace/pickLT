@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Probeer een ander filter om je andere verhuizingen te zien."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Je bent op een andere verhuizing",
+        "body": "Deze klant laten weten dat je hun kant op komt zodra je huidige klus klaar is?"
+      },
+      "send": {
+        "cta": "Bericht sturen"
+      },
+      "sendFailed": {
+        "title": "Bericht niet verzonden",
+        "body": "De klant is niet op de hoogte gebracht. Je kunt hem een bericht sturen vanaf het klusscherm."
+      }
     }
   },
   "moverCard": {

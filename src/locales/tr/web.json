@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Diğer taşınmalarınızı görmek için farklı bir filtre deneyin."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Başka bir taşınmadasınız",
+        "body": "Mevcut işiniz bitince yola çıkacağınızı bu müşteriye bildirelim mi?"
+      },
+      "send": {
+        "cta": "Mesaj gönder"
+      },
+      "sendFailed": {
+        "title": "Mesaj gönderilemedi",
+        "body": "Müşteri bilgilendirilmedi. İş ekranından ona mesaj gönderebilirsiniz."
+      }
     }
   },
   "moverCard": {

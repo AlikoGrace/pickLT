@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Essayez un autre filtre pour voir vos autres déménagements."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Vous êtes sur un autre déménagement",
+        "body": "Prévenir ce client que vous vous rendrez chez lui une fois votre mission actuelle terminée ?"
+      },
+      "send": {
+        "cta": "Envoyer le message"
+      },
+      "sendFailed": {
+        "title": "Message non envoyé",
+        "body": "Le client n'a pas été prévenu. Vous pouvez lui écrire depuis l'écran de la mission."
+      }
     }
   },
   "moverCard": {

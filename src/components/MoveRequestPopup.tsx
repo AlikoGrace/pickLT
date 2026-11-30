@@ -35,6 +35,7 @@ import { formatSeconds, formatWeightKg } from '@/lib/format'
 import { crewLabel } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { installHeaders } from '@/lib/install-id'
+import QueueNoticeOffer from '@/components/mover/QueueNoticeOffer'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVE_REQUESTS_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVE_REQUESTS || ''
@@ -335,6 +336,9 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
   const [waitingNowMs, setWaitingNowMs] = useState(() => Date.now())
   // How a waiting offer ended without an assignment.
   const [offerNotice, setOfferNotice] = useState<'declined' | 'closed' | null>(null)
+  // A move just assigned while the mover may be on another (BACKLOG 16).
+  const [queueNoticeMoveId, setQueueNoticeMoveId] = useState<string | null>(null)
+  const closeQueueNotice = useCallback(() => setQueueNoticeMoveId(null), [])
 
   // Keep incomingRef in sync
   useEffect(() => { incomingRef.current = incoming }, [incoming])
@@ -354,6 +358,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
       if (outcome === 'assigned') {
         // The client confirmed: from here it is a normal accept.
         router.push('/active-move')
+        setQueueNoticeMoveId(waiting.moveId)
       } else {
         setOfferNotice(outcome)
       }
@@ -610,6 +615,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
         setIncoming(null)
         setShowDetails(false)
         router.push('/active-move')
+        setQueueNoticeMoveId(incoming.moveId)
       } else if (data.alreadyTaken === true) {
         // Another mover's price is already with the client: this offer is gone.
         setIncoming(null)
@@ -1218,6 +1224,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
       {renderPopup()}
       {renderWaiting()}
       {renderOfferNotice()}
+      {queueNoticeMoveId && <QueueNoticeOffer key={queueNoticeMoveId} moveId={queueNoticeMoveId} onDone={closeQueueNotice} />}
     </>
   )
 }

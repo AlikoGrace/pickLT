@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Prova un filtro diverso per vedere gli altri traslochi."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Sei su un altro trasloco",
+        "body": "Vuoi far sapere a questo cliente che andrai da lui appena finito il lavoro in corso?"
+      },
+      "send": {
+        "cta": "Invia messaggio"
+      },
+      "sendFailed": {
+        "title": "Messaggio non inviato",
+        "body": "Il cliente non è stato avvisato. Puoi scrivergli dalla schermata del lavoro."
+      }
     }
   },
   "moverCard": {

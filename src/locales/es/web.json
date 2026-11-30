@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Prueba con otro filtro para ver tus demás mudanzas."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Estás en otra mudanza",
+        "body": "¿Quieres avisar a este cliente de que irás hacia allí en cuanto termines tu trabajo actual?"
+      },
+      "send": {
+        "cta": "Enviar mensaje"
+      },
+      "sendFailed": {
+        "title": "El mensaje no se envió",
+        "body": "No se ha avisado al cliente. Puedes escribirle desde la pantalla del trabajo."
+      }
     }
   },
   "moverCard": {

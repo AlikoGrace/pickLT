@@ -1519,6 +1519,19 @@
       "emptyFiltered": {
         "subtitle": "Wählen Sie einen anderen Filter, um Ihre übrigen Umzüge zu sehen."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Sie sind auf einem anderen Umzug",
+        "body": "Diesem Kunden mitteilen, dass Sie sich auf den Weg machen, sobald Ihr aktueller Auftrag erledigt ist?"
+      },
+      "send": {
+        "cta": "Nachricht senden"
+      },
+      "sendFailed": {
+        "title": "Nachricht nicht gesendet",
+        "body": "Der Kunde wurde nicht benachrichtigt. Sie können ihn über den Auftragsbildschirm anschreiben."
+      }
     }
   },
   "moverCard": {

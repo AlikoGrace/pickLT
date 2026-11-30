@@ -1535,6 +1535,19 @@
       "emptyFiltered": {
         "subtitle": "Zmień filtr, aby zobaczyć pozostałe przeprowadzki."
       }
+    },
+    "queueNotice": {
+      "offer": {
+        "title": "Realizujesz inną przeprowadzkę",
+        "body": "Poinformować klienta, że ruszysz do niego po zakończeniu bieżącego zlecenia?"
+      },
+      "send": {
+        "cta": "Wyślij wiadomość"
+      },
+      "sendFailed": {
+        "title": "Wiadomość nie została wysłana",
+        "body": "Klient nie otrzymał powiadomienia. Możesz napisać do niego z ekranu zlecenia."
+      }
     }
   },
   "moverCard": {
