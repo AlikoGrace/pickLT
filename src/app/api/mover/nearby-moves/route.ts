@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { NEARBY_MOVES_RADIUS_KM } from '@/lib/service-limits'
 import { loadPricingConfig } from '@/lib/pricing-server'
 import { moverPayoutEur } from '@/lib/moverPayout'
+import { asTextArray } from '@/lib/move-normalizers'
 
 // The radius the empty state and the result count both quote. One constant, so
 // the sentence on screen cannot drift from the query that produced it.
@@ -195,6 +196,8 @@ export async function GET(req: NextRequest) {
         coverPhotoId: doc.coverPhotoId || null,
         galleryPhotoIds: doc.galleryPhotoIds || [],
         packingServiceLevel: doc.packingServiceLevel,
+        // Materials to bring (BACKLOG 24; slugs, the app sends them too).
+        packingMaterials: asTextArray(doc.packingMaterials),
         paymentMethod: doc.paymentMethod,
         createdAt: doc.$createdAt,
         distanceFromMover: haversineKm(

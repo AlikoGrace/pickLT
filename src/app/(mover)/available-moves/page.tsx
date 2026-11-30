@@ -66,6 +66,8 @@ interface NearbyMove {
   coverPhotoId: string | null
   galleryPhotoIds: string[]
   packingServiceLevel: string | null
+  /** Packing materials the client asked the mover to bring (BACKLOG 24). */
+  packingMaterials?: string[]
   paymentMethod: string | null
   createdAt: string
   distanceFromMover: number
@@ -395,6 +397,11 @@ const AvailableMovesPage = () => {
                             {t('moves:detail.elevator.label')}
                           </span>
                         )}
+                        {(selectedMove.packingMaterials?.length ?? 0) > 0 && (
+                          <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full">
+                            {t('booking:packingMaterials.label')}
+                          </span>
+                        )}
                       </div>
                       <p className="mt-2 text-xs text-primary-600 dark:text-primary-400 font-medium">
                         {t('web:mover.tapForDetails.helper')} &rarr;
@@ -511,6 +518,11 @@ const AvailableMovesPage = () => {
                       {move.additionalServices.length > 0 && (
                         <span className="text-xs px-2.5 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full">
                           {t('web:mover.additionalServicesCount', { count: move.additionalServices.length })}
+                        </span>
+                      )}
+                      {(move.packingMaterials?.length ?? 0) > 0 && (
+                        <span className="text-xs px-2.5 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full">
+                          {t('booking:packingMaterials.label')}
                         </span>
                       )}
                     </div>

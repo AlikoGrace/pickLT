@@ -7,6 +7,7 @@ import { Query } from 'node-appwrite'
 import { NextResponse } from 'next/server'
 import { loadPricingConfig } from '@/lib/pricing-server'
 import { moverPayoutEur } from '@/lib/moverPayout'
+import { asTextArray } from '@/lib/move-normalizers'
 import { feeRestricted, residenceBlock } from '@/lib/mover-gates'
 import { feeRestrictedResponse, vettingRefusalResponse } from '@/lib/mover-auth'
 import { loadVettingConfig } from '@/lib/mover-vetting'
@@ -118,6 +119,9 @@ export async function GET() {
                 pricingConfig,
               ),
               additionalServices: move.additionalServices || [],
+              packingServiceLevel: move.packingServiceLevel ?? null,
+              // Materials to bring (BACKLOG 24; slugs, the app sends them too).
+              packingMaterials: asTextArray(move.packingMaterials),
               contactNotes: move.contactNotes,
               crewSize: move.crewSize,
               extraHelpers: move.extraHelpers ?? 0,
