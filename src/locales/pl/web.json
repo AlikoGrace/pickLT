@@ -1921,7 +1921,13 @@
     "selectFirst": {
       "cta": "Wybierz przewoźnika"
     },
-    "title": "Wybierz przewoźnika"
+    "title": "Wybierz przewoźnika",
+    "crewShortfall": {
+      "helper_one": "Ten przewoźnik podaje ekipę liczącą {{moverCrew}}. Cena dotyczy {{count}} osoby, łącznie z kierowcą.",
+      "helper_few": "Ten przewoźnik podaje ekipę liczącą {{moverCrew}}. Cena dotyczy {{count}} osób, łącznie z kierowcą.",
+      "helper_many": "Ten przewoźnik podaje ekipę liczącą {{moverCrew}}. Cena dotyczy {{count}} osób, łącznie z kierowcą.",
+      "helper_other": "Ten przewoźnik podaje ekipę liczącą {{moverCrew}}. Cena dotyczy {{count}} osoby, łącznie z kierowcą."
+    }
   },
   "seo": {
     "accountBilling": {

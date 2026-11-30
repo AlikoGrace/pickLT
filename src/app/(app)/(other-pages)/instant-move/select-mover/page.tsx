@@ -12,6 +12,7 @@ import PriceBreakdown from '@/components/PriceBreakdown'
 import { useQuoteCurrency } from '@/components/DisplayCurrency'
 import { cardPaymentsAvailable, catalogForMarket } from '@/lib/currency'
 import { crewLabel } from '@/components/mover/crewLabel'
+import { crewShortfall } from '@/lib/crew-shortfall'
 import ExtraHelpersStepper from '@/components/booking/ExtraHelpersStepper'
 import { basketItemCount, serializeBasket } from '@/components/inventory/basket'
 import { toClassifyCustom } from '@/components/inventory/selector-logic'
@@ -95,6 +96,8 @@ interface MoverWithQuote {
   vehicleName: string
   vehiclePlate: string
   crewSize: number
+  /** Listed crew smaller than the crew the price assumes (BACKLOG 27). */
+  crewShort: { moverCrew: number; pricedCrew: number } | null
   capacityM3: number
   yearsExperience: number
   languages: string[]
@@ -350,6 +353,8 @@ const SelectMoverPage = () => {
         vehicleName: [mover.vehicleBrand, mover.vehicleModel].filter(Boolean).join(' ') || vehicleLabel(t, vehicleType),
         vehiclePlate: mover.vehiclePlateNumber || '',
         crewSize,
+        // Only a crew the mover actually listed counts; an unknown one is not "one".
+        crewShort: crewShortfall(typeof mover.crewSize === 'number' ? mover.crewSize : null, quote.profile.totalCrew),
         capacityM3: moverCapacityM3({ vehicleType, vehicleCapacity: mover.vehicleCapacity }, pricingConfig),
         yearsExperience: mover.yearsExperience || 0,
         languages: mover.languages || ['German'],
@@ -842,6 +847,14 @@ const SelectMoverPage = () => {
                       {/* `crewSize` already counts the driver (nearby API: crew members + 1). */}
                       {crewLabel(t, { crewSize: mover.crewSize })}
                     </span>
+                    {mover.crewShort && (
+                      <span className="basis-full text-amber-700 dark:text-amber-400">
+                        {t('web:selectMover.crewShortfall.helper', {
+                          count: mover.crewShort.pricedCrew,
+                          moverCrew: mover.crewShort.moverCrew,
+                        })}
+                      </span>
+                    )}
                     <span className="text-neutral-400">
                       {vehicleCapacity(t, mover.vehicleType)}
                     </span>

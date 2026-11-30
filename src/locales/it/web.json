@@ -1891,7 +1891,11 @@
     "selectFirst": {
       "cta": "Scegli un traslocatore"
     },
-    "title": "Scegli il traslocatore"
+    "title": "Scegli il traslocatore",
+    "crewShortfall": {
+      "helper_one": "Questo traslocatore indica una squadra di {{moverCrew}}. Il prezzo è per {{count}} persona, autista compreso.",
+      "helper_other": "Questo traslocatore indica una squadra di {{moverCrew}}. Il prezzo è per {{count}} persone, autista compreso."
+    }
   },
   "seo": {
     "accountBilling": {

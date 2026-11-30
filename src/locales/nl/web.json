@@ -1891,7 +1891,11 @@
     "selectFirst": {
       "cta": "Kies een verhuizer"
     },
-    "title": "Verhuizer kiezen"
+    "title": "Verhuizer kiezen",
+    "crewShortfall": {
+      "helper_one": "Deze verhuizer geeft een ploeg van {{moverCrew}} op. De prijs geldt voor {{count}} persoon, chauffeur inbegrepen.",
+      "helper_other": "Deze verhuizer geeft een ploeg van {{moverCrew}} op. De prijs geldt voor {{count}} personen, chauffeur inbegrepen."
+    }
   },
   "seo": {
     "accountBilling": {
