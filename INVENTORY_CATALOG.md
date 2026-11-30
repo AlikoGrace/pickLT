@@ -1,123 +1,114 @@
-# Inventory Catalog — PickLT
+# Inventory Catalog: PickLT
 
-Use this file as a reference to populate the `inventory_catalog` collection in the Appwrite database.
+Generated on 2026-11-30 from `pickltmobile/scripts/inventory-seed-data.ts` (40 items), the seed `npm run seed:catalog` writes into an empty `inventory_catalog` collection. Regenerate it with `scripts/gen-inventory-catalog.mts`; do not edit the tables by hand.
 
-Each item should be created as a document in the **inventory_catalog** collection with the attributes listed below.
+> **The admin panel is authoritative.** After seeding, items, prices, crew and translations are curated in the admin app, and every client (mobile, mover, web) reads the live collection; nothing falls back to this list. The live catalog may differ from the seed. Items are deactivated (`isActive: false`), never deleted, so old moves keep their labels and prices.
 
-> **Admin extensibility**: New items and categories can be added at any time through the admin panel. The frontend dynamically derives category tabs from the items fetched from the database — if you add items with a new `category` value, that category will appear automatically.
+> **Localisation**: `itemId` and `category` are stable keys and are never translated. `name` is the English fallback; per-locale names live in `nameTranslations` (JSON, edited per item in admin). Category slugs are translated through the shared `inventory` namespace (`inventory:category.livingRoom`). A move stores `inventoryItems` as `{itemId: count}` with no labels, so renaming an item relabels every past move.
 
-> **Localisation (master plan D7)**: `itemId` and `category` are **stable keys and are never translated**. `name` is the English fallback. Per-locale display names live in the additive `nameTranslations` column, edited per item in the admin panel; the seven category slugs are translated by slug through the shared `inventory` i18n namespace (`inventory:category.livingRoom` — camelCased, because i18next reserves `_` for plural suffixes).
->
-> A move row persists `inventoryItems` as `{itemId: count}` and stores **no labels at all**, so editing a translation here retroactively re-labels every move ever booked, in all three client apps, with no data migration. A category slug outside the seven known ones has no translation key and falls back to a title-cased slug that stays English in every language — the admin form warns about this rather than shipping it silently.
->
-> Custom items are user-typed free text and stay untranslated by design.
+> **Prices**: `unitPriceEur` is the placeholder from the suggestion formula (`seedUnitPriceEur`: weight and volume, rounded to €0.10) and must be reviewed in admin before launch; per-market prices come from the market configuration (plan currency/0). `requiredCrew` is 2 for items of 80 kg or more, else 1.
 
-## Collection Schema (per BACKEND_ARCHITECTURE.md)
+## Collection schema (`inventory_catalog`)
 
-| Attribute                  | Type   | Required | Description                                                        |
-| -------------------------- | ------ | -------- | ------------------------------------------------------------------ |
-| `itemId`                   | string | Yes      | Unique slug identifier (e.g. `sofa_2seater`)                       |
-| `name`                     | string | Yes      | **English** display name — the fallback for every untranslated locale |
-| `nameTranslations`         | string | No       | JSON, `{"de":"2-Sitzer-Sofa","fr":"Canapé 2 places",…}` — size 4000 |
-| `category`                 | string | Yes      | Category slug (see Categories below — admins can add new ones)     |
-| `widthCm`                  | integer| Yes      | Width in centimetres                                               |
-| `heightCm`                 | integer| Yes      | Height in centimetres                                              |
-| `depthCm`                  | integer| Yes      | Depth in centimetres                                               |
-| `weightKg`                 | float  | Yes      | Approximate weight in kilograms                                    |
-| `moveClassificationWeight` | float  | Yes      | Points used by the classification algorithm (see section 5)        |
-| `moveTypeMinimum`          | enum   | Yes      | `light` \| `regular` \| `premium` — minimum move type for this item|
-
----
+| Attribute | Type | Notes |
+| --- | --- | --- |
+| `itemId` | string | Unique slug (`itemId_unique` index), e.g. `sofa_2seater` |
+| `name` | string | English display name, the fallback for every locale |
+| `nameTranslations` | string | JSON `{"de":"2-Sitzer-Sofa",…}` |
+| `category` | string | Category slug (below); a new slug creates a new tab |
+| `widthCm / heightCm / depthCm` | integer | Bounding box in centimetres |
+| `weightKg` | double | Approximate weight |
+| `moveClassificationWeight` | double | Points for the tier classification |
+| `moveTypeMinimum` | enum | `light` \| `regular` \| `premium`: lowest tier that can carry the item |
+| `unitPriceEur` | double | Price one unit adds to a move (admin-set) |
+| `requiredCrew` | integer | People needed to lift it, driver included (default 1) |
+| `isActive` | boolean | Shown in selectors (default true); inactive items still label and price old moves |
 
 ## Categories
 
-These are the **initial** categories. Admins can introduce new categories by creating items with a new `category` slug — the frontend picks them up automatically.
-
-| Slug            | Display Name  |
-| --------------- | ------------- |
-| `living_room`   | Living Room   |
-| `bedroom`       | Bedroom       |
-| `kitchen`       | Kitchen       |
-| `office`        | Office        |
-| `boxes`         | Boxes         |
+| Slug | Display name (en) |
+| --- | --- |
+| `living_room` | Living Room |
+| `bedroom` | Bedroom |
+| `kitchen` | Kitchen |
+| `office` | Office |
+| `boxes` | Boxes |
 | `miscellaneous` | Miscellaneous |
-| `special`       | Special Items |
-
----
+| `special` | Special Items |
 
 ## Items
 
 ### Living Room
 
-| itemId             | name             | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| ------------------ | ---------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `sofa_2seater`     | Sofa (2-seater)  | 160     | 85       | 90      | 45       | 8                        | regular         |
-| `sofa_3seater`     | Sofa (3-seater)  | 220     | 85       | 90      | 65       | 12                       | regular         |
-| `coffee_table`     | Coffee table     | 120     | 45       | 60      | 20       | 3                        | light           |
-| `tv`               | TV               | 120     | 70       | 10      | 15       | 2                        | light           |
-| `tv_stand`         | TV stand         | 150     | 50       | 45      | 30       | 4                        | regular         |
-| `bookshelf_living` | Bookshelf        | 80      | 180      | 30      | 40       | 5                        | regular         |
-| `armchair`         | Armchair         | 80      | 90       | 85      | 25       | 4                        | regular         |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `sofa_2seater` | Sofa (2-seater) | 160 | 90 | 90 | 50 | 8 | regular | 20.50 | 1 |
+| `sofa_3seater` | Sofa (3-seater) | 200 | 90 | 90 | 70 | 12 | regular | 26.70 | 1 |
+| `coffee_table` | Coffee table | 110 | 45 | 60 | 15 | 3 | light | 5.20 | 1 |
+| `tv` | TV | 130 | 80 | 10 | 10 | 2 | light | 2.50 | 1 |
+| `tv_stand` | TV stand | 150 | 50 | 40 | 20 | 4 | regular | 6.00 | 1 |
+| `bookshelf_living` | Bookshelf | 90 | 200 | 35 | 25 | 5 | regular | 10.10 | 1 |
+| `armchair` | Armchair | 90 | 90 | 90 | 20 | 4 | regular | 10.30 | 1 |
 
 ### Bedroom
 
-| itemId            | name              | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| ----------------- | ----------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `bed_90`          | Bed (90 cm)       | 90      | 50       | 200     | 35       | 6                        | regular         |
-| `bed_140`         | Bed (140 cm)      | 140     | 50       | 200     | 50       | 8                        | regular         |
-| `bed_160`         | Bed (160 cm)      | 160     | 50       | 200     | 60       | 10                       | regular         |
-| `mattress`        | Mattress          | 160     | 25       | 200     | 30       | 5                        | regular         |
-| `wardrobe_small`  | Wardrobe (small)  | 100     | 200      | 60      | 60       | 8                        | regular         |
-| `wardrobe_medium` | Wardrobe (medium) | 150     | 200      | 60      | 80       | 12                       | premium         |
-| `wardrobe_large`  | Wardrobe (large)  | 250     | 220      | 60      | 120      | 18                       | premium         |
-| `nightstand`      | Nightstand        | 50      | 55       | 40      | 15       | 2                        | light           |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `bed_90` | Bed (90 cm) | 200 | 60 | 90 | 40 | 6 | regular | 16.80 | 1 |
+| `bed_140` | Bed (140 cm) | 200 | 60 | 140 | 55 | 8 | regular | 25.10 | 1 |
+| `bed_160` | Bed (160 cm) | 200 | 60 | 160 | 65 | 10 | regular | 29.00 | 1 |
+| `mattress` | Mattress | 200 | 25 | 160 | 30 | 5 | regular | 12.50 | 1 |
+| `wardrobe_small` | Wardrobe (small) | 90 | 200 | 60 | 45 | 8 | regular | 17.60 | 1 |
+| `wardrobe_medium` | Wardrobe (medium) | 150 | 220 | 60 | 70 | 12 | premium | 30.30 | 1 |
+| `wardrobe_large` | Wardrobe (large) | 200 | 220 | 60 | 100 | 18 | premium | 41.40 | 2 |
+| `nightstand` | Nightstand | 50 | 50 | 40 | 10 | 2 | light | 2.50 | 1 |
 
 ### Kitchen
 
-| itemId               | name                 | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| -------------------- | -------------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `dining_table_small` | Dining table (small) | 120     | 75       | 80      | 30       | 5                        | regular         |
-| `dining_table_large` | Dining table (large) | 200     | 75       | 100     | 50       | 8                        | regular         |
-| `chairs`             | Chairs               | 45      | 90       | 45      | 5        | 1                        | light           |
-| `fridge_small`       | Fridge (small)       | 55      | 85       | 60      | 35       | 4                        | regular         |
-| `fridge_medium`      | Fridge (medium)      | 60      | 145      | 65      | 55       | 6                        | regular         |
-| `fridge_large`       | Fridge (large)       | 90      | 180      | 70      | 90       | 10                       | premium         |
-| `dishwasher`         | Dishwasher           | 60      | 85       | 60      | 45       | 5                        | regular         |
-| `microwave`          | Microwave            | 50      | 30       | 40      | 15       | 2                        | light           |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `dining_table_small` | Dining table (small) | 120 | 75 | 75 | 30 | 5 | regular | 11.30 | 1 |
+| `dining_table_large` | Dining table (large) | 200 | 75 | 100 | 50 | 8 | regular | 22.50 | 1 |
+| `chairs` | Chair | 45 | 90 | 50 | 5 | 1 | light | 2.80 | 1 |
+| `fridge_small` | Fridge (small) | 55 | 85 | 60 | 40 | 4 | regular | 8.80 | 1 |
+| `fridge_medium` | Fridge (medium) | 60 | 170 | 65 | 60 | 6 | regular | 15.60 | 1 |
+| `fridge_large` | Fridge (large) | 90 | 180 | 70 | 90 | 10 | premium | 24.80 | 2 |
+| `dishwasher` | Dishwasher | 60 | 85 | 60 | 40 | 5 | regular | 9.10 | 1 |
+| `microwave` | Microwave | 50 | 30 | 40 | 10 | 2 | light | 2.10 | 1 |
 
 ### Office
 
-| itemId             | name            | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| ------------------ | --------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `office_desk`      | Office desk     | 140     | 75       | 70      | 35       | 5                        | regular         |
-| `office_chair`     | Office chair    | 65      | 120      | 65      | 15       | 2                        | light           |
-| `bookshelf_office` | Bookshelf       | 80      | 180      | 30      | 40       | 5                        | regular         |
-| `filing_cabinet`   | Filing cabinet  | 45      | 130      | 60      | 35       | 4                        | regular         |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `office_desk` | Office desk | 150 | 75 | 70 | 30 | 5 | regular | 12.40 | 1 |
+| `office_chair` | Office chair | 60 | 110 | 60 | 10 | 2 | light | 5.50 | 1 |
+| `bookshelf_office` | Bookshelf | 80 | 200 | 30 | 25 | 5 | regular | 8.60 | 1 |
+| `filing_cabinet` | Filing cabinet | 50 | 130 | 60 | 20 | 4 | regular | 6.90 | 1 |
 
 ### Boxes
 
-| itemId            | name            | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| ----------------- | --------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `cardboard_boxes` | Cardboard boxes | 60      | 40       | 40      | 20       | 2                        | light           |
-| `suitcases`       | Suitcases       | 75      | 50       | 30      | 25       | 2                        | light           |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `cardboard_boxes` | Cardboard boxes | 60 | 40 | 40 | 10 | 2 | light | 2.50 | 1 |
+| `suitcases` | Suitcases | 70 | 50 | 30 | 10 | 2 | light | 2.60 | 1 |
 
 ### Miscellaneous
 
-| itemId    | name    | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| --------- | ------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `bicycle` | Bicycle | 180     | 100      | 60      | 15       | 3                        | light           |
-| `lamp`    | Lamp    | 40      | 160      | 40      | 8        | 1                        | light           |
-| `mirror`  | Mirror  | 80      | 180      | 5       | 20       | 2                        | light           |
-| `rug`     | Rug     | 200     | 5        | 300     | 15       | 2                        | light           |
-| `plants`  | Plants  | 40      | 100      | 40      | 10       | 1                        | light           |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `bicycle` | Bicycle | 180 | 110 | 60 | 12 | 3 | light | 13.70 | 1 |
+| `lamp` | Lamp | 40 | 160 | 40 | 3 | 1 | light | 3.00 | 1 |
+| `mirror` | Mirror | 90 | 150 | 5 | 8 | 2 | light | 1.90 | 1 |
+| `rug` | Rug | 200 | 5 | 150 | 5 | 2 | light | 2.30 | 1 |
+| `plants` | Plants | 40 | 100 | 40 | 3 | 1 | light | 2.10 | 1 |
 
 ### Special Items
 
-| itemId            | name                    | widthCm | heightCm | depthCm | weightKg | moveClassificationWeight | moveTypeMinimum |
-| ----------------- | ----------------------- | ------- | -------- | ------- | -------- | ------------------------ | --------------- |
-| `piano`           | Piano                   | 150     | 100      | 60      | 250      | 25                       | premium         |
-| `safe`            | Safe                    | 50      | 60       | 50      | 150      | 20                       | premium         |
-| `treadmill`       | Treadmill               | 180     | 140      | 80      | 100      | 15                       | premium         |
-| `aquarium`        | Aquarium                | 120     | 60       | 50      | 80       | 12                       | premium         |
-| `glass_cabinet`   | Glass cabinet           | 100     | 180      | 40      | 60       | 10                       | premium         |
-| `artwork_fragile` | Artwork / Fragile items | 100     | 150      | 10      | 15       | 5                        | regular         |
+| itemId | name | widthCm | heightCm | depthCm | weightKg | classification weight | moveTypeMinimum | unitPriceEur | requiredCrew |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `piano` | Piano | 150 | 130 | 60 | 200 | 25 | premium | 41.70 | 2 |
+| `safe` | Safe | 80 | 120 | 70 | 150 | 20 | premium | 29.20 | 2 |
+| `treadmill` | Treadmill | 200 | 150 | 90 | 100 | 15 | premium | 42.00 | 2 |
+| `aquarium` | Aquarium | 120 | 60 | 50 | 80 | 12 | premium | 15.60 | 2 |
+| `glass_cabinet` | Glass cabinet | 100 | 200 | 40 | 60 | 10 | premium | 17.00 | 1 |
+| `artwork_fragile` | Artwork / Fragile | 100 | 100 | 10 | 15 | 5 | regular | 3.30 | 1 |
