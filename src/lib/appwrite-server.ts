@@ -1,4 +1,4 @@
-import { Client, Databases, Storage, Users } from 'node-appwrite'
+import { Client, Databases, Functions, Storage, Users } from 'node-appwrite'
 
 // ─── Appwrite Server SDK (for API routes / server components) ───
 function createAdminClient() {
@@ -12,6 +12,9 @@ function createAdminClient() {
     databases: new Databases(client),
     storage: new Storage(client),
     users: new Users(client),
+    // Server-side function executions (e.g. the re-broadcast after a mover
+    // drops a job). Needs the API key's `execution.write` scope.
+    functions: new Functions(client),
   }
 }
 

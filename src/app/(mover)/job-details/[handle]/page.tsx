@@ -41,6 +41,8 @@ import { parseBreakdown } from '@/lib/pricingEngine'
 import { moverPayoutEur, payoutRatesFrom } from '@/lib/moverPayout'
 import { homeTypeLabel, moveSubtitle, moveTypeLabel } from '@/lib/move-subtitle'
 import { Trans, useTranslation } from 'react-i18next'
+import DropJobButton from '@/components/mover/DropJobButton'
+import { RELEASABLE_STATUSES, RELEASED_STATUS, WITHDRAWABLE_STATUSES } from '@/lib/mover-release'
 import type { TFunction } from 'i18next'
 import { crewLabel } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
@@ -404,10 +406,10 @@ export default function MoverMoveDetailsPage() {
         return
       }
       setIsAssignedMover(false)
-      setRawStatus('draft')
+      setRawStatus(RELEASED_STATUS)
       setMoverProfileId(null)
       setShowWithdrawConfirm(false)
-      setMove((prev) => prev ? { ...prev, status: mapDbStatus('draft') } : prev)
+      setMove((prev) => prev ? { ...prev, status: mapDbStatus(RELEASED_STATUS) } : prev)
     } catch {
       alert(t('errors:mover.withdrawRetry'))
     } finally {
@@ -446,7 +448,18 @@ export default function MoverMoveDetailsPage() {
   const isInstant = moveCategory === 'instant'
   const isUnassigned = !moverProfileId
   const canAccept = isScheduled && isUnassigned && ['draft', 'booked', 'paid', 'pending_payment'].includes(rawStatus)
-  const canWithdraw = isScheduled && isAssignedMover && ['mover_accepted', 'mover_assigned'].includes(rawStatus)
+  // Same status limits as the mover app (`lib/mover-release.ts`): a scheduled
+  // move is withdrawn, an instant one dropped (until the mover has arrived).
+  const canWithdraw = isScheduled && isAssignedMover && WITHDRAWABLE_STATUSES.includes(rawStatus)
+  const canDrop = !isScheduled && isAssignedMover && RELEASABLE_STATUSES.includes(rawStatus)
+
+  // The job went back to other movers: this mover no longer holds it.
+  const handleDropped = () => {
+    setIsAssignedMover(false)
+    setRawStatus(RELEASED_STATUS)
+    setMoverProfileId(null)
+    setMove((prev) => prev ? { ...prev, status: mapDbStatus(RELEASED_STATUS) } : prev)
+  }
 
   // T-5-minute window on moveDate + arrivalWindow (shared with the mobile
   // apps and the active-move auto-transition; T6 parity). Never-block: missing
@@ -828,6 +841,12 @@ export default function MoverMoveDetailsPage() {
             </div>
 
             {/* ── Action Buttons ─────────────────────────────── */}
+            {/* Instant move: drop the job (the app's "Drop this job") */}
+            {canDrop && moveDocId && (
+              <div className="mt-6">
+                <DropJobButton moveId={moveDocId} onDropped={handleDropped} />
+              </div>
+            )}
             {isScheduled && (
               <div className="mt-6 space-y-3">
                 {/* Accept Move */}

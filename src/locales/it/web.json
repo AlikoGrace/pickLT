@@ -867,6 +867,24 @@
       "body": "Sei sicuro? Il trasloco tornerà disponibile per gli altri traslocatori.",
       "cta": "Sì, ritirati"
     },
+    "dropJob": {
+      "cta": "Abbandona questo lavoro",
+      "confirm": {
+        "cancelCta": "Mantieni il lavoro",
+        "confirmCta": "Abbandona il lavoro",
+        "message": "Il trasloco torna disponibile per gli altri traslocatori nelle vicinanze e tu smetterai di esserne il traslocatore. Questa azione non può essere annullata.",
+        "title": "Vuoi abbandonare questo lavoro?"
+      },
+      "dropping": {
+        "cta": "Abbandono…"
+      },
+      "failed": {
+        "title": "Impossibile abbandonare il lavoro"
+      },
+      "tooLate": {
+        "error": "Non puoi più abbandonare questo lavoro. Contatta l'assistenza per ritirarti da un lavoro in questa fase."
+      }
+    },
     "vehicle": {
       "title": "Veicolo",
       "subtitle": "Il Suo veicolo attuale, il relativo stato di verifica e la cronologia.",

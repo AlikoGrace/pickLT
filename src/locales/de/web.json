@@ -867,6 +867,24 @@
       "body": "Sind Sie sicher? Der Umzug wird für andere Umzugsprofis freigegeben.",
       "cta": "Ja, zurücktreten"
     },
+    "dropJob": {
+      "cta": "Diesen Auftrag abgeben",
+      "confirm": {
+        "cancelCta": "Auftrag behalten",
+        "confirmCta": "Auftrag abgeben",
+        "message": "Der Umzug wird wieder an andere Umzugsprofis in der Nähe freigegeben und Sie sind nicht mehr sein Umzugsprofi. Das lässt sich nicht rückgängig machen.",
+        "title": "Diesen Auftrag abgeben?"
+      },
+      "dropping": {
+        "cta": "Wird abgegeben…"
+      },
+      "failed": {
+        "title": "Auftrag konnte nicht abgegeben werden"
+      },
+      "tooLate": {
+        "error": "Dieser Auftrag kann nicht mehr abgegeben werden. Bitte wenden Sie sich an den Support, wenn Sie in dieser Phase von einem Auftrag zurücktreten möchten."
+      }
+    },
     "vehicle": {
       "title": "Fahrzeug",
       "subtitle": "Ihr aktuelles Fahrzeug, sein Verifizierungsstatus und der Verlauf.",

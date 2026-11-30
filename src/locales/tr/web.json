@@ -867,6 +867,24 @@
       "body": "Emin misiniz? Taşınma, diğer nakliyeciler için uygun hale gelecek.",
       "cta": "Evet, çekil"
     },
+    "dropJob": {
+      "cta": "Bu işi bırak",
+      "confirm": {
+        "cancelCta": "İşi bırakma",
+        "confirmCta": "İşi bırak",
+        "message": "Taşınma, yakındaki diğer nakliyecilere geri döner ve artık bu taşınmanın nakliyecisi olmazsınız. Bu işlem geri alınamaz.",
+        "title": "Bu iş bırakılsın mı?"
+      },
+      "dropping": {
+        "cta": "Bırakılıyor…"
+      },
+      "failed": {
+        "title": "İş bırakılamadı"
+      },
+      "tooLate": {
+        "error": "Bu iş artık bırakılamaz. Bu aşamada bir işten ayrılmak için lütfen destekle iletişime geçin."
+      }
+    },
     "vehicle": {
       "title": "Araç",
       "subtitle": "Mevcut aracınız, doğrulama durumu ve geçmişi.",

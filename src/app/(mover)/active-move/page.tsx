@@ -11,6 +11,8 @@ import { claimMoveCancellation, markMoveCancellationExplained } from '@/lib/canc
 import type { RealtimeResponseEvent, Models } from 'appwrite'
 import { Query } from 'appwrite'
 import ButtonPrimary from '@/shared/ButtonPrimary'
+import DropJobButton from '@/components/mover/DropJobButton'
+import { canDropMove } from '@/lib/mover-release'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
 import {
@@ -32,6 +34,7 @@ import { formatDistanceKm, formatDistanceM } from '@/lib/format'
 import { NavBanner, NavFooter } from '@/components/mover/NavPanels'
 import { useNavRoute } from '@/hooks/useNavRoute'
 import { ARRIVAL_GEOFENCE_M } from '@/lib/service-limits'
+import { arrivalTarget } from '@/lib/arrival-geofence'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVES_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVES || ''
@@ -103,6 +106,9 @@ export default function ActiveMovePage() {
   // ── Track own position for the map marker ─────────────────
   // Primary: browser geolocation API (direct, lowest latency)
   const [geoError, setGeoError] = useState<string | null>(null)
+  // The last fix the browser itself produced (never the DB fallback below):
+  // the only position worth flushing before an arrival.
+  const liveFixRef = useRef<{ latitude: number; longitude: number; at: number } | null>(null)
 
   useEffect(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
@@ -114,6 +120,7 @@ export default function ActiveMovePage() {
     const watchId = navigator.geolocation.watchPosition(
       (pos) => {
         setGeoError(null)
+        liveFixRef.current = { latitude: pos.coords.latitude, longitude: pos.coords.longitude, at: Date.now() }
         setMoverCoords({
           latitude: pos.coords.latitude,
           longitude: pos.coords.longitude,
@@ -389,6 +396,16 @@ export default function ActiveMovePage() {
     }
 
     try {
+      // The server checks an arrival against the STORED position (BACKLOG
+      // item 4), so send the fix on screen first. Best effort.
+      const liveFix = liveFixRef.current
+      if (arrivalTarget(phaseToStatus[nextPhase]) && liveFix && Date.now() - liveFix.at < 60_000) {
+        await fetch('/api/mover/update-location', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ latitude: liveFix.latitude, longitude: liveFix.longitude }),
+        }).catch(() => {})
+      }
       const res = await fetch('/api/mover/update-move-status', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -793,6 +810,12 @@ export default function ActiveMovePage() {
                 ? t('common:state.updating.label')
                 : t('web:mover.activeMove.advance.cta')}
             </ButtonPrimary>
+          )}
+
+          {/* Drop the job before arrival (instant only), as in the mover app.
+              The server returns it to other movers; this page then empties. */}
+          {phase !== 'completed' && canDropMove({ status: move.status as string, moveCategory: move.moveCategory as string | null, moverProfileId: move.moverProfileId }, moverProfileId) && (
+            <DropJobButton moveId={move.$id as string} onDropped={() => setMove(null)} className="shadow-lg" />
           )}
 
           {/* Awaiting payment — mover confirms receipt */}

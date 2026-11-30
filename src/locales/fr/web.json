@@ -867,6 +867,24 @@
       "body": "Confirmez-vous ? Le déménagement redeviendra disponible pour les autres déménageurs.",
       "cta": "Oui, me retirer"
     },
+    "dropJob": {
+      "cta": "Abandonner cette mission",
+      "confirm": {
+        "cancelCta": "Garder la mission",
+        "confirmCta": "Abandonner la mission",
+        "message": "Le déménagement est de nouveau proposé aux autres déménageurs à proximité et vous n'en serez plus le déménageur. Cette action est irréversible.",
+        "title": "Abandonner cette mission ?"
+      },
+      "dropping": {
+        "cta": "Abandon…"
+      },
+      "failed": {
+        "title": "Impossible d'abandonner la mission"
+      },
+      "tooLate": {
+        "error": "Cette mission ne peut plus être abandonnée. Contactez l'assistance pour vous retirer d'une mission à ce stade."
+      }
+    },
     "vehicle": {
       "title": "Véhicule",
       "subtitle": "Votre véhicule actuel, son statut de vérification et son historique.",

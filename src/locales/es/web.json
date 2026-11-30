@@ -867,6 +867,24 @@
       "body": "¿Seguro? La mudanza volverá a estar disponible para otros transportistas.",
       "cta": "Sí, retirarme"
     },
+    "dropJob": {
+      "cta": "Dejar este trabajo",
+      "confirm": {
+        "cancelCta": "Mantener el trabajo",
+        "confirmCta": "Dejar el trabajo",
+        "message": "La mudanza vuelve a ofrecerse a otros transportistas de la zona y dejarás de ser su transportista. Esta acción no se puede deshacer.",
+        "title": "¿Dejar este trabajo?"
+      },
+      "dropping": {
+        "cta": "Dejando el trabajo…"
+      },
+      "failed": {
+        "title": "No se pudo dejar el trabajo"
+      },
+      "tooLate": {
+        "error": "Ya no puedes dejar este trabajo. Contacta con soporte para retirarte de un trabajo en esta fase."
+      }
+    },
     "vehicle": {
       "title": "Vehículo",
       "subtitle": "Su vehículo actual, su estado de verificación y su historial.",

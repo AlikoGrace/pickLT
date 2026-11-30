@@ -879,6 +879,24 @@
       "body": "Na pewno? Przeprowadzka stanie się dostępna dla innych przewoźników.",
       "cta": "Tak, wycofaj mnie"
     },
+    "dropJob": {
+      "cta": "Zrezygnuj z tego zlecenia",
+      "confirm": {
+        "cancelCta": "Zatrzymaj zlecenie",
+        "confirmCta": "Zrezygnuj",
+        "message": "Przeprowadzka wróci do innych przewoźników w pobliżu i przestaniesz być jej przewoźnikiem. Tej operacji nie można cofnąć.",
+        "title": "Zrezygnować z tego zlecenia?"
+      },
+      "dropping": {
+        "cta": "Rezygnowanie…"
+      },
+      "failed": {
+        "title": "Nie udało się zrezygnować ze zlecenia"
+      },
+      "tooLate": {
+        "error": "Nie można już zrezygnować z tego zlecenia. Aby wycofać się na tym etapie, skontaktuj się z pomocą techniczną."
+      }
+    },
     "vehicle": {
       "title": "Pojazd",
       "subtitle": "Państwa obecny pojazd, status jego weryfikacji i historia.",

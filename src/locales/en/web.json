@@ -867,6 +867,24 @@
       "body": "Are you sure? The move will become available for other movers.",
       "cta": "Yes, Withdraw"
     },
+    "dropJob": {
+      "cta": "Drop this job",
+      "confirm": {
+        "cancelCta": "Keep job",
+        "confirmCta": "Drop job",
+        "message": "The move goes back to other movers nearby and you will stop being its mover. This cannot be undone.",
+        "title": "Drop this job?"
+      },
+      "dropping": {
+        "cta": "Dropping…"
+      },
+      "failed": {
+        "title": "Could not drop job"
+      },
+      "tooLate": {
+        "error": "This job can no longer be dropped. Please contact support to step away from a job at this stage."
+      }
+    },
     "vehicle": {
       "title": "Vehicle",
       "subtitle": "Your current vehicle, its verification status and history.",

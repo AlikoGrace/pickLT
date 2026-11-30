@@ -867,6 +867,24 @@
       "body": "Weet je het zeker? De verhuizing komt beschikbaar voor andere verhuizers.",
       "cta": "Ja, terugtrekken"
     },
+    "dropJob": {
+      "cta": "Deze klus teruggeven",
+      "confirm": {
+        "cancelCta": "Klus houden",
+        "confirmCta": "Klus teruggeven",
+        "message": "De verhuizing gaat terug naar andere verhuizers in de buurt en je bent dan niet langer de verhuizer ervan. Dit kan niet ongedaan worden gemaakt.",
+        "title": "Deze klus teruggeven?"
+      },
+      "dropping": {
+        "cta": "Teruggeven…"
+      },
+      "failed": {
+        "title": "Teruggeven mislukt"
+      },
+      "tooLate": {
+        "error": "Deze klus kan niet meer worden teruggegeven. Neem contact op met support om je in deze fase uit een klus terug te trekken."
+      }
+    },
     "vehicle": {
       "title": "Voertuig",
       "subtitle": "Uw huidige voertuig, de verificatiestatus en de geschiedenis.",
