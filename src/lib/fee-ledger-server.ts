@@ -1,7 +1,7 @@
 import type { Databases, Models } from 'node-appwrite'
 import { ID, Query } from 'node-appwrite'
 
-import { APPWRITE } from '@/lib/constants'
+import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { DEFAULT_CURRENCY, normalizeCurrency, type CurrencyCode } from '@/lib/currency'
 import { moverLedgerPermissions } from '@/lib/doc-permissions'
 import {
@@ -13,6 +13,7 @@ import {
   type LedgerEntryLike,
   type LedgerKind,
 } from '@/lib/feeLedger'
+import { wipeMoverPositionIfIdle, type PositionDb } from '@/lib/mover-position-server'
 
 /**
  * Server-side half of the driver's fee balance (plan `fees/0.master.md` §11
@@ -64,7 +65,8 @@ export function ledgerEntryFromDoc(doc: AnyDoc): LedgerEntryLike {
 
 /**
  * The profile update for a recomputed standing. `feeStandingSince` moves only
- * when the standing changes (contract).
+ * when the standing changes (contract). Becoming restricted takes an online
+ * driver offline (`isOnline: false`), as the functions' `fee-standing.js` does.
  */
 export function snapshotPatch(
   previous: AnyDoc | null | undefined,
@@ -80,6 +82,9 @@ export function snapshotPatch(
   }
   if (snapshotOf(previous).feeStanding !== result.standing || !previous?.feeStandingSince) {
     patch.feeStandingSince = nowIso
+  }
+  if (result.standing === 'restricted' && snapshotOf(previous).feeStanding !== 'restricted' && previous?.isOnline !== false) {
+    patch.isOnline = false
   }
   return patch
 }
@@ -272,11 +277,17 @@ export async function recomputeFeeSnapshot(
     loadFeePolicy(databases, profile.countryCode),
   ])
   const result = computeFeeStanding(rows.map(ledgerEntryFromDoc), nowMs, policy)
-  await databases.updateDocument(
-    APPWRITE.DATABASE_ID,
-    APPWRITE.COLLECTIONS.MOVER_PROFILES,
-    profile.$id,
-    snapshotPatch(profile, result, new Date(nowMs).toISOString()),
-  )
+  const patch = snapshotPatch(profile, result, new Date(nowMs).toISOString())
+  await databases.updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVER_PROFILES, profile.$id, patch)
+  // A restriction that forces the driver offline also removes the last known
+  // position (plan legal/2 §9 deviation 3), unless they are still on a job.
+  // Same rule as going offline by hand (`setMoverOnline`); never throws.
+  if (patch.isOnline === false) {
+    await wipeMoverPositionIfIdle(databases as unknown as PositionDb, profile.$id, {
+      isOnline: false,
+      nowMs,
+      tz: PLATFORM_TZ,
+    })
+  }
   return { before: snapshotOf(profile), result, currency: ledgerCurrency(rows) }
 }
