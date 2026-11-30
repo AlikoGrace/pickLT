@@ -41,6 +41,7 @@ import {
   ClockIcon,
   XCircleIcon,
   ExclamationTriangleIcon,
+  ClipboardDocumentListIcon,
 } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import type { TFunction } from 'i18next'
@@ -89,6 +90,13 @@ const getMoverNavItems = (t: TFunction): NavItem[] => [
     name: t('web:moverNav.scheduledMoves.label'),
     href: '/scheduled-moves',
     icon: CalendarDaysIcon,
+    requiresVerification: true,
+  },
+  {
+    key: 'myMoves',
+    name: t('web:moverNav.myMoves.label'),
+    href: '/my-moves',
+    icon: ClipboardDocumentListIcon,
     requiresVerification: true,
   },
   {
@@ -354,7 +362,7 @@ const MoverDashboardLayout = ({ children }: Props) => {
   const isOnCompleteProfilePage = pathname === '/complete-profile'
 
   // Unverified movers are kept off these pages, and off job-details.
-  const restrictedPaths = ['/active-move', '/available-moves', '/scheduled-moves', '/my-crew', '/earnings']
+  const restrictedPaths = ['/active-move', '/available-moves', '/scheduled-moves', '/my-moves', '/my-crew', '/earnings']
   const isOnRestrictedPage = restrictedPaths.some(
     (p) => pathname === p || pathname.startsWith(p + '/')
   )

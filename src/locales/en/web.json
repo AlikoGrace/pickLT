@@ -1509,6 +1509,16 @@
       "reached": "You have reached today's working time ({{limit}}). Shown for information only.",
       "hint": "Time online and time on a job count once. The counter resets at midnight, German time.",
       "helpCta": "How working time is counted"
+    },
+    "myMoves": {
+      "subtitle": "Every move you have accepted, newest first.",
+      "empty": {
+        "title": "No moves yet",
+        "subtitle": "Jobs you accept and complete will show up here."
+      },
+      "emptyFiltered": {
+        "subtitle": "Try a different filter to see your other moves."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Vehicle"
+    },
+    "myMoves": {
+      "label": "My moves"
     }
   },
   "myMoves": {

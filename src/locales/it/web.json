@@ -1509,6 +1509,16 @@
       "reached": "Hai raggiunto il tempo di lavoro di oggi ({{limit}}). Indicato solo a titolo informativo.",
       "hint": "Il tempo online e il tempo su un incarico contano una sola volta. Il contatore si azzera a mezzanotte, ora tedesca.",
       "helpCta": "Come viene contato il tempo di lavoro"
+    },
+    "myMoves": {
+      "subtitle": "Tutti i traslochi che hai accettato, dai più recenti.",
+      "empty": {
+        "title": "Nessun trasloco",
+        "subtitle": "I lavori che accetti e completi compariranno qui."
+      },
+      "emptyFiltered": {
+        "subtitle": "Prova un filtro diverso per vedere gli altri traslochi."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Veicolo"
+    },
+    "myMoves": {
+      "label": "I miei traslochi"
     }
   },
   "myMoves": {

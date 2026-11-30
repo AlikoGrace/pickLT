@@ -1509,6 +1509,16 @@
       "reached": "Bugünkü çalışma süresine ({{limit}}) ulaştınız. Yalnızca bilgi amaçlıdır.",
       "hint": "Çevrimiçi süre ve bir işteki süre tek kez sayılır. Sayaç Almanya saatiyle gece yarısı sıfırlanır.",
       "helpCta": "Çalışma süresi nasıl hesaplanır"
+    },
+    "myMoves": {
+      "subtitle": "Kabul ettiğiniz tüm taşınmalar, en yenisi önce.",
+      "empty": {
+        "title": "Henüz taşınma yok",
+        "subtitle": "Kabul ettiğiniz ve tamamladığınız işler burada görünecek."
+      },
+      "emptyFiltered": {
+        "subtitle": "Diğer taşınmalarınızı görmek için farklı bir filtre deneyin."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Araç"
+    },
+    "myMoves": {
+      "label": "Taşınmalarım"
     }
   },
   "myMoves": {

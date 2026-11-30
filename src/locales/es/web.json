@@ -1509,6 +1509,16 @@
       "reached": "Has alcanzado el tiempo de trabajo de hoy ({{limit}}). Se muestra solo a título informativo.",
       "hint": "El tiempo en línea y el tiempo en un trabajo cuentan una sola vez. El contador se reinicia a medianoche, hora alemana.",
       "helpCta": "Cómo se cuenta el tiempo de trabajo"
+    },
+    "myMoves": {
+      "subtitle": "Todas las mudanzas que has aceptado, primero las más recientes.",
+      "empty": {
+        "title": "Aún no hay mudanzas",
+        "subtitle": "Los trabajos que aceptes y completes aparecerán aquí."
+      },
+      "emptyFiltered": {
+        "subtitle": "Prueba con otro filtro para ver tus demás mudanzas."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Vehículo"
+    },
+    "myMoves": {
+      "label": "Mis mudanzas"
     }
   },
   "myMoves": {

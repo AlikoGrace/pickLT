@@ -1509,6 +1509,16 @@
       "reached": "Vous avez atteint le temps de travail du jour ({{limit}}). Affiché à titre d'information uniquement.",
       "hint": "Le temps en ligne et le temps en mission comptent une seule fois. Le compteur repart à zéro à minuit, heure allemande.",
       "helpCta": "Comment le temps de travail est compté"
+    },
+    "myMoves": {
+      "subtitle": "Tous les déménagements que vous avez acceptés, les plus récents en premier.",
+      "empty": {
+        "title": "Aucun déménagement pour l'instant",
+        "subtitle": "Les missions que vous acceptez et terminez apparaîtront ici."
+      },
+      "emptyFiltered": {
+        "subtitle": "Essayez un autre filtre pour voir vos autres déménagements."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Véhicule"
+    },
+    "myMoves": {
+      "label": "Mes déménagements"
     }
   },
   "myMoves": {

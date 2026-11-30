@@ -1509,6 +1509,16 @@
       "reached": "Je hebt de werktijd van vandaag ({{limit}}) bereikt. Alleen ter informatie.",
       "hint": "Tijd online en tijd bij een opdracht tellen één keer. De teller begint om middernacht (Duitse tijd) opnieuw.",
       "helpCta": "Zo wordt werktijd geteld"
+    },
+    "myMoves": {
+      "subtitle": "Alle verhuizingen die je hebt geaccepteerd, de nieuwste eerst.",
+      "empty": {
+        "title": "Nog geen verhuizingen",
+        "subtitle": "Klussen die je accepteert en afrondt verschijnen hier."
+      },
+      "emptyFiltered": {
+        "subtitle": "Probeer een ander filter om je andere verhuizingen te zien."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Voertuig"
+    },
+    "myMoves": {
+      "label": "Mijn verhuizingen"
     }
   },
   "myMoves": {

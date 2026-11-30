@@ -1509,6 +1509,16 @@
       "reached": "Sie haben die heutige Arbeitszeit ({{limit}}) erreicht. Nur zur Information.",
       "hint": "Zeit online und Zeit bei einem Auftrag zählen einmal. Der Zähler beginnt um Mitternacht (deutsche Zeit) neu.",
       "helpCta": "So wird die Arbeitszeit gezählt"
+    },
+    "myMoves": {
+      "subtitle": "Alle Umzüge, die Sie angenommen haben, die neuesten zuerst.",
+      "empty": {
+        "title": "Noch keine Umzüge",
+        "subtitle": "Aufträge, die Sie annehmen und abschließen, erscheinen hier."
+      },
+      "emptyFiltered": {
+        "subtitle": "Wählen Sie einen anderen Filter, um Ihre übrigen Umzüge zu sehen."
+      }
     }
   },
   "moverCard": {
@@ -1604,6 +1614,9 @@
     },
     "vehicle": {
       "label": "Fahrzeug"
+    },
+    "myMoves": {
+      "label": "Meine Umzüge"
     }
   },
   "myMoves": {

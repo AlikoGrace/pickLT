@@ -1525,6 +1525,16 @@
       "reached": "Osiągnięto dzisiejszy czas pracy ({{limit}}). Wyświetlane wyłącznie informacyjnie.",
       "hint": "Czas online i czas przy zleceniu liczą się jeden raz. Licznik zeruje się o północy czasu niemieckiego.",
       "helpCta": "Jak liczony jest czas pracy"
+    },
+    "myMoves": {
+      "subtitle": "Wszystkie przyjęte przeprowadzki, od najnowszych.",
+      "empty": {
+        "title": "Brak przeprowadzek",
+        "subtitle": "Zlecenia, które przyjmiesz i ukończysz, pojawią się tutaj."
+      },
+      "emptyFiltered": {
+        "subtitle": "Zmień filtr, aby zobaczyć pozostałe przeprowadzki."
+      }
     }
   },
   "moverCard": {
@@ -1620,6 +1630,9 @@
     },
     "vehicle": {
       "label": "Pojazd"
+    },
+    "myMoves": {
+      "label": "Moje przeprowadzki"
     }
   },
   "myMoves": {

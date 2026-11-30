@@ -353,7 +353,7 @@ const DashboardPage = () => {
             {t('web:moverDashboard.recentMoves.title')}
           </h2>
           <Link 
-            href="/earnings" 
+            href="/my-moves" 
             className="text-sm text-primary-600 hover:underline"
           >
             {t('common:action.viewAll.cta')}
