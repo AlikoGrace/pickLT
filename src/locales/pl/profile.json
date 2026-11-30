@@ -356,5 +356,28 @@
       "label": "Zapamiętaj hasło"
     },
     "title": "Bezpieczeństwo"
+  },
+  "devices": {
+    "title": "Twoje urządzenia",
+    "intro": "Telefony i przeglądarki zalogowane na Twoje konto.",
+    "thisDevice": "To urządzenie",
+    "pending": "Czeka na potwierdzenie",
+    "lastUsed": "Ostatnio używane {{date}}",
+    "unnamed": "Nieznane urządzenie",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Przeglądarka"
+    },
+    "remove": "Usuń",
+    "removeConfirm": {
+      "title": "Usunąć to urządzenie?",
+      "body": "Przy następnym użyciu trzeba będzie je ponownie potwierdzić."
+    },
+    "removed": "Urządzenie usunięte.",
+    "empty": "Brak urządzeń.",
+    "loadFailed": "Nie udało się wczytać Twoich urządzeń.",
+    "removeFailed": "Nie udało się usunąć urządzenia. Spróbuj ponownie.",
+    "reinstallNote": "Ponowna instalacja aplikacji lub wyczyszczenie przeglądarki liczy się jako nowe urządzenie."
   }
 }

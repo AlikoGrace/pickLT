@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Algemene voorwaarden"
+  },
+  "report": {
+    "menu": {
+      "title": "Melden"
+    },
+    "target": {
+      "user": {
+        "cta": "Deze persoon melden"
+      },
+      "mover": {
+        "cta": "De verhuizer melden"
+      },
+      "client": {
+        "cta": "De klant melden"
+      },
+      "review": {
+        "cta": "Deze beoordeling melden"
+      },
+      "message": {
+        "cta": "Dit bericht melden"
+      },
+      "move": {
+        "cta": "Een probleem met deze verhuizing melden"
+      }
+    },
+    "sheet": {
+      "title": "Wat is er aan de hand?",
+      "intro": "Vertel ons wat er is gebeurd. Een persoon uit ons team bekijkt elke melding. We vertellen de gemelde persoon niet wie hem of haar heeft gemeld."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam of reclame"
+      },
+      "harassment": {
+        "label": "Intimidatie of bedreiging"
+      },
+      "fraud": {
+        "label": "Fraude of oplichting"
+      },
+      "unsafe": {
+        "label": "Onveilig gedrag"
+      },
+      "illegal": {
+        "label": "Illegale inhoud of activiteit"
+      },
+      "inappropriate": {
+        "label": "Beledigend of ongepast"
+      },
+      "fakeReview": {
+        "label": "Valse of misleidende beoordeling"
+      },
+      "other": {
+        "label": "Iets anders"
+      }
+    },
+    "text": {
+      "label": "Details",
+      "placeholder": "Alles wat ons helpt het te begrijpen (optioneel)",
+      "requiredHint": "Beschrijf het probleem in een of twee zinnen."
+    },
+    "submit": {
+      "cta": "Melding versturen"
+    },
+    "sent": {
+      "title": "Melding verstuurd",
+      "body": "Bedankt. We bekijken het en laten je de uitkomst weten."
+    },
+    "duplicate": {
+      "body": "Je hebt dit al gemeld. We zijn het nog aan het bekijken."
+    },
+    "failed": {
+      "error": "Je melding kon niet worden verstuurd. Probeer het opnieuw."
+    },
+    "review": {
+      "title": "De beoordeling van de klant"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Contact met support / Bezwaar maken"
+    },
+    "title": "Contact met support",
+    "intro": "Stuur ons een klacht, maak bezwaar tegen een beslissing van ons of vraag iets anders. Een persoon uit ons team leest elk bericht en antwoordt je in de app.",
+    "type": {
+      "label": "Waar gaat het over?",
+      "complaint": {
+        "label": "Een klacht"
+      },
+      "appeal": {
+        "label": "Bezwaar tegen een beslissing"
+      },
+      "other": {
+        "label": "Iets anders"
+      }
+    },
+    "reference": {
+      "label": "Referentie (optioneel)",
+      "placeholder": "Verhuiscode, meldingsnummer of de beslissing die je bedoelt"
+    },
+    "text": {
+      "label": "Je bericht",
+      "placeholder": "Beschrijf het probleem, of waarom je het niet eens bent met de beslissing."
+    },
+    "submit": {
+      "cta": "Versturen"
+    },
+    "sent": {
+      "title": "Bericht verstuurd",
+      "body": "We hebben je bericht ontvangen en antwoorden je hier."
+    },
+    "failed": {
+      "error": "Je bericht kon niet worden verstuurd. Probeer het opnieuw."
+    }
   }
 }

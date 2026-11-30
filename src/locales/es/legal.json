@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Términos del servicio"
+  },
+  "report": {
+    "menu": {
+      "title": "Denunciar"
+    },
+    "target": {
+      "user": {
+        "cta": "Denunciar a esta persona"
+      },
+      "mover": {
+        "cta": "Denunciar al transportista"
+      },
+      "client": {
+        "cta": "Denunciar al cliente"
+      },
+      "review": {
+        "cta": "Denunciar esta reseña"
+      },
+      "message": {
+        "cta": "Denunciar este mensaje"
+      },
+      "move": {
+        "cta": "Informar de un problema con esta mudanza"
+      }
+    },
+    "sheet": {
+      "title": "¿Qué ha pasado?",
+      "intro": "Cuéntanos qué ha pasado. Una persona de nuestro equipo revisa cada denuncia. No le decimos a la persona denunciada quién la ha denunciado."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam o publicidad"
+      },
+      "harassment": {
+        "label": "Acoso o amenazas"
+      },
+      "fraud": {
+        "label": "Fraude o estafa"
+      },
+      "unsafe": {
+        "label": "Comportamiento peligroso"
+      },
+      "illegal": {
+        "label": "Contenido o actividad ilegal"
+      },
+      "inappropriate": {
+        "label": "Ofensivo o inapropiado"
+      },
+      "fakeReview": {
+        "label": "Reseña falsa o engañosa"
+      },
+      "other": {
+        "label": "Otra cosa"
+      }
+    },
+    "text": {
+      "label": "Detalles",
+      "placeholder": "Cualquier cosa que nos ayude a entenderlo (opcional)",
+      "requiredHint": "Describe el problema en una o dos frases."
+    },
+    "submit": {
+      "cta": "Enviar denuncia"
+    },
+    "sent": {
+      "title": "Denuncia enviada",
+      "body": "Gracias. La revisaremos y te informaremos del resultado."
+    },
+    "duplicate": {
+      "body": "Ya has denunciado esto. Todavía lo estamos revisando."
+    },
+    "failed": {
+      "error": "No se ha podido enviar tu denuncia. Inténtalo de nuevo."
+    },
+    "review": {
+      "title": "La reseña del cliente"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Contactar con soporte / Recurrir una decisión"
+    },
+    "title": "Contactar con soporte",
+    "intro": "Envíanos una reclamación, recurre una decisión que hayamos tomado o pregúntanos otra cosa. Una persona de nuestro equipo lee cada mensaje y te responde en la app.",
+    "type": {
+      "label": "¿De qué se trata?",
+      "complaint": {
+        "label": "Una reclamación"
+      },
+      "appeal": {
+        "label": "Recurrir una decisión"
+      },
+      "other": {
+        "label": "Otra cosa"
+      }
+    },
+    "reference": {
+      "label": "Referencia (opcional)",
+      "placeholder": "Código de la mudanza, número de denuncia o la decisión a la que te refieres"
+    },
+    "text": {
+      "label": "Tu mensaje",
+      "placeholder": "Describe el problema o por qué no estás de acuerdo con la decisión."
+    },
+    "submit": {
+      "cta": "Enviar"
+    },
+    "sent": {
+      "title": "Mensaje enviado",
+      "body": "Hemos recibido tu mensaje y te responderemos aquí."
+    },
+    "failed": {
+      "error": "No se ha podido enviar tu mensaje. Inténtalo de nuevo."
+    }
   }
 }

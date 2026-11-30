@@ -356,5 +356,28 @@
       "label": "Recordar contraseña"
     },
     "title": "Seguridad"
+  },
+  "devices": {
+    "title": "Tus dispositivos",
+    "intro": "Teléfonos y navegadores con sesión iniciada en tu cuenta.",
+    "thisDevice": "Este dispositivo",
+    "pending": "Pendiente de confirmación",
+    "lastUsed": "Último uso {{date}}",
+    "unnamed": "Dispositivo desconocido",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Navegador"
+    },
+    "remove": "Quitar",
+    "removeConfirm": {
+      "title": "¿Quitar este dispositivo?",
+      "body": "Habrá que confirmarlo de nuevo la próxima vez que se use."
+    },
+    "removed": "Dispositivo quitado.",
+    "empty": "Todavía no hay dispositivos.",
+    "loadFailed": "No se han podido cargar tus dispositivos.",
+    "removeFailed": "No se ha podido quitar el dispositivo. Inténtalo de nuevo.",
+    "reinstallNote": "Reinstalar la app o borrar los datos del navegador cuenta como un dispositivo nuevo."
   }
 }

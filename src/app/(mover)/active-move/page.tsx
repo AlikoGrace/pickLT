@@ -35,6 +35,7 @@ import { NavBanner, NavFooter } from '@/components/mover/NavPanels'
 import { useNavRoute } from '@/hooks/useNavRoute'
 import { ARRIVAL_GEOFENCE_M } from '@/lib/service-limits'
 import { arrivalTarget } from '@/lib/arrival-geofence'
+import { installHeaders } from '@/lib/install-id'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVES_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVES || ''
@@ -466,7 +467,7 @@ export default function ActiveMovePage() {
     try {
       const res = await fetch('/api/mover/confirm-payment', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...installHeaders() },
         body: JSON.stringify({ moveId: move.$id }),
       })
       if (!res.ok) {

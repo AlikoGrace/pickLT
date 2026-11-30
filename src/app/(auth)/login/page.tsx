@@ -19,6 +19,7 @@ import {
   CheckmarkCircle02Icon,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
+import { isBlockedAccountError } from '@/lib/blocked-account'
 
 /**
  * Login flow:
@@ -138,6 +139,10 @@ function LoginContent() {
     } catch (err: unknown) {
       if (err instanceof RoleRefusalError) {
         setError(t(`errors:${err.code}`))
+        return
+      }
+      if (isBlockedAccountError(err)) {
+        setError(t('errors:appwrite.userBlocked'))
         return
       }
       const message = err instanceof Error ? err.message : t('auth:login.failed.error')

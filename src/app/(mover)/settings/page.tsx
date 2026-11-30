@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/context/auth'
 import DeleteAccountSection from '@/components/DeleteAccountSection'
+import DeviceListSection from '@/components/mover/DeviceListSection'
 import { account } from '@/lib/appwrite'
 import { compressImage } from '@/utils/compressImage'
 import Avatar from '@/shared/Avatar'
@@ -20,6 +21,7 @@ import {
   PhoneIcon,
   PencilSquareIcon,
   DocumentCheckIcon,
+  ChatBubbleLeftEllipsisIcon,
 } from '@heroicons/react/24/outline'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -358,6 +360,14 @@ const SettingsPage = () => {
           description: t('profile:helpCenter.helper'),
           action: () => {},
         },
+        {
+          // Complaints and appeals (plan legal/11, D8).
+          id: 'contactSupport',
+          icon: ChatBubbleLeftEllipsisIcon,
+          label: t('legal:support.entry.cta'),
+          description: t('legal:support.intro'),
+          action: () => router.push('/settings/support'),
+        },
       ],
     },
   ]
@@ -485,6 +495,9 @@ const SettingsPage = () => {
         <ArrowRightOnRectangleIcon className="w-5 h-5" />
         {t('common:action.logout.cta')}
       </button>
+
+      {/* Your devices (plan legal/8): phones and browsers on the account, with Remove */}
+      <DeviceListSection className="mt-4" />
 
       {/* Delete account (plan legal/3): deletes, with the mover's retention note */}
       <DeleteAccountSection mover className="mt-4" />

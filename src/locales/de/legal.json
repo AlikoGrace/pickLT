@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Allgemeine Geschäftsbedingungen"
+  },
+  "report": {
+    "menu": {
+      "title": "Melden"
+    },
+    "target": {
+      "user": {
+        "cta": "Diese Person melden"
+      },
+      "mover": {
+        "cta": "Umzugsprofi melden"
+      },
+      "client": {
+        "cta": "Kunden melden"
+      },
+      "review": {
+        "cta": "Diese Bewertung melden"
+      },
+      "message": {
+        "cta": "Diese Nachricht melden"
+      },
+      "move": {
+        "cta": "Problem mit diesem Umzug melden"
+      }
+    },
+    "sheet": {
+      "title": "Was ist passiert?",
+      "intro": "Beschreiben Sie uns, was passiert ist. Jede Meldung wird von einem Menschen in unserem Team geprüft. Die gemeldete Person erfährt nicht, wer sie gemeldet hat."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam oder Werbung"
+      },
+      "harassment": {
+        "label": "Belästigung oder Drohungen"
+      },
+      "fraud": {
+        "label": "Betrug"
+      },
+      "unsafe": {
+        "label": "Gefährliches Verhalten"
+      },
+      "illegal": {
+        "label": "Rechtswidrige Inhalte oder Handlungen"
+      },
+      "inappropriate": {
+        "label": "Beleidigend oder unangemessen"
+      },
+      "fakeReview": {
+        "label": "Falsche oder irreführende Bewertung"
+      },
+      "other": {
+        "label": "Etwas anderes"
+      }
+    },
+    "text": {
+      "label": "Details",
+      "placeholder": "Alles, was uns beim Verstehen hilft (optional)",
+      "requiredHint": "Bitte beschreiben Sie das Problem in ein bis zwei Sätzen."
+    },
+    "submit": {
+      "cta": "Meldung senden"
+    },
+    "sent": {
+      "title": "Meldung gesendet",
+      "body": "Vielen Dank. Wir prüfen die Meldung und teilen Ihnen das Ergebnis mit."
+    },
+    "duplicate": {
+      "body": "Sie haben dies bereits gemeldet. Wir prüfen die Meldung noch."
+    },
+    "failed": {
+      "error": "Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+    },
+    "review": {
+      "title": "Bewertung des Kunden"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Support kontaktieren / Entscheidung anfechten"
+    },
+    "title": "Support kontaktieren",
+    "intro": "Senden Sie uns eine Beschwerde, fechten Sie eine Entscheidung von uns an oder fragen Sie etwas anderes. Ein Mensch in unserem Team liest jede Nachricht und antwortet Ihnen in der App.",
+    "type": {
+      "label": "Worum geht es?",
+      "complaint": {
+        "label": "Eine Beschwerde"
+      },
+      "appeal": {
+        "label": "Eine Entscheidung anfechten"
+      },
+      "other": {
+        "label": "Etwas anderes"
+      }
+    },
+    "reference": {
+      "label": "Bezug (optional)",
+      "placeholder": "Umzugscode, Meldungsnummer oder die gemeinte Entscheidung"
+    },
+    "text": {
+      "label": "Ihre Nachricht",
+      "placeholder": "Beschreiben Sie das Problem oder warum Sie mit der Entscheidung nicht einverstanden sind."
+    },
+    "submit": {
+      "cta": "Senden"
+    },
+    "sent": {
+      "title": "Nachricht gesendet",
+      "body": "Wir haben Ihre Nachricht erhalten und antworten Ihnen hier."
+    },
+    "failed": {
+      "error": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+    }
   }
 }

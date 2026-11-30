@@ -356,5 +356,28 @@
       "label": "Passwort merken"
     },
     "title": "Sicherheit"
+  },
+  "devices": {
+    "title": "Deine Geräte",
+    "intro": "Telefone und Browser, die bei deinem Konto angemeldet sind.",
+    "thisDevice": "Dieses Gerät",
+    "pending": "Wartet auf Bestätigung",
+    "lastUsed": "Zuletzt genutzt {{date}}",
+    "unnamed": "Unbekanntes Gerät",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Browser"
+    },
+    "remove": "Entfernen",
+    "removeConfirm": {
+      "title": "Dieses Gerät entfernen?",
+      "body": "Es muss bei der nächsten Nutzung erneut bestätigt werden."
+    },
+    "removed": "Gerät entfernt.",
+    "empty": "Noch keine Geräte.",
+    "loadFailed": "Deine Geräte konnten nicht geladen werden.",
+    "removeFailed": "Das Gerät konnte nicht entfernt werden. Bitte versuche es erneut.",
+    "reinstallNote": "Wenn du die App neu installierst oder den Browser leerst, gilt das als neues Gerät."
   }
 }

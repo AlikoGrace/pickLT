@@ -855,6 +855,14 @@
       "suspended": {
         "body": "Il tuo account è stato sospeso. Contatta l’assistenza per maggiori informazioni.",
         "title": "Account sospeso"
+      },
+      "reason": {
+        "text": "Motivo indicato: {{reason}}"
+      },
+      "contactSupport": {
+        "cta": "Contatta l’assistenza",
+        "subject": "Domanda sullo stato del mio account",
+        "body": "ID profilo: {{id}}"
       }
     },
     "viewDetails": {

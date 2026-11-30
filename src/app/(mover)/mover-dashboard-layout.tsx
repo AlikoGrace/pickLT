@@ -12,12 +12,14 @@ import VehicleStatusBanner from '@/components/mover/VehicleStatusBanner'
 import FeeStatusBanner from '@/components/mover/FeeStatusBanner'
 import VettingStatusBanner from '@/components/mover/VettingStatusBanner'
 import OnlineSwitch from '@/components/mover/OnlineSwitch'
+import DeviceCheckGate from '@/components/mover/DeviceCheckGate'
 import { feeStandingAllowsWork } from '@/lib/feeLedger'
 import type { MoverProfileDoc, VehicleDoc } from '@/lib/types'
 import { client } from '@/lib/appwrite'
 import { moverDetailsChanged } from '@/lib/mover-details'
 import type { VettingView } from '@/lib/mover-vetting-view'
 import { fetchVettingView } from '@/lib/vetting-client'
+import { supportMailto } from '@/lib/support'
 import { DOCUMENTS_HREF } from '@/lib/vetting-form'
 import { fetchVehicleOverview } from '@/lib/vehicle-client'
 import { withExpiredRental } from '@/lib/vehicle-labels'
@@ -190,6 +192,10 @@ const MoverDashboardLayout = ({ children }: Props) => {
   // Verification state
   const verificationStatus = user?.moverDetails?.verificationStatus
   const isVerified = verificationStatus === 'verified'
+  // A refusal or suspension says why and offers a way to ask (plan
+  // pickltmobile legal/10, D5).
+  const verificationDecided = verificationStatus === 'rejected' || verificationStatus === 'suspended'
+  const verificationReason = verificationDecided ? (user?.moverDetails?.verificationReason ?? null) : null
 
   // ── Vehicle service state (master §5) ──────────────────────────────
   // The clock ticks once a minute so a rental driver's confirmation lapses at
@@ -600,6 +606,30 @@ const MoverDashboardLayout = ({ children }: Props) => {
                       ? t('web:mover.verification.suspended.body')
                       : t('web:mover.verification.pending.body')}
                 </p>
+                {verificationReason ? (
+                  <p className={clsx(
+                    'mt-1 text-sm font-medium break-words',
+                    verificationStatus === 'rejected' ? 'text-red-800 dark:text-red-200' : 'text-orange-800 dark:text-orange-200'
+                  )}>
+                    {t('web:mover.verification.reason.text', { reason: verificationReason })}
+                  </p>
+                ) : null}
+                {verificationDecided ? (
+                  <a
+                    href={supportMailto({
+                      subject: t('web:mover.verification.contactSupport.subject'),
+                      body: moverDetails?.profileId
+                        ? t('web:mover.verification.contactSupport.body', { id: moverDetails.profileId })
+                        : undefined,
+                    })}
+                    className={clsx(
+                      'mt-2 inline-block text-sm font-semibold underline',
+                      verificationStatus === 'rejected' ? 'text-red-800 dark:text-red-200' : 'text-orange-800 dark:text-orange-200'
+                    )}
+                  >
+                    {t('web:mover.verification.contactSupport.cta')}
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -641,7 +671,12 @@ const MoverDashboardLayout = ({ children }: Props) => {
             rejectionReason={vetting.residence.rejectionReason}
           />
         )}
-        <div className="min-h-screen">{children}</div>
+        <div className="min-h-screen">
+          {/* A new browser confirms with a code before the page (plan legal/8) */}
+          <DeviceCheckGate userId={user.authId} onSignOut={() => void logout()}>
+            {children}
+          </DeviceCheckGate>
+        </div>
       </main>
 
       <VehicleConfirmModal

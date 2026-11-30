@@ -70,6 +70,9 @@ export type User = {
     feeOwedCents?: number
     feeOldestDueAt?: string | null
     feeStanding?: 'ok' | 'due' | 'overdue' | 'restricted'
+    // Why the driver was rejected or suspended, and when (plan legal/10, D5).
+    verificationReason?: string | null
+    verificationDecidedAt?: string | null
   }
 }
 

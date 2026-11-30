@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "Une valeur bloqué/débloqué est requise.",
       "notFound": "Utilisateur introuvable.",
-      "selfBlock": "Vous ne pouvez pas bloquer votre propre compte."
+      "selfBlock": "Vous ne pouvez pas bloquer votre propre compte.",
+      "blockReasonInvalid": "Indiquez un motif d'au moins {{min}} caractères pour bloquer ce compte."
     },
     "vehicle": {
       "invalidDecision": "La décision doit être « verified » ou « rejected ».",
@@ -93,6 +94,9 @@
       "verifyFailed": "La vérification du véhicule a échoué (statut {{status}}). Veuillez réessayer.",
       "weightMissing": "Aucun poids total n’est enregistré pour ce véhicule. Refusez-le et demandez au chauffeur de l’ajouter.",
       "weightOverLimit": "Ce véhicule dépasse 3 500 kg, remorque comprise, et ne peut pas être vérifié."
+    },
+    "auditLog": {
+      "invalidRange": "La période est invalide."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "Aucun numéro de téléphone enregistré. Ajoutez-en un pour continuer.",
     "userSessionAlreadyExists": "Vous êtes déjà connecté.",
     "userSessionNotFound": "Session expirée. Veuillez vous reconnecter.",
-    "userUnauthorized": "Vous n’êtes pas autorisé. Veuillez vous reconnecter."
+    "userUnauthorized": "Vous n’êtes pas autorisé. Veuillez vous reconnecter.",
+    "userBlocked": "Ce compte a été bloqué. Nous vous avons envoyé le motif par notification. Contactez l'assistance si vous pensez qu'il s'agit d'une erreur."
   },
   "auth": {
     "adminAccount": "Ceci est un compte administrateur. Les comptes administrateur peuvent uniquement se connecter au tableau de bord d'administration.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "Aucun prix n'attend de confirmation.",
     "expired": "Cette offre n'est plus ouverte."
+  },
+  "report": {
+    "invalidTarget": "Ceci ne peut pas être signalé.",
+    "invalidReason": "Choisissez un motif.",
+    "textRequired": "Décrivez le problème en une ou deux phrases.",
+    "textTooLong": "Votre description est trop longue.",
+    "notFound": "Nous n'avons pas trouvé ce que vous signalez. Il a peut-être été supprimé.",
+    "notParty": "Vous ne pouvez signaler que les déménagements, messages et avis qui vous concernent.",
+    "self": "Vous ne pouvez pas vous signaler vous-même.",
+    "rateLimited": "Vous avez envoyé beaucoup de signalements aujourd'hui. Veuillez réessayer demain."
+  },
+  "support": {
+    "invalidType": "Choisissez le sujet de votre message.",
+    "invalidReference": "Cette référence n'appartient pas à votre compte.",
+    "textRequired": "Écrivez au moins une phrase.",
+    "textTooLong": "Votre message est trop long.",
+    "rateLimited": "Vous avez déjà envoyé plusieurs messages aujourd'hui. Veuillez attendre notre réponse."
+  },
+  "device": {
+    "notTrusted": "Confirmez ce téléphone avant de travailler ou de payer avec.",
+    "codeInvalid": "Ce code est incorrect. Vérifiez-le et réessayez.",
+    "codeExpired": "Ce code a expiré. Demandez-en un nouveau.",
+    "tooManyAttempts": "Trop de tentatives. Réessayez dans 15 minutes.",
+    "notFound": "Ce téléphone n'est plus lié à votre compte."
   }
 }

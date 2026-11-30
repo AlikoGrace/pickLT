@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "Ein Wert für gesperrt/entsperrt ist erforderlich.",
       "notFound": "Nutzer nicht gefunden.",
-      "selfBlock": "Sie können Ihr eigenes Konto nicht sperren."
+      "selfBlock": "Sie können Ihr eigenes Konto nicht sperren.",
+      "blockReasonInvalid": "Geben Sie einen Grund mit mindestens {{min}} Zeichen für die Sperrung dieses Kontos an."
     },
     "vehicle": {
       "invalidDecision": "Die Entscheidung muss „verified“ oder „rejected“ lauten.",
@@ -93,6 +94,9 @@
       "verifyFailed": "Fahrzeugprüfung fehlgeschlagen (Status {{status}}). Bitte versuchen Sie es erneut.",
       "weightMissing": "Für dieses Fahrzeug ist kein Gesamtgewicht hinterlegt. Lehnen Sie es ab und bitten Sie den Fahrer, es nachzutragen.",
       "weightOverLimit": "Dieses Fahrzeug liegt einschließlich Anhänger über 3.500 kg und kann nicht verifiziert werden."
+    },
+    "auditLog": {
+      "invalidRange": "Der Zeitraum ist ungültig."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "Es ist keine Telefonnummer hinterlegt. Bitte fügen Sie eine hinzu, um fortzufahren.",
     "userSessionAlreadyExists": "Sie sind bereits angemeldet.",
     "userSessionNotFound": "Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
-    "userUnauthorized": "Sie sind nicht berechtigt. Bitte melden Sie sich erneut an."
+    "userUnauthorized": "Sie sind nicht berechtigt. Bitte melden Sie sich erneut an.",
+    "userBlocked": "Dieses Konto wurde gesperrt. Den Grund haben wir Ihnen per Benachrichtigung mitgeteilt. Wenden Sie sich an den Support, wenn Sie dies für einen Fehler halten."
   },
   "auth": {
     "adminAccount": "Dies ist ein Admin-Konto. Admin-Konten können sich nur im Admin-Dashboard anmelden.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "Es wartet kein Preis auf Bestätigung.",
     "expired": "Dieses Angebot ist nicht mehr offen."
+  },
+  "report": {
+    "invalidTarget": "Dies kann nicht gemeldet werden.",
+    "invalidReason": "Wählen Sie einen Grund.",
+    "textRequired": "Bitte beschreiben Sie das Problem in ein bis zwei Sätzen.",
+    "textTooLong": "Ihre Beschreibung ist zu lang.",
+    "notFound": "Wir konnten nicht finden, was Sie melden möchten. Es wurde möglicherweise entfernt.",
+    "notParty": "Sie können nur Umzüge, Nachrichten und Bewertungen melden, an denen Sie beteiligt sind.",
+    "self": "Sie können sich nicht selbst melden.",
+    "rateLimited": "Sie haben heute viele Meldungen gesendet. Bitte versuchen Sie es morgen erneut."
+  },
+  "support": {
+    "invalidType": "Wählen Sie, worum es in Ihrer Nachricht geht.",
+    "invalidReference": "Dieser Bezug gehört nicht zu Ihrem Konto.",
+    "textRequired": "Bitte schreiben Sie mindestens einen Satz.",
+    "textTooLong": "Ihre Nachricht ist zu lang.",
+    "rateLimited": "Sie haben heute bereits mehrere Nachrichten gesendet. Bitte warten Sie auf unsere Antwort."
+  },
+  "device": {
+    "notTrusted": "Bestätige dieses Telefon, bevor du damit arbeitest oder bezahlst.",
+    "codeInvalid": "Der Code stimmt nicht. Prüfe ihn und versuche es erneut.",
+    "codeExpired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
+    "tooManyAttempts": "Zu viele Versuche. Versuche es in 15 Minuten erneut.",
+    "notFound": "Dieses Telefon ist nicht mehr mit deinem Konto verbunden."
   }
 }

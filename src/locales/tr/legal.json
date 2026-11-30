@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Hizmet şartları"
+  },
+  "report": {
+    "menu": {
+      "title": "Bildir"
+    },
+    "target": {
+      "user": {
+        "cta": "Bu kişiyi bildir"
+      },
+      "mover": {
+        "cta": "Nakliyeciyi bildir"
+      },
+      "client": {
+        "cta": "Müşteriyi bildir"
+      },
+      "review": {
+        "cta": "Bu değerlendirmeyi bildir"
+      },
+      "message": {
+        "cta": "Bu mesajı bildir"
+      },
+      "move": {
+        "cta": "Bu taşınmayla ilgili bir sorun bildir"
+      }
+    },
+    "sheet": {
+      "title": "Sorun nedir?",
+      "intro": "Ne olduğunu bize anlatın. Her bildirimi ekibimizden bir kişi inceler. Bildirilen kişiye kimin bildirdiğini söylemeyiz."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam veya reklam"
+      },
+      "harassment": {
+        "label": "Taciz veya tehdit"
+      },
+      "fraud": {
+        "label": "Dolandırıcılık"
+      },
+      "unsafe": {
+        "label": "Güvensiz davranış"
+      },
+      "illegal": {
+        "label": "Yasa dışı içerik veya faaliyet"
+      },
+      "inappropriate": {
+        "label": "Saldırgan veya uygunsuz"
+      },
+      "fakeReview": {
+        "label": "Sahte veya yanıltıcı değerlendirme"
+      },
+      "other": {
+        "label": "Başka bir şey"
+      }
+    },
+    "text": {
+      "label": "Ayrıntılar",
+      "placeholder": "Anlamamıza yardımcı olacak her şey (isteğe bağlı)",
+      "requiredHint": "Lütfen sorunu bir iki cümleyle açıklayın."
+    },
+    "submit": {
+      "cta": "Bildirimi gönder"
+    },
+    "sent": {
+      "title": "Bildirim gönderildi",
+      "body": "Teşekkürler. İnceleyip sonucu size bildireceğiz."
+    },
+    "duplicate": {
+      "body": "Bunu zaten bildirdiniz. Hâlâ inceliyoruz."
+    },
+    "failed": {
+      "error": "Bildiriminiz gönderilemedi. Lütfen tekrar deneyin."
+    },
+    "review": {
+      "title": "Müşterinin değerlendirmesi"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Destekle iletişim / Karara itiraz"
+    },
+    "title": "Destekle iletişim",
+    "intro": "Bize şikâyet gönderin, verdiğimiz bir karara itiraz edin veya başka bir şey sorun. Ekibimizden bir kişi her mesajı okur ve size uygulamada yanıt verir.",
+    "type": {
+      "label": "Konu nedir?",
+      "complaint": {
+        "label": "Şikâyet"
+      },
+      "appeal": {
+        "label": "Karara itiraz"
+      },
+      "other": {
+        "label": "Başka bir şey"
+      }
+    },
+    "reference": {
+      "label": "Referans (isteğe bağlı)",
+      "placeholder": "Taşınma kodu, bildirim numarası veya kastettiğiniz karar"
+    },
+    "text": {
+      "label": "Mesajınız",
+      "placeholder": "Sorunu veya karara neden katılmadığınızı açıklayın."
+    },
+    "submit": {
+      "cta": "Gönder"
+    },
+    "sent": {
+      "title": "Mesaj gönderildi",
+      "body": "Mesajınızı aldık ve size burada yanıt vereceğiz."
+    },
+    "failed": {
+      "error": "Mesajınız gönderilemedi. Lütfen tekrar deneyin."
+    }
   }
 }

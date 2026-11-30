@@ -356,5 +356,28 @@
       "label": "Ricorda password"
     },
     "title": "Sicurezza"
+  },
+  "devices": {
+    "title": "I tuoi dispositivi",
+    "intro": "Telefoni e browser con l'accesso al tuo account.",
+    "thisDevice": "Questo dispositivo",
+    "pending": "In attesa di conferma",
+    "lastUsed": "Ultimo utilizzo {{date}}",
+    "unnamed": "Dispositivo sconosciuto",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Browser"
+    },
+    "remove": "Rimuovi",
+    "removeConfirm": {
+      "title": "Rimuovere questo dispositivo?",
+      "body": "Dovrà essere confermato di nuovo al prossimo utilizzo."
+    },
+    "removed": "Dispositivo rimosso.",
+    "empty": "Ancora nessun dispositivo.",
+    "loadFailed": "Non è stato possibile caricare i tuoi dispositivi.",
+    "removeFailed": "Non è stato possibile rimuovere il dispositivo. Riprova.",
+    "reinstallNote": "Reinstallare l'app o cancellare i dati del browser conta come un nuovo dispositivo."
   }
 }

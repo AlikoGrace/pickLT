@@ -11,6 +11,7 @@ import {
   verifyFeeSettlementIntent,
 } from '@/lib/fee-ledger-server'
 import { isErrorResponse, requireMoverProfile } from '@/lib/mover-auth'
+import { deviceGateRefusal } from '@/lib/device-gate'
 import { writeNotification } from '@/lib/notify'
 import {
   createPaymentIntent,
@@ -52,6 +53,10 @@ export async function POST(req: NextRequest) {
     }
 
     const { databases } = createAdminClient()
+
+    // Fees are paid from a trusted phone or browser (plan legal/8).
+    const deviceRefusal = await deviceGateRefusal(databases, req, userId, 'fees/pay', t('errors:device.notTrusted'))
+    if (deviceRefusal) return deviceRefusal
 
     if (mode === 'intent') {
       // The live amount, not a stale snapshot: recompute (and store) first.

@@ -229,5 +229,77 @@
       "title": "Bugün bir saatlik çalışma süreniz kaldı",
       "body": "Bugünkü 8 çalışma saatinizden yaklaşık 1 saatiniz kaldı."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Hesap engellendi",
+      "body": "Hesabınız engellendi. Bunun bir hata olduğunu düşünüyorsanız destek ekibiyle iletişime geçin. Neden: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Hesabın engeli kaldırıldı",
+      "body": "Hesabınızın engeli kaldırıldı. Yeniden giriş yapabilirsiniz."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Bildirim alındı",
+      "body": "Teşekkürler. Bir kişi bildiriminizi inceleyip sonucu size bildirecek."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Bildiriminiz incelendi",
+        "body": "Bildiriminizi inceledik ve kurallarımızın ihlal edildiğini tespit etmedik, bu nedenle işlem yapmadık. Gerekçe: {{note}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+      },
+      "reviewHidden": {
+        "title": "Bildiriminiz incelendi",
+        "body": "Bildiriminizi inceledik ve değerlendirmeyi kaldırdık. Gerekçe: {{note}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+      },
+      "warned": {
+        "title": "Bildiriminiz incelendi",
+        "body": "Bildiriminizi inceledik ve kişiyi uyardık. Gerekçe: {{note}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+      },
+      "suspended": {
+        "title": "Bildiriminiz incelendi",
+        "body": "Bildiriminizi inceledik ve hesabı askıya aldık. Gerekçe: {{note}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+      },
+      "resolved": {
+        "title": "Bildiriminiz incelendi",
+        "body": "Bildiriminizi inceledik ve gereğini yaptık. Gerekçe: {{note}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Hesabınızla ilgili bir uyarı",
+      "body": "Bir bildirimin ardından etkinliğinizi inceledik ve size bir uyarı veriyoruz. Gerekçe: {{reason}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+    },
+    "reviewHidden": {
+      "title": "Değerlendirmeniz kaldırıldı",
+      "body": "Değerlendirmeniz kurallarımıza aykırı olduğu için kaldırıldı. Gerekçe: {{reason}} Katılmıyorsanız Yardım, Destekle iletişim bölümünden itiraz edebilirsiniz."
+    },
+    "reviewRestored": {
+      "title": "Değerlendirmeniz yeniden görünür",
+      "body": "Değerlendirmenizi yeniden inceledik ve yeniden görünür durumda."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Mesaj alındı",
+      "body": "Mesajınızı aldık. Bir kişi size burada yanıt verecek."
+    },
+    "answered": {
+      "title": "Destekten yanıt",
+      "body": "Yanıtımız: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Yeni bir telefonda oturum açıldı",
+      "body": "PickLte Mover hesabınızda yeni bir telefondan oturum açıldı. Bu siz değilseniz şifrenizi değiştirin ve destekle iletişime geçin."
+    },
+    "newPhoneClient": {
+      "title": "Yeni bir telefonda oturum açıldı",
+      "body": "PickLte hesabınızda yeni bir telefondan oturum açıldı. Bu siz değilseniz şifrenizi değiştirin ve destekle iletişime geçin."
+    }
   }
 }

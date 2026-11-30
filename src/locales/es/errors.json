@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "Se requiere un valor de bloqueado/desbloqueado.",
       "notFound": "Usuario no encontrado.",
-      "selfBlock": "No puedes bloquear tu propia cuenta."
+      "selfBlock": "No puedes bloquear tu propia cuenta.",
+      "blockReasonInvalid": "Indica un motivo de al menos {{min}} caracteres para bloquear esta cuenta."
     },
     "vehicle": {
       "invalidDecision": "La decisión debe ser «verified» o «rejected».",
@@ -93,6 +94,9 @@
       "verifyFailed": "La verificación del vehículo falló (estado {{status}}). Inténtelo de nuevo.",
       "weightMissing": "Este vehículo no tiene masa máxima registrada. Recházalo y pide al conductor que la añada.",
       "weightOverLimit": "Este vehículo supera los 3.500 kg, remolque incluido, y no se puede verificar."
+    },
+    "auditLog": {
+      "invalidRange": "El intervalo de fechas no es válido."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "No hay ningún número de teléfono registrado. Añade uno para continuar.",
     "userSessionAlreadyExists": "Ya has iniciado sesión.",
     "userSessionNotFound": "La sesión ha caducado. Vuelve a iniciar sesión.",
-    "userUnauthorized": "No tienes autorización. Vuelve a iniciar sesión."
+    "userUnauthorized": "No tienes autorización. Vuelve a iniciar sesión.",
+    "userBlocked": "Esta cuenta ha sido bloqueada. Te enviamos el motivo por notificación. Ponte en contacto con soporte si crees que es un error."
   },
   "auth": {
     "adminAccount": "Esta es una cuenta de administrador. Las cuentas de administrador solo pueden iniciar sesión en el panel de administración.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "No hay ningún precio pendiente de confirmación.",
     "expired": "Esta oferta ya no está abierta."
+  },
+  "report": {
+    "invalidTarget": "Esto no se puede denunciar.",
+    "invalidReason": "Elige un motivo.",
+    "textRequired": "Describe el problema en una o dos frases.",
+    "textTooLong": "Tu descripción es demasiado larga.",
+    "notFound": "No hemos encontrado lo que quieres denunciar. Puede que se haya eliminado.",
+    "notParty": "Solo puedes denunciar mudanzas, mensajes y reseñas en los que participas.",
+    "self": "No puedes denunciarte a ti mismo.",
+    "rateLimited": "Hoy has enviado muchas denuncias. Inténtalo de nuevo mañana."
+  },
+  "support": {
+    "invalidType": "Elige de qué trata tu mensaje.",
+    "invalidReference": "Esa referencia no pertenece a tu cuenta.",
+    "textRequired": "Escribe al menos una frase.",
+    "textTooLong": "Tu mensaje es demasiado largo.",
+    "rateLimited": "Hoy ya has enviado varios mensajes. Espera nuestra respuesta."
+  },
+  "device": {
+    "notTrusted": "Confirma este teléfono antes de trabajar o pagar con él.",
+    "codeInvalid": "El código no es correcto. Revísalo e inténtalo de nuevo.",
+    "codeExpired": "Este código ha caducado. Pide uno nuevo.",
+    "tooManyAttempts": "Demasiados intentos. Inténtalo de nuevo en 15 minutos.",
+    "notFound": "Este teléfono ya no está en tu cuenta."
   }
 }

@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "Een waarde voor geblokkeerd/gedeblokkeerd is verplicht.",
       "notFound": "Gebruiker niet gevonden.",
-      "selfBlock": "Je kunt je eigen account niet blokkeren."
+      "selfBlock": "Je kunt je eigen account niet blokkeren.",
+      "blockReasonInvalid": "Geef een reden van minstens {{min}} tekens om dit account te blokkeren."
     },
     "vehicle": {
       "invalidDecision": "De beslissing moet \"verified\" of \"rejected\" zijn.",
@@ -93,6 +94,9 @@
       "verifyFailed": "Voertuigverificatie mislukt (status {{status}}). Probeer het opnieuw.",
       "weightMissing": "Voor dit voertuig is geen maximummassa bekend. Wijs het af en vraag de chauffeur om die toe te voegen.",
       "weightOverLimit": "Dit voertuig is inclusief aanhanger zwaarder dan 3.500 kg en kan niet worden geverifieerd."
+    },
+    "auditLog": {
+      "invalidRange": "Het datumbereik is ongeldig."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "Er is geen telefoonnummer bekend. Voeg er een toe om door te gaan.",
     "userSessionAlreadyExists": "Je bent al ingelogd.",
     "userSessionNotFound": "Sessie verlopen. Log opnieuw in.",
-    "userUnauthorized": "Je hebt geen toegang. Log opnieuw in."
+    "userUnauthorized": "Je hebt geen toegang. Log opnieuw in.",
+    "userBlocked": "Dit account is geblokkeerd. We hebben je de reden via een melding gestuurd. Neem contact op met support als je denkt dat dit een vergissing is."
   },
   "auth": {
     "adminAccount": "Dit is een beheerdersaccount. Beheerdersaccounts kunnen alleen inloggen op het beheerdashboard.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "Er wacht geen prijs op bevestiging.",
     "expired": "Dit aanbod is niet meer open."
+  },
+  "report": {
+    "invalidTarget": "Dit kan niet worden gemeld.",
+    "invalidReason": "Kies een reden.",
+    "textRequired": "Beschrijf het probleem in een of twee zinnen.",
+    "textTooLong": "Je beschrijving is te lang.",
+    "notFound": "We konden niet vinden wat je meldt. Het is mogelijk verwijderd.",
+    "notParty": "Je kunt alleen verhuizingen, berichten en beoordelingen melden waar je zelf bij betrokken bent.",
+    "self": "Je kunt jezelf niet melden.",
+    "rateLimited": "Je hebt vandaag veel meldingen verstuurd. Probeer het morgen opnieuw."
+  },
+  "support": {
+    "invalidType": "Kies waar je bericht over gaat.",
+    "invalidReference": "Die referentie hoort niet bij je account.",
+    "textRequired": "Schrijf minstens één zin.",
+    "textTooLong": "Je bericht is te lang.",
+    "rateLimited": "Je hebt vandaag al meerdere berichten verstuurd. Wacht op ons antwoord."
+  },
+  "device": {
+    "notTrusted": "Bevestig deze telefoon voordat je ermee werkt of betaalt.",
+    "codeInvalid": "Die code klopt niet. Controleer hem en probeer het opnieuw.",
+    "codeExpired": "Deze code is verlopen. Vraag een nieuwe aan.",
+    "tooManyAttempts": "Te veel pogingen. Probeer het over 15 minuten opnieuw.",
+    "notFound": "Deze telefoon staat niet meer op je account."
   }
 }

@@ -85,7 +85,8 @@
     "user": {
       "blockedFlagRequired": "Wymagana jest wartość zablokowany/odblokowany.",
       "notFound": "Nie znaleziono użytkownika.",
-      "selfBlock": "Nie możesz zablokować własnego konta."
+      "selfBlock": "Nie możesz zablokować własnego konta.",
+      "blockReasonInvalid": "Podaj powód blokady tego konta o długości co najmniej {{min}} znaków."
     },
     "vehicle": {
       "invalidDecision": "Decyzja musi mieć wartość „verified” lub „rejected”.",
@@ -97,6 +98,9 @@
       "verifyFailed": "Weryfikacja pojazdu nie powiodła się (status {{status}}). Proszę spróbować ponownie.",
       "weightMissing": "Dla tego pojazdu nie podano masy całkowitej. Odrzuć go i poproś kierowcę o jej uzupełnienie.",
       "weightOverLimit": "Ten pojazd przekracza 3500 kg łącznie z przyczepą i nie można go zweryfikować."
+    },
+    "auditLog": {
+      "invalidRange": "Zakres dat jest nieprawidłowy."
     }
   },
   "appwrite": {
@@ -112,7 +116,8 @@
     "userPhoneNotFound": "Brak zapisanego numeru telefonu. Dodaj numer, aby kontynuować.",
     "userSessionAlreadyExists": "Jesteś już zalogowany.",
     "userSessionNotFound": "Sesja wygasła. Zaloguj się ponownie.",
-    "userUnauthorized": "Brak uprawnień. Zaloguj się ponownie."
+    "userUnauthorized": "Brak uprawnień. Zaloguj się ponownie.",
+    "userBlocked": "To konto zostało zablokowane. Powód wysłaliśmy w powiadomieniu. Skontaktuj się z pomocą, jeśli uważasz, że to pomyłka."
   },
   "auth": {
     "adminAccount": "To jest konto administratora. Konta administratora mogą logować się tylko do panelu administracyjnego.",
@@ -426,5 +431,29 @@
   "offer": {
     "notPending": "Żadna cena nie czeka na potwierdzenie.",
     "expired": "Ta oferta nie jest już otwarta."
+  },
+  "report": {
+    "invalidTarget": "Tego nie można zgłosić.",
+    "invalidReason": "Wybierz powód.",
+    "textRequired": "Opisz problem w jednym lub dwóch zdaniach.",
+    "textTooLong": "Twój opis jest za długi.",
+    "notFound": "Nie znaleźliśmy tego, co chcesz zgłosić. Mogło zostać usunięte.",
+    "notParty": "Możesz zgłaszać tylko przeprowadzki, wiadomości i opinie, których jesteś stroną.",
+    "self": "Nie możesz zgłosić samego siebie.",
+    "rateLimited": "Wysłano dziś wiele zgłoszeń. Spróbuj ponownie jutro."
+  },
+  "support": {
+    "invalidType": "Wybierz, czego dotyczy Twoja wiadomość.",
+    "invalidReference": "To odniesienie nie należy do Twojego konta.",
+    "textRequired": "Napisz co najmniej jedno zdanie.",
+    "textTooLong": "Twoja wiadomość jest za długa.",
+    "rateLimited": "Wysłano dziś już kilka wiadomości. Poczekaj na naszą odpowiedź."
+  },
+  "device": {
+    "notTrusted": "Potwierdź ten telefon, zanim zaczniesz na nim pracować lub płacić.",
+    "codeInvalid": "Kod jest nieprawidłowy. Sprawdź go i spróbuj ponownie.",
+    "codeExpired": "Ten kod wygasł. Poproś o nowy.",
+    "tooManyAttempts": "Zbyt wiele prób. Spróbuj ponownie za 15 minut.",
+    "notFound": "Ten telefon nie jest już powiązany z Twoim kontem."
   }
 }

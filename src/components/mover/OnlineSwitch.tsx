@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 
 import { DOCUMENTS_HREF, isVettingRefusal } from '@/lib/vetting-form'
 import { Switch } from '@/shared/switch'
+import { installHeaders } from '@/lib/install-id'
 
 interface OnlineSwitchProps {
   /** `mover_profiles.isOnline` as the session last read it. */
@@ -48,7 +49,7 @@ export default function OnlineSwitch({ isOnline, canGoOnline, onChanged }: Onlin
     try {
       const res = await fetch('/api/mover/online', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...installHeaders() },
         body: JSON.stringify({ isOnline: next }),
       })
       const data = await res.json().catch(() => ({}))

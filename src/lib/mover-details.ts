@@ -42,6 +42,8 @@ export function moverDetailsOf(moverProfile: MoverProfileDoc): MoverDetails {
     feeOwedCents: moverProfile.feeOwedCents ?? 0,
     feeOldestDueAt: moverProfile.feeOldestDueAt ?? null,
     feeStanding: moverProfile.feeStanding ?? 'ok',
+    verificationReason: moverProfile.verificationReason?.trim() || null,
+    verificationDecidedAt: moverProfile.verificationDecidedAt ?? null,
   }
 }
 

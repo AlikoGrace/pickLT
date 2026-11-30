@@ -356,5 +356,28 @@
       "label": "Mémoriser le mot de passe"
     },
     "title": "Sécurité"
+  },
+  "devices": {
+    "title": "Vos appareils",
+    "intro": "Téléphones et navigateurs connectés à votre compte.",
+    "thisDevice": "Cet appareil",
+    "pending": "En attente de confirmation",
+    "lastUsed": "Dernière utilisation {{date}}",
+    "unnamed": "Appareil inconnu",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Navigateur"
+    },
+    "remove": "Retirer",
+    "removeConfirm": {
+      "title": "Retirer cet appareil ?",
+      "body": "Il devra être confirmé à nouveau lors de sa prochaine utilisation."
+    },
+    "removed": "Appareil retiré.",
+    "empty": "Aucun appareil pour le moment.",
+    "loadFailed": "Vos appareils n'ont pas pu être chargés.",
+    "removeFailed": "L'appareil n'a pas pu être retiré. Veuillez réessayer.",
+    "reinstallNote": "Réinstaller l'application ou vider le navigateur compte comme un nouvel appareil."
   }
 }

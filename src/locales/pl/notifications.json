@@ -233,5 +233,77 @@
       "title": "Została Ci godzina pracy na dziś",
       "body": "Zostało Ci jeszcze około 1 godziny z dzisiejszych 8 godzin pracy."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Konto zablokowane",
+      "body": "Twoje konto zostało zablokowane. Skontaktuj się z pomocą, jeśli uważasz, że to pomyłka. Powód: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Konto odblokowane",
+      "body": "Twoje konto zostało odblokowane. Możesz się ponownie zalogować."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Zgłoszenie otrzymane",
+      "body": "Dziękujemy. Człowiek sprawdzi Twoje zgłoszenie i poinformuje Cię o wyniku."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Twoje zgłoszenie zostało sprawdzone",
+        "body": "Sprawdziliśmy Twoje zgłoszenie i nie stwierdziliśmy naruszenia naszych zasad, więc nie podjęliśmy działań. Uzasadnienie: {{note}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+      },
+      "reviewHidden": {
+        "title": "Twoje zgłoszenie zostało sprawdzone",
+        "body": "Sprawdziliśmy Twoje zgłoszenie i usunęliśmy opinię. Uzasadnienie: {{note}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+      },
+      "warned": {
+        "title": "Twoje zgłoszenie zostało sprawdzone",
+        "body": "Sprawdziliśmy Twoje zgłoszenie i udzieliliśmy tej osobie ostrzeżenia. Uzasadnienie: {{note}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+      },
+      "suspended": {
+        "title": "Twoje zgłoszenie zostało sprawdzone",
+        "body": "Sprawdziliśmy Twoje zgłoszenie i zawiesiliśmy konto. Uzasadnienie: {{note}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+      },
+      "resolved": {
+        "title": "Twoje zgłoszenie zostało sprawdzone",
+        "body": "Sprawdziliśmy Twoje zgłoszenie i zajęliśmy się nim. Uzasadnienie: {{note}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Ostrzeżenie dotyczące Twojego konta",
+      "body": "Po zgłoszeniu sprawdziliśmy Twoją aktywność i udzielamy Ci ostrzeżenia. Uzasadnienie: {{reason}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+    },
+    "reviewHidden": {
+      "title": "Twoja opinia została usunięta",
+      "body": "Usunęliśmy Twoją opinię, ponieważ narusza nasze zasady. Uzasadnienie: {{reason}} Jeśli się nie zgadzasz, możesz się odwołać w sekcji Pomoc, Kontakt z pomocą."
+    },
+    "reviewRestored": {
+      "title": "Twoja opinia jest znowu widoczna",
+      "body": "Ponownie sprawdziliśmy Twoją opinię i jest znowu widoczna."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Wiadomość otrzymana",
+      "body": "Otrzymaliśmy Twoją wiadomość. Człowiek odpowie Ci tutaj."
+    },
+    "answered": {
+      "title": "Odpowiedź od pomocy",
+      "body": "Nasza odpowiedź: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Logowanie na nowym telefonie",
+      "body": "Na Twoje konto PickLte Mover zalogowano się na nowym telefonie. Jeśli to nie Ty, zmień hasło i skontaktuj się z pomocą techniczną."
+    },
+    "newPhoneClient": {
+      "title": "Logowanie na nowym telefonie",
+      "body": "Na Twoje konto PickLte zalogowano się na nowym telefonie. Jeśli to nie Ty, zmień hasło i skontaktuj się z pomocą techniczną."
+    }
   }
 }

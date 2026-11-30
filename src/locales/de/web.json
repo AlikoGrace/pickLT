@@ -855,6 +855,14 @@
       "suspended": {
         "body": "Ihr Konto wurde gesperrt. Bitte wenden Sie sich für weitere Informationen an den Support.",
         "title": "Konto gesperrt"
+      },
+      "reason": {
+        "text": "Angegebener Grund: {{reason}}"
+      },
+      "contactSupport": {
+        "cta": "Support kontaktieren",
+        "subject": "Frage zu meinem Kontostatus",
+        "body": "Profil-ID: {{id}}"
       }
     },
     "viewDetails": {

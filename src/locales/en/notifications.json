@@ -229,5 +229,77 @@
       "title": "One hour of working time left today",
       "body": "You have about 1 hour left of today's 8 working hours."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Account blocked",
+      "body": "Your account has been blocked. Contact support if you think this is a mistake. Reason: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Account unblocked",
+      "body": "Your account has been unblocked. You can sign in again."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Report received",
+      "body": "Thank you. A person will review your report and tell you the outcome."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Your report was reviewed",
+        "body": "We reviewed your report and found no breach of our rules, so we took no action. Reason: {{note}} If you disagree, you can appeal under Help, Contact support."
+      },
+      "reviewHidden": {
+        "title": "Your report was reviewed",
+        "body": "We reviewed your report and removed the review. Reason: {{note}} If you disagree, you can appeal under Help, Contact support."
+      },
+      "warned": {
+        "title": "Your report was reviewed",
+        "body": "We reviewed your report and warned the person. Reason: {{note}} If you disagree, you can appeal under Help, Contact support."
+      },
+      "suspended": {
+        "title": "Your report was reviewed",
+        "body": "We reviewed your report and suspended the account. Reason: {{note}} If you disagree, you can appeal under Help, Contact support."
+      },
+      "resolved": {
+        "title": "Your report was reviewed",
+        "body": "We reviewed your report and dealt with it. Reason: {{note}} If you disagree, you can appeal under Help, Contact support."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "A warning about your account",
+      "body": "After a report we reviewed your activity and are giving you a warning. Reason: {{reason}} If you disagree, you can appeal under Help, Contact support."
+    },
+    "reviewHidden": {
+      "title": "Your review was removed",
+      "body": "We removed your review because it breaks our rules. Reason: {{reason}} If you disagree, you can appeal under Help, Contact support."
+    },
+    "reviewRestored": {
+      "title": "Your review is visible again",
+      "body": "We checked your review again and it is visible again."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Message received",
+      "body": "We received your message. A person will answer you here."
+    },
+    "answered": {
+      "title": "Answer from support",
+      "body": "Our answer: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Signed in on a new phone",
+      "body": "Your PickLte Mover account was signed in on a new phone. If this was not you, change your password and contact support."
+    },
+    "newPhoneClient": {
+      "title": "Signed in on a new phone",
+      "body": "Your PickLte account was signed in on a new phone. If this was not you, change your password and contact support."
+    }
   }
 }

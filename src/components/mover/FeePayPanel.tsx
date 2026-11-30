@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { formatMoney } from '@/lib/format'
 import { t as translate } from '@/lib/i18n-runtime'
 import ButtonPrimary from '@/shared/ButtonPrimary'
+import { installHeaders } from '@/lib/install-id'
 
 /**
  * Pay the platform balance by card (plan `fees/0.master.md` D3): asks
@@ -65,7 +66,7 @@ function loadStripeJs(): Promise<void> {
 export async function confirmFeePayment(paymentIntentId: string): Promise<{ standing: string; owedCents: number }> {
   const res = await fetch('/api/mover/fees/pay', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...installHeaders() },
     body: JSON.stringify({ mode: 'confirm', paymentIntentId }),
   })
   const data = await res.json().catch(() => ({}))
@@ -109,7 +110,7 @@ export default function FeePayPanel({ onPaid, onCancel }: Props) {
       try {
         const res = await fetch('/api/mover/fees/pay', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...installHeaders() },
           body: JSON.stringify({ mode: 'intent' }),
         })
         const data = await res.json().catch(() => ({}))

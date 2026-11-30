@@ -229,5 +229,77 @@
       "title": "Ti resta un'ora di lavoro oggi",
       "body": "Ti resta circa 1 ora delle 8 ore di lavoro di oggi."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Account bloccato",
+      "body": "Il tuo account è stato bloccato. Contatta l’assistenza se pensi che si tratti di un errore. Motivo: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Account sbloccato",
+      "body": "Il tuo account è stato sbloccato. Puoi accedere di nuovo."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Segnalazione ricevuta",
+      "body": "Grazie. Una persona esaminerà la tua segnalazione e ti comunicherà l'esito."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "La tua segnalazione è stata esaminata",
+        "body": "Abbiamo esaminato la tua segnalazione e non abbiamo riscontrato violazioni delle nostre regole, quindi non abbiamo preso provvedimenti. Motivo: {{note}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+      },
+      "reviewHidden": {
+        "title": "La tua segnalazione è stata esaminata",
+        "body": "Abbiamo esaminato la tua segnalazione e rimosso la recensione. Motivo: {{note}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+      },
+      "warned": {
+        "title": "La tua segnalazione è stata esaminata",
+        "body": "Abbiamo esaminato la tua segnalazione e ammonito la persona. Motivo: {{note}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+      },
+      "suspended": {
+        "title": "La tua segnalazione è stata esaminata",
+        "body": "Abbiamo esaminato la tua segnalazione e sospeso l'account. Motivo: {{note}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+      },
+      "resolved": {
+        "title": "La tua segnalazione è stata esaminata",
+        "body": "Abbiamo esaminato la tua segnalazione e l'abbiamo gestita. Motivo: {{note}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Un'ammonizione sul tuo account",
+      "body": "Dopo una segnalazione abbiamo esaminato la tua attività e ti diamo un'ammonizione. Motivo: {{reason}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+    },
+    "reviewHidden": {
+      "title": "La tua recensione è stata rimossa",
+      "body": "Abbiamo rimosso la tua recensione perché viola le nostre regole. Motivo: {{reason}} Se non sei d'accordo, puoi contestare in Aiuto, Contatta l'assistenza."
+    },
+    "reviewRestored": {
+      "title": "La tua recensione è di nuovo visibile",
+      "body": "Abbiamo riesaminato la tua recensione ed è di nuovo visibile."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Messaggio ricevuto",
+      "body": "Abbiamo ricevuto il tuo messaggio. Una persona ti risponderà qui."
+    },
+    "answered": {
+      "title": "Risposta dall'assistenza",
+      "body": "La nostra risposta: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Accesso da un nuovo telefono",
+      "body": "È stato effettuato l'accesso al tuo account PickLte Mover da un nuovo telefono. Se non sei stato tu, cambia la password e contatta l'assistenza."
+    },
+    "newPhoneClient": {
+      "title": "Accesso da un nuovo telefono",
+      "body": "È stato effettuato l'accesso al tuo account PickLte da un nuovo telefono. Se non sei stato tu, cambia la password e contatta l'assistenza."
+    }
   }
 }

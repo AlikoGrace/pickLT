@@ -33,6 +33,8 @@ import PriceBreakdown from '@/components/PriceBreakdown'
 import { moveCurrency } from '@/lib/currency'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
+import ReportMenu from '@/components/reports/ReportMenu'
+import { fetchMoveReview, type MoveReview } from '@/lib/move-review'
 import { DELETED_NAME, displayNameOf } from '@/lib/account-delete'
 import { canCallOnMove } from '@/lib/call-state'
 import MoveRouteMap from '@/components/MoveRouteMap'
@@ -47,6 +49,7 @@ import type { TFunction } from 'i18next'
 import { crewLabel } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
+import { installHeaders } from '@/lib/install-id'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVES_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVES || ''
@@ -278,6 +281,9 @@ export default function MoverMoveDetailsPage() {
   const [isAssignedMover, setIsAssignedMover] = useState(false)
   const [moveDocId, setMoveDocId] = useState<string | null>(null)
   const [moverProfileId, setMoverProfileId] = useState<string | null>(null)
+  // Report targets (plan legal/11): the client, and their review once the move is done.
+  const [clientUserId, setClientUserId] = useState<string | null>(null)
+  const [clientReview, setClientReview] = useState<MoveReview | null>(null)
   const [isAccepting, setIsAccepting] = useState(false)
   const [isWithdrawing, setIsWithdrawing] = useState(false)
   const [isStartingRoute, setIsStartingRoute] = useState(false)
@@ -301,6 +307,7 @@ export default function MoverMoveDetailsPage() {
         setIsAssignedMover(data.isAssignedMover ?? false)
         setMoveDocId(data.move.$id ?? data.move.id ?? null)
         setMoverProfileId(data.move.moverProfileId ?? null)
+        setClientUserId(typeof data.move.clientId === 'string' ? data.move.clientId : null)
       } else {
         setError('not_found')
       }
@@ -312,6 +319,19 @@ export default function MoverMoveDetailsPage() {
   }, [handle])
 
   useEffect(() => { fetchMove() }, [fetchMove])
+
+  // The client's review of a completed move, for the assigned mover only.
+  useEffect(() => {
+    if (!moveDocId || !isAssignedMover || rawStatus !== 'completed') {
+      setClientReview(null)
+      return
+    }
+    let cancelled = false
+    void fetchMoveReview(moveDocId).then((r) => !cancelled && setClientReview(r))
+    return () => {
+      cancelled = true
+    }
+  }, [moveDocId, isAssignedMover, rawStatus])
 
   // ── Request browser notification permission ───────────────
   useEffect(() => {
@@ -371,7 +391,7 @@ export default function MoverMoveDetailsPage() {
     try {
       const res = await fetch('/api/mover/accept-scheduled-move', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...installHeaders() },
         body: JSON.stringify({ moveId: moveDocId }),
       })
       if (!res.ok) {
@@ -958,6 +978,33 @@ export default function MoverMoveDetailsPage() {
               </div>
             )}
           </div>
+
+          {/* Report the move, the client or their review (plan legal/11) */}
+          {isAssignedMover && moveDocId && (
+            <div className="bg-white dark:bg-neutral-800 rounded-2xl p-6 shadow-sm">
+              {clientReview && (
+                <div className="mb-4">
+                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-2">
+                    {t('legal:report.review.title')}
+                  </h3>
+                  <p className="text-amber-500" aria-label={`${clientReview.rating}/5`}>
+                    {'★'.repeat(Math.max(0, Math.min(5, clientReview.rating)))}
+                    <span className="text-neutral-300 dark:text-neutral-600">{'★'.repeat(5 - Math.max(0, Math.min(5, clientReview.rating)))}</span>
+                  </p>
+                  {clientReview.comment && (
+                    <p className="mt-1 whitespace-pre-wrap text-sm text-neutral-600 dark:text-neutral-300">{clientReview.comment}</p>
+                  )}
+                </div>
+              )}
+              <ReportMenu
+                targets={[
+                  { targetType: 'move', targetId: moveDocId, labelKey: 'legal:report.target.move.cta' },
+                  { targetType: 'user', targetId: clientDeleted ? '' : clientUserId ?? '', labelKey: 'legal:report.target.client.cta' },
+                  { targetType: 'review', targetId: clientReview?.id ?? '', labelKey: 'legal:report.target.review.cta' },
+                ]}
+              />
+            </div>
+          )}
 
           {/* Client Contact Info */}
           {((contactInfo && (contactInfo.fullName || contactInfo.email || contactInfo.phoneNumber)) || canCallClient) && (

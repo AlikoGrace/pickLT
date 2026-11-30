@@ -356,5 +356,28 @@
       "label": "Remember Password"
     },
     "title": "Security"
+  },
+  "devices": {
+    "title": "Your devices",
+    "intro": "Phones and browsers signed in to your account.",
+    "thisDevice": "This device",
+    "pending": "Waiting for confirmation",
+    "lastUsed": "Last used {{date}}",
+    "unnamed": "Unknown device",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Browser"
+    },
+    "remove": "Remove",
+    "removeConfirm": {
+      "title": "Remove this device?",
+      "body": "It will have to be confirmed again the next time it is used."
+    },
+    "removed": "Device removed.",
+    "empty": "No devices yet.",
+    "loadFailed": "Your devices could not be loaded.",
+    "removeFailed": "The device could not be removed. Please try again.",
+    "reinstallNote": "Reinstalling the app or clearing the browser counts as a new device."
   }
 }

@@ -855,6 +855,14 @@
       "suspended": {
         "body": "Hesabınız askıya alındı. Daha fazla bilgi için lütfen destek ekibiyle iletişime geçin.",
         "title": "Hesap askıya alındı"
+      },
+      "reason": {
+        "text": "Belirtilen neden: {{reason}}"
+      },
+      "contactSupport": {
+        "cta": "Destekle iletişime geç",
+        "subject": "Hesap durumum hakkında soru",
+        "body": "Profil kimliği: {{id}}"
       }
     },
     "viewDetails": {

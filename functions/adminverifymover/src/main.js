@@ -68,6 +68,30 @@ export function documentDecisionPatch({ action, decision, profile, reason, admin
   };
 }
 
+// ── Profile decision (plan legal/10, D5) ────────────────────────────────────
+// The reason, the time and the admin are kept on the profile so the driver's
+// suspended / rejected screen can say why long after the notification is gone.
+const STATUS_REASON_MAX = 500; // = REASON_MAX in lib/account-notice.ts
+
+/**
+ * The columns a profile decision writes, or `{ fnCode }` for a refusal.
+ * Rejecting and suspending need a reason; verifying clears it.
+ */
+export function statusDecisionPatch({ newStatus, reason, adminId, nowMs }) {
+  const trimmed = typeof reason === 'string' ? reason.trim().slice(0, STATUS_REASON_MAX).trim() : '';
+  if ((newStatus === 'rejected' || newStatus === 'suspended') && !trimmed) {
+    return { fnCode: 'api.mover.reasonRequired' };
+  }
+  return {
+    patch: {
+      verificationStatus: newStatus,
+      verificationReason: newStatus === 'verified' ? null : trimmed,
+      verificationDecidedAt: new Date(nowMs).toISOString(),
+      verificationDecidedBy: adminId || null,
+    },
+  };
+}
+
 const DOCUMENT_REFUSALS = {
   'api.mover.reasonRequired': 'A reason is required when rejecting a document.',
   'api.mover.noDocument': 'There is no document on file to review.',
@@ -193,8 +217,8 @@ function resolveUserId(userId) {
  * `userId: null` alongside the status both satisfies the validator and repairs
  * the row, so the next edit succeeds on its own.
  */
-async function buildUpdatePayload({ databases, moverProfileId, newStatus, log }) {
-  const payload = { verificationStatus: newStatus };
+async function buildUpdatePayload({ databases, moverProfileId, patch, log }) {
+  const payload = { ...patch };
 
   let profile;
   try {
@@ -457,6 +481,14 @@ export default async ({ req, res, log, error }) => {
     }
     const effectiveAdminId = auth.adminId;
 
+    const statusPlan = statusDecisionPatch({ newStatus, reason, adminId: effectiveAdminId, nowMs: Date.now() });
+    if (statusPlan.fnCode) {
+      return res.json(
+        { error: 'A reason is required when rejecting or suspending a mover.', fnCode: statusPlan.fnCode },
+        400,
+      );
+    }
+
     // A driver is not verified before their residence document is (plan
     // legal/7, V1). Rejecting and suspending stay possible at any time.
     if (newStatus === 'verified') {
@@ -479,7 +511,7 @@ export default async ({ req, res, log, error }) => {
     }
 
     // Update mover profile status, repairing a dangling user link if present.
-    const payload = await buildUpdatePayload({ databases, moverProfileId, newStatus, log });
+    const payload = await buildUpdatePayload({ databases, moverProfileId, patch: statusPlan.patch, log });
 
     let profile;
     try {

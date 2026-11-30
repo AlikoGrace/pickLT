@@ -867,6 +867,14 @@
       "suspended": {
         "body": "Twoje konto zostało zawieszone. Skontaktuj się z pomocą, aby uzyskać więcej informacji.",
         "title": "Konto zawieszone"
+      },
+      "reason": {
+        "text": "Podany powód: {{reason}}"
+      },
+      "contactSupport": {
+        "cta": "Skontaktuj się z pomocą",
+        "subject": "Pytanie o status mojego konta",
+        "body": "ID profilu: {{id}}"
       }
     },
     "viewDetails": {

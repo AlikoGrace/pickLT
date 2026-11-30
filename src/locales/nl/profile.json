@@ -356,5 +356,28 @@
       "label": "Wachtwoord onthouden"
     },
     "title": "Beveiliging"
+  },
+  "devices": {
+    "title": "Je apparaten",
+    "intro": "Telefoons en browsers die op je account zijn ingelogd.",
+    "thisDevice": "Dit apparaat",
+    "pending": "Wacht op bevestiging",
+    "lastUsed": "Laatst gebruikt {{date}}",
+    "unnamed": "Onbekend apparaat",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Browser"
+    },
+    "remove": "Verwijderen",
+    "removeConfirm": {
+      "title": "Dit apparaat verwijderen?",
+      "body": "Het moet opnieuw worden bevestigd wanneer het weer wordt gebruikt."
+    },
+    "removed": "Apparaat verwijderd.",
+    "empty": "Nog geen apparaten.",
+    "loadFailed": "Je apparaten konden niet worden geladen.",
+    "removeFailed": "Het apparaat kon niet worden verwijderd. Probeer het opnieuw.",
+    "reinstallNote": "De app opnieuw installeren of de browser wissen telt als een nieuw apparaat."
   }
 }

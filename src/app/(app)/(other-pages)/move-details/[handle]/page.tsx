@@ -44,6 +44,7 @@ import type { TFunction } from 'i18next'
 import { ARRIVAL_WINDOW_SLUGS } from '@/lib/service-limits'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
+import ReportMenu from '@/components/reports/ReportMenu'
 import CashPaymentConfirm from '@/components/CashPaymentConfirm'
 import { movePhotoUrl } from '@/lib/move-photo-url'
 import { additionalServiceLabel, arrivalWindowLabel, arrivalWindowOptionLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, joinLabels, packingLevelLabel, packingMaterialLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
@@ -1028,6 +1029,14 @@ export default function MoveDetailsPage() {
                 counterpartName={moverInfo.name}
                 fallbackName={t('web:call.party.mover')}
                 className="mb-4 w-full"
+              />
+              {/* Report the move or the mover (plan legal/11, DSA notice and action) */}
+              <ReportMenu
+                className="mb-4"
+                targets={[
+                  { targetType: 'move', targetId: moveDocId ?? '', labelKey: 'legal:report.target.move.cta' },
+                  { targetType: 'user', targetId: moverInfo.id, labelKey: 'legal:report.target.mover.cta' },
+                ]}
               />
 
               {/* Vehicle info */}

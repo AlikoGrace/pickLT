@@ -1,6 +1,7 @@
 import { getTranslations } from '@/lib/i18n-server'
 import { moveCurrency } from '@/lib/currency'
 import { getSessionUserId } from '@/lib/auth-session'
+import { deviceGateRefusal } from '@/lib/device-gate'
 import { createAdminClient } from '@/lib/appwrite-server'
 import { APPWRITE } from '@/lib/constants'
 import { relId, writeNotification } from '@/lib/notify'
@@ -67,6 +68,10 @@ export async function POST(request: NextRequest) {
     if (moveMoverProfileId !== moverProfile.$id) {
       return NextResponse.json({ error: t('errors:move.notAssigned') }, { status: 403 })
     }
+
+    // Money is confirmed from a trusted phone or browser only (plan legal/8).
+    const deviceRefusal = await deviceGateRefusal(databases, request, userId, 'confirm-payment', t('errors:device.notTrusted'))
+    if (deviceRefusal) return deviceRefusal
 
     // Move must be in awaiting_payment status
     if (move.status !== 'awaiting_payment') {

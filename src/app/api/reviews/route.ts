@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/appwrite-server'
 import { APPWRITE } from '@/lib/constants'
 import { moverUserIdFromProfile, writeNotification } from '@/lib/notify'
 import { reviewPermissions } from '@/lib/doc-permissions'
+import { averageRating } from '@/lib/report-rules'
 import { Query, ID } from 'node-appwrite'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -114,20 +115,14 @@ export async function POST(request: NextRequest) {
         ]
       )
 
-      const totalRating = allReviews.documents.reduce(
-        (sum, r) => sum + (r.rating || 0),
-        0
-      )
-      const averageRating =
-        allReviews.total > 0
-          ? parseFloat((totalRating / allReviews.total).toFixed(1))
-          : 0
+      // Hidden reviews (plan legal/11) do not count towards the rating.
+      const average = averageRating(allReviews.documents as { rating?: unknown; hidden?: unknown }[])
 
       await databases.updateDocument(
         APPWRITE.DATABASE_ID,
         APPWRITE.COLLECTIONS.MOVER_PROFILES,
         moverProfileId,
-        { rating: averageRating }
+        { rating: average }
       )
     } catch (err) {
       console.error('Failed to update mover rating:', err)

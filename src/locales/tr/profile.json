@@ -356,5 +356,28 @@
       "label": "Şifreyi hatırla"
     },
     "title": "Güvenlik"
+  },
+  "devices": {
+    "title": "Cihazlarınız",
+    "intro": "Hesabınızda oturum açmış telefonlar ve tarayıcılar.",
+    "thisDevice": "Bu cihaz",
+    "pending": "Onay bekleniyor",
+    "lastUsed": "Son kullanım {{date}}",
+    "unnamed": "Bilinmeyen cihaz",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "web": "Tarayıcı"
+    },
+    "remove": "Kaldır",
+    "removeConfirm": {
+      "title": "Bu cihaz kaldırılsın mı?",
+      "body": "Bir sonraki kullanımda yeniden onaylanması gerekecek."
+    },
+    "removed": "Cihaz kaldırıldı.",
+    "empty": "Henüz cihaz yok.",
+    "loadFailed": "Cihazlarınız yüklenemedi.",
+    "removeFailed": "Cihaz kaldırılamadı. Lütfen tekrar deneyin.",
+    "reinstallNote": "Uygulamayı yeniden yüklemek veya tarayıcıyı temizlemek yeni bir cihaz sayılır."
   }
 }

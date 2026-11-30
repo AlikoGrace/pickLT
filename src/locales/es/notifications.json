@@ -229,5 +229,77 @@
       "title": "Te queda una hora de trabajo hoy",
       "body": "Te queda aproximadamente 1 hora de las 8 horas de trabajo de hoy."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Cuenta bloqueada",
+      "body": "Tu cuenta ha sido bloqueada. Ponte en contacto con soporte si crees que es un error. Motivo: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Cuenta desbloqueada",
+      "body": "Tu cuenta ha sido desbloqueada. Ya puedes volver a iniciar sesión."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Denuncia recibida",
+      "body": "Gracias. Una persona revisará tu denuncia y te informará del resultado."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Hemos revisado tu denuncia",
+        "body": "Hemos revisado tu denuncia y no hemos encontrado ninguna infracción de nuestras normas, así que no hemos tomado medidas. Motivo: {{note}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+      },
+      "reviewHidden": {
+        "title": "Hemos revisado tu denuncia",
+        "body": "Hemos revisado tu denuncia y hemos retirado la reseña. Motivo: {{note}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+      },
+      "warned": {
+        "title": "Hemos revisado tu denuncia",
+        "body": "Hemos revisado tu denuncia y hemos advertido a la persona. Motivo: {{note}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+      },
+      "suspended": {
+        "title": "Hemos revisado tu denuncia",
+        "body": "Hemos revisado tu denuncia y hemos suspendido la cuenta. Motivo: {{note}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+      },
+      "resolved": {
+        "title": "Hemos revisado tu denuncia",
+        "body": "Hemos revisado tu denuncia y nos hemos ocupado de ella. Motivo: {{note}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Una advertencia sobre tu cuenta",
+      "body": "Tras una denuncia hemos revisado tu actividad y te damos una advertencia. Motivo: {{reason}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+    },
+    "reviewHidden": {
+      "title": "Hemos retirado tu reseña",
+      "body": "Hemos retirado tu reseña porque incumple nuestras normas. Motivo: {{reason}} Si no estás de acuerdo, puedes recurrir en Ayuda, Contactar con soporte."
+    },
+    "reviewRestored": {
+      "title": "Tu reseña vuelve a estar visible",
+      "body": "Hemos vuelto a revisar tu reseña y vuelve a estar visible."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Mensaje recibido",
+      "body": "Hemos recibido tu mensaje. Una persona te responderá aquí."
+    },
+    "answered": {
+      "title": "Respuesta de soporte",
+      "body": "Nuestra respuesta: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Inicio de sesión en un teléfono nuevo",
+      "body": "Se ha iniciado sesión en tu cuenta de PickLte Mover desde un teléfono nuevo. Si no has sido tú, cambia tu contraseña y contacta con soporte."
+    },
+    "newPhoneClient": {
+      "title": "Inicio de sesión en un teléfono nuevo",
+      "body": "Se ha iniciado sesión en tu cuenta de PickLte desde un teléfono nuevo. Si no has sido tú, cambia tu contraseña y contacta con soporte."
+    }
   }
 }

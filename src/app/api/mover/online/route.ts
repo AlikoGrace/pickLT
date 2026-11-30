@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/appwrite-server'
 import { PLATFORM_TZ } from '@/lib/constants'
 import { getSessionUserId } from '@/lib/auth-session'
+import { deviceGateRefusal } from '@/lib/device-gate'
 import { setMoverOnline, type PositionDb } from '@/lib/mover-position-server'
 import { loadVettingConfig } from '@/lib/mover-vetting'
 import { touchWorkDayForUser, type WorkHoursDb } from '@/lib/work-hours-server'
@@ -31,6 +32,12 @@ export async function POST(req: NextRequest) {
     }
 
     const { databases } = createAdminClient()
+    // A new browser must be confirmed before going online (plan legal/8).
+    // Going offline is never gated.
+    if (body.isOnline) {
+      const refusal = await deviceGateRefusal(databases, req, userId, 'online', t('errors:device.notTrusted'))
+      if (refusal) return refusal
+    }
     // The residence gate date is only needed to go online; going offline is never gated.
     const residenceGateFromMs = body.isOnline ? (await loadVettingConfig(databases)).residenceGateFromMs : null
     const result = await setMoverOnline(databases as unknown as PositionDb, {

@@ -1,5 +1,5 @@
 import { LegalContents, LegalShell } from '@/components/legal/LegalPage'
-import { resolveLocale } from '@/lib/i18n-server'
+import { getTranslations, resolveLocale } from '@/lib/i18n-server'
 import { AUTHORITATIVE_LOCALE, getLegalContent, updatedLine } from '@/lib/legal'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -13,6 +13,7 @@ export default async function PageHelp() {
   const locale = await resolveLocale()
   const content = getLegalContent(locale)
   const doc = content.help
+  const { t } = await getTranslations(locale)
 
   return (
     <LegalShell
@@ -22,6 +23,16 @@ export default async function PageHelp() {
       notice={locale === AUTHORITATIVE_LOCALE ? null : content.languageNotice}
     >
       <LegalContents label={content.contentsLabel} items={doc.groups} />
+
+      {/* Complaints and appeals (plan legal/11, D8). */}
+      <p className="mt-8">
+        <Link
+          href="/support"
+          className="inline-flex rounded-full bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-700"
+        >
+          {t('legal:support.entry.cta')}
+        </Link>
+      </p>
 
       <div className="mt-10 space-y-12">
         {doc.groups.map((group) => (

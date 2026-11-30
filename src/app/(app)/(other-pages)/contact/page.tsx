@@ -8,6 +8,7 @@ import Textarea from '@/shared/Textarea'
 import { getTranslations } from '@/lib/i18n-server'
 import type { TFunction } from 'i18next'
 import { Metadata } from 'next'
+import Link from 'next/link'
 
 // § 7.6 — a module-scope label array freezes at import and never re-reads the
 // locale. It has to be a function of `t`, called during render.
@@ -46,6 +47,10 @@ const PageContact = async () => {
         <div className="grid shrink-0 grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-2">
           <div>
             <h1 className="max-w-2xl text-4xl font-semibold sm:text-5xl">{t('web:contact.title')}</h1>
+            {/* Complaints and appeals go through the signed-in form (plan legal/11, D8). */}
+            <Link href="/support" className="mt-6 inline-block font-medium text-primary-600 hover:underline">
+              {t('legal:support.entry.cta')}
+            </Link>
             <div className="mt-10 flex max-w-sm flex-col gap-y-8 sm:mt-20">
               {info.map((item, index) => (
                 <div key={index}>

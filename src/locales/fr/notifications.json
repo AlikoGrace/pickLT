@@ -229,5 +229,77 @@
       "title": "Plus qu'une heure de travail aujourd'hui",
       "body": "Il vous reste environ 1 heure sur les 8 heures de travail d'aujourd'hui."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Compte bloqué",
+      "body": "Votre compte a été bloqué. Contactez l'assistance si vous pensez qu'il s'agit d'une erreur. Motif : {{reason}}"
+    },
+    "unblocked": {
+      "title": "Compte débloqué",
+      "body": "Votre compte a été débloqué. Vous pouvez vous reconnecter."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Signalement reçu",
+      "body": "Merci. Une personne va examiner votre signalement et vous informer du résultat."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Votre signalement a été examiné",
+        "body": "Nous avons examiné votre signalement et n'avons constaté aucune violation de nos règles. Nous n'avons donc rien entrepris. Motif : {{note}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+      },
+      "reviewHidden": {
+        "title": "Votre signalement a été examiné",
+        "body": "Nous avons examiné votre signalement et retiré l'avis. Motif : {{note}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+      },
+      "warned": {
+        "title": "Votre signalement a été examiné",
+        "body": "Nous avons examiné votre signalement et averti la personne. Motif : {{note}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+      },
+      "suspended": {
+        "title": "Votre signalement a été examiné",
+        "body": "Nous avons examiné votre signalement et suspendu le compte. Motif : {{note}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+      },
+      "resolved": {
+        "title": "Votre signalement a été examiné",
+        "body": "Nous avons examiné votre signalement et l'avons traité. Motif : {{note}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Un avertissement concernant votre compte",
+      "body": "Suite à un signalement, nous avons examiné votre activité et vous adressons un avertissement. Motif : {{reason}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+    },
+    "reviewHidden": {
+      "title": "Votre avis a été retiré",
+      "body": "Nous avons retiré votre avis car il enfreint nos règles. Motif : {{reason}} Si vous n'êtes pas d'accord, vous pouvez contester via Aide, Contacter le support."
+    },
+    "reviewRestored": {
+      "title": "Votre avis est de nouveau visible",
+      "body": "Nous avons réexaminé votre avis et il est de nouveau visible."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Message reçu",
+      "body": "Nous avons reçu votre message. Une personne vous répondra ici."
+    },
+    "answered": {
+      "title": "Réponse du support",
+      "body": "Notre réponse : {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Connexion sur un nouveau téléphone",
+      "body": "Votre compte PickLte Mover a été connecté sur un nouveau téléphone. Si ce n'était pas vous, changez votre mot de passe et contactez le support."
+    },
+    "newPhoneClient": {
+      "title": "Connexion sur un nouveau téléphone",
+      "body": "Votre compte PickLte a été connecté sur un nouveau téléphone. Si ce n'était pas vous, changez votre mot de passe et contactez le support."
+    }
   }
 }

@@ -229,5 +229,77 @@
       "title": "Nog één uur werktijd vandaag",
       "body": "Je hebt nog ongeveer 1 uur over van de 8 werkuren van vandaag."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Account geblokkeerd",
+      "body": "Je account is geblokkeerd. Neem contact op met support als je denkt dat dit een vergissing is. Reden: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Account gedeblokkeerd",
+      "body": "Je account is gedeblokkeerd. Je kunt weer inloggen."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Melding ontvangen",
+      "body": "Bedankt. Een persoon bekijkt je melding en laat je de uitkomst weten."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Je melding is bekeken",
+        "body": "We hebben je melding bekeken en geen overtreding van onze regels gevonden, dus we hebben geen actie ondernomen. Reden: {{note}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+      },
+      "reviewHidden": {
+        "title": "Je melding is bekeken",
+        "body": "We hebben je melding bekeken en de beoordeling verwijderd. Reden: {{note}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+      },
+      "warned": {
+        "title": "Je melding is bekeken",
+        "body": "We hebben je melding bekeken en de persoon gewaarschuwd. Reden: {{note}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+      },
+      "suspended": {
+        "title": "Je melding is bekeken",
+        "body": "We hebben je melding bekeken en het account opgeschort. Reden: {{note}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+      },
+      "resolved": {
+        "title": "Je melding is bekeken",
+        "body": "We hebben je melding bekeken en afgehandeld. Reden: {{note}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Een waarschuwing over je account",
+      "body": "Na een melding hebben we je activiteit bekeken en geven we je een waarschuwing. Reden: {{reason}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+    },
+    "reviewHidden": {
+      "title": "Je beoordeling is verwijderd",
+      "body": "We hebben je beoordeling verwijderd omdat die in strijd is met onze regels. Reden: {{reason}} Ben je het er niet mee eens, dan kun je bezwaar maken via Help, Contact met support."
+    },
+    "reviewRestored": {
+      "title": "Je beoordeling is weer zichtbaar",
+      "body": "We hebben je beoordeling opnieuw bekeken en die is weer zichtbaar."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Bericht ontvangen",
+      "body": "We hebben je bericht ontvangen. Een persoon antwoordt je hier."
+    },
+    "answered": {
+      "title": "Antwoord van support",
+      "body": "Ons antwoord: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Ingelogd op een nieuwe telefoon",
+      "body": "Er is op een nieuwe telefoon ingelogd op je PickLte Mover account. Was jij dit niet, wijzig dan je wachtwoord en neem contact op met support."
+    },
+    "newPhoneClient": {
+      "title": "Ingelogd op een nieuwe telefoon",
+      "body": "Er is op een nieuwe telefoon ingelogd op je PickLte account. Was jij dit niet, wijzig dan je wachtwoord en neem contact op met support."
+    }
   }
 }

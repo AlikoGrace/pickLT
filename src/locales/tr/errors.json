@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "Engellendi/engel kaldırıldı değeri gereklidir.",
       "notFound": "Kullanıcı bulunamadı.",
-      "selfBlock": "Kendi hesabınızı engelleyemezsiniz."
+      "selfBlock": "Kendi hesabınızı engelleyemezsiniz.",
+      "blockReasonInvalid": "Bu hesabı engellemek için en az {{min}} karakterlik bir neden girin."
     },
     "vehicle": {
       "invalidDecision": "Karar \"verified\" veya \"rejected\" olmalıdır.",
@@ -93,6 +94,9 @@
       "verifyFailed": "Araç doğrulaması başarısız oldu (durum {{status}}). Lütfen tekrar deneyin.",
       "weightMissing": "Bu araç için azami ağırlık kayıtlı değil. Reddedin ve sürücüden eklemesini isteyin.",
       "weightOverLimit": "Bu araç römork dahil 3.500 kg üzerinde olduğu için doğrulanamaz."
+    },
+    "auditLog": {
+      "invalidRange": "Tarih aralığı geçersiz."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "Kayıtlı telefon numarası yok. Devam etmek için bir numara ekleyin.",
     "userSessionAlreadyExists": "Zaten giriş yaptınız.",
     "userSessionNotFound": "Oturum süresi doldu. Lütfen tekrar giriş yapın.",
-    "userUnauthorized": "Yetkiniz yok. Lütfen tekrar giriş yapın."
+    "userUnauthorized": "Yetkiniz yok. Lütfen tekrar giriş yapın.",
+    "userBlocked": "Bu hesap engellendi. Nedenini size bildirim olarak gönderdik. Bunun bir hata olduğunu düşünüyorsanız destek ekibiyle iletişime geçin."
   },
   "auth": {
     "adminAccount": "Bu bir yönetici hesabı. Yönetici hesapları yalnızca yönetim paneline giriş yapabilir.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "Onay bekleyen bir fiyat yok.",
     "expired": "Bu teklif artık açık değil."
+  },
+  "report": {
+    "invalidTarget": "Bu bildirilemez.",
+    "invalidReason": "Bir neden seçin.",
+    "textRequired": "Lütfen sorunu bir iki cümleyle açıklayın.",
+    "textTooLong": "Açıklamanız çok uzun.",
+    "notFound": "Bildirmek istediğinizi bulamadık. Kaldırılmış olabilir.",
+    "notParty": "Yalnızca taraf olduğunuz taşınmaları, mesajları ve değerlendirmeleri bildirebilirsiniz.",
+    "self": "Kendinizi bildiremezsiniz.",
+    "rateLimited": "Bugün çok sayıda bildirim gönderdiniz. Lütfen yarın tekrar deneyin."
+  },
+  "support": {
+    "invalidType": "Mesajınızın konusunu seçin.",
+    "invalidReference": "Bu referans hesabınıza ait değil.",
+    "textRequired": "Lütfen en az bir cümle yazın.",
+    "textTooLong": "Mesajınız çok uzun.",
+    "rateLimited": "Bugün zaten birkaç mesaj gönderdiniz. Lütfen yanıtımızı bekleyin."
+  },
+  "device": {
+    "notTrusted": "Bu telefonla çalışmadan veya ödeme yapmadan önce onu onaylayın.",
+    "codeInvalid": "Kod doğru değil. Kontrol edip tekrar deneyin.",
+    "codeExpired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
+    "tooManyAttempts": "Çok fazla deneme. 15 dakika sonra tekrar deneyin.",
+    "notFound": "Bu telefon artık hesabınızda kayıtlı değil."
   }
 }

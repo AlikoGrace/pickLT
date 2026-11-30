@@ -1,4 +1,5 @@
 import { getTranslations } from '@/lib/i18n-server'
+import { deviceGateRefusal } from '@/lib/device-gate'
 import { createAdminClient } from '@/lib/appwrite-server'
 import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
@@ -35,6 +36,10 @@ export async function POST(request: NextRequest) {
     if (capRefusal) return capRefusal
 
     const { databases } = createAdminClient()
+
+    // Work only from a trusted phone or browser (plan legal/8).
+    const deviceRefusal = await deviceGateRefusal(databases, request, auth.userId, 'accept-scheduled-move', t('errors:device.notTrusted'))
+    if (deviceRefusal) return deviceRefusal
 
     // Fetch the move
     const move = await databases.getDocument(

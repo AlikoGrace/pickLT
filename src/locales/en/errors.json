@@ -81,7 +81,8 @@
     "user": {
       "blockedFlagRequired": "A blocked/unblocked value is required.",
       "notFound": "User not found.",
-      "selfBlock": "You cannot block your own account."
+      "selfBlock": "You cannot block your own account.",
+      "blockReasonInvalid": "Give a reason of at least {{min}} characters for blocking this account."
     },
     "vehicle": {
       "invalidDecision": "Decision must be \"verified\" or \"rejected\".",
@@ -93,6 +94,9 @@
       "verifyFailed": "Vehicle verification failed (status {{status}}). Please try again.",
       "weightMissing": "This vehicle has no gross weight on file. Reject it and ask the driver to add it.",
       "weightOverLimit": "This vehicle is above 3,500 kg including trailer and cannot be verified."
+    },
+    "auditLog": {
+      "invalidRange": "The date range is invalid."
     }
   },
   "appwrite": {
@@ -108,7 +112,8 @@
     "userPhoneNotFound": "No phone number on file. Please add one to continue.",
     "userSessionAlreadyExists": "You are already signed in.",
     "userSessionNotFound": "Session expired. Please sign in again.",
-    "userUnauthorized": "You are not authorized. Please sign in again."
+    "userUnauthorized": "You are not authorized. Please sign in again.",
+    "userBlocked": "This account has been blocked. We sent you the reason by notification. Contact support if you think this is a mistake."
   },
   "auth": {
     "adminAccount": "This is an admin account. Admin accounts can only sign in to the admin dashboard.",
@@ -422,5 +427,29 @@
   "offer": {
     "notPending": "There is no price waiting for confirmation.",
     "expired": "This offer is no longer open."
+  },
+  "report": {
+    "invalidTarget": "This cannot be reported.",
+    "invalidReason": "Choose a reason.",
+    "textRequired": "Please describe the problem in a sentence or two.",
+    "textTooLong": "Your description is too long.",
+    "notFound": "We could not find what you are reporting. It may have been removed.",
+    "notParty": "You can only report moves, messages and reviews you are part of.",
+    "self": "You cannot report yourself.",
+    "rateLimited": "You have sent many reports today. Please try again tomorrow."
+  },
+  "support": {
+    "invalidType": "Choose what your message is about.",
+    "invalidReference": "That reference does not belong to your account.",
+    "textRequired": "Please write at least one sentence.",
+    "textTooLong": "Your message is too long.",
+    "rateLimited": "You have sent several messages today. Please wait for our answer."
+  },
+  "device": {
+    "notTrusted": "Confirm this phone before you work or pay from it.",
+    "codeInvalid": "That code is not right. Check it and try again.",
+    "codeExpired": "This code has expired. Ask for a new one.",
+    "tooManyAttempts": "Too many attempts. Try again in 15 minutes.",
+    "notFound": "This phone is no longer on your account."
   }
 }

@@ -34,6 +34,7 @@ import type { TFunction } from 'i18next'
 import { formatSeconds, formatWeightKg } from '@/lib/format'
 import { crewLabel } from '@/components/mover/crewLabel'
 import { movePhotoUrl } from '@/lib/move-photo-url'
+import { installHeaders } from '@/lib/install-id'
 
 const DATABASE_ID = process.env.NEXT_PUBLIC_APPWRITE_DATABASE_ID || ''
 const MOVE_REQUESTS_COLLECTION = process.env.NEXT_PUBLIC_COLLECTION_MOVE_REQUESTS || ''
@@ -584,7 +585,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
       alertRef.current?.stop()
       const res = await fetch('/api/mover/accept-move', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...installHeaders() },
         body: JSON.stringify({
           requestId: incoming.requestId,
           moveId: incoming.moveId,

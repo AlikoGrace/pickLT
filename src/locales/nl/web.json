@@ -855,6 +855,14 @@
       "suspended": {
         "body": "Je account is geblokkeerd. Neem contact op met support voor meer informatie.",
         "title": "Account geblokkeerd"
+      },
+      "reason": {
+        "text": "Opgegeven reden: {{reason}}"
+      },
+      "contactSupport": {
+        "cta": "Contact opnemen met support",
+        "subject": "Vraag over de status van mijn account",
+        "body": "Profiel-ID: {{id}}"
       }
     },
     "viewDetails": {

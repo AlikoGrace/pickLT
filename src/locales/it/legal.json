@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Termini di servizio"
+  },
+  "report": {
+    "menu": {
+      "title": "Segnala"
+    },
+    "target": {
+      "user": {
+        "cta": "Segnala questa persona"
+      },
+      "mover": {
+        "cta": "Segnala il traslocatore"
+      },
+      "client": {
+        "cta": "Segnala il cliente"
+      },
+      "review": {
+        "cta": "Segnala questa recensione"
+      },
+      "message": {
+        "cta": "Segnala questo messaggio"
+      },
+      "move": {
+        "cta": "Segnala un problema con questo trasloco"
+      }
+    },
+    "sheet": {
+      "title": "Qual è il problema?",
+      "intro": "Raccontaci cosa è successo. Una persona del nostro team esamina ogni segnalazione. Non diciamo alla persona segnalata chi l'ha segnalata."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam o pubblicità"
+      },
+      "harassment": {
+        "label": "Molestie o minacce"
+      },
+      "fraud": {
+        "label": "Frode o truffa"
+      },
+      "unsafe": {
+        "label": "Comportamento pericoloso"
+      },
+      "illegal": {
+        "label": "Contenuto o attività illegale"
+      },
+      "inappropriate": {
+        "label": "Offensivo o inappropriato"
+      },
+      "fakeReview": {
+        "label": "Recensione falsa o ingannevole"
+      },
+      "other": {
+        "label": "Altro"
+      }
+    },
+    "text": {
+      "label": "Dettagli",
+      "placeholder": "Tutto ciò che ci aiuta a capire (facoltativo)",
+      "requiredHint": "Descrivi il problema in una o due frasi."
+    },
+    "submit": {
+      "cta": "Invia segnalazione"
+    },
+    "sent": {
+      "title": "Segnalazione inviata",
+      "body": "Grazie. La esamineremo e ti comunicheremo l'esito."
+    },
+    "duplicate": {
+      "body": "Hai già segnalato questo contenuto. Lo stiamo ancora esaminando."
+    },
+    "failed": {
+      "error": "Impossibile inviare la segnalazione. Riprova."
+    },
+    "review": {
+      "title": "La recensione del cliente"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Contatta l'assistenza / Contesta una decisione"
+    },
+    "title": "Contatta l'assistenza",
+    "intro": "Inviaci un reclamo, contesta una nostra decisione o chiedici altro. Una persona del nostro team legge ogni messaggio e ti risponde nell'app.",
+    "type": {
+      "label": "Di cosa si tratta?",
+      "complaint": {
+        "label": "Un reclamo"
+      },
+      "appeal": {
+        "label": "Contestare una decisione"
+      },
+      "other": {
+        "label": "Altro"
+      }
+    },
+    "reference": {
+      "label": "Riferimento (facoltativo)",
+      "placeholder": "Codice del trasloco, numero di segnalazione o la decisione in questione"
+    },
+    "text": {
+      "label": "Il tuo messaggio",
+      "placeholder": "Descrivi il problema o perché non sei d'accordo con la decisione."
+    },
+    "submit": {
+      "cta": "Invia"
+    },
+    "sent": {
+      "title": "Messaggio inviato",
+      "body": "Abbiamo ricevuto il tuo messaggio e ti risponderemo qui."
+    },
+    "failed": {
+      "error": "Impossibile inviare il messaggio. Riprova."
+    }
   }
 }

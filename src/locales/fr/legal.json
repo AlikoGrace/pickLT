@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Conditions générales d’utilisation"
+  },
+  "report": {
+    "menu": {
+      "title": "Signaler"
+    },
+    "target": {
+      "user": {
+        "cta": "Signaler cette personne"
+      },
+      "mover": {
+        "cta": "Signaler le déménageur"
+      },
+      "client": {
+        "cta": "Signaler le client"
+      },
+      "review": {
+        "cta": "Signaler cet avis"
+      },
+      "message": {
+        "cta": "Signaler ce message"
+      },
+      "move": {
+        "cta": "Signaler un problème avec ce déménagement"
+      }
+    },
+    "sheet": {
+      "title": "Quel est le problème ?",
+      "intro": "Dites-nous ce qui s'est passé. Une personne de notre équipe examine chaque signalement. Nous ne disons pas à la personne signalée qui l'a signalée."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam ou publicité"
+      },
+      "harassment": {
+        "label": "Harcèlement ou menaces"
+      },
+      "fraud": {
+        "label": "Fraude ou arnaque"
+      },
+      "unsafe": {
+        "label": "Comportement dangereux"
+      },
+      "illegal": {
+        "label": "Contenu ou activité illégal"
+      },
+      "inappropriate": {
+        "label": "Offensant ou inapproprié"
+      },
+      "fakeReview": {
+        "label": "Avis faux ou trompeur"
+      },
+      "other": {
+        "label": "Autre chose"
+      }
+    },
+    "text": {
+      "label": "Détails",
+      "placeholder": "Tout ce qui peut nous aider à comprendre (facultatif)",
+      "requiredHint": "Décrivez le problème en une ou deux phrases."
+    },
+    "submit": {
+      "cta": "Envoyer le signalement"
+    },
+    "sent": {
+      "title": "Signalement envoyé",
+      "body": "Merci. Nous allons l'examiner et vous informer du résultat."
+    },
+    "duplicate": {
+      "body": "Vous avez déjà signalé ceci. Nous l'examinons encore."
+    },
+    "failed": {
+      "error": "Impossible d'envoyer votre signalement. Veuillez réessayer."
+    },
+    "review": {
+      "title": "L'avis du client"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Contacter le support / Contester une décision"
+    },
+    "title": "Contacter le support",
+    "intro": "Envoyez-nous une réclamation, contestez une décision que nous avons prise ou posez une autre question. Une personne de notre équipe lit chaque message et vous répond dans l'application.",
+    "type": {
+      "label": "De quoi s'agit-il ?",
+      "complaint": {
+        "label": "Une réclamation"
+      },
+      "appeal": {
+        "label": "Contester une décision"
+      },
+      "other": {
+        "label": "Autre chose"
+      }
+    },
+    "reference": {
+      "label": "Référence (facultatif)",
+      "placeholder": "Code du déménagement, numéro de signalement ou la décision concernée"
+    },
+    "text": {
+      "label": "Votre message",
+      "placeholder": "Décrivez le problème, ou pourquoi vous n'êtes pas d'accord avec la décision."
+    },
+    "submit": {
+      "cta": "Envoyer"
+    },
+    "sent": {
+      "title": "Message envoyé",
+      "body": "Nous avons reçu votre message et vous répondrons ici."
+    },
+    "failed": {
+      "error": "Impossible d'envoyer votre message. Veuillez réessayer."
+    }
   }
 }

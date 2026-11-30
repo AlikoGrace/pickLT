@@ -76,6 +76,11 @@ export interface MoverProfileDoc extends AppwriteDoc {
   feeStanding?: 'ok' | 'due' | 'overdue' | 'restricted' | null
   feeStandingSince?: string | null
   feeSuspendSuggested?: boolean | null
+  // The last profile decision (plan pickltmobile legal/10, D5): the reason
+  // given for a rejection or suspension, when, and by which admin.
+  verificationReason?: string | null
+  verificationDecidedAt?: string | null
+  verificationDecidedBy?: string | null
   // Relationships
   crew_members: CrewMemberDoc[]
   moves: MoveDoc[]

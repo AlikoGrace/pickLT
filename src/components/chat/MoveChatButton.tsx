@@ -16,7 +16,8 @@ import {
   type MessageDoc,
 } from '@/lib/chat'
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
-import { ChatBubbleLeftRightIcon, PaperAirplaneIcon, PhoneIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import { ChatBubbleLeftRightIcon, FlagIcon, PaperAirplaneIcon, PhoneIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import ReportDialog from '@/components/reports/ReportDialog'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -57,6 +58,8 @@ export default function MoveChatButton({
   const [sendErrorKey, setSendErrorKey] = useState<string | null>(null)
   const [masked, setMasked] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
+  // A received message being reported (plan legal/11).
+  const [reportingId, setReportingId] = useState<string | null>(null)
 
   const enabled = !!moveId && !!authId && hasCounterpart
   const closed = isConversationClosed(moveStatus)
@@ -189,8 +192,19 @@ export default function MoveChatButton({
                       }`}
                     >
                       {m.text}
-                      <div className={`mt-1 text-[10px] ${mine ? 'text-white/70' : 'text-neutral-500'}`}>
+                      <div className={`mt-1 flex items-center gap-2 text-[10px] ${mine ? 'text-white/70' : 'text-neutral-500'}`}>
                         {new Date(m.$createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {!mine && (
+                          <button
+                            type="button"
+                            onClick={() => setReportingId(m.$id)}
+                            aria-label={t('legal:report.target.message.cta')}
+                            title={t('legal:report.target.message.cta')}
+                            className="rounded p-0.5 hover:text-red-600"
+                          >
+                            <FlagIcon className="h-3 w-3" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -245,6 +259,10 @@ export default function MoveChatButton({
                   </button>
                 </div>
               </form>
+            )}
+            {/* Rendered inside the panel so Headless UI treats it as a nested dialog. */}
+            {reportingId && (
+              <ReportDialog open onClose={() => setReportingId(null)} targetType="message" targetId={reportingId} />
             )}
           </DialogPanel>
         </div>

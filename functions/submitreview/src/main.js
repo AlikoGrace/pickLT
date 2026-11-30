@@ -180,7 +180,9 @@ export default async ({ req, res, log, error }) => {
     // The list may or may not already include the row we just created,
     // depending on which request landed first — exclude it by id and add the
     // known rating back so the average is right either way.
-    const prior = priorReviews.documents.filter((r) => r.$id !== review.$id);
+    // Reviews an administrator hid (plan legal/11) count for nothing; a row
+    // written before the `hidden` column existed is visible.
+    const prior = priorReviews.documents.filter((r) => r.$id !== review.$id && r.hidden !== true);
     // Number() guards against any legacy string ratings already in the table.
     const totalRating =
       prior.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) + ratingValue;

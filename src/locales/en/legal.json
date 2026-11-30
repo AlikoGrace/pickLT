@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Terms of Service"
+  },
+  "report": {
+    "menu": {
+      "title": "Report"
+    },
+    "target": {
+      "user": {
+        "cta": "Report this person"
+      },
+      "mover": {
+        "cta": "Report the mover"
+      },
+      "client": {
+        "cta": "Report the client"
+      },
+      "review": {
+        "cta": "Report this review"
+      },
+      "message": {
+        "cta": "Report this message"
+      },
+      "move": {
+        "cta": "Report a problem with this move"
+      }
+    },
+    "sheet": {
+      "title": "What is wrong?",
+      "intro": "Tell us what happened. A person on our team reviews every report. We do not tell the person you report who reported them."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam or advertising"
+      },
+      "harassment": {
+        "label": "Harassment or threats"
+      },
+      "fraud": {
+        "label": "Fraud or scam"
+      },
+      "unsafe": {
+        "label": "Unsafe behaviour"
+      },
+      "illegal": {
+        "label": "Illegal content or activity"
+      },
+      "inappropriate": {
+        "label": "Offensive or inappropriate"
+      },
+      "fakeReview": {
+        "label": "False or misleading review"
+      },
+      "other": {
+        "label": "Something else"
+      }
+    },
+    "text": {
+      "label": "Details",
+      "placeholder": "Anything that helps us understand (optional)",
+      "requiredHint": "Please describe the problem in a sentence or two."
+    },
+    "submit": {
+      "cta": "Send report"
+    },
+    "sent": {
+      "title": "Report sent",
+      "body": "Thank you. We will review it and let you know the outcome."
+    },
+    "duplicate": {
+      "body": "You already reported this. We are still reviewing it."
+    },
+    "failed": {
+      "error": "Could not send your report. Please try again."
+    },
+    "review": {
+      "title": "The client's review"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Contact support / Appeal a decision"
+    },
+    "title": "Contact support",
+    "intro": "Send us a complaint, appeal a decision we made, or ask anything else. A person on our team reads every message and answers you in the app.",
+    "type": {
+      "label": "What is it about?",
+      "complaint": {
+        "label": "A complaint"
+      },
+      "appeal": {
+        "label": "Appeal a decision"
+      },
+      "other": {
+        "label": "Something else"
+      }
+    },
+    "reference": {
+      "label": "Reference (optional)",
+      "placeholder": "Move code, report number or the decision you mean"
+    },
+    "text": {
+      "label": "Your message",
+      "placeholder": "Describe the problem, or why you disagree with the decision."
+    },
+    "submit": {
+      "cta": "Send"
+    },
+    "sent": {
+      "title": "Message sent",
+      "body": "We received your message and will answer you here."
+    },
+    "failed": {
+      "error": "Could not send your message. Please try again."
+    }
   }
 }

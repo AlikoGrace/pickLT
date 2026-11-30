@@ -229,5 +229,77 @@
       "title": "Noch eine Stunde Arbeitszeit für heute",
       "body": "Von Ihren 8 Arbeitsstunden heute bleibt Ihnen noch etwa 1 Stunde."
     }
+  },
+  "account": {
+    "blocked": {
+      "title": "Konto gesperrt",
+      "body": "Ihr Konto wurde gesperrt. Wenden Sie sich an den Support, wenn Sie dies für einen Fehler halten. Grund: {{reason}}"
+    },
+    "unblocked": {
+      "title": "Konto entsperrt",
+      "body": "Ihr Konto wurde entsperrt. Sie können sich wieder anmelden."
+    }
+  },
+  "report": {
+    "received": {
+      "title": "Meldung erhalten",
+      "body": "Vielen Dank. Ein Mensch prüft Ihre Meldung und teilt Ihnen das Ergebnis mit."
+    },
+    "outcome": {
+      "dismissed": {
+        "title": "Ihre Meldung wurde geprüft",
+        "body": "Wir haben Ihre Meldung geprüft und keinen Verstoß gegen unsere Regeln festgestellt. Daher haben wir nichts unternommen. Begründung: {{note}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+      },
+      "reviewHidden": {
+        "title": "Ihre Meldung wurde geprüft",
+        "body": "Wir haben Ihre Meldung geprüft und die Bewertung entfernt. Begründung: {{note}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+      },
+      "warned": {
+        "title": "Ihre Meldung wurde geprüft",
+        "body": "Wir haben Ihre Meldung geprüft und die Person verwarnt. Begründung: {{note}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+      },
+      "suspended": {
+        "title": "Ihre Meldung wurde geprüft",
+        "body": "Wir haben Ihre Meldung geprüft und das Konto gesperrt. Begründung: {{note}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+      },
+      "resolved": {
+        "title": "Ihre Meldung wurde geprüft",
+        "body": "Wir haben Ihre Meldung geprüft und uns darum gekümmert. Begründung: {{note}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+      }
+    }
+  },
+  "moderation": {
+    "warning": {
+      "title": "Eine Verwarnung zu Ihrem Konto",
+      "body": "Nach einer Meldung haben wir Ihre Aktivität geprüft und sprechen Ihnen eine Verwarnung aus. Begründung: {{reason}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+    },
+    "reviewHidden": {
+      "title": "Ihre Bewertung wurde entfernt",
+      "body": "Wir haben Ihre Bewertung entfernt, weil sie gegen unsere Regeln verstößt. Begründung: {{reason}} Wenn Sie nicht einverstanden sind, können Sie unter Hilfe, Support kontaktieren widersprechen."
+    },
+    "reviewRestored": {
+      "title": "Ihre Bewertung ist wieder sichtbar",
+      "body": "Wir haben Ihre Bewertung erneut geprüft. Sie ist wieder sichtbar."
+    }
+  },
+  "support": {
+    "received": {
+      "title": "Nachricht erhalten",
+      "body": "Wir haben Ihre Nachricht erhalten. Ein Mensch antwortet Ihnen hier."
+    },
+    "answered": {
+      "title": "Antwort vom Support",
+      "body": "Unsere Antwort: {{response}}"
+    }
+  },
+  "device": {
+    "newPhoneMover": {
+      "title": "Anmeldung auf einem neuen Telefon",
+      "body": "Dein PickLte Mover Konto wurde auf einem neuen Telefon angemeldet. Wenn du das nicht warst, ändere dein Passwort und wende dich an den Support."
+    },
+    "newPhoneClient": {
+      "title": "Anmeldung auf einem neuen Telefon",
+      "body": "Dein PickLte Konto wurde auf einem neuen Telefon angemeldet. Wenn du das nicht warst, ändere dein Passwort und wende dich an den Support."
+    }
   }
 }

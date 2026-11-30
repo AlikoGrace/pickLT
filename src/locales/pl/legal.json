@@ -65,5 +65,118 @@
   },
   "termsOfService": {
     "title": "Regulamin świadczenia usług"
+  },
+  "report": {
+    "menu": {
+      "title": "Zgłoś"
+    },
+    "target": {
+      "user": {
+        "cta": "Zgłoś tę osobę"
+      },
+      "mover": {
+        "cta": "Zgłoś przewoźnika"
+      },
+      "client": {
+        "cta": "Zgłoś klienta"
+      },
+      "review": {
+        "cta": "Zgłoś tę opinię"
+      },
+      "message": {
+        "cta": "Zgłoś tę wiadomość"
+      },
+      "move": {
+        "cta": "Zgłoś problem z tą przeprowadzką"
+      }
+    },
+    "sheet": {
+      "title": "Co się stało?",
+      "intro": "Opisz, co się stało. Każde zgłoszenie sprawdza człowiek z naszego zespołu. Nie mówimy zgłoszonej osobie, kto ją zgłosił."
+    },
+    "reason": {
+      "spam": {
+        "label": "Spam lub reklama"
+      },
+      "harassment": {
+        "label": "Nękanie lub groźby"
+      },
+      "fraud": {
+        "label": "Oszustwo"
+      },
+      "unsafe": {
+        "label": "Niebezpieczne zachowanie"
+      },
+      "illegal": {
+        "label": "Nielegalne treści lub działania"
+      },
+      "inappropriate": {
+        "label": "Obraźliwe lub niestosowne"
+      },
+      "fakeReview": {
+        "label": "Fałszywa lub wprowadzająca w błąd opinia"
+      },
+      "other": {
+        "label": "Coś innego"
+      }
+    },
+    "text": {
+      "label": "Szczegóły",
+      "placeholder": "Wszystko, co pomoże nam zrozumieć sytuację (opcjonalnie)",
+      "requiredHint": "Opisz problem w jednym lub dwóch zdaniach."
+    },
+    "submit": {
+      "cta": "Wyślij zgłoszenie"
+    },
+    "sent": {
+      "title": "Zgłoszenie wysłane",
+      "body": "Dziękujemy. Sprawdzimy je i poinformujemy Cię o wyniku."
+    },
+    "duplicate": {
+      "body": "To zostało już przez Ciebie zgłoszone. Nadal to sprawdzamy."
+    },
+    "failed": {
+      "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie."
+    },
+    "review": {
+      "title": "Opinia klienta"
+    }
+  },
+  "support": {
+    "entry": {
+      "cta": "Kontakt z pomocą / Odwołanie od decyzji"
+    },
+    "title": "Kontakt z pomocą",
+    "intro": "Wyślij nam skargę, odwołaj się od naszej decyzji lub zapytaj o coś innego. Człowiek z naszego zespołu czyta każdą wiadomość i odpowiada Ci w aplikacji.",
+    "type": {
+      "label": "Czego to dotyczy?",
+      "complaint": {
+        "label": "Skarga"
+      },
+      "appeal": {
+        "label": "Odwołanie od decyzji"
+      },
+      "other": {
+        "label": "Coś innego"
+      }
+    },
+    "reference": {
+      "label": "Odniesienie (opcjonalnie)",
+      "placeholder": "Kod przeprowadzki, numer zgłoszenia lub decyzja, o którą chodzi"
+    },
+    "text": {
+      "label": "Twoja wiadomość",
+      "placeholder": "Opisz problem lub dlaczego nie zgadzasz się z decyzją."
+    },
+    "submit": {
+      "cta": "Wyślij"
+    },
+    "sent": {
+      "title": "Wiadomość wysłana",
+      "body": "Otrzymaliśmy Twoją wiadomość i odpowiemy Ci tutaj."
+    },
+    "failed": {
+      "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+    }
   }
 }
