@@ -1151,9 +1151,9 @@
       "label": "Kunde zahlt"
     },
     "crewShortfall": {
-      "partial_one": "Dieser Umzugsprofi bringt {{billed}} von {{requested}} gewünschten zusätzlichen Helfern mit. Der fehlende Helfer wird Ihnen nicht berechnet.",
+      "partial_one": "Dieser Umzugsprofi bringt {{billed}} von {{requested}} gewünschten zusätzlichen Helfern mit. {{count}} fehlender Helfer wird Ihnen nicht berechnet.",
       "partial_other": "Dieser Umzugsprofi bringt {{billed}} von {{requested}} gewünschten zusätzlichen Helfern mit. Die {{count}} fehlenden Helfer werden Ihnen nicht berechnet.",
-      "none_one": "Dieser Umzugsprofi bringt keinen zusätzlichen Helfer mit. Der gewünschte Helfer wird Ihnen nicht berechnet.",
+      "none_one": "Dieser Umzugsprofi bringt keinen zusätzlichen Helfer mit. {{count}} gewünschter Helfer wird Ihnen nicht berechnet.",
       "none_other": "Dieser Umzugsprofi bringt keine zusätzlichen Helfer mit. Die {{count}} gewünschten Helfer werden Ihnen nicht berechnet."
     },
     "moverCrew": {

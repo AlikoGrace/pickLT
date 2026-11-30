@@ -1150,9 +1150,9 @@
       "label": "El cliente paga"
     },
     "crewShortfall": {
-      "partial_one": "Este transportista trae {{billed}} de los {{requested}} ayudantes adicionales que pediste. No se te cobra el ayudante que falta.",
+      "partial_one": "Este transportista trae {{billed}} de los {{requested}} ayudantes adicionales que pediste. No se te cobra {{count}} ayudante que falta.",
       "partial_other": "Este transportista trae {{billed}} de los {{requested}} ayudantes adicionales que pediste. No se te cobran los {{count}} ayudantes que faltan.",
-      "none_one": "Este transportista no trae ningún ayudante adicional. No se te cobra el que pediste.",
+      "none_one": "Este transportista no trae ningún ayudante adicional. No se te cobra {{count}} ayudante que pediste.",
       "none_other": "Este transportista no trae ayudantes adicionales. No se te cobran los {{count}} que pediste."
     },
     "moverCrew": {

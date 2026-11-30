@@ -1185,11 +1185,11 @@
       "label": "Klient płaci"
     },
     "crewShortfall": {
-      "partial_one": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za brakującego pomocnika nie płacisz.",
+      "partial_one": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakującego pomocnika nie płacisz.",
       "partial_few": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
       "partial_many": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
       "partial_other": "Ten przewoźnik przyjedzie z {{billed}} z {{requested}} zamówionych dodatkowych pomocników. Za {{count}} brakujących pomocników nie płacisz.",
-      "none_one": "Ten przewoźnik nie przyjedzie z dodatkowym pomocnikiem. Za zamówionego pomocnika nie płacisz.",
+      "none_one": "Ten przewoźnik nie przyjedzie z dodatkowym pomocnikiem. Za {{count}} zamówionego pomocnika nie płacisz.",
       "none_few": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz.",
       "none_many": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz.",
       "none_other": "Ten przewoźnik nie przyjedzie z dodatkowymi pomocnikami. Za {{count}} zamówionych pomocników nie płacisz."

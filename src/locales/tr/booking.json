@@ -1150,9 +1150,9 @@
       "label": "Müşteri öder"
     },
     "crewShortfall": {
-      "partial_one": "Bu nakliyeci istediğiniz {{requested}} ek yardımcıdan {{billed}} tanesini getiriyor. Eksik yardımcı için ücret alınmaz.",
+      "partial_one": "Bu nakliyeci istediğiniz {{requested}} ek yardımcıdan {{billed}} tanesini getiriyor. Eksik {{count}} yardımcı için ücret alınmaz.",
       "partial_other": "Bu nakliyeci istediğiniz {{requested}} ek yardımcıdan {{billed}} tanesini getiriyor. Eksik {{count}} yardımcı için ücret alınmaz.",
-      "none_one": "Bu nakliyeci ek yardımcı getirmiyor. İstediğiniz yardımcı için ücret alınmaz.",
+      "none_one": "Bu nakliyeci ek yardımcı getirmiyor. İstediğiniz {{count}} yardımcı için ücret alınmaz.",
       "none_other": "Bu nakliyeci ek yardımcı getirmiyor. İstediğiniz {{count}} yardımcı için ücret alınmaz."
     },
     "moverCrew": {

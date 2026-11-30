@@ -1153,9 +1153,9 @@
       "label": "Customer pays"
     },
     "crewShortfall": {
-      "partial_one": "This mover brings {{billed}} of the {{requested}} extra helpers you asked for. You are not charged for the missing helper.",
+      "partial_one": "This mover brings {{billed}} of the {{requested}} extra helpers you asked for. You are not charged for the {{count}} missing helper.",
       "partial_other": "This mover brings {{billed}} of the {{requested}} extra helpers you asked for. You are not charged for the {{count}} missing helpers.",
-      "none_one": "This mover brings no extra helper. You are not charged for the one you asked for.",
+      "none_one": "This mover brings no extra helper. You are not charged for the {{count}} you asked for.",
       "none_other": "This mover brings no extra helpers. You are not charged for the {{count}} you asked for."
     },
     "moverCrew": {

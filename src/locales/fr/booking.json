@@ -1152,9 +1152,9 @@
       "label": "Le client paie"
     },
     "crewShortfall": {
-      "partial_one": "Ce déménageur vient avec {{billed}} des {{requested}} aides supplémentaires demandées. L’aide manquante ne vous est pas facturée.",
+      "partial_one": "Ce déménageur vient avec {{billed}} des {{requested}} aides supplémentaires demandées. {{count}} aide manquante ne vous est pas facturée.",
       "partial_other": "Ce déménageur vient avec {{billed}} des {{requested}} aides supplémentaires demandées. Les {{count}} aides manquantes ne vous sont pas facturées.",
-      "none_one": "Ce déménageur ne vient avec aucune aide supplémentaire. L’aide demandée ne vous est pas facturée.",
+      "none_one": "Ce déménageur ne vient avec aucune aide supplémentaire. {{count}} aide demandée ne vous est pas facturée.",
       "none_other": "Ce déménageur ne vient avec aucune aide supplémentaire. Les {{count}} aides demandées ne vous sont pas facturées."
     },
     "moverCrew": {

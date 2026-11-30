@@ -1150,9 +1150,9 @@
       "label": "Il cliente paga"
     },
     "crewShortfall": {
-      "partial_one": "Questo traslocatore porta {{billed}} dei {{requested}} aiutanti extra richiesti. L’aiutante mancante non ti viene addebitato.",
+      "partial_one": "Questo traslocatore porta {{billed}} dei {{requested}} aiutanti extra richiesti. {{count}} aiutante mancante non ti viene addebitato.",
       "partial_other": "Questo traslocatore porta {{billed}} dei {{requested}} aiutanti extra richiesti. I {{count}} aiutanti mancanti non ti vengono addebitati.",
-      "none_one": "Questo traslocatore non porta aiutanti extra. L’aiutante richiesto non ti viene addebitato.",
+      "none_one": "Questo traslocatore non porta aiutanti extra. {{count}} aiutante richiesto non ti viene addebitato.",
       "none_other": "Questo traslocatore non porta aiutanti extra. I {{count}} aiutanti richiesti non ti vengono addebitati."
     },
     "moverCrew": {
