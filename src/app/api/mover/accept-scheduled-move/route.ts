@@ -5,6 +5,7 @@ import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
 import { dailyCapRefusal, isErrorResponse, requireServiceReadyMover } from '@/lib/mover-auth'
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { NextRequest, NextResponse } from 'next/server'
+import { touchWorkDay, type WorkHoursDb } from '@/lib/work-hours-server'
 
 /**
  * POST /api/mover/accept-scheduled-move
@@ -75,6 +76,9 @@ export async function POST(request: NextRequest) {
       (data) => databases.updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVES, moveId, data),
       'accept-scheduled-move',
     )
+    // A scheduled job counts from an hour before its start; bring the count
+    // up to now either way (plan legal/9). Never throws.
+    await touchWorkDay(databases as unknown as WorkHoursDb, moverProfile.$id)
 
     return NextResponse.json({
       success: true,

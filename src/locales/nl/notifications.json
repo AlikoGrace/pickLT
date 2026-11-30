@@ -223,5 +223,11 @@
       "title": "Aanbod gesloten",
       "body": "De klant heeft de prijs niet op tijd bevestigd. Verhuizing {{handle}} is niet aan jou toegewezen."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Nog één uur werktijd vandaag",
+      "body": "Je hebt nog ongeveer 1 uur over van de 8 werkuren van vandaag."
+    }
   }
 }

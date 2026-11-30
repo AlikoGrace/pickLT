@@ -1450,6 +1450,13 @@
           }
         }
       }
+    },
+    "workHours": {
+      "today": "Vandaag: {{worked}} van {{limit}}",
+      "left": "Nog {{remaining}} vandaag",
+      "reached": "Je hebt de werktijd van vandaag ({{limit}}) bereikt. Alleen ter informatie.",
+      "hint": "Tijd online en tijd bij een opdracht tellen één keer. De teller begint om middernacht (Duitse tijd) opnieuw.",
+      "helpCta": "Zo wordt werktijd geteld"
     }
   },
   "moverCard": {

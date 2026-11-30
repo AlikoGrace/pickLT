@@ -13,6 +13,7 @@ import { payoutRatesFrom } from '@/lib/moverPayout'
 import { moveCurrency } from '@/lib/currency'
 import { feeStandingAllowsWork } from '@/lib/feeLedger'
 import DailyCapCard from '@/components/mover/DailyCapCard'
+import WorkHoursCard from '@/components/mover/WorkHoursCard'
 import type { VettingView } from '@/lib/mover-vetting-view'
 import { fetchVettingView } from '@/lib/vetting-client'
 
@@ -287,6 +288,10 @@ const DashboardPage = () => {
 
       {/* x of y moves today: uncertified drivers only */}
       <DailyCapCard vetting={vetting} />
+
+      {/* Working time today (plan legal/9, phase B): shown, nothing blocked. A
+          driver not yet verified cannot go online, so there is nothing to count. */}
+      {isVerified && <WorkHoursCard />}
 
       {/* Quick Actions */}
       <div className="mb-8">

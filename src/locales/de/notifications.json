@@ -223,5 +223,11 @@
       "title": "Angebot geschlossen",
       "body": "Der Kunde hat den Preis nicht rechtzeitig bestätigt. Der Umzug {{handle}} wurde Ihnen nicht zugewiesen."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Noch eine Stunde Arbeitszeit für heute",
+      "body": "Von Ihren 8 Arbeitsstunden heute bleibt Ihnen noch etwa 1 Stunde."
+    }
   }
 }

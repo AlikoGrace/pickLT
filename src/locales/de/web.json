@@ -1450,6 +1450,13 @@
           }
         }
       }
+    },
+    "workHours": {
+      "today": "Heute: {{worked}} von {{limit}}",
+      "left": "Heute noch {{remaining}}",
+      "reached": "Sie haben die heutige Arbeitszeit ({{limit}}) erreicht. Nur zur Information.",
+      "hint": "Zeit online und Zeit bei einem Auftrag zählen einmal. Der Zähler beginnt um Mitternacht (deutsche Zeit) neu.",
+      "helpCta": "So wird die Arbeitszeit gezählt"
     }
   },
   "moverCard": {

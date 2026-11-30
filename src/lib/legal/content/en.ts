@@ -508,6 +508,13 @@ const content: LegalContent = {
             ],
           },
           {
+            id: 'hours',
+            question: 'How is my working time counted?',
+            answer: [
+              'Working time is the time you are online plus the time you are on a job, counted once where the two overlap. A working day has 8 hours, and the dashboard shows how much of them you have used. The counter resets at midnight, German time. Time online counts even while you wait for requests, so go offline when you take a break. For now the limit is shown for information only.',
+            ],
+          },
+          {
             id: 'earnings',
             question: 'What do I earn, and what is the platform fee?',
             answer: [

@@ -223,5 +223,11 @@
       "title": "Offerta chiusa",
       "body": "Il cliente non ha confermato il prezzo in tempo. Il trasloco {{handle}} non ti è stato assegnato."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Ti resta un'ora di lavoro oggi",
+      "body": "Ti resta circa 1 ora delle 8 ore di lavoro di oggi."
+    }
   }
 }

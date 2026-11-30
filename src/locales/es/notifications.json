@@ -223,5 +223,11 @@
       "title": "Oferta cerrada",
       "body": "El cliente no confirmó el precio a tiempo. La mudanza {{handle}} no se te ha asignado."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Te queda una hora de trabajo hoy",
+      "body": "Te queda aproximadamente 1 hora de las 8 horas de trabajo de hoy."
+    }
   }
 }

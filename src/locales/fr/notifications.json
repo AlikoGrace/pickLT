@@ -223,5 +223,11 @@
       "title": "Offre clôturée",
       "body": "Le client n'a pas confirmé le prix à temps. Le déménagement {{handle}} ne vous a pas été attribué."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Plus qu'une heure de travail aujourd'hui",
+      "body": "Il vous reste environ 1 heure sur les 8 heures de travail d'aujourd'hui."
+    }
   }
 }

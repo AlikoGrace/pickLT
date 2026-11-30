@@ -227,5 +227,11 @@
       "title": "Oferta zamknięta",
       "body": "Klient nie potwierdził ceny na czas. Przeprowadzka {{handle}} nie została Ci przydzielona."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Została Ci godzina pracy na dziś",
+      "body": "Zostało Ci jeszcze około 1 godziny z dzisiejszych 8 godzin pracy."
+    }
   }
 }

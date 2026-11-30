@@ -5,6 +5,7 @@ import { PLATFORM_TZ } from '@/lib/constants'
 import { getSessionUserId } from '@/lib/auth-session'
 import { setMoverOnline, type PositionDb } from '@/lib/mover-position-server'
 import { loadVettingConfig } from '@/lib/mover-vetting'
+import { touchWorkDayForUser, type WorkHoursDb } from '@/lib/work-hours-server'
 
 /**
  * POST /api/mover/online — the web port of `setmoveronline` (plan legal/2, P3).
@@ -43,6 +44,9 @@ export async function POST(req: NextRequest) {
       const key = result.fnCode === 'mover.notAMover' ? 'errors:mover.profileNotFound' : `errors:${result.fnCode}`
       return NextResponse.json({ ok: false, error: t(key), fnCode: result.fnCode }, { status: result.status })
     }
+    // Going online opens a working segment; going offline closes it unless a
+    // job keeps it running (plan legal/9). Never throws.
+    await touchWorkDayForUser(databases as unknown as WorkHoursDb, userId, { isOnline: result.isOnline, tz: PLATFORM_TZ })
     return NextResponse.json({ ok: true, isOnline: result.isOnline, positionWiped: result.positionWiped })
   } catch (err) {
     console.error('POST /api/mover/online error:', err)

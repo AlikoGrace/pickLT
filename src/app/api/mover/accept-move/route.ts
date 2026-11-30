@@ -19,6 +19,7 @@ import {
   type MoverOffer,
 } from '@/lib/offer-pricing-server'
 import { NextRequest, NextResponse } from 'next/server'
+import { touchWorkDay, type WorkHoursDb } from '@/lib/work-hours-server'
 
 // POST /api/mover/accept-move — Accept a move request
 export async function POST(request: NextRequest) {
@@ -207,6 +208,8 @@ export async function POST(request: NextRequest) {
     // Per architecture: move_requests.status = 'accepted', moves.status = 'mover_accepted'
     // With this mover's price when the offer carried one, and any price prompt cleared.
     const move = await assignMoveToMover({ databases, moveId, moverProfile, priceColumns, tag: 'accept-move' })
+    // An instant job starts working time even offline (plan legal/9). Never throws.
+    await touchWorkDay(databases as unknown as WorkHoursDb, moverProfile.$id)
 
     // Notify the client that a mover accepted their move.
     const clientId = relId(move.clientId)

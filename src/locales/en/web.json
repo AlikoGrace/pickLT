@@ -1450,6 +1450,13 @@
           }
         }
       }
+    },
+    "workHours": {
+      "today": "Today: {{worked}} of {{limit}}",
+      "left": "{{remaining}} left today",
+      "reached": "You have reached today's working time ({{limit}}). Shown for information only.",
+      "hint": "Time online and time on a job count once. The counter resets at midnight, German time.",
+      "helpCta": "How working time is counted"
     }
   },
   "moverCard": {

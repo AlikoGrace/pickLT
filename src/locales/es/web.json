@@ -1450,6 +1450,13 @@
           }
         }
       }
+    },
+    "workHours": {
+      "today": "Hoy: {{worked}} de {{limit}}",
+      "left": "Quedan {{remaining}} hoy",
+      "reached": "Has alcanzado el tiempo de trabajo de hoy ({{limit}}). Se muestra solo a título informativo.",
+      "hint": "El tiempo en línea y el tiempo en un trabajo cuentan una sola vez. El contador se reinicia a medianoche, hora alemana.",
+      "helpCta": "Cómo se cuenta el tiempo de trabajo"
     }
   },
   "moverCard": {

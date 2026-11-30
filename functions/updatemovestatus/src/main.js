@@ -1,6 +1,31 @@
 import { Client, Databases, ID, Permission, Query, Role } from 'node-appwrite';
 
-import { TRACKED_STATUSES, wipeMoverPositionIfIdle } from './mover-position.js';
+import { isOnJob, TRACKED_STATUSES, wipeMoverPositionIfIdle } from './mover-position.js';
+import { touchWorkDay } from './work-hours.js';
+
+// Working hours (plan legal/9, phase A): bring the driver's count up to now
+// once the work above has succeeded. Optional: without
+// APPWRITE_COLLECTION_MOVER_WORK_DAYS the count is skipped (touchWorkDay
+// answers `misconfigured`) and the call proceeds. Never throws.
+function touchWorkHours(databases, error, moverProfileId, opts) {
+  return touchWorkDay(
+    {
+      databases,
+      Query,
+      databaseId: process.env.APPWRITE_DATABASE_ID,
+      profilesCollection: process.env.APPWRITE_COLLECTION_MOVER_PROFILES,
+      movesCollection: process.env.APPWRITE_COLLECTION_MOVES,
+      workDaysCollection: process.env.APPWRITE_COLLECTION_MOVER_WORK_DAYS,
+      configCollection: process.env.APPWRITE_COLLECTION_PLATFORM_CONFIG || 'platform_config',
+      isOnJob,
+      trackedStatuses: TRACKED_STATUSES,
+      tz: process.env.PLATFORM_TZ || 'Europe/Berlin',
+      error,
+    },
+    moverProfileId,
+    opts,
+  );
+}
 
 const DATABASE_ID = process.env.APPWRITE_DATABASE_ID;
 const MOVES_COLLECTION = process.env.APPWRITE_COLLECTION_MOVES;
@@ -362,6 +387,13 @@ export default async ({ req, res, log, error }) => {
         { isOnline: profile.isOnline === true, excludeMoveId: moveId },
       );
     }
+
+    // A job that starts or ends starts or ends working time (an offline
+    // driver on a job is working). A move that just ended no longer counts.
+    await touchWorkHours(databases, error, profile.$id, {
+      isOnline: profile.isOnline === true,
+      excludeMoveId: TRACKED_STATUSES.includes(newStatus) ? undefined : moveId,
+    });
 
     // Rental drivers must re-confirm SAME/CHANGE after every completed move
     // (vehicles master plan D12). Fail-open by contract.

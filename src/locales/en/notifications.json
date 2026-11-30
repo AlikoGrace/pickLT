@@ -223,5 +223,11 @@
       "title": "Offer closed",
       "body": "The client did not confirm the price in time. Move {{handle}} was not assigned to you."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "One hour of working time left today",
+      "body": "You have about 1 hour left of today's 8 working hours."
+    }
   }
 }

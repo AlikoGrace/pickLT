@@ -347,6 +347,34 @@ export function formatDurationHm(seconds: Amount, options: NumberOptions = {}): 
 }
 
 /**
+ * Time worked as hours and minutes: `5 hr 20 min` in en, `5 Std. 20 Min.` in
+ * de, `5 h 20 min` in fr, `45 min` under an hour, `8 hr` on the hour (plan
+ * legal/9, the working-hours card). Floors to the whole minute, because time
+ * worked is never rounded up, and renders `0 min` for none.
+ *
+ * Unit abbreviations come from CLDR through `Intl`. An engine without the
+ * `unit` style (a partial ECMA-402) gets the number in the locale's digits and
+ * the SI-style `h` / `min`, so the call never throws on a phone.
+ */
+export function formatWorkDuration(seconds: Amount, options: NumberOptions = {}): string {
+  if (!isRenderable(seconds)) return options.fallback ?? EMPTY_VALUE
+  const locale = options.locale ?? getLocale()
+  const totalMinutes = Math.max(0, Math.floor(seconds / 60))
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+  const unit = (value: number, name: 'hour' | 'minute'): string => {
+    try {
+      return numberFormatter(locale, { style: 'unit', unit: name, unitDisplay: 'short', maximumFractionDigits: 0 }).format(value)
+    } catch {
+      return `${numberFormatter(locale, { maximumFractionDigits: 0 }).format(value)} ${name === 'hour' ? 'h' : 'min'}`
+    }
+  }
+  if (hours === 0) return unit(minutes, 'minute')
+  if (minutes === 0) return unit(hours, 'hour')
+  return `${unit(hours, 'hour')} ${unit(minutes, 'minute')}`
+}
+
+/**
  * A distance in metres — the geofence radius and the last few hundred metres
  * of an approach, where kilometres would read as `0.1 km`.
  */

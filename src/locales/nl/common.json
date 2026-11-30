@@ -29,9 +29,6 @@
     "continue": {
       "cta": "Doorgaan"
     },
-    "darkMode": {
-      "label": "Donkere modus"
-    },
     "decline": {
       "cta": "Afwijzen"
     },
@@ -127,6 +124,9 @@
     },
     "viewAll": {
       "cta": "Alles bekijken"
+    },
+    "darkMode": {
+      "label": "Donkere modus"
     }
   },
   "answer": {

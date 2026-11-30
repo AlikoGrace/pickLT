@@ -29,9 +29,6 @@
     "continue": {
       "cta": "Devam et"
     },
-    "darkMode": {
-      "label": "Karanlık mod"
-    },
     "decline": {
       "cta": "Reddet"
     },
@@ -127,6 +124,9 @@
     },
     "viewAll": {
       "cta": "Tümünü gör"
+    },
+    "darkMode": {
+      "label": "Karanlık mod"
     }
   },
   "answer": {

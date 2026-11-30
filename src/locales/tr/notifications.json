@@ -223,5 +223,11 @@
       "title": "Teklif kapandı",
       "body": "Müşteri fiyatı zamanında onaylamadı. {{handle}} taşıması size atanmadı."
     }
+  },
+  "workHours": {
+    "oneHourLeft": {
+      "title": "Bugün bir saatlik çalışma süreniz kaldı",
+      "body": "Bugünkü 8 çalışma saatinizden yaklaşık 1 saatiniz kaldı."
+    }
   }
 }

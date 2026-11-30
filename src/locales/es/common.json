@@ -29,9 +29,6 @@
     "continue": {
       "cta": "Continuar"
     },
-    "darkMode": {
-      "label": "Modo oscuro"
-    },
     "decline": {
       "cta": "Rechazar"
     },
@@ -127,6 +124,9 @@
     },
     "viewAll": {
       "cta": "Ver todo"
+    },
+    "darkMode": {
+      "label": "Modo oscuro"
     }
   },
   "answer": {

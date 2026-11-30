@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { touchWorkDay, type WorkHoursDb } from '@/lib/work-hours-server'
 
 import { createAdminClient } from '@/lib/appwrite-server'
 import { getSessionUserId } from '@/lib/auth-session'
@@ -146,6 +147,8 @@ export async function POST(req: NextRequest) {
       priceColumns: movePriceColumns(offer),
       tag: 'offer-decision',
     })
+    // The driver now has the job: working time (plan legal/9). Never throws.
+    await touchWorkDay(databases as unknown as WorkHoursDb, moverProfile.$id)
     // The other open offers for this move stop showing. Never throws.
     await closeOtherOffers({ databases, moveId, acceptedRequestId: pending.requestId })
 

@@ -512,6 +512,13 @@ const content: LegalContent = {
             ],
           },
           {
+            id: 'hours',
+            question: 'Çalışma sürem nasıl hesaplanır?',
+            answer: [
+              'Çalışma süresi, çevrimiçi olduğunuz süre ile bir işte olduğunuz sürenin toplamıdır ve ikisi aynı anda olduğunda tek kez sayılır. Bir iş günü 8 saattir ve panel bunun ne kadarını kullandığınızı gösterir. Sayaç Almanya saatiyle gece yarısı sıfırlanır. Talep beklerken çevrimiçi geçen süre de sayılır, bu yüzden mola verdiğinizde çevrimdışı olun. Şimdilik sınır yalnızca bilgi amaçlı gösterilir.',
+            ],
+          },
+          {
             id: 'earnings',
             question: 'Ne kadar kazanırım ve platform ücreti nedir?',
             answer: [
