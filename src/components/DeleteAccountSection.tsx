@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { useAuth } from '@/context/auth'
 import { deleteAccount, outcomeMessageKey, type DeleteAccountOutcome } from '@/lib/account-delete'
+import { afterDeletionUrl } from '@/lib/login-notice'
 
 /**
  * "Delete account" for the client account page and the mover settings page
@@ -31,8 +32,11 @@ export default function DeleteAccountSection({ mover = false, className }: { mov
       setDone(true)
       setOpen(false)
       // The Appwrite session died with the account; this clears our own
-      // cookie and the signed-in state, and the layout sends the user away.
+      // cookie and the signed-in state. Then a full load of the login page
+      // saying the account was deleted (BACKLOG 26): left to the layouts, the
+      // user landed on a login page that said their progress was saved.
       await logout()
+      window.location.replace(afterDeletionUrl(mover))
       return
     }
     setProblem(outcome)

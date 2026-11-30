@@ -20,6 +20,10 @@ import {
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { isBlockedAccountError } from '@/lib/blocked-account'
+import { loginNotice } from '@/lib/login-notice'
+
+// The sentence the apps show after a deletion (shared `profile` catalog).
+const DELETED_KEY = 'profile:deleteAccount.done.body'
 
 /**
  * Login flow:
@@ -36,6 +40,7 @@ function LoginContent() {
   const userType = searchParams.get('type') || 'client'
   const isMover = userType === 'mover'
   const redirectPath = searchParams.get('redirect')
+  const notice = loginNotice({ redirect: redirectPath, deleted: searchParams.get('deleted') })
 
   const {
     loginWithGoogle,
@@ -226,8 +231,13 @@ function LoginContent() {
       </div>
 
       <div className="mx-auto max-w-md space-y-6">
-        {/* Redirect notice */}
-        {redirectPath && step === 'choice' && (
+        {/* Notice: an account just deleted, or a booking waiting behind the sign-in (BACKLOG 26). */}
+        {notice === 'accountDeleted' && step === 'choice' && (
+          <div role="status" className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-center dark:border-neutral-700 dark:bg-neutral-800">
+            <p className="text-sm text-neutral-700 dark:text-neutral-200">{t(DELETED_KEY)}</p>
+          </div>
+        )}
+        {notice === 'resumeMove' && step === 'choice' && (
           <div className="rounded-xl bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800 p-4 text-center">
             <p className="text-sm text-primary-700 dark:text-primary-300">
               {t('web:login.resumeMove.helper')}
