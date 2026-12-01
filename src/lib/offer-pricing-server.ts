@@ -19,7 +19,7 @@ import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { unknownAttributeOf, writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
 import { acceptedServiceDateFor } from '@/lib/mover-vetting'
 import { relId, writeNotification } from '@/lib/notify'
-import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, CLIENT_NO_ANSWER, parsePendingOffer, type PendingOffer } from '@/lib/pending-offer'
+import { AWAITING_CLIENT, CLIENT_CONFIRM_SECONDS, CLIENT_NO_ANSWER, parsePendingOffer, readPriceRiseReason, type PendingOffer, type PriceRiseReason } from '@/lib/pending-offer'
 import { rate, type PricingConfig } from '@/lib/pricing'
 import {
   crewMeetsMinimum,
@@ -341,7 +341,51 @@ export function offerNeedsClientConfirmation(agreedTotal: unknown, offerTotal: u
   return cents(offerTotal) > cents(agreedTotal)
 }
 
-/** The JSON kept in `moves.pendingOffer` while the client is being asked. */
+function quoteOf(raw: unknown): { lines: Row; profile?: Row } | null {
+  let v: unknown = raw
+  if (typeof v === 'string') {
+    try {
+      v = JSON.parse(v)
+    } catch {
+      return null
+    }
+  }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null
+  const q = v as { lines?: unknown; profile?: unknown }
+  if (!q.lines || typeof q.lines !== 'object') return null
+  return { lines: q.lines as Row, profile: q.profile && typeof q.profile === 'object' ? (q.profile as Row) : undefined }
+}
+
+function billedCrew(quote: { profile?: Row }): number {
+  const p = quote.profile ?? {}
+  const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : null)
+  return num(p.totalCrew) ?? (num(p.crew) ?? 0) + (num(p.extraHelpers) ?? 0)
+}
+
+const CREW_LINES = ['labor', 'extraHelpers', 'workloadPremium'] as const
+
+/**
+ * Why this mover's offer costs the client more than the price they agreed to
+ * (port of `priceRiseReason` in pending-offer.js): `approach` when the approach
+ * line rose, `crew` when the crew lines rose or more people are billed, `both`;
+ * anything it cannot attribute reads as `approach`.
+ */
+export function priceRiseReason(agreedQuote: unknown, offerQuote: unknown): PriceRiseReason {
+  const agreed = quoteOf(agreedQuote)
+  const offer = quoteOf(offerQuote)
+  if (!agreed || !offer) return 'approach'
+  const approach = cents(offer.lines.approach ?? 0) > cents(agreed.lines.approach ?? 0)
+  const crewDelta = CREW_LINES.reduce((sum, k) => sum + cents(offer.lines[k] ?? 0) - cents(agreed.lines[k] ?? 0), 0)
+  const crew = crewDelta > 0 || billedCrew(offer) > billedCrew(agreed)
+  if (approach && crew) return 'both'
+  return crew ? 'crew' : 'approach'
+}
+
+/**
+ * The JSON kept in `moves.pendingOffer` while the client is being asked.
+ * `reason` is `priceRiseReason`; `chosenMover` is true when this is the mover
+ * the client picked (the move's first offer went to them).
+ */
 export function buildPendingOffer(args: {
   requestId: string
   moverProfileId: string
@@ -353,6 +397,8 @@ export function buildPendingOffer(args: {
   /** Extra helpers this mover brings (billed) and, when fewer, the number asked for (BACKLOG 27). */
   extraHelpers?: unknown
   extraHelpersRequested?: unknown
+  reason?: unknown
+  chosenMover?: unknown
 }): string {
   return JSON.stringify({
     requestId: args.requestId,
@@ -363,7 +409,29 @@ export function buildPendingOffer(args: {
     approachM: Math.max(0, Math.round(Number(args.approachM) || 0)),
     expiresAt: new Date(args.nowMs + CLIENT_CONFIRM_SECONDS * 1000).toISOString(),
     ...helperFields(args.extraHelpers, args.extraHelpersRequested),
+    reason: readPriceRiseReason(args.reason),
+    chosenMover: args.chosenMover === true,
   })
+}
+
+/**
+ * Whether `moverProfileId` is the mover the client picked for this move: the
+ * move's first offer went to them (port of acceptmove's `isChosenMover`).
+ * `false` when it cannot be read.
+ */
+export async function isChosenMover(databases: Databases, moveId: string, moverProfileId: string): Promise<boolean> {
+  try {
+    const first = await databases.listDocuments(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVE_REQUESTS, [
+      Query.equal('moveId', moveId),
+      Query.orderAsc('$createdAt'),
+      Query.limit(1),
+    ])
+    const row = first.documents?.[0] as Row | undefined
+    return !!row && relId(row.moverProfileId) === moverProfileId
+  } catch (e) {
+    console.error(`[offer-pricing] first offer of move ${moveId} unreadable:`, e)
+    return false
+  }
 }
 
 function helperFields(billed: unknown, requested: unknown): { extraHelpers?: number; extraHelpersRequested?: number } {

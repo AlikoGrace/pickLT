@@ -12,6 +12,7 @@ import {
   buildPendingOffer,
   closeOtherOffers,
   crewFitOf,
+  isChosenMover,
   loadPricingOverrides,
   minimumCrewOfMove,
   movePriceColumns,
@@ -20,6 +21,7 @@ import {
   pendingOfferExpired,
   priceForMoverCrew,
   priceOfferForMover,
+  priceRiseReason,
   priceShortCrewForMover,
   shortCrewFallbackActive,
   type MoverOffer,
@@ -163,6 +165,10 @@ export async function POST(request: NextRequest) {
         } catch {
           /* the prompt then names no one */
         }
+        // Why the price is higher (the drive, the crew, or both) and whether
+        // this is the mover the client picked (same as acceptmove).
+        const reason = priceRiseReason(targetMove.priceBreakdown, offer.breakdown)
+        const chosenMover = await isChosenMover(databases, moveId, moverProfile.$id)
         const pendingOffer = buildPendingOffer({
           requestId,
           moverProfileId: moverProfile.$id,
@@ -173,6 +179,8 @@ export async function POST(request: NextRequest) {
           nowMs,
           extraHelpers: offer.breakdown.profile.extraHelpers,
           extraHelpersRequested: offer.breakdown.profile.extraHelpersRequested,
+          reason,
+          chosenMover,
         })
         await databases.updateDocument(APPWRITE.DATABASE_ID, APPWRITE.COLLECTIONS.MOVE_REQUESTS, requestId, {
           status: AWAITING_CLIENT,
@@ -196,7 +204,7 @@ export async function POST(request: NextRequest) {
             userId: clientAuthId,
             type: 'system',
             title: 'New price to confirm',
-            body: 'Another mover can take your move at a different price. Please confirm.',
+            body: 'Your move has a new price to confirm.',
             data: { moveId, handle: targetMove.handle ?? null },
             i18n: {
               key: 'offer.priceConfirm',
@@ -214,6 +222,8 @@ export async function POST(request: NextRequest) {
           awaitingClient: true,
           expiresAt: pending?.expiresAt ?? new Date(nowMs).toISOString(),
           total: offer.total,
+          // Why the price is higher: 'approach' | 'crew' | 'both'.
+          reason,
           moveId,
           handle: targetMove.handle ?? null,
           requestId,

@@ -51,8 +51,69 @@ export function offerNeedsClientConfirmation(agreedTotal, offerTotal) {
   return cents(offerTotal) > cents(agreedTotal);
 }
 
-/** The JSON kept in `moves.pendingOffer` while the client is being asked. */
-export function buildPendingOffer({ requestId, moverProfileId, moverName, total, previousTotal, approachM, nowMs, extraHelpers, extraHelpersRequested }) {
+/** Why an offer costs more than the agreed price (see `priceRiseReason`). */
+export const PRICE_RISE_REASONS = ['approach', 'crew', 'both'];
+
+/** A reason as written, or `approach` for anything else (offers written before the field existed). */
+export function readPriceRiseReason(v) {
+  return PRICE_RISE_REASONS.includes(v) ? v : 'approach';
+}
+
+function quoteOf(raw) {
+  let v = raw;
+  if (typeof v === 'string') {
+    try {
+      v = JSON.parse(v);
+    } catch {
+      return null;
+    }
+  }
+  return v && typeof v === 'object' && !Array.isArray(v) && v.lines && typeof v.lines === 'object' ? v : null;
+}
+
+function lineCents(quote, key) {
+  return cents(quote.lines[key] ?? 0);
+}
+
+function billedCrew(quote) {
+  const p = quote.profile && typeof quote.profile === 'object' ? quote.profile : {};
+  if (typeof p.totalCrew === 'number' && Number.isFinite(p.totalCrew)) return p.totalCrew;
+  const crew = typeof p.crew === 'number' && Number.isFinite(p.crew) ? p.crew : 0;
+  const extra = typeof p.extraHelpers === 'number' && Number.isFinite(p.extraHelpers) ? p.extraHelpers : 0;
+  return crew + extra;
+}
+
+const CREW_LINES = ['labor', 'extraHelpers', 'workloadPremium'];
+
+/**
+ * Why this mover's offer costs the client more than the price they agreed to,
+ * from what changed between the agreed quote (`moves.priceBreakdown`) and the
+ * offer's quote (both a breakdown object or its JSON):
+ * - `approach`: the mover's drive to the pickup (the approach line rose);
+ * - `crew`: the crew (labour, extra helpers or workload premium rose, or more
+ *   people are billed, e.g. a smaller-crew quote then a full crew; plan crew/3);
+ * - `both`.
+ * Anything it cannot attribute (an unreadable quote, a vehicle-only change)
+ * reads as `approach`, the wording the prompt always had.
+ */
+export function priceRiseReason(agreedQuote, offerQuote) {
+  const agreed = quoteOf(agreedQuote);
+  const offer = quoteOf(offerQuote);
+  if (!agreed || !offer) return 'approach';
+  const approach = lineCents(offer, 'approach') > lineCents(agreed, 'approach');
+  const crewDelta = CREW_LINES.reduce((sum, k) => sum + lineCents(offer, k) - lineCents(agreed, k), 0);
+  const crew = crewDelta > 0 || billedCrew(offer) > billedCrew(agreed);
+  if (approach && crew) return 'both';
+  return crew ? 'crew' : 'approach';
+}
+
+/**
+ * The JSON kept in `moves.pendingOffer` while the client is being asked.
+ * `reason` is `priceRiseReason`; `chosenMover` is true when this is the mover
+ * the client picked (the move's first offer went to them), so the prompt does
+ * not call them "another mover".
+ */
+export function buildPendingOffer({ requestId, moverProfileId, moverName, total, previousTotal, approachM, nowMs, extraHelpers, extraHelpersRequested, reason, chosenMover }) {
   return JSON.stringify({
     requestId,
     moverProfileId,
@@ -64,6 +125,8 @@ export function buildPendingOffer({ requestId, moverProfileId, moverName, total,
     // Extra helpers this mover brings (billed) and, when fewer, the number the
     // client asked for (BACKLOG 27, plan crew/2), so the prompt can say so.
     ...helperFields(extraHelpers, extraHelpersRequested),
+    reason: readPriceRiseReason(reason),
+    chosenMover: chosenMover === true,
   });
 }
 
@@ -99,6 +162,8 @@ export function parsePendingOffer(raw) {
     approachM: typeof v.approachM === 'number' && Number.isFinite(v.approachM) ? v.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
     ...helperFields(v.extraHelpers, v.extraHelpersRequested),
+    reason: readPriceRiseReason(v.reason),
+    chosenMover: v.chosenMover === true,
     ...negotiationField(v.negotiation),
   };
 }

@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Nouveau prix à confirmer",
-      "body": "Un autre déménageur peut effectuer votre déménagement pour {{amount}} {{currency}} au lieu de {{previousAmount}} {{currency}}. Ouvrez le déménagement pour accepter ou refuser."
+      "body": "Un nouveau prix pour votre déménagement : {{amount}} {{currency}} au lieu de {{previousAmount}} {{currency}}. Ouvrez le déménagement pour accepter ou refuser."
     },
     "clientDeclined": {
       "title": "Prix non accepté",
-      "body": "Le client n'a pas accepté le prix correspondant à votre distance. Le déménagement {{handle}} ne vous a pas été attribué."
+      "body": "Le client n'a pas accepté votre prix. Le déménagement {{handle}} ne vous a pas été attribué."
     },
     "clientNoAnswer": {
       "title": "Offre clôturée",

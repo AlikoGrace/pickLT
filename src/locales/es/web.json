@@ -794,11 +794,17 @@
           "helper": "La mudanza aún no está asignada. Verás la respuesta aquí.",
           "countdown": {
             "label": "Tiempo restante: {{time}}"
+          },
+          "crew": {
+            "body": "Por el tamaño de tu equipo, tu precio de {{amount}} es más alto que el que aceptó el cliente. Se le ha pedido al cliente que lo confirme."
+          },
+          "both": {
+            "body": "Por tu distancia hasta la dirección de recogida y el tamaño de tu equipo, tu precio de {{amount}} es más alto que el que aceptó el cliente. Se le ha pedido al cliente que lo confirme."
           }
         },
         "declined": {
           "title": "Precio no aceptado",
-          "body": "El cliente no aceptó el precio para tu distancia. La mudanza no se te ha asignado. Esto no tiene ningún efecto en tu cuenta."
+          "body": "El cliente no aceptó tu precio. La mudanza no se te ha asignado. Esto no tiene ningún efecto en tu cuenta."
         },
         "closed": {
           "title": "Oferta cerrada",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Nuevo precio por confirmar",
-    "body": {
-      "named": "{{name}} puede hacer tu mudanza. El precio es más alto por la distancia de este transportista a tu dirección de recogida y por su vehículo.",
-      "unnamed": "Otro transportista puede hacer tu mudanza. El precio es más alto por su distancia a tu dirección de recogida y por su vehículo."
+    "lead": {
+      "named": "{{name}} puede hacer tu mudanza.",
+      "other": "Otro transportista puede hacer tu mudanza.",
+      "chosen": "El transportista que elegiste puede hacer tu mudanza."
+    },
+    "reason": {
+      "approach": "El precio es más alto por la distancia de este transportista a tu dirección de recogida y por su vehículo.",
+      "crew": "El precio es más alto porque este transportista viene con un equipo más grande que el incluido en el precio que aceptaste.",
+      "both": "El precio es más alto por la distancia de este transportista a tu dirección de recogida y porque viene con un equipo más grande que el incluido en el precio que aceptaste."
     },
     "distance": {
       "label": "Distancia del transportista a la dirección de recogida"

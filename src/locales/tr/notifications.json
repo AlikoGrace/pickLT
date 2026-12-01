@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Onaylanacak yeni fiyat",
-      "body": "Başka bir nakliyeci taşımanızı {{previousAmount}} {{currency}} yerine {{amount}} {{currency}} karşılığında yapabilir. Kabul etmek veya reddetmek için taşımayı açın."
+      "body": "Taşımanız için yeni bir fiyat: {{previousAmount}} {{currency}} yerine {{amount}} {{currency}}. Kabul etmek veya reddetmek için taşımayı açın."
     },
     "clientDeclined": {
       "title": "Fiyat kabul edilmedi",
-      "body": "Müşteri, mesafeniz için fiyatı kabul etmedi. {{handle}} taşıması size atanmadı."
+      "body": "Müşteri fiyatınızı kabul etmedi. {{handle}} taşıması size atanmadı."
     },
     "clientNoAnswer": {
       "title": "Teklif kapandı",

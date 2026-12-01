@@ -38,8 +38,24 @@ export interface PendingOffer {
   extraHelpers?: number;
   /** The extra helpers the client asked for; present only when this mover brings fewer. */
   extraHelpersRequested?: number;
+  /**
+   * Why the price is higher (server-computed, `priceRiseReason`): the mover's
+   * drive to the pickup, the crew, or both. `approach` for an offer written
+   * before the field existed.
+   */
+  reason: PriceRiseReason;
+  /** True when this is the mover the client picked; `false` for an offer written before the field existed. */
+  chosenMover: boolean;
   /** A crew negotiation on this price (plan crew/3); absent when none was asked for. */
   negotiation?: CrewNegotiationState;
+}
+
+/** Why an offer costs more than the agreed price. */
+export type PriceRiseReason = 'approach' | 'crew' | 'both';
+
+/** A reason as the server wrote it, or `approach` for anything else (offers written by the old code). */
+export function readPriceRiseReason(v: unknown): PriceRiseReason {
+  return v === 'crew' || v === 'both' || v === 'approach' ? v : 'approach';
 }
 
 /** The crew negotiation on a price prompt, as the server writes it (plan crew/3). */
@@ -81,6 +97,8 @@ export function parsePendingOffer(raw: unknown): PendingOffer | null {
     approachM: typeof o.approachM === 'number' && Number.isFinite(o.approachM) ? o.approachM : 0,
     expiresAt: new Date(expiresMs).toISOString(),
     ...helperFields(o.extraHelpers, o.extraHelpersRequested),
+    reason: readPriceRiseReason(o.reason),
+    chosenMover: o.chosenMover === true,
     ...negotiationField(o.negotiation),
   };
 }

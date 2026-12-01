@@ -794,11 +794,17 @@
           "helper": "Il trasloco non è ancora assegnato. Vedrai la risposta qui.",
           "countdown": {
             "label": "Tempo rimasto: {{time}}"
+          },
+          "crew": {
+            "body": "Per la dimensione della tua squadra, il tuo prezzo di {{amount}} è più alto di quello accettato dal cliente. Al cliente è stato chiesto di confermarlo."
+          },
+          "both": {
+            "body": "Per la tua distanza dall'indirizzo di ritiro e la dimensione della tua squadra, il tuo prezzo di {{amount}} è più alto di quello accettato dal cliente. Al cliente è stato chiesto di confermarlo."
           }
         },
         "declined": {
           "title": "Prezzo non accettato",
-          "body": "Il cliente non ha accettato il prezzo per la tua distanza. Il trasloco non ti è stato assegnato. Questo non ha alcun effetto sul tuo account."
+          "body": "Il cliente non ha accettato il tuo prezzo. Il trasloco non ti è stato assegnato. Questo non ha alcun effetto sul tuo account."
         },
         "closed": {
           "title": "Offerta chiusa",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Nuovo prezzo da confermare",
-    "body": {
-      "named": "{{name}} può eseguire il tuo trasloco. Il prezzo è più alto per la distanza di questo traslocatore dal tuo indirizzo di ritiro e per il suo veicolo.",
-      "unnamed": "Un altro traslocatore può eseguire il tuo trasloco. Il prezzo è più alto per la sua distanza dal tuo indirizzo di ritiro e per il suo veicolo."
+    "lead": {
+      "named": "{{name}} può eseguire il tuo trasloco.",
+      "other": "Un altro traslocatore può eseguire il tuo trasloco.",
+      "chosen": "Il traslocatore che hai scelto può eseguire il tuo trasloco."
+    },
+    "reason": {
+      "approach": "Il prezzo è più alto per la distanza di questo traslocatore dal tuo indirizzo di ritiro e per il suo veicolo.",
+      "crew": "Il prezzo è più alto perché questo traslocatore arriva con una squadra più grande di quella prevista nel prezzo che hai accettato.",
+      "both": "Il prezzo è più alto per la distanza di questo traslocatore dal tuo indirizzo di ritiro e perché arriva con una squadra più grande di quella prevista nel prezzo che hai accettato."
     },
     "distance": {
       "label": "Distanza del traslocatore dall'indirizzo di ritiro"

@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "New price to confirm",
-      "body": "Another mover can take your move for {{amount}} {{currency}} instead of {{previousAmount}} {{currency}}. Open the move to accept or decline."
+      "body": "A new price for your move: {{amount}} {{currency}} instead of {{previousAmount}} {{currency}}. Open the move to accept or decline."
     },
     "clientDeclined": {
       "title": "Price not accepted",
-      "body": "The client did not accept the price for your distance. Move {{handle}} was not assigned to you."
+      "body": "The client did not accept your price. Move {{handle}} was not assigned to you."
     },
     "clientNoAnswer": {
       "title": "Offer closed",

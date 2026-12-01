@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Neuen Preis bestätigen",
-      "body": "Ein anderer Umzugshelfer kann Ihren Umzug für {{amount}} {{currency}} statt {{previousAmount}} {{currency}} übernehmen. Öffnen Sie den Umzug, um anzunehmen oder abzulehnen."
+      "body": "Ein neuer Preis für Ihren Umzug: {{amount}} {{currency}} statt {{previousAmount}} {{currency}}. Öffnen Sie den Umzug, um anzunehmen oder abzulehnen."
     },
     "clientDeclined": {
       "title": "Preis nicht angenommen",
-      "body": "Der Kunde hat den Preis für Ihre Entfernung nicht angenommen. Der Umzug {{handle}} wurde Ihnen nicht zugewiesen."
+      "body": "Der Kunde hat Ihren Preis nicht angenommen. Der Umzug {{handle}} wurde Ihnen nicht zugewiesen."
     },
     "clientNoAnswer": {
       "title": "Angebot geschlossen",

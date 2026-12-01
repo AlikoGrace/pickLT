@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { formatDistanceKm, formatMoney } from '@/lib/format'
 import { parsePendingOffer, priceIncrease, secondsLeft, type CrewNegotiationState } from '@/lib/pending-offer'
+import { clientPriceRiseCopy } from '@/lib/price-rise-copy'
 import {
   canAskSmallerCrew,
   clientCrewNotice,
@@ -235,6 +236,7 @@ export default function PendingOfferPrompt({
   }
 
   const left = secondsLeft(offer, nowMs)
+  const copy = clientPriceRiseCopy(offer)
   const increase = priceIncrease(offer)
 
   return (
@@ -258,16 +260,16 @@ export default function PendingOfferPrompt({
           {view === 'price' && (
             <>
               <p className="text-sm text-neutral-700 dark:text-neutral-200">
-                {offer.moverName
-                  ? t('web:priceConfirm.body.named', { name: offer.moverName })
-                  : t('web:priceConfirm.body.unnamed')}
+                {t(copy.leadKey, copy.leadParams)} {t(copy.reasonKey)}
               </p>
 
               <dl className="space-y-2 text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.distance.label')}</dt>
-                  <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatDistanceKm(offer.approachM / 1000)}</dd>
-                </div>
+                {copy.showDistance && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.distance.label')}</dt>
+                    <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatDistanceKm(offer.approachM / 1000)}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between gap-4">
                   <dt className="text-neutral-500 dark:text-neutral-400">{t('web:priceConfirm.previous.label')}</dt>
                   <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatMoney(offer.previousTotal, { currency })}</dd>

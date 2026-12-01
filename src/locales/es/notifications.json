@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Nuevo precio por confirmar",
-      "body": "Otro transportista puede hacer tu mudanza por {{amount}} {{currency}} en lugar de {{previousAmount}} {{currency}}. Abre la mudanza para aceptar o rechazar."
+      "body": "Un nuevo precio para tu mudanza: {{amount}} {{currency}} en lugar de {{previousAmount}} {{currency}}. Abre la mudanza para aceptar o rechazar."
     },
     "clientDeclined": {
       "title": "Precio no aceptado",
-      "body": "El cliente no aceptó el precio para tu distancia. La mudanza {{handle}} no se te ha asignado."
+      "body": "El cliente no aceptó tu precio. La mudanza {{handle}} no se te ha asignado."
     },
     "clientNoAnswer": {
       "title": "Oferta cerrada",

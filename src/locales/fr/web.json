@@ -794,11 +794,17 @@
           "helper": "Le déménagement n'est pas encore attribué. Vous verrez la réponse ici.",
           "countdown": {
             "label": "Temps restant : {{time}}"
+          },
+          "crew": {
+            "body": "En raison de la taille de votre équipe, votre prix de {{amount}} est plus élevé que celui accepté par le client. Le client a été invité à le confirmer."
+          },
+          "both": {
+            "body": "En raison de votre distance jusqu'à l'adresse d'enlèvement et de la taille de votre équipe, votre prix de {{amount}} est plus élevé que celui accepté par le client. Le client a été invité à le confirmer."
           }
         },
         "declined": {
           "title": "Prix non accepté",
-          "body": "Le client n'a pas accepté le prix correspondant à votre distance. Le déménagement ne vous a pas été attribué. Cela n'a aucune conséquence pour votre compte."
+          "body": "Le client n'a pas accepté votre prix. Le déménagement ne vous a pas été attribué. Cela n'a aucune conséquence pour votre compte."
         },
         "closed": {
           "title": "Offre clôturée",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Nouveau prix à confirmer",
-    "body": {
-      "named": "{{name}} peut effectuer votre déménagement. Le prix est plus élevé en raison de la distance de ce déménageur à votre adresse d'enlèvement et de son véhicule.",
-      "unnamed": "Un autre déménageur peut effectuer votre déménagement. Le prix est plus élevé en raison de sa distance à votre adresse d'enlèvement et de son véhicule."
+    "lead": {
+      "named": "{{name}} peut effectuer votre déménagement.",
+      "other": "Un autre déménageur peut effectuer votre déménagement.",
+      "chosen": "Le déménageur que vous avez choisi peut effectuer votre déménagement."
+    },
+    "reason": {
+      "approach": "Le prix est plus élevé en raison de la distance de ce déménageur à votre adresse d'enlèvement et de son véhicule.",
+      "crew": "Le prix est plus élevé, car ce déménageur vient avec une équipe plus grande que celle prévue dans le prix que vous avez accepté.",
+      "both": "Le prix est plus élevé en raison de la distance de ce déménageur à votre adresse d'enlèvement et parce qu'il vient avec une équipe plus grande que celle prévue dans le prix que vous avez accepté."
     },
     "distance": {
       "label": "Distance du déménageur jusqu'à l'adresse d'enlèvement"

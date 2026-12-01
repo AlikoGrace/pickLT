@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Nieuwe prijs bevestigen",
-      "body": "Een andere verhuizer kan je verhuizing doen voor {{amount}} {{currency}} in plaats van {{previousAmount}} {{currency}}. Open de verhuizing om te accepteren of te weigeren."
+      "body": "Een nieuwe prijs voor je verhuizing: {{amount}} {{currency}} in plaats van {{previousAmount}} {{currency}}. Open de verhuizing om te accepteren of te weigeren."
     },
     "clientDeclined": {
       "title": "Prijs niet geaccepteerd",
-      "body": "De klant heeft de prijs voor jouw afstand niet geaccepteerd. Verhuizing {{handle}} is niet aan jou toegewezen."
+      "body": "De klant heeft jouw prijs niet geaccepteerd. Verhuizing {{handle}} is niet aan jou toegewezen."
     },
     "clientNoAnswer": {
       "title": "Aanbod gesloten",

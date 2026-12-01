@@ -794,11 +794,17 @@
           "helper": "De verhuizing is nog niet toegewezen. Je ziet het antwoord hier.",
           "countdown": {
             "label": "Resterende tijd: {{time}}"
+          },
+          "crew": {
+            "body": "Door je teamgrootte is jouw prijs van {{amount}} hoger dan de prijs waarmee de klant akkoord ging. De klant is gevraagd deze te bevestigen."
+          },
+          "both": {
+            "body": "Door je afstand tot het ophaaladres en je teamgrootte is jouw prijs van {{amount}} hoger dan de prijs waarmee de klant akkoord ging. De klant is gevraagd deze te bevestigen."
           }
         },
         "declined": {
           "title": "Prijs niet geaccepteerd",
-          "body": "De klant heeft de prijs voor jouw afstand niet geaccepteerd. De verhuizing is niet aan jou toegewezen. Dit heeft geen gevolgen voor je account."
+          "body": "De klant heeft jouw prijs niet geaccepteerd. De verhuizing is niet aan jou toegewezen. Dit heeft geen gevolgen voor je account."
         },
         "closed": {
           "title": "Aanbod gesloten",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Nieuwe prijs bevestigen",
-    "body": {
-      "named": "{{name}} kan je verhuizing doen. De prijs is hoger door de afstand van deze verhuizer tot je ophaaladres en zijn voertuig.",
-      "unnamed": "Een andere verhuizer kan je verhuizing doen. De prijs is hoger door zijn afstand tot je ophaaladres en zijn voertuig."
+    "lead": {
+      "named": "{{name}} kan je verhuizing doen.",
+      "other": "Een andere verhuizer kan je verhuizing doen.",
+      "chosen": "De verhuizer die je koos kan je verhuizing doen."
+    },
+    "reason": {
+      "approach": "De prijs is hoger door de afstand van deze verhuizer tot je ophaaladres en zijn voertuig.",
+      "crew": "De prijs is hoger omdat deze verhuizer met een groter team komt dan in de prijs zat waarmee je akkoord ging.",
+      "both": "De prijs is hoger door de afstand van deze verhuizer tot je ophaaladres en omdat hij met een groter team komt dan in de prijs zat waarmee je akkoord ging."
     },
     "distance": {
       "label": "Afstand van de verhuizer tot het ophaaladres"

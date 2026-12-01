@@ -794,11 +794,17 @@
           "helper": "The move is not assigned yet. You will see the answer here.",
           "countdown": {
             "label": "Time left: {{time}}"
+          },
+          "crew": {
+            "body": "Because of your crew size, your price of {{amount}} is higher than the one the client agreed to. The client has been asked to confirm it."
+          },
+          "both": {
+            "body": "Because of your distance to the pickup address and your crew size, your price of {{amount}} is higher than the one the client agreed to. The client has been asked to confirm it."
           }
         },
         "declined": {
           "title": "Price not accepted",
-          "body": "The client did not accept the price for your distance. The move was not assigned to you. This has no effect on your account."
+          "body": "The client did not accept your price. The move was not assigned to you. This has no effect on your account."
         },
         "closed": {
           "title": "Offer closed",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "New price to confirm",
-    "body": {
-      "named": "{{name}} can take your move. The price is higher because of this mover's distance to your pickup address and their vehicle.",
-      "unnamed": "Another mover can take your move. The price is higher because of their distance to your pickup address and their vehicle."
+    "lead": {
+      "named": "{{name}} can take your move.",
+      "other": "Another mover can take your move.",
+      "chosen": "The mover you chose can take your move."
+    },
+    "reason": {
+      "approach": "The price is higher because of this mover's distance to your pickup address and their vehicle.",
+      "crew": "The price is higher because this mover brings a bigger crew than the one in the price you agreed to.",
+      "both": "The price is higher because of this mover's distance to your pickup address and because they bring a bigger crew than the one in the price you agreed to."
     },
     "distance": {
       "label": "Mover's distance to the pickup address"

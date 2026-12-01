@@ -25,7 +25,8 @@ import {
   CheckCircleIcon,
 } from '@heroicons/react/24/outline'
 import { formatDateWith, formatDistanceKm, formatMoney } from '@/lib/format'
-import { offerApproachKm, offerOutcome, offerPayout } from '@/lib/pending-offer'
+import { offerApproachKm, offerOutcome, offerPayout, readPriceRiseReason, type PriceRiseReason } from '@/lib/pending-offer'
+import { moverWaitingBodyKey } from '@/lib/price-rise-copy'
 import { moveCurrency } from '@/lib/currency'
 import { formatCountdown } from '@/components/PendingOfferPrompt'
 import { moveSubtitle, moveTypeAndCategoryValue, requestCategoryAndType } from '@/lib/move-subtitle'
@@ -101,6 +102,8 @@ interface WaitingOffer {
   total: number | null
   /** The move's currency (plan currency/0). */
   currency: string
+  /** Why the client pays more with this mover ('approach' | 'crew' | 'both'). */
+  reason: PriceRiseReason
 }
 
 /** After the client's deadline the sweeper closes the offer within a minute; then the screen closes by itself. */
@@ -686,6 +689,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
           expiresAt: typeof data.expiresAt === 'string' ? data.expiresAt : new Date().toISOString(),
           total: typeof data.total === 'number' ? data.total : null,
           currency: moveCurrency(incoming.move),
+          reason: readPriceRiseReason(data.reason),
         })
         setIncoming(null)
         setShowDetails(false)
@@ -1288,7 +1292,7 @@ export default function MoveRequestPopup({ children }: { children: ReactNode }) 
           </div>
           <div className="p-5 space-y-3">
             <p className="text-sm text-neutral-700 dark:text-neutral-200">
-              {t('web:mover.request.offer.waiting.body', { amount: formatMoney(waiting.total, { currency: waiting.currency }) })}
+              {t(moverWaitingBodyKey(waiting.reason), { amount: formatMoney(waiting.total, { currency: waiting.currency }) })}
             </p>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">{t('web:mover.request.offer.waiting.helper')}</p>
           </div>

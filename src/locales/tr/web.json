@@ -794,11 +794,17 @@
           "helper": "Taşıma henüz atanmadı. Yanıtı burada göreceksiniz.",
           "countdown": {
             "label": "Kalan süre: {{time}}"
+          },
+          "crew": {
+            "body": "Ekip büyüklüğünüz nedeniyle {{amount}} tutarındaki fiyatınız, müşterinin kabul ettiği fiyattan yüksek. Müşteriden bunu onaylaması istendi."
+          },
+          "both": {
+            "body": "Alım adresine olan mesafeniz ve ekip büyüklüğünüz nedeniyle {{amount}} tutarındaki fiyatınız, müşterinin kabul ettiği fiyattan yüksek. Müşteriden bunu onaylaması istendi."
           }
         },
         "declined": {
           "title": "Fiyat kabul edilmedi",
-          "body": "Müşteri, mesafeniz için fiyatı kabul etmedi. Taşıma size atanmadı. Bunun hesabınız üzerinde hiçbir etkisi yoktur."
+          "body": "Müşteri fiyatınızı kabul etmedi. Taşıma size atanmadı. Bunun hesabınız üzerinde hiçbir etkisi yoktur."
         },
         "closed": {
           "title": "Teklif kapandı",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Onaylanacak yeni fiyat",
-    "body": {
-      "named": "{{name}} taşımanızı yapabilir. Bu nakliyecinin alım adresinize uzaklığı ve aracı nedeniyle fiyat daha yüksek.",
-      "unnamed": "Başka bir nakliyeci taşımanızı yapabilir. Alım adresinize uzaklığı ve aracı nedeniyle fiyat daha yüksek."
+    "lead": {
+      "named": "{{name}} taşımanızı yapabilir.",
+      "other": "Başka bir nakliyeci taşımanızı yapabilir.",
+      "chosen": "Seçtiğiniz nakliyeci taşımanızı yapabilir."
+    },
+    "reason": {
+      "approach": "Bu nakliyecinin alım adresinize uzaklığı ve aracı nedeniyle fiyat daha yüksek.",
+      "crew": "Bu nakliyeci kabul ettiğiniz fiyattakinden daha büyük bir ekiple geldiği için fiyat daha yüksek.",
+      "both": "Bu nakliyecinin alım adresinize uzaklığı ve kabul ettiğiniz fiyattakinden daha büyük bir ekiple gelmesi nedeniyle fiyat daha yüksek."
     },
     "distance": {
       "label": "Nakliyecinin alım adresine mesafesi"

@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
         requestStatus: 'cancelled',
         i18nKey: 'offer.clientDeclined',
         title: 'Price not accepted',
-        body: 'The client did not accept the price for your distance. The move was not assigned to you.',
+        body: 'The client did not accept your price. The move was not assigned to you.',
       })
       return NextResponse.json({ ok: true, action: 'clientDecline', moveId })
     }

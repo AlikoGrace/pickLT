@@ -804,11 +804,17 @@
           "helper": "Przeprowadzka nie została jeszcze przydzielona. Odpowiedź zobaczysz tutaj.",
           "countdown": {
             "label": "Pozostały czas: {{time}}"
+          },
+          "crew": {
+            "body": "Ze względu na wielkość Twojej ekipy Twoja cena {{amount}} jest wyższa niż ta, na którą zgodził się klient. Klient został poproszony o jej potwierdzenie."
+          },
+          "both": {
+            "body": "Ze względu na Twoją odległość od adresu odbioru i wielkość Twojej ekipy Twoja cena {{amount}} jest wyższa niż ta, na którą zgodził się klient. Klient został poproszony o jej potwierdzenie."
           }
         },
         "declined": {
           "title": "Cena nie została zaakceptowana",
-          "body": "Klient nie zaakceptował ceny dla Twojej odległości. Przeprowadzka nie została Ci przydzielona. Nie ma to żadnego wpływu na Twoje konto."
+          "body": "Klient nie zaakceptował Twojej ceny. Przeprowadzka nie została Ci przydzielona. Nie ma to żadnego wpływu na Twoje konto."
         },
         "closed": {
           "title": "Oferta zamknięta",
@@ -2027,9 +2033,15 @@
   },
   "priceConfirm": {
     "title": "Nowa cena do potwierdzenia",
-    "body": {
-      "named": "{{name}} może wykonać Twoją przeprowadzkę. Cena jest wyższa ze względu na odległość tego przewoźnika od Twojego adresu odbioru i jego pojazd.",
-      "unnamed": "Inny przewoźnik może wykonać Twoją przeprowadzkę. Cena jest wyższa ze względu na jego odległość od Twojego adresu odbioru i jego pojazd."
+    "lead": {
+      "named": "{{name}} może wykonać Twoją przeprowadzkę.",
+      "other": "Inny przewoźnik może wykonać Twoją przeprowadzkę.",
+      "chosen": "Wybrany przez Ciebie przewoźnik może wykonać Twoją przeprowadzkę."
+    },
+    "reason": {
+      "approach": "Cena jest wyższa ze względu na odległość tego przewoźnika od Twojego adresu odbioru i jego pojazd.",
+      "crew": "Cena jest wyższa, ponieważ ten przewoźnik przyjeżdża z większą ekipą niż ta uwzględniona w cenie, na którą się zgodziłeś.",
+      "both": "Cena jest wyższa ze względu na odległość tego przewoźnika od Twojego adresu odbioru i dlatego, że przyjeżdża z większą ekipą niż ta uwzględniona w cenie, na którą się zgodziłeś."
     },
     "distance": {
       "label": "Odległość przewoźnika od adresu odbioru"

@@ -213,11 +213,11 @@
   "offer": {
     "priceConfirm": {
       "title": "Nuovo prezzo da confermare",
-      "body": "Un altro traslocatore può eseguire il tuo trasloco per {{amount}} {{currency}} invece di {{previousAmount}} {{currency}}. Apri il trasloco per accettare o rifiutare."
+      "body": "Un nuovo prezzo per il tuo trasloco: {{amount}} {{currency}} invece di {{previousAmount}} {{currency}}. Apri il trasloco per accettare o rifiutare."
     },
     "clientDeclined": {
       "title": "Prezzo non accettato",
-      "body": "Il cliente non ha accettato il prezzo per la tua distanza. Il trasloco {{handle}} non ti è stato assegnato."
+      "body": "Il cliente non ha accettato il tuo prezzo. Il trasloco {{handle}} non ti è stato assegnato."
     },
     "clientNoAnswer": {
       "title": "Offerta chiusa",

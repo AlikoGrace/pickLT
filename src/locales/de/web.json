@@ -794,11 +794,17 @@
           "helper": "Der Umzug ist noch nicht zugewiesen. Die Antwort sehen Sie hier.",
           "countdown": {
             "label": "Verbleibende Zeit: {{time}}"
+          },
+          "crew": {
+            "body": "Wegen Ihrer Teamgröße liegt Ihr Preis von {{amount}} über dem Preis, dem der Kunde zugestimmt hat. Der Kunde wurde gebeten, ihn zu bestätigen."
+          },
+          "both": {
+            "body": "Wegen Ihrer Entfernung zur Abholadresse und Ihrer Teamgröße liegt Ihr Preis von {{amount}} über dem Preis, dem der Kunde zugestimmt hat. Der Kunde wurde gebeten, ihn zu bestätigen."
           }
         },
         "declined": {
           "title": "Preis nicht angenommen",
-          "body": "Der Kunde hat den Preis für Ihre Entfernung nicht angenommen. Der Umzug wurde Ihnen nicht zugewiesen. Das hat keine Auswirkungen auf Ihr Konto."
+          "body": "Der Kunde hat Ihren Preis nicht angenommen. Der Umzug wurde Ihnen nicht zugewiesen. Das hat keine Auswirkungen auf Ihr Konto."
         },
         "closed": {
           "title": "Angebot geschlossen",
@@ -1997,9 +2003,15 @@
   },
   "priceConfirm": {
     "title": "Neuen Preis bestätigen",
-    "body": {
-      "named": "{{name}} kann Ihren Umzug übernehmen. Der Preis ist wegen der Entfernung dieses Umzugshelfers zu Ihrer Abholadresse und seines Fahrzeugs höher.",
-      "unnamed": "Ein anderer Umzugshelfer kann Ihren Umzug übernehmen. Der Preis ist wegen seiner Entfernung zu Ihrer Abholadresse und seines Fahrzeugs höher."
+    "lead": {
+      "named": "{{name}} kann Ihren Umzug übernehmen.",
+      "other": "Ein anderer Umzugshelfer kann Ihren Umzug übernehmen.",
+      "chosen": "Der von Ihnen gewählte Umzugshelfer kann Ihren Umzug übernehmen."
+    },
+    "reason": {
+      "approach": "Der Preis ist wegen der Entfernung dieses Umzugshelfers zu Ihrer Abholadresse und seines Fahrzeugs höher.",
+      "crew": "Der Preis ist höher, weil dieser Umzugshelfer mit mehr Personen kommt, als in dem Preis enthalten sind, dem Sie zugestimmt haben.",
+      "both": "Der Preis ist höher wegen der Entfernung dieses Umzugshelfers zu Ihrer Abholadresse und weil er mit mehr Personen kommt, als in dem Preis enthalten sind, dem Sie zugestimmt haben."
     },
     "distance": {
       "label": "Entfernung des Umzugshelfers zur Abholadresse"

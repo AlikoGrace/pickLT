@@ -188,7 +188,7 @@ describe('accept-move: the price for this mover', () => {
     const body = await res.json()
     const expected = quoteAt(40)
     expect(expected.total).toBeGreaterThan(agreed.total)
-    expect(body).toMatchObject({ ok: true, awaitingClient: true, total: expected.total, moveId: 'move_1', handle: 'IM-1' })
+    expect(body).toMatchObject({ ok: true, awaitingClient: true, total: expected.total, moveId: 'move_1', handle: 'IM-1', reason: 'approach' })
     expect(Date.parse(body.expiresAt) - before).toBeGreaterThanOrEqual(180_000)
     expect(Date.parse(body.expiresAt) - before).toBeLessThan(185_000)
 
@@ -200,6 +200,9 @@ describe('accept-move: the price for this mover', () => {
     expect(parsePendingOffer(move().pendingOffer)).toMatchObject({
       requestId: 'r_far', moverProfileId: 'p_far', moverName: 'Mover far', total: expected.total, previousTotal: agreed.total, approachM: 40_000,
       expiresAt: body.expiresAt,
+      // The drive made it dearer; the move's first offer went to this mover.
+      reason: 'approach',
+      chosenMover: true,
     })
     expect(notifications).toHaveLength(1)
     expect(notifications[0]).toMatchObject({
@@ -207,6 +210,16 @@ describe('accept-move: the price for this mover', () => {
       data: { moveId: 'move_1', handle: 'IM-1' },
       i18n: { key: 'offer.priceConfirm', params: { amount: expected.total.toFixed(2), previousAmount: agreed.total.toFixed(2), currency: 'EUR' } },
     })
+  })
+
+  it('a mover after the chosen one is not called the chosen mover (device pass 2026-11-30)', async () => {
+    seed(1)
+    offerRow('r_pick', 'mid', 1, { status: 'expired' })
+    offerRow('r_far', 'far', 40)
+    as('far')
+    const body = await (await post(acceptMove, { requestId: 'r_far', moveId: 'move_1' })).json()
+    expect(body).toMatchObject({ awaitingClient: true, reason: 'approach' })
+    expect(parsePendingOffer(move().pendingOffer)).toMatchObject({ reason: 'approach', chosenMover: false })
   })
 
   it('refuses a second higher price while one is with the client', async () => {
