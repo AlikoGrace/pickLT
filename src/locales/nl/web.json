@@ -2001,6 +2001,22 @@
       "helper": "Alles wat de verhuizer helpt om op de locatie te komen"
     }
   },
+  "priceChanged": {
+    "title": "De prijs is veranderd",
+    "body": "De prijs is tijdens het boeken veranderd. Er is nog niets geboekt. Wil je tegen de nieuwe prijs boeken?",
+    "previous": {
+      "label": "Getoonde prijs"
+    },
+    "new": {
+      "label": "Nieuwe prijs"
+    },
+    "accept": {
+      "cta": "Boeken voor {{amount}}"
+    },
+    "decline": {
+      "cta": "Niet nu"
+    }
+  },
   "priceConfirm": {
     "title": "Nieuwe prijs bevestigen",
     "lead": {

@@ -2001,6 +2001,22 @@
       "helper": "Qualsiasi dettaglio utile al traslocatore per accedere al luogo"
     }
   },
+  "priceChanged": {
+    "title": "Il prezzo è cambiato",
+    "body": "Il prezzo è cambiato durante la prenotazione. Non è stato ancora prenotato nulla. Vuoi prenotare al nuovo prezzo?",
+    "previous": {
+      "label": "Prezzo mostrato"
+    },
+    "new": {
+      "label": "Nuovo prezzo"
+    },
+    "accept": {
+      "cta": "Prenota a {{amount}}"
+    },
+    "decline": {
+      "cta": "Non ora"
+    }
+  },
   "priceConfirm": {
     "title": "Nuovo prezzo da confermare",
     "lead": {

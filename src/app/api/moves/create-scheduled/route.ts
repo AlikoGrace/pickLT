@@ -10,6 +10,7 @@ import { BasketCapError, priceMoveFields, type PricedMove } from '@/lib/pricing-
 import { resolveMoveCountryWithLock, scopeLockStatus } from '@/lib/moveCountry'
 import { loadLiveCountries } from '@/lib/live-countries-server'
 import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
+import { confirmedTotalOf, priceChangedBody, priceRose, PRICE_CHANGED_STATUS } from '@/lib/price-guard'
 import { ID } from 'node-appwrite'
 
 export const runtime = 'nodejs'
@@ -43,6 +44,11 @@ export const maxDuration = 60
  * geocoded server-side, with the client's `pickupCountryCode` hint and the
  * client's own country as fallbacks. It selects the pricing config (VAT,
  * tariff) and is stored on the row and inside the breakdown.
+ *
+ * Confirmed total (plan device-pass/4): `confirmedTotal` is the total the
+ * preview page showed. A quote higher by more than a cent writes nothing and
+ * answers 409 `priceChanged` with the new total and breakdown; no
+ * `confirmedTotal` (an older page) books as before.
  */
 export async function POST(req: NextRequest) {
   const { t } = await getTranslations()
@@ -198,6 +204,12 @@ export async function POST(req: NextRequest) {
       throw err
     }
     const { breakdown, classification, columns } = priced
+
+    // Confirm-price guard (plan device-pass/4): nothing is written.
+    const confirmed = confirmedTotalOf(body)
+    if (priceRose(breakdown.total, confirmed)) {
+      return NextResponse.json(priceChangedBody(breakdown, confirmed as number), { status: PRICE_CHANGED_STATUS })
+    }
 
     const handle = `SM-${Date.now().toString(36).toUpperCase()}`
 

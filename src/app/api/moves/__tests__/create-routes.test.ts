@@ -307,3 +307,58 @@ describe('create-instant travel to pickup', () => {
     expect(lastOf('move_requests')).not.toHaveProperty('offerTotalCents')
   })
 })
+
+// Confirm-price guard (plan device-pass/4): the page sends the total it showed;
+// a higher server total books nothing and answers 409 priceChanged.
+describe.each([
+  ['create-instant', createInstant, { moverProfileId: 'mp_1' }],
+  ['create-scheduled', createScheduled, {}],
+] as const)('%s confirm-price guard', (name, route, extra) => {
+  const body = { ...extra, moveType: 'regular', inventoryItems: { cardboard_boxes: 2 }, routeDistanceMeters: 10_000, pickupLatitude: 52.52, pickupLongitude: 13.405 }
+
+  /** The total the route books for this body (unguarded). */
+  async function serverTotal(): Promise<number> {
+    // The instant mover is 20 km north, so the price carries their approach line.
+    if (name === 'create-instant') mover = { ...mover, currentLatitude: 52.52 + 20 / 111.195, currentLongitude: 13.405 }
+    const total = ((await (await route(req(body))).json()).breakdown as QuoteBreakdown).total
+    db.createDocument.mockClear()
+    return total
+  }
+
+  it('a higher total writes nothing and answers 409 priceChanged with the new figures', async () => {
+    const total = await serverTotal()
+    const res = await route(req({ ...body, confirmedTotal: total - 20 }))
+    expect(res.status).toBe(409)
+    const answer = await res.json()
+    expect(answer).toMatchObject({ ok: false, code: 'priceChanged', fnCode: 'booking.priceChanged', total, previousTotal: total - 20, currency: 'EUR' })
+    expect((answer.breakdown as QuoteBreakdown).total).toBe(total)
+    expect(db.createDocument).not.toHaveBeenCalled()
+  })
+
+  it('an equal total books', async () => {
+    const total = await serverTotal()
+    const res = await route(req({ ...body, confirmedTotal: total }))
+    expect(res.status).toBe(200)
+    expect(moveWrite()).toMatchObject({ estimatedPrice: total })
+  })
+
+  it('a lower total books at the server price', async () => {
+    const total = await serverTotal()
+    const res = await route(req({ ...body, confirmedTotal: total + 30 }))
+    expect(res.status).toBe(200)
+    expect(moveWrite()).toMatchObject({ estimatedPrice: total })
+  })
+
+  it('one cent above is rounding, not a change', async () => {
+    const total = await serverTotal()
+    const res = await route(req({ ...body, confirmedTotal: Math.round((total - 0.01) * 100) / 100 }))
+    expect(res.status).toBe(200)
+  })
+
+  it('no confirmedTotal (an older page) books as before', async () => {
+    await serverTotal()
+    const res = await route(req(body))
+    expect(res.status).toBe(200)
+    expect(moveWrite()).toBeDefined()
+  })
+})

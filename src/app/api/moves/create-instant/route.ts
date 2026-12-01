@@ -15,6 +15,7 @@ import { profileCrewSize } from '@/app/api/crew/crew-size'
 import { resolveMoveCountryWithLock, scopeLockStatus } from '@/lib/moveCountry'
 import { loadLiveCountries } from '@/lib/live-countries-server'
 import { writeDroppingUnknownAttributes } from '@/lib/appwrite-write'
+import { confirmedTotalOf, priceChangedBody, priceRose, PRICE_CHANGED_STATUS } from '@/lib/price-guard'
 import { ID } from 'node-appwrite'
 
 /**
@@ -46,6 +47,12 @@ import { ID } from 'node-appwrite'
  * geocoded server-side, with the client's `pickupCountryCode` hint and the
  * client's own country as fallbacks. It selects the pricing config (VAT,
  * tariff) and is stored on the row and inside the breakdown.
+ *
+ * Confirmed total (plan device-pass/4): `confirmedTotal` is the price the
+ * select-mover page showed for this mover. When the price for the mover as
+ * they are now (crew, vehicle, distance) is higher by more than a cent,
+ * nothing is written and the answer is 409 `priceChanged` with the new total
+ * and breakdown; no `confirmedTotal` (an older page) books as before.
  */
 export async function POST(req: NextRequest) {
   const { t } = await getTranslations()
@@ -242,6 +249,12 @@ export async function POST(req: NextRequest) {
       )
     }
     const breakdown = offer ? offer.breakdown : priced.breakdown
+
+    // Confirm-price guard (plan device-pass/4): nothing is written, no request is sent.
+    const confirmed = confirmedTotalOf(body)
+    if (priceRose(breakdown.total, confirmed)) {
+      return NextResponse.json(priceChangedBody(breakdown, confirmed as number), { status: PRICE_CHANGED_STATUS })
+    }
     // `pricedAt` is unchanged; the crew and extra helpers are the billed ones.
     const priceColumns = offer
       ? {

@@ -2001,6 +2001,22 @@
       "helper": "Tout ce qui aide le déménageur à accéder au lieu"
     }
   },
+  "priceChanged": {
+    "title": "Le prix a changé",
+    "body": "Le prix a changé pendant votre réservation. Rien n'a encore été réservé. Voulez-vous réserver au nouveau prix ?",
+    "previous": {
+      "label": "Prix affiché"
+    },
+    "new": {
+      "label": "Nouveau prix"
+    },
+    "accept": {
+      "cta": "Réserver pour {{amount}}"
+    },
+    "decline": {
+      "cta": "Pas maintenant"
+    }
+  },
   "priceConfirm": {
     "title": "Nouveau prix à confirmer",
     "lead": {

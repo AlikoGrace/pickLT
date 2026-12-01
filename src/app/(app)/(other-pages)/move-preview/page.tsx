@@ -39,6 +39,8 @@ import { PricingReconcileError, quoteMove, type QuoteBreakdown } from '@/lib/pri
 import { basketFromWire, floorsNoLiftFor, haltverbotCountFor, kmFromMeters } from '@/lib/pricingInputs'
 import { classifyMove, enforcedTier, thresholdsFromConfig } from '@/lib/classifyMove'
 import { basketItemCount, serializeBasket } from '@/components/inventory/basket'
+import { overrideApplies, postWithPriceGuard, type ServerPriceOverride } from '@/lib/price-guard'
+import { usePriceChangeQuestion } from '@/components/booking/PriceChangedDialog'
 import { toClassifyCustom } from '@/components/inventory/selector-logic'
 import { additionalServiceLabel, arrivalWindowLabel, dropoffParkingLabel, flexibilityLabel, floorLevelLabel, packingLevelLabel, parkingLabel, paymentMethodLabel, vehicleTypeLabel } from '@/lib/enum-labels'
 
@@ -207,7 +209,7 @@ const Page = () => {
     return enforcedTier(chosen, c.recommendedType)
   }, [moveType, catalogReady, catalog, inventory, customItems, pricingConfig])
 
-  const quote = useMemo<QuoteBreakdown | null>(() => {
+  const localQuote = useMemo<QuoteBreakdown | null>(() => {
     if (!catalogReady) return null
     try {
       return quoteMove(
@@ -246,7 +248,14 @@ const Page = () => {
     inventory, customItems, floorLevel, elevatorAvailable, dropoffFloorLevel, dropoffElevatorAvailable,
     pickupArrangeHaltverbot, dropoffArrangeHaltverbot, packingServiceLevel, additionalServices, storageWeeks,
   , pickupCountryCode])
-  const totalPrice = quote?.total ?? null
+  // The server's price after a declined "price changed" answer (plan
+  // device-pass/4), shown while this page's quote is unchanged.
+  const [serverPrice, setServerPrice] = useState<ServerPriceOverride | null>(null)
+  const { ask: askPriceChange, dialog: priceChangeDialog } = usePriceChangeQuestion()
+  const shownServerPrice = overrideApplies(localQuote?.total, serverPrice) ? serverPrice : null
+  const quote = shownServerPrice?.breakdown ?? localQuote
+  // The total on screen is the total the client confirms (`confirmedTotal`).
+  const totalPrice = shownServerPrice ? shownServerPrice.total : localQuote?.total ?? null
   // The crew that turns up: the charged crew plus the extra helpers.
   const crewText = quote ? crewLabel(t, { crewSize: quote.profile.totalCrew }) : null
   const hasCrewCount = crewText !== null
@@ -287,10 +296,7 @@ const Page = () => {
       const totalItemCount = basketItemCount(inventory, customItems)
 
       // 3. Create the scheduled move
-      const res = await fetch('/api/moves/create-scheduled', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const createBody = {
           pickupLocation: pickupLocation || null,
           pickupLatitude: pickupCoordinates?.latitude ?? null,
           pickupLongitude: pickupCoordinates?.longitude ?? null,
@@ -345,8 +351,28 @@ const Page = () => {
           pickupCountryCode,
           // Hint for the server's cross-border check (plan legal/1.scope-lock S2).
           dropoffCountryCode,
-        }),
-      })
+      }
+      // The total on screen is the total confirmed (plan device-pass/4): a
+      // higher server quote books nothing and the client is asked; accept
+      // books at the new total, decline stays here with it shown.
+      const guarded = await postWithPriceGuard(
+        (confirmedTotal) =>
+          fetch('/api/moves/create-scheduled', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...createBody, ...(confirmedTotal !== null ? { confirmedTotal } : {}) }),
+          }),
+        totalPrice,
+        askPriceChange,
+      )
+      if (guarded.declined) {
+        const change = guarded.declined
+        if (typeof localQuote?.total === 'number') {
+          setServerPrice({ baseTotal: localQuote.total, total: change.total, breakdown: change.breakdown })
+        }
+        return
+      }
+      const res = guarded.res
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({ error: t('errors:generic.unknown') }))
@@ -374,6 +400,7 @@ const Page = () => {
     packingNotes, arrivalWindow, flexibility, extraHelpers, allowSmallerCrew, vehicleType, additionalServices,
     storageWeeks, contactInfo, routeInfo, routeDistanceMeters,
     routeDurationSeconds, paymentMethod, pickupCountryCode, dropoffCountryCode, reset, router, t,
+    totalPrice, localQuote, askPriceChange,
   ])
 
   // Build gallery images array for header
@@ -860,6 +887,7 @@ const Page = () => {
 
   return (
     <div className="container">
+      {priceChangeDialog}
       {/*  HEADER */}
       {renderHeaderGallery()}
 

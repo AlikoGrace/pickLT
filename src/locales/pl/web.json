@@ -2031,6 +2031,22 @@
       "helper": "Wszelkie informacje, które ułatwią przewoźnikowi dotarcie na miejsce"
     }
   },
+  "priceChanged": {
+    "title": "Cena się zmieniła",
+    "body": "Cena zmieniła się w trakcie rezerwacji. Nic nie zostało jeszcze zarezerwowane. Czy chcesz zarezerwować po nowej cenie?",
+    "previous": {
+      "label": "Wyświetlona cena"
+    },
+    "new": {
+      "label": "Nowa cena"
+    },
+    "accept": {
+      "cta": "Rezerwuj za {{amount}}"
+    },
+    "decline": {
+      "cta": "Nie teraz"
+    }
+  },
   "priceConfirm": {
     "title": "Nowa cena do potwierdzenia",
     "lead": {

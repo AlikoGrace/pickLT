@@ -41,6 +41,8 @@ import { useEffect, useState, useMemo } from 'react'
 import { formatMoney } from '@/lib/format'
 import { useTranslation } from 'react-i18next'
 import { formatDistanceKm, formatVolumeM3 } from '@/lib/format'
+import { overrideApplies, postWithPriceGuard, type ServerPriceOverride } from '@/lib/price-guard'
+import { usePriceChangeQuestion } from '@/components/booking/PriceChangedDialog'
 import { EXTENDED_RADIUS_KM, NEAR_RADIUS_KM, radiusForStage, searchOutcome, type SearchStage } from '@/lib/search-radius'
 
 // Mover types - matches API response from /api/movers/nearby
@@ -110,6 +112,8 @@ interface MoverWithQuote {
   certified: boolean
   price: number
   quote: QuoteBreakdown
+  /** This page's own quote for the mover; `price` differs only while a declined server price is shown (plan device-pass/4). */
+  localPrice: number
   estimatedArrival: number
   distanceKm: number
   currentLatitude: number | null
@@ -160,6 +164,10 @@ const SelectMoverPage = () => {
 
   const [isLoading, setIsLoading] = useState(true)
   const [selectedMover, setSelectedMover] = useState<string | null>(null)
+  // A mover's price the route answered higher and the client declined (plan
+  // device-pass/4): shown on their card while this page's quote is unchanged.
+  const [priceOverrides, setPriceOverrides] = useState<Record<string, ServerPriceOverride>>({})
+  const { ask: askPriceChange, dialog: priceChangeDialog } = usePriceChangeQuestion()
   const [routeDistance, setRouteDistance] = useState<number | null>(null)
   const [routeDuration, setRouteDuration] = useState<number | null>(null)
   const [apiMovers, setApiMovers] = useState<Mover[]>([])
@@ -359,7 +367,10 @@ const SelectMoverPage = () => {
         short = shortCrewChoice(quote, mover.crewSize, pricingConfig)
         if (!short) continue
       }
-      const listedQuote = short ? short.quote : quote
+      const localQuote = short ? short.quote : quote
+      // The server's price for this mover after a declined change, while this quote is unchanged.
+      const override = overrideApplies(localQuote.total, priceOverrides[mover.$id]) ? priceOverrides[mover.$id] : null
+      const listedQuote = override?.breakdown ?? localQuote
 
       // Estimated arrival from distance
       const estimatedArrival = mover.distanceKm
@@ -388,8 +399,9 @@ const SelectMoverPage = () => {
         certified: mover.certified === true,
         // The customer pays the gross total (master D11); it varies by vehicle
         // class and by the mover's distance to the pickup (plan pricing/8).
-        price: listedQuote.total,
+        price: override ? override.total : localQuote.total,
         quote: listedQuote,
+        localPrice: localQuote.total,
         estimatedArrival,
         distanceKm: mover.distanceKm || distanceKm,
         currentLatitude: mover.currentLatitude || null,
@@ -408,7 +420,7 @@ const SelectMoverPage = () => {
       loadedVolumeM3,
       minimumCrew,
     }
-  }, [quoteInput, apiMovers, pricingConfig, routeDistance, t])
+  }, [quoteInput, apiMovers, pricingConfig, routeDistance, t, priceOverrides])
 
   // Full crews when there are any; otherwise, if the client allows it, the
   // smaller crews under the "Smaller crew" heading (plan crew/3).
@@ -532,17 +544,43 @@ const SelectMoverPage = () => {
       console.log(
         `[select-mover] Creating move — cover: ${createBody.coverPhotoId ? 'URL' : 'null'}, gallery: ${createBody.galleryPhotoIds.length}`
       )
-      const res = await fetch('/api/moves/create-instant', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(createBody),
-      })
+      // The price on the mover's card is the price the client confirms (plan
+      // device-pass/4). If the mover's price rose since the list loaded (crew,
+      // vehicle or distance changed), the route books nothing and the client
+      // is asked: accept books at the new price, decline stays here with it.
+      const shownPrice = Number.isFinite(mover.price) ? mover.price : null
+      const guarded = await postWithPriceGuard(
+        (confirmedTotal) =>
+          fetch('/api/moves/create-instant', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...createBody, ...(confirmedTotal !== null ? { confirmedTotal } : {}) }),
+          }),
+        shownPrice,
+        askPriceChange,
+      )
+      if (guarded.declined) {
+        const change = guarded.declined
+        if (shownPrice !== null) {
+          setPriceOverrides((prev) => ({
+            ...prev,
+            [mover.id]: { baseTotal: mover.localPrice, total: change.total, breakdown: change.breakdown },
+          }))
+        }
+        setIsConfirming(false)
+        return
+      }
+      const res = guarded.res
 
       if (res.ok) {
         const data = await res.json()
         // Store moveId so the instant-move page can subscribe to updates
         sessionStorage.setItem('activeMoveId', data.moveId)
         sessionStorage.setItem('activeMoveRequestId', data.moveRequestId)
+        // The price booked (a new one the client accepted, plan device-pass/4).
+        if (typeof data.total === 'number' && data.total !== mover.price) {
+          sessionStorage.setItem('selectedMover', JSON.stringify({ ...mover, price: data.total, routeDistance, routeDuration }))
+        }
       } else if (res.status === 400) {
         // The assignment gate refused this mover (went offline, vehicle no
         // longer service-ready — the list is a snapshot). Stay here so the
@@ -703,6 +741,7 @@ const SelectMoverPage = () => {
 
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-900">
+      {priceChangeDialog}
       {/* Header */}
       <div className="sticky top-0 z-20 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
         <div className="container">

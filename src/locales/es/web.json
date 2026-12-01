@@ -2001,6 +2001,22 @@
       "helper": "Cualquier detalle que ayude al transportista a acceder al lugar"
     }
   },
+  "priceChanged": {
+    "title": "El precio ha cambiado",
+    "body": "El precio cambió mientras hacías la reserva. Todavía no se ha reservado nada. ¿Quieres reservar al nuevo precio?",
+    "previous": {
+      "label": "Precio mostrado"
+    },
+    "new": {
+      "label": "Precio nuevo"
+    },
+    "accept": {
+      "cta": "Reservar por {{amount}}"
+    },
+    "decline": {
+      "cta": "Ahora no"
+    }
+  },
   "priceConfirm": {
     "title": "Nuevo precio por confirmar",
     "lead": {

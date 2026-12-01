@@ -2001,6 +2001,22 @@
       "helper": "Nakliyecinin adrese erişmesine yardımcı olacak tüm ayrıntılar"
     }
   },
+  "priceChanged": {
+    "title": "Fiyat değişti",
+    "body": "Rezervasyon sırasında fiyat değişti. Henüz hiçbir şey rezerve edilmedi. Yeni fiyatla rezervasyon yapmak istiyor musunuz?",
+    "previous": {
+      "label": "Gösterilen fiyat"
+    },
+    "new": {
+      "label": "Yeni fiyat"
+    },
+    "accept": {
+      "cta": "{{amount}} karşılığında rezervasyon yap"
+    },
+    "decline": {
+      "cta": "Şimdi değil"
+    }
+  },
   "priceConfirm": {
     "title": "Onaylanacak yeni fiyat",
     "lead": {

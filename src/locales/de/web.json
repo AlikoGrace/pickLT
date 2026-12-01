@@ -2001,6 +2001,22 @@
       "helper": "Alles, was dem Umzugsunternehmer den Zugang erleichtert"
     }
   },
+  "priceChanged": {
+    "title": "Der Preis hat sich geändert",
+    "body": "Der Preis hat sich während Ihrer Buchung geändert. Es wurde noch nichts gebucht. Möchten Sie zum neuen Preis buchen?",
+    "previous": {
+      "label": "Angezeigter Preis"
+    },
+    "new": {
+      "label": "Neuer Preis"
+    },
+    "accept": {
+      "cta": "Für {{amount}} buchen"
+    },
+    "decline": {
+      "cta": "Jetzt nicht"
+    }
+  },
   "priceConfirm": {
     "title": "Neuen Preis bestätigen",
     "lead": {

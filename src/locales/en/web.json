@@ -2001,6 +2001,22 @@
       "helper": "Anything that helps the mover reach the location"
     }
   },
+  "priceChanged": {
+    "title": "The price has changed",
+    "body": "The price changed while you were booking. Nothing has been booked yet. Do you want to book at the new price?",
+    "previous": {
+      "label": "Price you saw"
+    },
+    "new": {
+      "label": "New price"
+    },
+    "accept": {
+      "cta": "Book at {{amount}}"
+    },
+    "decline": {
+      "cta": "Not now"
+    }
+  },
   "priceConfirm": {
     "title": "New price to confirm",
     "lead": {
