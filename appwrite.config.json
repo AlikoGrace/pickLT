@@ -1,7 +1,7 @@
 {
     "projectId": "698fcc80001f0b5149d8",
     "projectName": "PickLT",
-    "endpoint": "https://fra.cloud.appwrite.io/v1",
+    "endpoint": "https://api.picklte.com/v1",
     "settings": {
         "services": {
             "account": true,
