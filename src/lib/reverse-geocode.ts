@@ -1,3 +1,4 @@
+import { dedupeLabelSegments } from './address-label'
 import { mapboxLanguage } from './mapbox-language'
 import { countryCodeFromFeature } from './moveCountry'
 
@@ -51,7 +52,7 @@ export async function reverseGeocodePlaces(
         return {
           id: p.mapbox_id || `sb-${i}-${latitude},${longitude}`,
           name,
-          fullAddress: p.full_address || p.place_formatted || name,
+          fullAddress: dedupeLabelSegments(p.full_address || p.place_formatted || name),
           coordinates: { latitude, longitude },
           countryCode: countryCodeFromFeature(f),
         }

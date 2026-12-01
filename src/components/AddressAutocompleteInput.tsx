@@ -3,6 +3,7 @@
 import Input from '@/shared/Input'
 import { useEffect, useRef, useState } from 'react'
 import { mapboxLanguage } from '@/lib/mapbox-language'
+import { dedupeLabelSegments } from '@/lib/address-label'
 
 /**
  * Street-address input with inline Mapbox suggestions (T4 parity with the
@@ -48,7 +49,7 @@ async function searchAddresses(
   return (data.features ?? []).map((f) => ({
     id: f.id,
     name: f.properties?.name ?? '',
-    fullAddress: f.properties?.full_address ?? f.properties?.name ?? '',
+    fullAddress: dedupeLabelSegments(f.properties?.full_address ?? f.properties?.name ?? ''),
   }))
 }
 

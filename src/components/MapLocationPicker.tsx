@@ -2,7 +2,7 @@
 
 import { reverseGeocodeBest } from '@/lib/reverse-geocode'
 import { countryCodeFromFeature } from '@/lib/moveCountry'
-import { composeAddressLabel } from '@/lib/address-label'
+import { composeAddressLabel, dedupeLabelSegments } from '@/lib/address-label'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
@@ -65,7 +65,7 @@ async function forwardGeocode(
       return {
         id: props.mapbox_id || f.id,
         name: props.name_preferred || props.name || '',
-        fullAddress: props.full_address || props.place_formatted || props.name || '',
+        fullAddress: dedupeLabelSegments(props.full_address || props.place_formatted || props.name || ''),
         coordinates: {
           latitude: props.coordinates?.latitude ?? f.geometry?.coordinates?.[1],
           longitude: props.coordinates?.longitude ?? f.geometry?.coordinates?.[0],

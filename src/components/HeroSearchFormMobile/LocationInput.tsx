@@ -2,7 +2,7 @@
 
 import { reverseGeocodeBest } from '@/lib/reverse-geocode'
 import { countryCodeFromFeature } from '@/lib/moveCountry'
-import { composeAddressLabel } from '@/lib/address-label'
+import { composeAddressLabel, dedupeLabelSegments } from '@/lib/address-label'
 import { Search01Icon } from '@/components/Icons'
 import { MapPinIcon } from '@heroicons/react/24/outline'
 import { Navigation03Icon } from '@hugeicons/core-free-icons'
@@ -62,7 +62,7 @@ async function searchLocations(
       return {
         id: props.mapbox_id || feature.id,
         name: props.name_preferred || props.name || '',
-        fullAddress: props.full_address || props.place_formatted || props.name || '',
+        fullAddress: dedupeLabelSegments(props.full_address || props.place_formatted || props.name || ''),
         coordinates: {
           latitude: props.coordinates?.latitude ?? feature.geometry?.coordinates?.[1],
           longitude: props.coordinates?.longitude ?? feature.geometry?.coordinates?.[0],
