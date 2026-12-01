@@ -205,7 +205,7 @@
   },
   "phase": {
     "arrived": {
-      "subtitle": "Treffen Sie ihn an der Abholadresse",
+      "subtitle": "Treffen Sie Ihren Umzugsprofi an der Abholadresse",
       "title": "Ihr Umzugsprofi ist da!"
     },
     "arrivedDestination": {
@@ -244,7 +244,7 @@
       "title": "Ihre Sachen werden beladen"
     },
     "moverArrived": {
-      "subtitle": "Treffen Sie ihn an der Abholadresse",
+      "subtitle": "Treffen Sie Ihren Umzugsprofi an der Abholadresse",
       "title": "Ihr Umzugsprofi ist da!"
     },
     "moverEnRoute": {
