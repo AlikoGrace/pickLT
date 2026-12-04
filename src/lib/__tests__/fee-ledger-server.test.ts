@@ -23,8 +23,23 @@ describe('fee-ledger-server — snapshot', () => {
       feeOldestDueAt: null,
       feeStanding: 'ok',
       feeSuspendSuggested: false,
+      feeCreditCents: 0,
     })
     expect(snapshotOf({ feeStanding: 'nonsense' }).feeStanding).toBe('ok')
+  })
+
+  it('writes the unused fee credit with the snapshot (referrals/1)', () => {
+    const at = (ms: number) => new Date(ms).toISOString()
+    const t0 = Date.parse('2026-12-04T00:00:00.000Z')
+    const result = computeFeeStanding(
+      [
+        { kind: 'fee_credit', amountCents: 3000, createdAt: at(t0) },
+        { kind: 'cash_fee_due', amountCents: -2430, dueAt: at(t0 + 86_400_000), createdAt: at(t0 + 1000) },
+      ],
+      t0 + 2000,
+    )
+    expect(result).toMatchObject({ balanceCents: 570, owedCents: 0, unusedCreditCents: 570 })
+    expect(snapshotPatch({}, result, at(t0)).feeCreditCents).toBe(570)
   })
 
   it('ledger rows map to entries using $createdAt as the row time', () => {

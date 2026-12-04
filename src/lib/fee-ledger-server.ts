@@ -38,6 +38,8 @@ export interface FeeSnapshot {
   feeOldestDueAt: string | null
   feeStanding: FeeStanding
   feeSuspendSuggested: boolean
+  /** Fee credit not yet used (pays future fees, never paid out). */
+  feeCreditCents: number
 }
 
 /** The snapshot as stored on a profile. Legacy rows without the fields are ok (contract). */
@@ -50,6 +52,7 @@ export function snapshotOf(profile: AnyDoc | null | undefined): FeeSnapshot {
     feeOldestDueAt: typeof profile?.feeOldestDueAt === 'string' ? profile.feeOldestDueAt : null,
     feeStanding: standing === 'due' || standing === 'overdue' || standing === 'restricted' ? standing : 'ok',
     feeSuspendSuggested: profile?.feeSuspendSuggested === true,
+    feeCreditCents: int(profile?.feeCreditCents),
   }
 }
 
@@ -79,6 +82,7 @@ export function snapshotPatch(
     feeOldestDueAt: result.oldestUnpaidDueAt,
     feeStanding: result.standing,
     feeSuspendSuggested: result.suspendSuggested,
+    feeCreditCents: result.unusedCreditCents,
   }
   if (snapshotOf(previous).feeStanding !== result.standing || !previous?.feeStandingSince) {
     patch.feeStandingSince = nowIso

@@ -202,6 +202,10 @@
     "paid": {
       "title": "Commissioni della piattaforma pagate",
       "body": "Abbiamo ricevuto {{amount}} {{currency}}. Il tuo saldo con la piattaforma è saldato e puoi di nuovo ricevere traslochi."
+    },
+    "creditGranted": {
+      "title": "Credito commissioni aggiunto",
+      "body": "Hai ricevuto {{amount}} {{currency}} di credito. Pagherà le tue prossime commissioni di piattaforma."
     }
   },
   "call": {

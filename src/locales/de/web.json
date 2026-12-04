@@ -1197,7 +1197,12 @@
         "credit": {
           "body": "Für Sie verwahrter Verdienst aus Kartenzahlungen. Plattformgebühren späterer Barzahlungsumzüge werden zuerst damit verrechnet."
         },
-        "helper": "Ein Barzahlungsumzug fügt Ihrem Saldo die Plattformgebühr hinzu, fällig innerhalb von 24 Stunden. Bleibt sie unbezahlt, werden Umzüge pausiert; ein Kartenzahlungsumzug fügt Ihren Verdienst hinzu."
+        "helper": "Ein Barzahlungsumzug fügt Ihrem Saldo die Plattformgebühr hinzu, fällig innerhalb von 24 Stunden. Bleibt sie unbezahlt, werden Umzüge pausiert; ein Kartenzahlungsumzug fügt Ihren Verdienst hinzu.",
+        "feeCredit": {
+          "label": "Gebührenguthaben",
+          "body": "Damit werden Ihre nächsten Plattformgebühren automatisch bezahlt. Es wird nicht ausgezahlt.",
+          "extra": "Dazu {{amount}} Guthaben für Ihre nächsten Plattformgebühren"
+        }
       },
       "history": {
         "title": "Saldoverlauf",
@@ -1230,6 +1235,9 @@
         },
         "charge": {
           "label": "Belastung"
+        },
+        "feeCredit": {
+          "label": "Gebührenguthaben"
         }
       },
       "pay": {

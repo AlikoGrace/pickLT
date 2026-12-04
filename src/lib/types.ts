@@ -78,6 +78,8 @@ export interface MoverProfileDoc extends AppwriteDoc {
   feeStanding?: 'ok' | 'due' | 'overdue' | 'restricted' | null
   feeStandingSince?: string | null
   feeSuspendSuggested?: boolean | null
+  /** Unused fee credit (referrals plan 1). */
+  feeCreditCents?: number | null
   // The last profile decision (plan pickltmobile legal/10, D5): the reason
   // given for a rejection or suspension, when, and by which admin.
   verificationReason?: string | null
@@ -290,6 +292,7 @@ export type NotificationType =
   | 'fee_overdue'
   | 'fee_restricted'
   | 'fee_paid'
+  | 'fee_credit_granted'
   // In-app calls: a ring nobody answered (`calls` function, plan calls/0.master.md D6).
   | 'call_missed'
   | 'system'

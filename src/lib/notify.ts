@@ -41,6 +41,7 @@ export type NotifyType =
   | 'fee_overdue'
   | 'fee_restricted'
   | 'fee_paid'
+  | 'fee_credit_granted'
   | 'system'
 
 /**

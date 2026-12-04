@@ -35,6 +35,8 @@ interface FeesResponse {
   feeOwedCents: number
   feeOldestDueAt: string | null
   feeStanding: Standing
+  /** Unused fee credit (referrals plan 1): pays the next fees, never paid out. */
+  feeCreditCents?: number
   /** The currency the balance is kept in: the ledger's, else the mover's market (plan currency/0). */
   currency?: string | null
   payAvailable: boolean
@@ -51,6 +53,7 @@ const KIND_KEYS: Record<string, string> = {
   adjustment: 'adjustment',
   waiver: 'waiver',
   charge: 'charge',
+  fee_credit: 'feeCredit',
 }
 
 export default function FeeBalanceCard() {
@@ -121,10 +124,14 @@ export default function FeeBalanceCard() {
   }
 
   const owed = data.feeOwedCents > 0
-  const credit = !owed && data.feeBalanceCents > 0
+  // Unused fee credit is part of a positive balance but is not money held for the driver.
+  const feeCredit = Math.max(0, Math.min(data.feeCreditCents ?? 0, data.feeBalanceCents))
+  const held = data.feeBalanceCents - feeCredit
+  const credit = !owed && held > 0
+  const creditOnly = !owed && !credit && feeCredit > 0
   const standing: Standing = owed ? data.feeStanding : 'ok'
   const dueDate = data.feeOldestDueAt ? formatDate(data.feeOldestDueAt) : null
-  const amount = owed ? data.feeOwedCents : Math.max(0, data.feeBalanceCents)
+  const amount = owed ? data.feeOwedCents : credit ? held : feeCredit
   const currency = data.currency
   // A currency without card payments (plan currency/0): Pay now stays visible, disabled, with the reason.
   const cardAvailable = cardPaymentsAvailable(currency)
@@ -136,7 +143,9 @@ export default function FeeBalanceCard() {
     ? t('web:mover.fees.balance.owe.label')
     : credit
       ? t('web:mover.fees.balance.owed.label')
-      : t('web:mover.fees.balance.settled.label')
+      : creditOnly
+        ? t('web:mover.fees.balance.feeCredit.label')
+        : t('web:mover.fees.balance.settled.label')
   const message =
     standing === 'restricted'
       ? t('web:mover.fees.balance.restricted.body')
@@ -148,7 +157,9 @@ export default function FeeBalanceCard() {
             : t('web:mover.fees.balance.dueNow.body')
           : credit
             ? t('web:mover.fees.balance.credit.body')
-            : t('web:mover.fees.balance.settled.body')
+            : creditOnly
+              ? t('web:mover.fees.balance.feeCredit.body')
+              : t('web:mover.fees.balance.settled.body')
 
   return (
     <section className="mb-6">
@@ -186,6 +197,11 @@ export default function FeeBalanceCard() {
         >
           {message}
         </p>
+        {feeCredit > 0 && !creditOnly ? (
+          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
+            {t('web:mover.fees.balance.feeCredit.extra', { amount: formatMoney(feeCredit / 100, { currency }) })}
+          </p>
+        ) : null}
         {notice && <p className="mt-2 text-sm font-medium text-green-700 dark:text-green-300">{notice}</p>}
         {error && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
         {owed && !paying && (

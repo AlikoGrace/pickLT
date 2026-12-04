@@ -1197,7 +1197,12 @@
         "credit": {
           "body": "Verdiensten uit kaartbetalingen die we voor u vasthouden. Platformkosten van latere contante verhuizingen worden hier eerst mee verrekend."
         },
-        "helper": "Een contante verhuizing voegt de platformkosten toe aan uw saldo, te betalen binnen 24 uur. Blijven ze onbetaald, dan worden verhuizingen gepauzeerd; een kaartverhuizing voegt uw verdiensten toe."
+        "helper": "Een contante verhuizing voegt de platformkosten toe aan uw saldo, te betalen binnen 24 uur. Blijven ze onbetaald, dan worden verhuizingen gepauzeerd; een kaartverhuizing voegt uw verdiensten toe.",
+        "feeCredit": {
+          "label": "Tegoed voor kosten",
+          "body": "Hiermee worden je volgende platformkosten automatisch betaald. Het wordt niet uitbetaald.",
+          "extra": "Plus {{amount}} tegoed voor je volgende platformkosten"
+        }
       },
       "history": {
         "title": "Saldogeschiedenis",
@@ -1230,6 +1235,9 @@
         },
         "charge": {
           "label": "Afschrijving"
+        },
+        "feeCredit": {
+          "label": "Tegoed voor kosten"
         }
       },
       "pay": {

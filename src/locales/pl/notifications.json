@@ -206,6 +206,10 @@
     "paid": {
       "title": "Opłaty platformy uregulowane",
       "body": "Otrzymaliśmy {{amount}} {{currency}}. Twoje saldo wobec platformy jest rozliczone i możesz znowu otrzymywać przeprowadzki."
+    },
+    "creditGranted": {
+      "title": "Dodano kredyt na opłaty",
+      "body": "Otrzymujesz {{amount}} {{currency}} kredytu. Opłaci on Twoje kolejne opłaty platformy."
     }
   },
   "call": {

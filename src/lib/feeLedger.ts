@@ -37,6 +37,7 @@ export type LedgerKind =
   | 'adjustment'
   | 'waiver'
   | 'charge'
+  | 'fee_credit'
 
 export type FeeStanding = 'ok' | 'due' | 'overdue' | 'restricted'
 
@@ -83,6 +84,8 @@ export interface FeeStandingResult {
   oldestUnpaidDueAt: string | null
   standing: FeeStanding
   suspendSuggested: boolean
+  /** Fee credit not yet used against fees (`fee_credit` rows, used first); never paid out. */
+  unusedCreditCents: number
 }
 
 function isNum(n: unknown): n is number {
@@ -209,10 +212,12 @@ export function computeFeeStanding(
 ): FeeStandingResult {
   let balanceCents = 0
   let credit = 0
+  let feeCredit = 0
   const debts: { cents: number; dueMs: number; cutoffMs: number }[] = []
   for (const e of entries) {
     const amount = isNum(e.amountCents) ? Math.round(e.amountCents) : 0
     balanceCents += amount
+    if (amount > 0 && e.kind === 'fee_credit') feeCredit += amount
     if (amount > 0) credit += amount
     else if (amount < 0) {
       const parsed = Date.parse(e.dueAt ?? e.createdAt)
@@ -254,6 +259,7 @@ export function computeFeeStanding(
     oldestUnpaidDueAt: oldestUnpaidMs == null ? null : new Date(oldestUnpaidMs).toISOString(),
     standing,
     suspendSuggested,
+    unusedCreditCents: Math.min(feeCredit, Math.max(0, balanceCents)),
   }
 }
 

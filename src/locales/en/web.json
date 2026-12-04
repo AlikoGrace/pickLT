@@ -1197,7 +1197,12 @@
         "credit": {
           "body": "Card earnings held for you. Platform fees on later cash moves are paid from this first."
         },
-        "helper": "A cash move adds its platform fee to your balance, due within 24 hours (moves pause if it’s still unpaid); a card move adds your earnings."
+        "helper": "A cash move adds its platform fee to your balance, due within 24 hours (moves pause if it’s still unpaid); a card move adds your earnings.",
+        "feeCredit": {
+          "label": "Fee credit",
+          "body": "It pays your next platform fees automatically. It is not paid out.",
+          "extra": "Plus {{amount}} fee credit for your next platform fees"
+        }
       },
       "history": {
         "title": "Balance history",
@@ -1230,6 +1235,9 @@
         },
         "charge": {
           "label": "Charge"
+        },
+        "feeCredit": {
+          "label": "Fee credit"
         }
       },
       "pay": {

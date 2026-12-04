@@ -1197,7 +1197,12 @@
         "credit": {
           "body": "Ganancias de pagos con tarjeta que guardamos para usted. Las comisiones de futuras mudanzas en efectivo se descuentan primero de aquí."
         },
-        "helper": "Una mudanza en efectivo suma su comisión de la plataforma a su saldo, con vencimiento en 24 horas (si sigue sin pagar, las mudanzas se pausan); una mudanza con tarjeta suma sus ganancias."
+        "helper": "Una mudanza en efectivo suma su comisión de la plataforma a su saldo, con vencimiento en 24 horas (si sigue sin pagar, las mudanzas se pausan); una mudanza con tarjeta suma sus ganancias.",
+        "feeCredit": {
+          "label": "Crédito de tarifas",
+          "body": "Paga automáticamente tus próximas tarifas de plataforma. No se paga en efectivo.",
+          "extra": "Además, {{amount}} de crédito para tus próximas tarifas de plataforma"
+        }
       },
       "history": {
         "title": "Historial del saldo",
@@ -1230,6 +1235,9 @@
         },
         "charge": {
           "label": "Cargo"
+        },
+        "feeCredit": {
+          "label": "Crédito de tarifas"
         }
       },
       "pay": {

@@ -202,6 +202,10 @@
     "paid": {
       "title": "Platformkosten betaald",
       "body": "We hebben {{amount}} {{currency}} ontvangen. Uw platformsaldo is vereffend en u kunt weer verhuizingen ontvangen."
+    },
+    "creditGranted": {
+      "title": "Tegoed voor kosten ontvangen",
+      "body": "Je hebt {{amount}} {{currency}} tegoed ontvangen. Hiermee worden je volgende platformkosten betaald."
     }
   },
   "call": {

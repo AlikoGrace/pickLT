@@ -1209,7 +1209,12 @@
         "credit": {
           "body": "Zarobki z płatności kartą przechowywane przez PickLte. Opłaty platformy za kolejne przeprowadzki gotówkowe są najpierw z nich potrącane."
         },
-        "helper": "Przeprowadzka opłacona gotówką dodaje do salda opłatę platformy, płatną w ciągu 24 godzin (jeśli pozostanie nieopłacona, zlecenia zostaną wstrzymane); opłacona kartą dodaje zarobki."
+        "helper": "Przeprowadzka opłacona gotówką dodaje do salda opłatę platformy, płatną w ciągu 24 godzin (jeśli pozostanie nieopłacona, zlecenia zostaną wstrzymane); opłacona kartą dodaje zarobki.",
+        "feeCredit": {
+          "label": "Kredyt na opłaty",
+          "body": "Automatycznie opłaca Twoje kolejne opłaty platformy. Nie jest wypłacany.",
+          "extra": "Do tego {{amount}} kredytu na kolejne opłaty platformy"
+        }
       },
       "history": {
         "title": "Historia salda",
@@ -1242,6 +1247,9 @@
         },
         "charge": {
           "label": "Obciążenie"
+        },
+        "feeCredit": {
+          "label": "Kredyt na opłaty"
         }
       },
       "pay": {

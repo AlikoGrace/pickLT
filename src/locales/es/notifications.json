@@ -202,6 +202,10 @@
     "paid": {
       "title": "Comisiones de la plataforma pagadas",
       "body": "Hemos recibido {{amount}} {{currency}}. Tu saldo con la plataforma está liquidado y puedes volver a recibir mudanzas."
+    },
+    "creditGranted": {
+      "title": "Crédito de tarifas añadido",
+      "body": "Has recibido {{amount}} {{currency}} de crédito. Pagará tus próximas tarifas de plataforma."
     }
   },
   "call": {

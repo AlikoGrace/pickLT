@@ -202,6 +202,10 @@
     "paid": {
       "title": "Plattformgebühren bezahlt",
       "body": "Wir haben {{amount}} {{currency}} erhalten. Ihr Plattformsaldo ist ausgeglichen und Sie können wieder Aufträge erhalten."
+    },
+    "creditGranted": {
+      "title": "Gebührenguthaben erhalten",
+      "body": "Sie haben {{amount}} {{currency}} Guthaben erhalten. Damit werden Ihre nächsten Plattformgebühren bezahlt."
     }
   },
   "call": {

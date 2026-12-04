@@ -1197,7 +1197,12 @@
         "credit": {
           "body": "Revenus des paiements par carte conservés pour vous. Les frais de plateforme des prochains déménagements en espèces y sont imputés en premier."
         },
-        "helper": "Un déménagement payé en espèces ajoute ses frais de plateforme à votre solde, à régler sous 24 heures. S’ils restent impayés, les déménagements sont suspendus ; un déménagement payé par carte y ajoute vos revenus."
+        "helper": "Un déménagement payé en espèces ajoute ses frais de plateforme à votre solde, à régler sous 24 heures. S’ils restent impayés, les déménagements sont suspendus ; un déménagement payé par carte y ajoute vos revenus.",
+        "feeCredit": {
+          "label": "Crédit de frais",
+          "body": "Il règle automatiquement vos prochains frais de plateforme. Il n’est pas versé.",
+          "extra": "Plus {{amount}} de crédit pour vos prochains frais de plateforme"
+        }
       },
       "history": {
         "title": "Historique du solde",
@@ -1230,6 +1235,9 @@
         },
         "charge": {
           "label": "Débit"
+        },
+        "feeCredit": {
+          "label": "Crédit de frais"
         }
       },
       "pay": {
