@@ -70,17 +70,20 @@ export function subscribeToConversation(
   })
 }
 
-/** Mark what the caller received as read. Best effort, row by row. */
-export async function markConversationRead(moveId: string, authId: string): Promise<void> {
-  const res = await databases.listDocuments(DATABASE_ID, MESSAGES_COLLECTION, [
-    Query.equal('moveId', moveId),
-    Query.equal('recipientId', authId),
-    Query.equal('isRead', false),
-    Query.limit(PAGE_LIMIT),
-  ])
-  await Promise.all(
-    res.documents.map((doc) =>
-      databases.updateDocument(DATABASE_ID, MESSAGES_COLLECTION, doc.$id, { isRead: true }).catch(() => undefined),
-    ),
-  )
+/**
+ * Mark what the caller received as read, through `sendmessage` (`markRead`):
+ * message rows are read-only for both parties (pickltmobile plan auth/6). The
+ * function takes the reader from the session. Best effort.
+ */
+export async function markConversationRead(moveId: string, _authId?: string): Promise<void> {
+  await functions
+    .createExecution({
+      functionId: SEND_MESSAGE_FUNCTION,
+      body: JSON.stringify({ action: 'markRead', moveId }),
+      async: false,
+      xpath: '/',
+      method: ExecutionMethod.POST,
+      headers: { 'content-type': 'application/json' },
+    })
+    .catch(() => undefined)
 }

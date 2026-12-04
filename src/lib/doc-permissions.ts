@@ -27,13 +27,14 @@ function compact(perms: (string | null)[]): string[] {
   return perms.filter((p): p is string => !!p)
 }
 
-/** `users` — owner reads/updates/deletes their own row; nobody else. */
+/**
+ * `users`: the owner reads their own row and nothing else. The row carries the
+ * account's role (`userType`, `adminStatus`), so its owner must not be able to
+ * write it (plan pickltmobile `auth/5`, F1). Every write goes through a server
+ * route or a function with the API key.
+ */
 export function userDocPermissions(authId: string): string[] {
-  return [
-    Permission.read(Role.user(authId)),
-    Permission.update(Role.user(authId)),
-    Permission.delete(Role.user(authId)),
-  ]
+  return [Permission.read(Role.user(authId))]
 }
 
 /**

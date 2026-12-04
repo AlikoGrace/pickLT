@@ -8,6 +8,7 @@ import {
   quantityTooHighBody,
   serializeBasket,
 } from './basket.js';
+import { bookerRefusal } from './booker-gate.js';
 import { resolveMoveCountry, scopeLockViolation, warnIfNoMapboxToken } from './move-country.js';
 import { cardPaymentsAvailable, catalogForMarket, loadMarketCurrency } from './market-currency.js';
 import {
@@ -154,6 +155,22 @@ export default async ({ req, res, log, error }) => {
 
     if (!clientId) {
       return res.json({ error: 'clientId is required', fnCode: 'generic.badRequest' }, 400);
+    }
+
+    // The booking is the caller's own (plan auth/6). `clientId` used to be
+    // taken from the body as it came, so any signed-in user could create a
+    // move in somebody else's name.
+    const callerId = req.headers['x-appwrite-user-id'] ?? null;
+    if (!callerId) return res.json({ error: 'Unauthenticated', fnCode: 'api.unauthorized' }, 401);
+    if (callerId !== clientId) {
+      log(`createmove: refused, caller ${callerId} is not client ${clientId}`);
+      return res.json({ error: 'Forbidden', fnCode: 'api.forbidden' }, 403);
+    }
+    // Only client accounts book.
+    const refusal = await bookerRefusal(databases, DATABASE_ID, USERS_COLLECTION, callerId);
+    if (refusal) {
+      log(`createmove: refused (${refusal.body.fnCode}) for ${callerId}`);
+      return res.json(refusal.body, refusal.status);
     }
 
     // The catalog feeds both the classification and the quote, so it is read

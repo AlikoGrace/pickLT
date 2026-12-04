@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/appwrite-server'
 import { APPWRITE, PLATFORM_TZ } from '@/lib/constants'
 import { getSessionUserId } from '@/lib/auth-session'
+import { bookerRefusal } from '@/lib/booker-gate'
 import { asText, asTextArray } from '@/lib/move-normalizers'
 import { movePermissions, moveRequestPermissions } from '@/lib/doc-permissions'
 import { directAssignmentBlock } from '@/lib/mover-gates'
@@ -60,6 +61,12 @@ export async function POST(req: NextRequest) {
     const userId = await getSessionUserId()
     if (!userId) {
       return NextResponse.json({ error: t('errors:auth.unauthorized') }, { status: 401 })
+    }
+
+    // Only client accounts book (pickltmobile plan auth/6).
+    const refusal = await bookerRefusal(createAdminClient().databases, userId)
+    if (refusal) {
+      return NextResponse.json({ error: t(`errors:${refusal}`), code: refusal }, { status: 403 })
     }
 
     const body = await req.json()

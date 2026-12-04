@@ -362,3 +362,36 @@ describe.each([
     expect(moveWrite()).toBeDefined()
   })
 })
+
+// Only client accounts book (pickltmobile plan auth/6).
+describe('booker gate', () => {
+  const asRole = (userType: string | null) =>
+    db.getDocument.mockImplementation(async (_d: string, col: string) => {
+      if (col === 'mover_profiles') return mover
+      if (col === 'users') return { countryCode: 'DE', userType }
+      throw new Error(`unexpected ${col}`)
+    })
+  const post = (body: object) =>
+    new Request('http://x', { method: 'POST', body: JSON.stringify(body) }) as unknown as Parameters<typeof createInstant>[0]
+
+  it.each([
+    ['mover', 'auth.registeredAsMover'],
+    ['admin', 'auth.adminAccount'],
+  ])('a %s session cannot book on either route', async (role, code) => {
+    asRole(role)
+    for (const route of [createInstant, createScheduled]) {
+      const res = await route(post({}))
+      expect(res.status).toBe(403)
+      expect((await res.json()).code).toBe(code)
+    }
+    expect(db.createDocument).not.toHaveBeenCalled()
+  })
+
+  it('a client, and a legacy row without a role, get past the gate', async () => {
+    for (const role of ['client', null]) {
+      asRole(role)
+      const res = await createScheduled(post({}))
+      expect(res.status).not.toBe(403)
+    }
+  })
+})
