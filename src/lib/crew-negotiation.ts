@@ -41,9 +41,15 @@ export type CrewNegotiationError =
   | 'crewNegotiation.oneCounter'
   | 'generic.badRequest'
 
-/** The crew sizes the client may ask for: the floor up to one below the mover's crew. */
+/**
+ * The smallest crew a client may ask for (owner 2026-12-04): never fewer than
+ * two people, even when the items alone need one.
+ */
+export const MIN_ASK_CREW = 2
+
+/** The crew sizes the client may ask for: the floor (at least `MIN_ASK_CREW`) up to one below the mover's crew. */
 export function askableCrews(floorCrew: unknown, moverCrew: unknown): number[] {
-  const floor = Math.max(1, Math.floor(Number(floorCrew) || 1))
+  const floor = Math.max(MIN_ASK_CREW, Math.floor(Number(floorCrew) || 1))
   const top = Math.floor(Number(moverCrew))
   if (!Number.isFinite(top)) return []
   const out: number[] = []

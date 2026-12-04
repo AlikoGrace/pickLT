@@ -515,7 +515,7 @@ describe('crew negotiation (plan crew/3, web port)', () => {
     const high = await promptFromFive()
     session.userId = 'client_1'
     const opts = await (await post(clientCrew, { moveId: 'move_1', action: 'options' })).json()
-    expect(opts.options.map((o: Doc) => o.crew)).toEqual([1, 2, 3])
+    expect(opts.options.map((o: Doc) => o.crew)).toEqual([2, 3])
     for (const o of opts.options) expect(o.total).toBeLessThan(high)
     const ask = await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 3 })).json()
     expect(ask.ok).toBe(true)
@@ -535,19 +535,21 @@ describe('crew negotiation (plan crew/3, web port)', () => {
   it('counter then client accepts; only one counter; range and owner refusals', async () => {
     await promptFromFive()
     session.userId = 'client_1'
-    await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 1 })
-    expect((await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 2 })).json()).fnCode).toBe('crewNegotiation.notOpen')
+    // Never below two people (owner 2026-12-04).
+    expect((await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 1 })).json()).fnCode).toBe('crewNegotiation.outOfRange')
+    await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 2 })
+    expect((await (await post(clientCrew, { moveId: 'move_1', action: 'ask', crew: 3 })).json()).fnCode).toBe('crewNegotiation.notOpen')
     as('mid')
     expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'accept' })).json()).fnCode).toBe('request.notOwned')
     as('far')
     expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 5 })).json()).fnCode).toBe('crewNegotiation.outOfRange')
-    const counter = await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 2 })).json()
+    const counter = await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 3 })).json()
     expect(counter.ok).toBe(true)
-    expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 3 })).json()).fnCode).toBe('crewNegotiation.notOpen')
+    expect((await (await post(moverCrew, { negotiationId: neg().$id, action: 'answer', decision: 'counter', crew: 4 })).json()).fnCode).toBe('crewNegotiation.notOpen')
     session.userId = 'client_1'
     const res = await (await post(clientCrew, { moveId: 'move_1', action: 'respond', decision: 'accept' })).json()
-    expect(res).toMatchObject({ ok: true, crew: 2 })
-    expect(move()).toMatchObject({ moverProfileId: 'p_far', estimatedPrice: priceAt(2).total, crewSize: '2' })
+    expect(res).toMatchObject({ ok: true, crew: 3 })
+    expect(move()).toMatchObject({ moverProfileId: 'p_far', estimatedPrice: priceAt(3).total, crewSize: '3' })
   })
 
   it('mover declines: the higher price is back with the client; original confirms it through offer-decision', async () => {
