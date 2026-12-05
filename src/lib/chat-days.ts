@@ -50,7 +50,9 @@ export function withDayDividers<M extends DayMessage>(
   for (const message of messages) {
     const at = messageTime(message)
     if (!Number.isNaN(at.getTime()) && (!last || !sameLocalDay(last, at))) {
-      const key = `day-${at.getFullYear()}-${at.getMonth() + 1}-${at.getDate()}`
+      // Keyed by the message it stands before: rows are ordered by when they were
+      // written, a call belongs to when it was placed, so a day can come up twice.
+      const key = `day-${at.getFullYear()}-${at.getMonth() + 1}-${at.getDate()}-${message.$id}`
       items.push({ type: 'day', key, label: dayLabel(t, at, now) })
       last = at
     }

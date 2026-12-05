@@ -31,6 +31,7 @@ import {
 import { formatDateWith, formatDistanceKm, formatDurationHm, formatMoney, formatPercent } from '@/lib/format'
 import PriceBreakdown from '@/components/PriceBreakdown'
 import { moveCurrency } from '@/lib/currency'
+import ClientIdentity from '@/components/mover/ClientIdentity'
 import CallInAppButton from '@/components/calls/CallInAppButton'
 import MoveChatButton from '@/components/chat/MoveChatButton'
 import ReportMenu from '@/components/reports/ReportMenu'
@@ -1037,6 +1038,12 @@ export default function MoverMoveDetailsPage() {
               <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-4">
                 {t('web:mover.clientContact.title')}
               </h3>
+              {contactInfo?.fullName && (
+                <ClientIdentity
+                  moveId={isAssignedMover && !clientDeleted ? moveDocId : null}
+                  name={displayNameOf(contactInfo.fullName, t('common:user.deleted.label'), contactInfo.fullName)}
+                />
+              )}
               {/* In-app call to the client — assigned mover, open move only */}
               <CallInAppButton
                 moveId={moveDocId}
@@ -1055,12 +1062,6 @@ export default function MoverMoveDetailsPage() {
                 fallbackName={t('web:call.party.client')}
                 className="mb-4 w-full"
               />
-              {contactInfo?.fullName && (
-                <InfoRow
-                  label={t('common:field.name.label')}
-                  value={displayNameOf(contactInfo.fullName, t('common:user.deleted.label'), contactInfo.fullName)}
-                />
-              )}
               {/* No phone number or email (calls plan 4 in pickltmobile): the client is
                   reached through the in-app call, which keeps the job on PickLte. */}
               {contactInfo?.notesForMovers && (

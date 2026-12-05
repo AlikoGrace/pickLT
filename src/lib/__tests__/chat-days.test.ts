@@ -42,6 +42,15 @@ describe('withDayDividers', () => {
     expect(withDayDividers(t, [call], now)[0]).toMatchObject({ type: 'day', label: 'common:date.yesterday.label' })
   })
 
+  test('a day that comes up twice gets two dividers with different keys', () => {
+    // A call placed late on the 5th, its row written on the 6th between two messages of the 6th.
+    const call = msg('call', at(2026, 9, 6, 0), new Date(2026, 9, 5, 23, 58).toISOString())
+    const items = withDayDividers(t, [msg('a', at(2026, 9, 6, 0)), call, msg('b', at(2026, 9, 6, 0))], now)
+    const keys = items.map((i) => i.key)
+    expect(items.filter((i) => i.type === 'day')).toHaveLength(3)
+    expect(new Set(keys).size).toBe(keys.length)
+  })
+
   test('an unreadable time gets no divider; empty conversation gives nothing', () => {
     expect(withDayDividers(t, [msg('x', 'not a date')], now)).toEqual([{ type: 'message', key: 'x', message: msg('x', 'not a date') }])
     expect(withDayDividers(t, [], now)).toEqual([])
