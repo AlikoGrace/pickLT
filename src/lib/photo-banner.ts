@@ -11,6 +11,7 @@ export const BANNER_PHOTOS = {
   vehicleOwned: '/images/banners/vehicle-owned.jpg',
   vehicleRental: '/images/banners/vehicle-rental.jpg',
   feePayment: '/images/banners/fee-payment.jpg',
+  vettingResidence: '/images/banners/vetting-residence.jpg',
 } as const
 
 export type BannerPhoto = keyof typeof BANNER_PHOTOS

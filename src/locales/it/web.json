@@ -1521,7 +1521,7 @@
       "today": "Oggi: {{worked}} su {{limit}}",
       "left": "Ancora {{remaining}} oggi",
       "reached": "Hai raggiunto il tempo di lavoro di oggi ({{limit}}). Indicato solo a titolo informativo.",
-      "hint": "Il tempo online e il tempo su un incarico contano una sola volta. Il contatore si azzera a mezzanotte, ora tedesca.",
+      "hint": "Conta solo il tempo su un trasloco: dall'avvio del percorso alla fine dello scarico. Il contatore si azzera a mezzanotte, ora tedesca.",
       "helpCta": "Come viene contato il tempo di lavoro"
     },
     "myMoves": {

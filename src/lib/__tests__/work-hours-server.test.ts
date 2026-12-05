@@ -151,8 +151,11 @@ describe('touchWorkDay (web) writes what the function writes', () => {
   })
 
   it('touchWorkDayForUser finds the profile by the auth id', async () => {
-    const { databases, store } = fakeDb({ profiles: [{ $id: 'p1', userId: 'u1', isOnline: false }], moves: [] })
-    const out = await touchWorkDayForUser(databases, 'u1', { isOnline: true, nowMs: NOW, config: WORK_HOURS_DEFAULT_CONFIG })
+    const { databases, store } = fakeDb({
+      profiles: [{ $id: 'p1', userId: 'u1', isOnline: false }],
+      moves: [{ $id: 'm1', moverProfileId: 'p1', status: 'in_transit', moveCategory: 'instant' }],
+    })
+    const out = await touchWorkDayForUser(databases, 'u1', { nowMs: NOW, config: WORK_HOURS_DEFAULT_CONFIG })
     expect(out.ok).toBe(true)
     expect(store.profiles[0]).toMatchObject({ workOpenSince: iso(NOW) })
     await expect(touchWorkDayForUser(databases, 'nobody', { nowMs: NOW })).resolves.toEqual({ ok: false, reason: 'error' })

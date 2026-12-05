@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: 'Hoe wordt mijn werktijd geteld?',
             answer: [
-              'Werktijd is de tijd dat u online bent plus de tijd dat u met een opdracht bezig bent, één keer geteld als die twee samenvallen. Een werkdag heeft 8 uur, en het dashboard toont hoeveel u daarvan al heeft gebruikt. De teller begint om middernacht (Duitse tijd) opnieuw. Tijd online telt ook mee terwijl u op aanvragen wacht, dus ga offline als u pauze neemt. Voorlopig wordt de limiet alleen ter informatie getoond.',
+              'Werktijd is de tijd waarin u actief een verhuizing uitvoert: vanaf het starten van de route tot het uitladen klaar is. Tijd online terwijl u op aanvragen wacht, telt niet mee. Een werkdag heeft 8 uur, en het dashboard laat zien hoeveel u daarvan hebt gebruikt. De teller begint om middernacht (Duitse tijd) opnieuw. Voorlopig wordt de limiet alleen ter informatie getoond.',
             ],
           },
           {

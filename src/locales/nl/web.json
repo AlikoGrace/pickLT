@@ -1521,7 +1521,7 @@
       "today": "Vandaag: {{worked}} van {{limit}}",
       "left": "Nog {{remaining}} vandaag",
       "reached": "Je hebt de werktijd van vandaag ({{limit}}) bereikt. Alleen ter informatie.",
-      "hint": "Tijd online en tijd bij een opdracht tellen één keer. De teller begint om middernacht (Duitse tijd) opnieuw.",
+      "hint": "Alleen tijd bij een verhuizing telt: vanaf het starten van de route tot het uitladen klaar is. De teller begint om middernacht (Duitse tijd) opnieuw.",
       "helpCta": "Zo wordt werktijd geteld"
     },
     "myMoves": {

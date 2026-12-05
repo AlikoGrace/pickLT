@@ -1521,7 +1521,7 @@
       "today": "Bugün: {{worked}} / {{limit}}",
       "left": "Bugün {{remaining}} kaldı",
       "reached": "Bugünkü çalışma süresine ({{limit}}) ulaştınız. Yalnızca bilgi amaçlıdır.",
-      "hint": "Çevrimiçi süre ve bir işteki süre tek kez sayılır. Sayaç Almanya saatiyle gece yarısı sıfırlanır.",
+      "hint": "Yalnızca taşınmadaki süre sayılır: rotayı başlatmanızdan boşaltmanın bitmesine kadar. Sayaç Almanya saatiyle gece yarısı sıfırlanır.",
       "helpCta": "Çalışma süresi nasıl hesaplanır"
     },
     "myMoves": {

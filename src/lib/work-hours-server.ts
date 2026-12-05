@@ -81,6 +81,12 @@ export async function loadWorkHoursConfig(databases: WorkHoursDb): Promise<WorkH
   }
 }
 
+/**
+ * Statuses in which a move is under way and its time is working time: from
+ * starting the route to the end of unloading (same list as `work-hours.js`).
+ */
+export const WORK_ACTIVE_STATUSES = ['mover_en_route', 'mover_arrived', 'loading', 'in_transit', 'arrived_destination', 'unloading'] as const
+
 export interface TouchOptions {
   nowMs?: number
   tz?: string
@@ -112,19 +118,16 @@ export async function touchWorkDay(databases: WorkHoursDb, moverProfileId: strin
   const tz = opts.tz || PLATFORM_TZ
   try {
     const profile = await databases.getDocument(db, profiles, moverProfileId)
-    const isOnline = typeof opts.isOnline === 'boolean' ? opts.isOnline : profile.isOnline === true
     const state = stateFromSnapshot(profile, nowMs, tz)
 
-    let onJob = false
-    if (!isOnline) {
-      const live = await databases.listDocuments(db, APPWRITE.COLLECTIONS.MOVES, [
-        Query.equal('moverProfileId', moverProfileId),
-        Query.equal('status', [...TRACKED_STATUSES]),
-        Query.limit(10),
-      ])
-      onJob = live.documents.some((m) => m.$id !== opts.excludeMoveId && isOnJob(m, nowMs, tz))
-    }
-    const working = isWorking({ isOnline, onJob })
+    // Always looked up: being online says nothing about working any more.
+    const live = await databases.listDocuments(db, APPWRITE.COLLECTIONS.MOVES, [
+      Query.equal('moverProfileId', moverProfileId),
+      Query.equal('status', [...WORK_ACTIVE_STATUSES]),
+      Query.limit(10),
+    ])
+    const onJob = live.documents.some((m) => m.$id !== opts.excludeMoveId)
+    const working = isWorking({ onJob })
     const config = opts.config ?? (await loadWorkHoursConfig(databases))
     const result = accrue(state, working, nowMs, tz)
     const today = result.days[result.days.length - 1]

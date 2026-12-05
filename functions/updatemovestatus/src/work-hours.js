@@ -145,9 +145,14 @@ export function splitByServiceDay(fromMs, toMs, tz = DEFAULT_WORK_TZ) {
     return out;
 }
 // ── Accrual ─────────────────────────────────────────────────────────────────
-/** Working means online, or on a job (`isOnJob` of `mover-position`), counted once. */
+/**
+ * Working means actively on a job: a move under way, from starting the route
+ * to the end of unloading (owner 2026-12-05). Being online and waiting for
+ * work is not working time, nor is an accepted move not yet started or a
+ * finished one waiting for payment. `isOnline` is accepted and ignored.
+ */
 export function isWorking(input) {
-    return !!input && (input.isOnline === true || input.onJob === true);
+    return !!input && input.onJob === true;
 }
 function parseMs(value) {
     if (typeof value !== 'string' || value.trim() === '')
@@ -286,6 +291,20 @@ export const WORK_TRACKED_STATUSES = [
     'paid',
 ];
 
+/**
+ * Statuses in which a move is under way and its time is working time: from
+ * starting the route to the end of unloading. Not `mover_accepted` (not yet
+ * started) and not `awaiting_payment` / `paid` (the work is done).
+ */
+export const WORK_ACTIVE_STATUSES = [
+    'mover_en_route',
+    'mover_arrived',
+    'loading',
+    'in_transit',
+    'arrived_destination',
+    'unloading',
+];
+
 /** The `work_hours` config row; defaults (never enforcing) when it cannot be read. */
 export async function loadWorkHoursConfig({ databases, Query, databaseId, collectionId, error }) {
     try {
@@ -350,26 +369,24 @@ export async function touchWorkDay(ctx, moverProfileId, opts) {
         const profile = options.profile && options.profile.$id === moverProfileId
             ? options.profile
             : await ctx.databases.getDocument(ctx.databaseId, ctx.profilesCollection, moverProfileId);
-        const isOnline = typeof options.isOnline === 'boolean' ? options.isOnline : profile.isOnline === true;
         const state = stateFromSnapshot(profile, nowMs, tz);
 
+        // Always looked up: being online says nothing about working any more.
         let onJob = false;
-        if (!isOnline) {
-            if (ctx.movesCollection && ctx.Query && typeof ctx.isOnJob === 'function') {
-                const live = await ctx.databases.listDocuments(ctx.databaseId, ctx.movesCollection, [
-                    ctx.Query.equal('moverProfileId', moverProfileId),
-                    ctx.Query.equal('status', Array.isArray(ctx.trackedStatuses) ? ctx.trackedStatuses : WORK_TRACKED_STATUSES),
-                    ctx.Query.limit(10),
-                ]);
-                onJob = live.documents.some((m) => m.$id !== options.excludeMoveId && ctx.isOnJob(m, nowMs, tz));
-            }
-            else {
-                // Cannot tell: keep a running segment running rather than lose time.
-                onJob = state.openSince != null;
-                report('work-hours: moves unreadable, running segment kept');
-            }
+        if (ctx.movesCollection && ctx.Query) {
+            const live = await ctx.databases.listDocuments(ctx.databaseId, ctx.movesCollection, [
+                ctx.Query.equal('moverProfileId', moverProfileId),
+                ctx.Query.equal('status', WORK_ACTIVE_STATUSES),
+                ctx.Query.limit(10),
+            ]);
+            onJob = live.documents.some((m) => m.$id !== options.excludeMoveId);
         }
-        const working = isWorking({ isOnline, onJob });
+        else {
+            // Cannot tell: keep a running segment running rather than lose time.
+            onJob = state.openSince != null;
+            report('work-hours: moves unreadable, running segment kept');
+        }
+        const working = isWorking({ onJob });
         const config = ctx.config || (await loadWorkHoursConfig({
             databases: ctx.databases,
             Query: ctx.Query,

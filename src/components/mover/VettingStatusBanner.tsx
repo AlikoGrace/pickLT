@@ -7,7 +7,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { formatDate } from '@/lib/format'
-import { BANNER_CARD, BANNER_STRIP } from '@/lib/photo-banner'
+import { BANNER_CARD, BANNER_STRIP, photoBannerStyle } from '@/lib/photo-banner'
 import type { VettingPrompt } from '@/lib/vetting'
 import { DOCUMENTS_HREF, residenceBanner } from '@/lib/vetting-form'
 
@@ -55,11 +55,11 @@ export default function VettingStatusBanner({ prompt, gateActive, gateFrom, reje
       <div
         className={clsx(
           BANNER_CARD,
-          'bg-[#0A0F19]',
           tone === 'red' && 'border-red-500',
           tone === 'orange' && 'border-orange-400',
           tone === 'amber' && 'border-amber-400',
         )}
+        style={photoBannerStyle('vettingResidence')}
       >
         <button
           type="button"

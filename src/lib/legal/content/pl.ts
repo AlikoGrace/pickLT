@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: 'Jak liczony jest mój czas pracy?',
             answer: [
-              'Czas pracy to czas, w którym są Państwo online, plus czas wykonywania zlecenia, liczony jeden raz, gdy oba się pokrywają. Dzień pracy ma 8 godzin, a panel pokazuje, ile z nich już Państwo wykorzystali. Licznik zeruje się o północy czasu niemieckiego. Czas online liczy się także podczas oczekiwania na zlecenia, dlatego w przerwie warto przejść w tryb offline. Na razie limit jest wyświetlany wyłącznie informacyjnie.',
+              'Czas pracy to czas, w którym aktywnie realizują Państwo przeprowadzkę: od rozpoczęcia trasy do zakończenia rozładunku. Czas online w oczekiwaniu na zlecenia się nie liczy. Dzień pracy ma 8 godzin, a panel pokazuje, ile z nich Państwo wykorzystali. Licznik zeruje się o północy czasu niemieckiego. Na razie limit jest wyświetlany wyłącznie informacyjnie.',
             ],
           },
           {

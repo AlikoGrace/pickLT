@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: 'Comment mon temps de travail est-il compté ?',
             answer: [
-              "Le temps de travail correspond au temps où vous êtes en ligne plus le temps passé en mission, compté une seule fois lorsque les deux se chevauchent. Une journée de travail compte 8 heures, et le tableau de bord indique combien vous en avez déjà utilisé. Le compteur repart à zéro à minuit, heure allemande. Le temps en ligne compte aussi pendant que vous attendez des demandes, alors passez hors ligne pendant vos pauses. Pour l'instant, la limite est affichée à titre d'information uniquement.",
+              "Le temps de travail est le temps pendant lequel vous effectuez activement un déménagement : du départ de l'itinéraire à la fin du déchargement. Le temps passé en ligne à attendre des demandes ne compte pas. Une journée de travail compte 8 heures, et le tableau de bord indique combien vous en avez utilisé. Le compteur repart à zéro à minuit, heure allemande. Pour l'instant, la limite est affichée à titre d'information uniquement.",
             ],
           },
           {

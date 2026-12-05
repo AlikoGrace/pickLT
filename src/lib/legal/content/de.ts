@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: 'Wie wird meine Arbeitszeit gezählt?',
             answer: [
-              'Arbeitszeit ist die Zeit, in der Sie online sind, plus die Zeit, in der Sie einen Auftrag ausführen. Wenn beides gleichzeitig der Fall ist, zählt die Zeit nur einmal. Ein Arbeitstag hat 8 Stunden, und das Dashboard zeigt, wie viel davon Sie schon genutzt haben. Der Zähler beginnt um Mitternacht (deutsche Zeit) neu. Auch die Zeit, in der Sie online auf Anfragen warten, zählt mit. Gehen Sie daher in Pausen offline. Vorerst wird das Limit nur zur Information angezeigt.',
+              'Arbeitszeit ist die Zeit, in der Sie aktiv einen Umzug durchführen: vom Start der Route bis zum Ende des Entladens. Die Zeit, in der Sie online auf Anfragen warten, zählt nicht. Ein Arbeitstag hat 8 Stunden, und das Dashboard zeigt, wie viel davon Sie schon genutzt haben. Der Zähler beginnt um Mitternacht (deutsche Zeit) neu. Vorerst wird das Limit nur zur Information angezeigt.',
             ],
           },
           {

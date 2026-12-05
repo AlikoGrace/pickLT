@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: '¿Cómo se cuenta mi tiempo de trabajo?',
             answer: [
-              'El tiempo de trabajo es el tiempo que está en línea más el tiempo que está en un trabajo, contado una sola vez cuando ambos coinciden. Una jornada tiene 8 horas, y el panel muestra cuántas ha usado ya. El contador se reinicia a medianoche, hora alemana. El tiempo en línea cuenta también mientras espera solicitudes, así que desconéctese cuando haga una pausa. Por ahora, el límite se muestra solo a título informativo.',
+              'El tiempo de trabajo es el tiempo en que realiza activamente una mudanza: desde que inicia la ruta hasta que termina la descarga. El tiempo en línea mientras espera solicitudes no cuenta. Una jornada tiene 8 horas, y el panel muestra cuántas ha usado ya. El contador se reinicia a medianoche, hora alemana. Por ahora el límite se muestra solo a título informativo.',
             ],
           },
           {

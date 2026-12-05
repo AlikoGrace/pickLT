@@ -208,9 +208,14 @@ export function splitByServiceDay(fromMs: number, toMs: number, tz: string = DEF
 
 // ── Accrual ─────────────────────────────────────────────────────────────────
 
-/** Working means online, or on a job (`isOnJob` of `mover-position`), counted once. */
+/**
+ * Working means actively on a job: a move under way, from starting the route
+ * to the end of unloading (owner 2026-12-05). Being online and waiting for
+ * work is not working time, nor is an accepted move not yet started or a
+ * finished one waiting for payment. `isOnline` is accepted and ignored.
+ */
 export function isWorking(input: { isOnline?: boolean | null; onJob?: boolean | null } | null | undefined): boolean {
-  return !!input && (input.isOnline === true || input.onJob === true);
+  return !!input && input.onJob === true;
 }
 
 function parseMs(value: unknown): number | null {

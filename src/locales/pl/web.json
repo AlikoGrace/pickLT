@@ -1537,7 +1537,7 @@
       "today": "Dzisiaj: {{worked}} z {{limit}}",
       "left": "Dzisiaj zostało jeszcze {{remaining}}",
       "reached": "Osiągnięto dzisiejszy czas pracy ({{limit}}). Wyświetlane wyłącznie informacyjnie.",
-      "hint": "Czas online i czas przy zleceniu liczą się jeden raz. Licznik zeruje się o północy czasu niemieckiego.",
+      "hint": "Liczy się tylko czas przeprowadzki: od rozpoczęcia trasy do zakończenia rozładunku. Licznik zeruje się o północy czasu niemieckiego.",
       "helpCta": "Jak liczony jest czas pracy"
     },
     "myMoves": {

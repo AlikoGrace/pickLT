@@ -515,7 +515,7 @@ const content: LegalContent = {
             id: 'hours',
             question: 'Come viene contato il mio tempo di lavoro?',
             answer: [
-              'Il tempo di lavoro è il tempo in cui è online più il tempo in cui svolge un incarico, contato una sola volta quando i due si sovrappongono. Una giornata di lavoro ha 8 ore e la dashboard mostra quante ne ha già usate. Il contatore si azzera a mezzanotte, ora tedesca. Il tempo online conta anche mentre attende richieste, quindi vada offline quando fa una pausa. Per ora il limite è indicato solo a titolo informativo.',
+              "Il tempo di lavoro è il tempo in cui svolge attivamente un trasloco: dall'avvio del percorso alla fine dello scarico. Il tempo online in attesa di richieste non conta. Una giornata di lavoro ha 8 ore e la dashboard mostra quante ne ha già usate. Il contatore si azzera a mezzanotte, ora tedesca. Per ora il limite è mostrato solo a titolo informativo.",
             ],
           },
           {

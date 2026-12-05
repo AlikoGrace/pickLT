@@ -1521,7 +1521,7 @@
       "today": "Aujourd'hui : {{worked}} sur {{limit}}",
       "left": "Encore {{remaining}} aujourd'hui",
       "reached": "Vous avez atteint le temps de travail du jour ({{limit}}). Affiché à titre d'information uniquement.",
-      "hint": "Le temps en ligne et le temps en mission comptent une seule fois. Le compteur repart à zéro à minuit, heure allemande.",
+      "hint": "Seul le temps passé sur un déménagement compte : du départ de l'itinéraire à la fin du déchargement. Le compteur repart à zéro à minuit, heure allemande.",
       "helpCta": "Comment le temps de travail est compté"
     },
     "myMoves": {
