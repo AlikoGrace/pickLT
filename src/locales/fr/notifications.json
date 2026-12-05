@@ -335,5 +335,11 @@
       "title": "Demande d’équipe close",
       "body": "Pas de réponse à temps pour le déménagement {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Quelqu'un s'est inscrit avec votre code",
+      "body": "Vous recevrez votre récompense dès que la personne remplit les conditions."
+    }
   }
 }

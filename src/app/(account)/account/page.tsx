@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/context/auth'
 import DeleteAccountSection from '@/components/DeleteAccountSection'
+import InviteSection from '@/components/InviteSection'
 import CameraCaptureModal from '@/components/CameraCaptureModal'
 import { account } from '@/lib/appwrite'
 import { compressImage } from '@/utils/compressImage'
@@ -491,6 +492,9 @@ export default function AccountPage() {
           </div>
         ))}
       </div>
+
+      {/* Invite friends (plan referrals/3): the client's own referral code */}
+      <InviteSection audience="client" className="mt-8" />
 
       {/* Sign Out */}
       <button

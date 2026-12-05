@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Vrienden uitnodigen"
+    },
+    "mover": {
+      "title": "Chauffeurs aanbrengen"
+    },
+    "code": {
+      "label": "Jouw code"
+    },
+    "copy": {
+      "cta": "Code kopiëren"
+    },
+    "copied": "Code gekopieerd",
+    "share": {
+      "cta": "Delen",
+      "clientWithReward": "Ik gebruik PickLte voor mijn verhuizing. Met mijn code {{code}} krijg je {{amount}} korting op je eerste verhuizing: {{url}}",
+      "client": "Ik gebruik PickLte voor mijn verhuizing. Meld je aan met mijn code {{code}}: {{url}}",
+      "mover": "Word chauffeur bij PickLte. Meld je aan met mijn code {{code}}: {{url}}"
+    },
+    "noCampaign": "Er loopt nu geen actie. Je kunt je code toch delen.",
+    "offer": {
+      "client": "Jij krijgt {{referrer}} en je vriend krijgt {{friend}} korting op een verhuizing, zodra je vriend de eerste verhuizing heeft afgerond.",
+      "clientReferrerOnly": "Je krijgt {{referrer}} korting op een verhuizing zodra je vriend de eerste verhuizing heeft afgerond.",
+      "mover_one": "Je krijgt {{referrer}} kostentegoed zodra de aangebrachte chauffeur is geverifieerd en {{count}} verhuizing heeft afgerond.",
+      "mover_other": "Je krijgt {{referrer}} kostentegoed zodra de aangebrachte chauffeur is geverifieerd en {{count}} verhuizingen heeft afgerond.",
+      "until": "Geldig tot {{date}}."
+    },
+    "stats": {
+      "title": "Jouw aanbevelingen",
+      "joined": "Aangemeld",
+      "qualified": "Gekwalificeerd",
+      "rewarded": "Beloond"
+    },
+    "unavailable": "Je uitnodigingscode kon niet worden geladen.",
+    "retry": {
+      "cta": "Opnieuw proberen"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Aanbevelingscode (optioneel)",
+      "placeholder": "8 tekens"
+    },
+    "applied": "Aanbevelingscode toegepast.",
+    "appliedWithReward": "Aanbevelingscode toegepast. Je krijgt {{amount}} korting op je eerste verhuizing.",
+    "failed": "De aanbevelingscode kon niet worden toegepast. Je account is klaar."
+  },
+  "apply": {
+    "title": "Aanbevelingscode toepassen?",
+    "body": "Je hebt een uitnodiging geopend met de code {{code}}.",
+    "confirm": {
+      "cta": "Code toepassen"
+    },
+    "dismiss": {
+      "cta": "Niet nu"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "Je bent uitgenodigd voor PickLte",
+      "body": "Boek je verhuizing in een paar minuten en volg hem live."
+    },
+    "mover": {
+      "title": "Rijd voor PickLte",
+      "body": "Neem verhuisklussen bij jou in de buurt aan en bepaal zelf wanneer je werkt."
+    },
+    "reward": "Meld je aan met de code {{code}} en krijg {{amount}} korting op je eerste verhuizing.",
+    "plain": "Meld je aan met de code {{code}}.",
+    "signUp": {
+      "cta": "Aanmelden in de browser"
+    },
+    "openApp": {
+      "cta": "Openen in de app"
+    },
+    "invalid": {
+      "title": "Deze uitnodigingslink is niet geldig",
+      "body": "Controleer de link of vraag een nieuwe aan. Je kunt je ook zonder code aanmelden."
+    },
+    "signUpPlain": {
+      "cta": "Aanmelden"
+    }
+  }
+}

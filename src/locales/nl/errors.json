@@ -475,5 +475,14 @@
     "notOpen": "Dit ploegverzoek is niet meer open.",
     "outOfRange": "Die ploeggrootte is niet mogelijk voor deze verhuizing.",
     "oneCounter": "Er is maar één tegenvoorstel mogelijk."
+  },
+  "referral": {
+    "off": "Uitnodigingen zijn nu niet beschikbaar.",
+    "invalidCode": "Deze code bestaat niet. Controleer hem en probeer het opnieuw.",
+    "alreadyApplied": "Je hebt al een aanbevelingscode gebruikt.",
+    "wrongApp": "Deze code is voor de andere PickLte-app.",
+    "noCampaign": "Voor deze code loopt nu geen actie.",
+    "notEligible": "Deze code kan niet voor je account worden gebruikt.",
+    "noAccount": "We konden je account niet vinden. Meld je opnieuw aan."
   }
 }

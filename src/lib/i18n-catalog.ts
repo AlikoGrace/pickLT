@@ -18,6 +18,7 @@ import de_legal from '../locales/de/legal.json'
 import de_inventory from '../locales/de/inventory.json'
 import de_notifications from '../locales/de/notifications.json'
 import de_tax from '../locales/de/tax.json'
+import de_referrals from '../locales/de/referrals.json'
 import de_web from '../locales/de/web.json'
 import en_common from '../locales/en/common.json'
 import en_auth from '../locales/en/auth.json'
@@ -30,6 +31,7 @@ import en_legal from '../locales/en/legal.json'
 import en_inventory from '../locales/en/inventory.json'
 import en_notifications from '../locales/en/notifications.json'
 import en_tax from '../locales/en/tax.json'
+import en_referrals from '../locales/en/referrals.json'
 import en_web from '../locales/en/web.json'
 import fr_common from '../locales/fr/common.json'
 import fr_auth from '../locales/fr/auth.json'
@@ -42,6 +44,7 @@ import fr_legal from '../locales/fr/legal.json'
 import fr_inventory from '../locales/fr/inventory.json'
 import fr_notifications from '../locales/fr/notifications.json'
 import fr_tax from '../locales/fr/tax.json'
+import fr_referrals from '../locales/fr/referrals.json'
 import fr_web from '../locales/fr/web.json'
 import es_common from '../locales/es/common.json'
 import es_auth from '../locales/es/auth.json'
@@ -54,6 +57,7 @@ import es_legal from '../locales/es/legal.json'
 import es_inventory from '../locales/es/inventory.json'
 import es_notifications from '../locales/es/notifications.json'
 import es_tax from '../locales/es/tax.json'
+import es_referrals from '../locales/es/referrals.json'
 import es_web from '../locales/es/web.json'
 import it_common from '../locales/it/common.json'
 import it_auth from '../locales/it/auth.json'
@@ -66,6 +70,7 @@ import it_legal from '../locales/it/legal.json'
 import it_inventory from '../locales/it/inventory.json'
 import it_notifications from '../locales/it/notifications.json'
 import it_tax from '../locales/it/tax.json'
+import it_referrals from '../locales/it/referrals.json'
 import it_web from '../locales/it/web.json'
 import pl_common from '../locales/pl/common.json'
 import pl_auth from '../locales/pl/auth.json'
@@ -78,6 +83,7 @@ import pl_legal from '../locales/pl/legal.json'
 import pl_inventory from '../locales/pl/inventory.json'
 import pl_notifications from '../locales/pl/notifications.json'
 import pl_tax from '../locales/pl/tax.json'
+import pl_referrals from '../locales/pl/referrals.json'
 import pl_web from '../locales/pl/web.json'
 import nl_common from '../locales/nl/common.json'
 import nl_auth from '../locales/nl/auth.json'
@@ -90,6 +96,7 @@ import nl_legal from '../locales/nl/legal.json'
 import nl_inventory from '../locales/nl/inventory.json'
 import nl_notifications from '../locales/nl/notifications.json'
 import nl_tax from '../locales/nl/tax.json'
+import nl_referrals from '../locales/nl/referrals.json'
 import nl_web from '../locales/nl/web.json'
 import tr_common from '../locales/tr/common.json'
 import tr_auth from '../locales/tr/auth.json'
@@ -102,6 +109,7 @@ import tr_legal from '../locales/tr/legal.json'
 import tr_inventory from '../locales/tr/inventory.json'
 import tr_notifications from '../locales/tr/notifications.json'
 import tr_tax from '../locales/tr/tax.json'
+import tr_referrals from '../locales/tr/referrals.json'
 import tr_web from '../locales/tr/web.json'
 
 import { DEFAULT_LOCALE, LOCALES, type Locale } from './i18n-config'
@@ -120,6 +128,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: de_inventory,
     notifications: de_notifications,
     tax: de_tax,
+    referrals: de_referrals,
     web: de_web,
   },
   en: {
@@ -134,6 +143,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: en_inventory,
     notifications: en_notifications,
     tax: en_tax,
+    referrals: en_referrals,
     web: en_web,
   },
   fr: {
@@ -148,6 +158,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: fr_inventory,
     notifications: fr_notifications,
     tax: fr_tax,
+    referrals: fr_referrals,
     web: fr_web,
   },
   es: {
@@ -162,6 +173,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: es_inventory,
     notifications: es_notifications,
     tax: es_tax,
+    referrals: es_referrals,
     web: es_web,
   },
   it: {
@@ -176,6 +188,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: it_inventory,
     notifications: it_notifications,
     tax: it_tax,
+    referrals: it_referrals,
     web: it_web,
   },
   pl: {
@@ -190,6 +203,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: pl_inventory,
     notifications: pl_notifications,
     tax: pl_tax,
+    referrals: pl_referrals,
     web: pl_web,
   },
   nl: {
@@ -204,6 +218,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: nl_inventory,
     notifications: nl_notifications,
     tax: nl_tax,
+    referrals: nl_referrals,
     web: nl_web,
   },
   tr: {
@@ -218,6 +233,7 @@ const CATALOG: Record<Locale, ResourceLanguage> = {
     inventory: tr_inventory,
     notifications: tr_notifications,
     tax: tr_tax,
+    referrals: tr_referrals,
     web: tr_web,
   },
 }

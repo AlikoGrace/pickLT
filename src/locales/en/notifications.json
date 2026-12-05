@@ -335,5 +335,11 @@
       "title": "Crew request closed",
       "body": "There was no answer in time for move {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Someone joined with your code",
+      "body": "You get your reward as soon as they qualify."
+    }
   }
 }

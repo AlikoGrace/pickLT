@@ -339,5 +339,11 @@
       "title": "Prośba o ekipę zamknięta",
       "body": "Brak odpowiedzi na czas dla przeprowadzki {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Ktoś dołączył z Twoim kodem",
+      "body": "Otrzymasz nagrodę, gdy tylko ta osoba spełni warunki."
+    }
   }
 }

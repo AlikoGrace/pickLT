@@ -8,6 +8,8 @@ import { exchangeGoogleIdToken, GoogleAuthError } from '@/lib/googleauth-client'
 import { isRoleRefusalCode, RoleRefusalError, type RoleRefusalCode } from '@/lib/role-gate'
 import type { UserDoc, MoverProfileDoc, CrewMemberDoc } from '@/lib/types'
 import { moverDetailsOf } from '@/lib/mover-details'
+import { signUpNotice, takePendingReferral, type ReferralNotice } from '@/lib/referrals'
+import { applyReferral } from '@/lib/referrals-client'
 // Non-component `t` (see src/lib/i18n-runtime.ts): these throws happen inside
 // callbacks, not in render, so there is no hook to read from here.
 import { t } from '@/lib/i18n-runtime'
@@ -99,6 +101,12 @@ type AuthState = {
    * login/sign-up pages show `errors:<code>`.
    */
   roleRefusal: RoleRefusalCode | null
+  /**
+   * What became of the referral code a new account signed up with (plan
+   * referrals/3): shown as a soft note by the sign-up and login pages. Null
+   * when no code was given, or the feature is off.
+   */
+  referralNotice: ReferralNotice | null
 }
 
 type AuthActions = {
@@ -132,6 +140,7 @@ const defaultState: AuthState = {
   userType: 'client',
   crewMembers: [],
   roleRefusal: null,
+  referralNotice: null,
 }
 
 const AuthContext = createContext<AuthState & AuthActions>({
@@ -158,6 +167,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [userType, setUserType] = useState<UserType>('client')
   const [crewMembers, setCrewMembers] = useState<CrewMember[]>([])
   const [roleRefusal, setRoleRefusal] = useState<RoleRefusalCode | null>(null)
+  const [referralNotice, setReferralNotice] = useState<ReferralNotice | null>(null)
 
   // Sentry knows who saw an error by id only, never name or email (plan sentry.md).
   const sentryUserId = user?.authId ?? null
@@ -239,6 +249,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       setRoleRefusal(null)
 
       const data = await res.json()
+
+      // The referral code from the sign-up page (plan referrals/3) is offered
+      // once, and only for an account this sync has just created; a returning
+      // account drops it. Not awaited: it must never hold up or fail a sign-up.
+      const pendingReferral = takePendingReferral()
+      if (pendingReferral && data.isNew === true) {
+        void applyReferral(pendingReferral).then((result) => setReferralNotice(signUpNotice(result)))
+      }
+
       const userDoc: UserDoc = data.user
       const moverProfile: MoverProfileDoc | null = data.moverProfile ?? null
       const crewData: CrewMemberDoc[] = data.crewMembers ?? []
@@ -411,6 +430,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setUser(null)
     setUserType('client')
     setCrewMembers([])
+    setReferralNotice(null)
   }
 
   const updateUser = (updates: Partial<User>) => {
@@ -442,6 +462,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         userType,
         crewMembers,
         roleRefusal,
+        referralNotice,
         logout,
         updateUser,
         setUserType,

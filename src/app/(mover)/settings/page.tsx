@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/context/auth'
 import DeleteAccountSection from '@/components/DeleteAccountSection'
+import InviteSection from '@/components/InviteSection'
 import DeviceListSection from '@/components/mover/DeviceListSection'
 import { account } from '@/lib/appwrite'
 import { compressImage } from '@/utils/compressImage'
@@ -486,6 +487,9 @@ const SettingsPage = () => {
       <p className="mt-3 px-1 text-xs text-neutral-400 dark:text-neutral-500">
         {t('web:mover.vehicle.settings.helper')}
       </p>
+
+      {/* Refer drivers (plan referrals/3): the mover's own referral code */}
+      <InviteSection audience="mover" className="mt-6" />
 
       {/* Logout Button */}
       <button

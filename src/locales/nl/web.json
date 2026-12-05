@@ -2127,5 +2127,8 @@
     "more": {
       "body": "Meer details:"
     }
+  },
+  "referrals": {
+    "shareCopied": "Uitnodigingstekst gekopieerd"
   }
 }

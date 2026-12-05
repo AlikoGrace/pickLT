@@ -335,5 +335,11 @@
       "title": "Ploegverzoek gesloten",
       "body": "Er kwam geen antwoord op tijd voor verhuizing {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Iemand heeft zich met je code aangemeld",
+      "body": "Je krijgt je beloning zodra die persoon aan de voorwaarden voldoet."
+    }
   }
 }

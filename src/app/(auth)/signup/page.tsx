@@ -2,8 +2,11 @@
 
 import CountrySelect, { countryBlocked } from '@/components/CountrySelect'
 import GoogleSignInButton from '@/components/GoogleSignInButton'
+import ReferralNoticeBanner from '@/components/ReferralNoticeBanner'
 import { PENDING_COUNTRY_KEY, useAuth } from '@/context/auth'
 import { localizedCountryName } from '@/lib/countryCode'
+import { normalizeCode } from '@/lib/referral-rules'
+import { readPendingReferral, refParam, storePendingReferral } from '@/lib/referrals'
 import { roleGate } from '@/lib/role-gate'
 import { Trans, useTranslation } from 'react-i18next'
 import Logo from '@/shared/Logo'
@@ -83,6 +86,21 @@ function SignupContent() {
     if (countryBlocked(country)) return t('errors:country.notLive', { country: localizedCountryName(country, i18n.resolvedLanguage ?? i18n.language) })
     return ''
   }
+  // Referral code (plan referrals/3): optional, prefilled from `?ref=`, and
+  // never in the way of signing up. A readable code waits in localStorage for
+  // the first sync, which applies it once the account exists.
+  const [referralCode, setReferralCode] = useState(() => refParam(searchParams.get('ref')) || readPendingReferral())
+  useEffect(() => {
+    const fromLink = refParam(searchParams.get('ref'))
+    if (fromLink) storePendingReferral(fromLink)
+  }, [searchParams])
+  const handleReferralChange = (value: string) => {
+    setReferralCode(value)
+    storePendingReferral(value)
+  }
+  // The hint waits until the field is left, so it does not nag while typing.
+  const [referralTouched, setReferralTouched] = useState(false)
+  const referralUnreadable = referralTouched && referralCode.trim() !== '' && !normalizeCode(referralCode)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -276,6 +294,9 @@ function SignupContent() {
           </span>
         </div>
 
+        {/* What became of the referral code, once the account exists */}
+        <ReferralNoticeBanner />
+
         {/* Error message */}
         {error && (
           <div className="rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4 text-center">
@@ -305,6 +326,29 @@ function SignupContent() {
                 <p className="mt-1 text-xs text-neutral-400 dark:text-neutral-500">{t('web:signup.country.helper')}</p>
               </div>
             )}
+
+            {/* Referral code: optional, applied after the account is created */}
+            <div className="text-left">
+              <label htmlFor="signup-referral" className="mb-1 block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                {t('referrals:signUp.code.label')}
+              </label>
+              <input
+                id="signup-referral"
+                type="text"
+                value={referralCode}
+                onChange={(e) => handleReferralChange(e.target.value)}
+                onBlur={() => setReferralTouched(true)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                maxLength={16}
+                className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm uppercase tracking-widest text-neutral-900 placeholder:normal-case placeholder:tracking-normal placeholder-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:placeholder-neutral-500"
+                placeholder={t('referrals:signUp.code.placeholder')}
+              />
+              {referralUnreadable && (
+                <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{t('errors:referral.invalidCode')}</p>
+              )}
+            </div>
 
             {/* Google — GIS + googleauth, hosted OAuth as the fallback */}
             <div className={countryReady ? '' : 'pointer-events-none opacity-50'} aria-disabled={!countryReady}>

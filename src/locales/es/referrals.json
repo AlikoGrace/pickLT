@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Invitar a amigos"
+    },
+    "mover": {
+      "title": "Recomendar conductores"
+    },
+    "code": {
+      "label": "Tu código"
+    },
+    "copy": {
+      "cta": "Copiar código"
+    },
+    "copied": "Código copiado",
+    "share": {
+      "cta": "Compartir",
+      "clientWithReward": "Uso PickLte para mi mudanza. Con mi código {{code}} tienes {{amount}} de descuento en tu primera mudanza: {{url}}",
+      "client": "Uso PickLte para mi mudanza. Regístrate con mi código {{code}}: {{url}}",
+      "mover": "Hazte conductor en PickLte. Regístrate con mi código {{code}}: {{url}}"
+    },
+    "noCampaign": "Ahora no hay ninguna promoción activa. Aun así puedes compartir tu código.",
+    "offer": {
+      "client": "Tú recibes {{referrer}} y tu amigo {{friend}} de descuento en una mudanza cuando tu amigo complete su primera mudanza.",
+      "clientReferrerOnly": "Recibes {{referrer}} de descuento en una mudanza cuando tu amigo complete su primera mudanza.",
+      "mover_one": "Recibes {{referrer}} de crédito de comisión cuando el conductor recomendado esté verificado y complete {{count}} mudanza.",
+      "mover_other": "Recibes {{referrer}} de crédito de comisión cuando el conductor recomendado esté verificado y complete {{count}} mudanzas.",
+      "until": "Válido hasta el {{date}}."
+    },
+    "stats": {
+      "title": "Tus recomendaciones",
+      "joined": "Registrados",
+      "qualified": "Cualificados",
+      "rewarded": "Recompensados"
+    },
+    "unavailable": "No se pudo cargar tu código de invitación.",
+    "retry": {
+      "cta": "Reintentar"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Código de recomendación (opcional)",
+      "placeholder": "8 caracteres"
+    },
+    "applied": "Código de recomendación aplicado.",
+    "appliedWithReward": "Código de recomendación aplicado. Tienes {{amount}} de descuento en tu primera mudanza.",
+    "failed": "No pudimos aplicar el código de recomendación. Tu cuenta está lista."
+  },
+  "apply": {
+    "title": "¿Aplicar el código de recomendación?",
+    "body": "Has abierto una invitación con el código {{code}}.",
+    "confirm": {
+      "cta": "Aplicar código"
+    },
+    "dismiss": {
+      "cta": "Ahora no"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "Te han invitado a PickLte",
+      "body": "Reserva tu mudanza en pocos minutos y síguela en directo."
+    },
+    "mover": {
+      "title": "Conduce con PickLte",
+      "body": "Acepta mudanzas cerca de ti y decide tú cuándo trabajas."
+    },
+    "reward": "Regístrate con el código {{code}} y consigue {{amount}} de descuento en tu primera mudanza.",
+    "plain": "Regístrate con el código {{code}}.",
+    "signUp": {
+      "cta": "Registrarse en el navegador"
+    },
+    "openApp": {
+      "cta": "Abrir en la app"
+    },
+    "invalid": {
+      "title": "Este enlace de invitación no es válido",
+      "body": "Revisa el enlace o pide uno nuevo. También puedes registrarte sin código."
+    },
+    "signUpPlain": {
+      "cta": "Registrarse"
+    }
+  }
+}

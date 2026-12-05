@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Arkadaşlarını davet et"
+    },
+    "mover": {
+      "title": "Sürücü öner"
+    },
+    "code": {
+      "label": "Kodunuz"
+    },
+    "copy": {
+      "cta": "Kodu kopyala"
+    },
+    "copied": "Kod kopyalandı",
+    "share": {
+      "cta": "Paylaş",
+      "clientWithReward": "Taşınmam için PickLte kullanıyorum. {{code}} kodumla ilk taşımanda {{amount}} indirim kazanırsın: {{url}}",
+      "client": "Taşınmam için PickLte kullanıyorum. {{code}} kodumla kaydol: {{url}}",
+      "mover": "PickLte'de sürücü ol. {{code}} kodumla kaydol: {{url}}"
+    },
+    "noCampaign": "Şu anda bir kampanya yok. Kodunuzu yine de paylaşabilirsiniz.",
+    "offer": {
+      "client": "Arkadaşınız ilk taşımasını tamamladığında siz {{referrer}}, arkadaşınız {{friend}} taşıma indirimi kazanır.",
+      "clientReferrerOnly": "Arkadaşınız ilk taşımasını tamamladığında {{referrer}} taşıma indirimi kazanırsınız.",
+      "mover_one": "Önerdiğiniz sürücü doğrulanıp {{count}} taşıma tamamladığında {{referrer}} ücret kredisi kazanırsınız.",
+      "mover_other": "Önerdiğiniz sürücü doğrulanıp {{count}} taşıma tamamladığında {{referrer}} ücret kredisi kazanırsınız.",
+      "until": "{{date}} tarihine kadar geçerli."
+    },
+    "stats": {
+      "title": "Tavsiyeleriniz",
+      "joined": "Katılan",
+      "qualified": "Hak kazanan",
+      "rewarded": "Ödüllendirilen"
+    },
+    "unavailable": "Davet kodunuz yüklenemedi.",
+    "retry": {
+      "cta": "Tekrar dene"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Tavsiye kodu (isteğe bağlı)",
+      "placeholder": "8 karakter"
+    },
+    "applied": "Tavsiye kodu uygulandı.",
+    "appliedWithReward": "Tavsiye kodu uygulandı. İlk taşımanızda {{amount}} indirim kazandınız.",
+    "failed": "Tavsiye kodu uygulanamadı. Hesabınız hazır."
+  },
+  "apply": {
+    "title": "Tavsiye kodu uygulansın mı?",
+    "body": "{{code}} kodlu bir davet açtınız.",
+    "confirm": {
+      "cta": "Kodu uygula"
+    },
+    "dismiss": {
+      "cta": "Şimdi değil"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "PickLte'ye davet edildiniz",
+      "body": "Taşımanızı birkaç dakikada ayırtın ve canlı takip edin."
+    },
+    "mover": {
+      "title": "PickLte ile sürücü olun",
+      "body": "Yakınınızdaki taşıma işlerini alın, ne zaman çalışacağınıza siz karar verin."
+    },
+    "reward": "{{code}} koduyla kaydolun, ilk taşımanızda {{amount}} indirim kazanın.",
+    "plain": "{{code}} koduyla kaydolun.",
+    "signUp": {
+      "cta": "Tarayıcıda kaydol"
+    },
+    "openApp": {
+      "cta": "Uygulamada aç"
+    },
+    "invalid": {
+      "title": "Bu davet bağlantısı geçerli değil",
+      "body": "Bağlantıyı kontrol edin veya yenisini isteyin. Kod olmadan da kaydolabilirsiniz."
+    },
+    "signUpPlain": {
+      "cta": "Kaydol"
+    }
+  }
+}

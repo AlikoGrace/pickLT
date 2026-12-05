@@ -40,6 +40,9 @@ export const APPWRITE = {
     // Google ID token, finds-or-creates the Appwrite user by e-mail, mints a
     // login token). Slug id, stable across environments; the env is an override.
     GOOGLEAUTH: process.env.NEXT_PUBLIC_FUNCTION_GOOGLEAUTH ?? 'googleauth',
+    // Referral codes, sign-up apply and the public invite page (plan referrals/3).
+    // Slug id; called only from the server (`lib/referrals-server.ts`).
+    REFERRALS: process.env.NEXT_PUBLIC_FUNCTION_REFERRALS ?? 'referrals',
     // PROCESS_PAYMENT and SEND_NOTIFICATION are intentionally absent.
     // processpayment marked moves paid with no authentication and no payment
     // provider; sendnotification wrote a notification to any userId with no

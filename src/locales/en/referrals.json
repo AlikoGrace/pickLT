@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Invite friends"
+    },
+    "mover": {
+      "title": "Refer drivers"
+    },
+    "code": {
+      "label": "Your code"
+    },
+    "copy": {
+      "cta": "Copy code"
+    },
+    "copied": "Code copied",
+    "share": {
+      "cta": "Share",
+      "clientWithReward": "I use PickLte for my move. With my code {{code}} you get {{amount}} off your first move: {{url}}",
+      "client": "I use PickLte for my move. Sign up with my code {{code}}: {{url}}",
+      "mover": "Become a driver with PickLte. Sign up with my code {{code}}: {{url}}"
+    },
+    "noCampaign": "No promotion is running right now. You can still share your code.",
+    "offer": {
+      "client": "You get {{referrer}} and your friend gets {{friend}} off a move, once your friend completes their first move.",
+      "clientReferrerOnly": "You get {{referrer}} off a move once your friend completes their first move.",
+      "mover_one": "You get {{referrer}} in fee credit once the driver you referred is verified and completes {{count}} move.",
+      "mover_other": "You get {{referrer}} in fee credit once the driver you referred is verified and completes {{count}} moves.",
+      "until": "Valid until {{date}}."
+    },
+    "stats": {
+      "title": "Your referrals",
+      "joined": "Joined",
+      "qualified": "Qualified",
+      "rewarded": "Rewarded"
+    },
+    "unavailable": "Your invite code could not be loaded.",
+    "retry": {
+      "cta": "Try again"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Referral code (optional)",
+      "placeholder": "8 characters"
+    },
+    "applied": "Referral code applied.",
+    "appliedWithReward": "Referral code applied. You get {{amount}} off your first move.",
+    "failed": "We could not apply the referral code. Your account is ready."
+  },
+  "apply": {
+    "title": "Apply referral code?",
+    "body": "You opened an invite with the code {{code}}.",
+    "confirm": {
+      "cta": "Apply code"
+    },
+    "dismiss": {
+      "cta": "Not now"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "You are invited to PickLte",
+      "body": "Book your move in a few minutes and follow it live."
+    },
+    "mover": {
+      "title": "Drive with PickLte",
+      "body": "Take moving jobs near you and decide yourself when you work."
+    },
+    "reward": "Sign up with the code {{code}} and get {{amount}} off your first move.",
+    "plain": "Sign up with the code {{code}}.",
+    "signUp": {
+      "cta": "Sign up in the browser"
+    },
+    "openApp": {
+      "cta": "Open in the app"
+    },
+    "invalid": {
+      "title": "This invite link is not valid",
+      "body": "Check the link or ask for a new one. You can still sign up without a code."
+    },
+    "signUpPlain": {
+      "cta": "Sign up"
+    }
+  }
+}

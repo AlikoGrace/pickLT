@@ -335,5 +335,11 @@
       "title": "Solicitud de equipo cerrada",
       "body": "No hubo respuesta a tiempo para la mudanza {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Alguien se registró con tu código",
+      "body": "Recibirás tu recompensa en cuanto cumpla las condiciones."
+    }
   }
 }

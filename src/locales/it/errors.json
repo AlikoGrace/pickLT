@@ -475,5 +475,14 @@
     "notOpen": "Questa richiesta di squadra non è più aperta.",
     "outOfRange": "Questa dimensione della squadra non è possibile per questo trasloco.",
     "oneCounter": "È possibile una sola controproposta."
+  },
+  "referral": {
+    "off": "Gli inviti non sono disponibili al momento.",
+    "invalidCode": "Questo codice non esiste. Controllalo e riprova.",
+    "alreadyApplied": "Hai già usato un codice invito.",
+    "wrongApp": "Questo codice è per l'altra app PickLte.",
+    "noCampaign": "Al momento non ci sono promozioni attive per questo codice.",
+    "notEligible": "Questo codice non può essere usato per il tuo account.",
+    "noAccount": "Non abbiamo trovato il tuo account. Accedi di nuovo."
   }
 }

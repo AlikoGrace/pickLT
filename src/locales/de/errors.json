@@ -475,5 +475,14 @@
     "notOpen": "Diese Crew-Anfrage ist nicht mehr offen.",
     "outOfRange": "Diese Crewgröße ist für diesen Umzug nicht möglich.",
     "oneCounter": "Es ist nur ein Gegenvorschlag möglich."
+  },
+  "referral": {
+    "off": "Einladungen sind gerade nicht verfügbar.",
+    "invalidCode": "Diesen Code gibt es nicht. Prüfen Sie ihn und versuchen Sie es erneut.",
+    "alreadyApplied": "Sie haben bereits einen Empfehlungscode verwendet.",
+    "wrongApp": "Dieser Code gilt für die andere PickLte-App.",
+    "noCampaign": "Für diesen Code läuft gerade keine Aktion.",
+    "notEligible": "Dieser Code kann für Ihr Konto nicht verwendet werden.",
+    "noAccount": "Ihr Konto wurde nicht gefunden. Melden Sie sich erneut an."
   }
 }

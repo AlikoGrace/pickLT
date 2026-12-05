@@ -475,5 +475,14 @@
     "notOpen": "Cette demande d’équipe n’est plus ouverte.",
     "outOfRange": "Cette taille d’équipe n’est pas possible pour ce déménagement.",
     "oneCounter": "Une seule contre-proposition est possible."
+  },
+  "referral": {
+    "off": "Les invitations ne sont pas disponibles pour le moment.",
+    "invalidCode": "Ce code n'existe pas. Vérifiez-le et réessayez.",
+    "alreadyApplied": "Vous avez déjà utilisé un code de parrainage.",
+    "wrongApp": "Ce code est destiné à l'autre application PickLte.",
+    "noCampaign": "Aucune offre n'est en cours pour ce code.",
+    "notEligible": "Ce code ne peut pas être utilisé pour votre compte.",
+    "noAccount": "Votre compte est introuvable. Reconnectez-vous."
   }
 }

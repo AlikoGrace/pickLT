@@ -479,5 +479,14 @@
     "notOpen": "Ta prośba o ekipę nie jest już otwarta.",
     "outOfRange": "Taka wielkość ekipy nie jest możliwa dla tej przeprowadzki.",
     "oneCounter": "Możliwa jest tylko jedna kontrpropozycja."
+  },
+  "referral": {
+    "off": "Zaproszenia są teraz niedostępne.",
+    "invalidCode": "Ten kod nie istnieje. Sprawdź go i spróbuj ponownie.",
+    "alreadyApplied": "Kod polecenia został już przez Ciebie użyty.",
+    "wrongApp": "Ten kod jest przeznaczony dla drugiej aplikacji PickLte.",
+    "noCampaign": "Dla tego kodu nie trwa obecnie żadna promocja.",
+    "notEligible": "Tego kodu nie można użyć na Twoim koncie.",
+    "noAccount": "Nie znaleźliśmy Twojego konta. Zaloguj się ponownie."
   }
 }

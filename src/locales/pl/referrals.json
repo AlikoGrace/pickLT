@@ -1,0 +1,87 @@
+{
+  "invite": {
+    "client": {
+      "title": "Zaproś znajomych"
+    },
+    "mover": {
+      "title": "Poleć kierowców"
+    },
+    "code": {
+      "label": "Twój kod"
+    },
+    "copy": {
+      "cta": "Kopiuj kod"
+    },
+    "copied": "Kod skopiowany",
+    "share": {
+      "cta": "Udostępnij",
+      "clientWithReward": "Korzystam z PickLte przy przeprowadzce. Z moim kodem {{code}} dostaniesz {{amount}} zniżki na pierwszą przeprowadzkę: {{url}}",
+      "client": "Korzystam z PickLte przy przeprowadzce. Zarejestruj się z moim kodem {{code}}: {{url}}",
+      "mover": "Zostań kierowcą w PickLte. Zarejestruj się z moim kodem {{code}}: {{url}}"
+    },
+    "noCampaign": "Obecnie nie trwa żadna promocja. Nadal możesz udostępnić swój kod.",
+    "offer": {
+      "client": "Ty dostajesz {{referrer}}, a znajomy {{friend}} zniżki na przeprowadzkę, gdy znajomy ukończy pierwszą przeprowadzkę.",
+      "clientReferrerOnly": "Dostajesz {{referrer}} zniżki na przeprowadzkę, gdy znajomy ukończy pierwszą przeprowadzkę.",
+      "mover_one": "Dostajesz {{referrer}} kredytu na opłaty, gdy polecony kierowca zostanie zweryfikowany i ukończy {{count}} przeprowadzkę.",
+      "mover_other": "Dostajesz {{referrer}} kredytu na opłaty, gdy polecony kierowca zostanie zweryfikowany i ukończy {{count}} przeprowadzki.",
+      "until": "Ważne do {{date}}.",
+      "mover_few": "Dostajesz {{referrer}} kredytu na opłaty, gdy polecony kierowca zostanie zweryfikowany i ukończy {{count}} przeprowadzki.",
+      "mover_many": "Dostajesz {{referrer}} kredytu na opłaty, gdy polecony kierowca zostanie zweryfikowany i ukończy {{count}} przeprowadzek."
+    },
+    "stats": {
+      "title": "Twoje polecenia",
+      "joined": "Dołączyli",
+      "qualified": "Zakwalifikowani",
+      "rewarded": "Nagrodzeni"
+    },
+    "unavailable": "Nie udało się wczytać kodu zaproszenia.",
+    "retry": {
+      "cta": "Spróbuj ponownie"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Kod polecenia (opcjonalnie)",
+      "placeholder": "8 znaków"
+    },
+    "applied": "Kod polecenia zastosowany.",
+    "appliedWithReward": "Kod polecenia zastosowany. Masz {{amount}} zniżki na pierwszą przeprowadzkę.",
+    "failed": "Nie udało się zastosować kodu polecenia. Twoje konto jest gotowe."
+  },
+  "apply": {
+    "title": "Zastosować kod polecenia?",
+    "body": "Otwarto zaproszenie z kodem {{code}}.",
+    "confirm": {
+      "cta": "Zastosuj kod"
+    },
+    "dismiss": {
+      "cta": "Nie teraz"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "Masz zaproszenie do PickLte",
+      "body": "Zarezerwuj przeprowadzkę w kilka minut i śledź ją na żywo."
+    },
+    "mover": {
+      "title": "Jeźdź z PickLte",
+      "body": "Przyjmuj zlecenia przeprowadzek w okolicy i sam decyduj, kiedy pracujesz."
+    },
+    "reward": "Zarejestruj się z kodem {{code}} i zyskaj {{amount}} zniżki na pierwszą przeprowadzkę.",
+    "plain": "Zarejestruj się z kodem {{code}}.",
+    "signUp": {
+      "cta": "Zarejestruj się w przeglądarce"
+    },
+    "openApp": {
+      "cta": "Otwórz w aplikacji"
+    },
+    "invalid": {
+      "title": "Ten link z zaproszeniem jest nieprawidłowy",
+      "body": "Sprawdź link lub poproś o nowy. Możesz też zarejestrować się bez kodu."
+    },
+    "signUpPlain": {
+      "cta": "Zarejestruj się"
+    }
+  }
+}

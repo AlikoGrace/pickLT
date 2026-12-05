@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Inviter des amis"
+    },
+    "mover": {
+      "title": "Parrainer des chauffeurs"
+    },
+    "code": {
+      "label": "Votre code"
+    },
+    "copy": {
+      "cta": "Copier le code"
+    },
+    "copied": "Code copié",
+    "share": {
+      "cta": "Partager",
+      "clientWithReward": "J'utilise PickLte pour mon déménagement. Avec mon code {{code}}, tu as {{amount}} de réduction sur ton premier déménagement : {{url}}",
+      "client": "J'utilise PickLte pour mon déménagement. Inscris-toi avec mon code {{code}} : {{url}}",
+      "mover": "Deviens chauffeur chez PickLte. Inscris-toi avec mon code {{code}} : {{url}}"
+    },
+    "noCampaign": "Aucune offre n'est en cours. Vous pouvez quand même partager votre code.",
+    "offer": {
+      "client": "Vous recevez {{referrer}} et votre ami {{friend}} de réduction sur un déménagement, dès que votre ami a terminé son premier déménagement.",
+      "clientReferrerOnly": "Vous recevez {{referrer}} de réduction sur un déménagement dès que votre ami a terminé son premier déménagement.",
+      "mover_one": "Vous recevez {{referrer}} de crédit de frais dès que le chauffeur parrainé est vérifié et a terminé {{count}} déménagement.",
+      "mover_other": "Vous recevez {{referrer}} de crédit de frais dès que le chauffeur parrainé est vérifié et a terminé {{count}} déménagements.",
+      "until": "Valable jusqu'au {{date}}."
+    },
+    "stats": {
+      "title": "Vos parrainages",
+      "joined": "Inscrits",
+      "qualified": "Qualifiés",
+      "rewarded": "Récompensés"
+    },
+    "unavailable": "Votre code d'invitation n'a pas pu être chargé.",
+    "retry": {
+      "cta": "Réessayer"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Code de parrainage (facultatif)",
+      "placeholder": "8 caractères"
+    },
+    "applied": "Code de parrainage appliqué.",
+    "appliedWithReward": "Code de parrainage appliqué. Vous avez {{amount}} de réduction sur votre premier déménagement.",
+    "failed": "Le code de parrainage n'a pas pu être appliqué. Votre compte est prêt."
+  },
+  "apply": {
+    "title": "Appliquer le code de parrainage ?",
+    "body": "Vous avez ouvert une invitation avec le code {{code}}.",
+    "confirm": {
+      "cta": "Appliquer le code"
+    },
+    "dismiss": {
+      "cta": "Pas maintenant"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "Vous êtes invité sur PickLte",
+      "body": "Réservez votre déménagement en quelques minutes et suivez-le en direct."
+    },
+    "mover": {
+      "title": "Roulez avec PickLte",
+      "body": "Acceptez des déménagements près de chez vous et décidez vous-même quand vous travaillez."
+    },
+    "reward": "Inscrivez-vous avec le code {{code}} et obtenez {{amount}} de réduction sur votre premier déménagement.",
+    "plain": "Inscrivez-vous avec le code {{code}}.",
+    "signUp": {
+      "cta": "S'inscrire dans le navigateur"
+    },
+    "openApp": {
+      "cta": "Ouvrir dans l'application"
+    },
+    "invalid": {
+      "title": "Ce lien d'invitation n'est pas valide",
+      "body": "Vérifiez le lien ou demandez-en un nouveau. Vous pouvez aussi vous inscrire sans code."
+    },
+    "signUpPlain": {
+      "cta": "S'inscrire"
+    }
+  }
+}

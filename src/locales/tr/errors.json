@@ -475,5 +475,14 @@
     "notOpen": "Bu ekip isteği artık açık değil.",
     "outOfRange": "Bu ekip büyüklüğü bu taşıma için mümkün değil.",
     "oneCounter": "Yalnızca bir karşı öneri yapılabilir."
+  },
+  "referral": {
+    "off": "Davetler şu anda kullanılamıyor.",
+    "invalidCode": "Bu kod mevcut değil. Kontrol edip tekrar deneyin.",
+    "alreadyApplied": "Zaten bir tavsiye kodu kullandınız.",
+    "wrongApp": "Bu kod diğer PickLte uygulaması için.",
+    "noCampaign": "Bu kod için şu anda bir kampanya yok.",
+    "notEligible": "Bu kod hesabınız için kullanılamaz.",
+    "noAccount": "Hesabınız bulunamadı. Tekrar giriş yapın."
   }
 }

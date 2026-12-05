@@ -2127,5 +2127,8 @@
     "more": {
       "body": "Más detalles:"
     }
+  },
+  "referrals": {
+    "shareCopied": "Texto de invitación copiado"
   }
 }

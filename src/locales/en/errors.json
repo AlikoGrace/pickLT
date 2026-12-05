@@ -475,5 +475,14 @@
     "notOpen": "This crew request is no longer open.",
     "outOfRange": "That crew size is not possible for this move.",
     "oneCounter": "Only one counter is allowed."
+  },
+  "referral": {
+    "off": "Invites are not available right now.",
+    "invalidCode": "This code does not exist. Check it and try again.",
+    "alreadyApplied": "You have already used a referral code.",
+    "wrongApp": "This code is for the other PickLte app.",
+    "noCampaign": "No promotion is running for this code right now.",
+    "notEligible": "This code cannot be used for your account.",
+    "noAccount": "We could not find your account. Sign in again."
   }
 }

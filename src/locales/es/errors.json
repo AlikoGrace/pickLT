@@ -475,5 +475,14 @@
     "notOpen": "Esta solicitud de equipo ya no está abierta.",
     "outOfRange": "Ese tamaño de equipo no es posible para esta mudanza.",
     "oneCounter": "Solo se permite una contrapropuesta."
+  },
+  "referral": {
+    "off": "Las invitaciones no están disponibles ahora.",
+    "invalidCode": "Este código no existe. Revísalo e inténtalo de nuevo.",
+    "alreadyApplied": "Ya has usado un código de recomendación.",
+    "wrongApp": "Este código es para la otra app de PickLte.",
+    "noCampaign": "Ahora no hay ninguna promoción activa para este código.",
+    "notEligible": "Este código no se puede usar en tu cuenta.",
+    "noAccount": "No encontramos tu cuenta. Inicia sesión de nuevo."
   }
 }

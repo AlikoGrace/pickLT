@@ -40,6 +40,7 @@ export const NAMESPACES = [
   'inventory',
   'notifications',
   'tax',
+  'referrals',
   'web',
 ] as const
 

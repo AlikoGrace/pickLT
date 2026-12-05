@@ -335,5 +335,11 @@
       "title": "Ekip isteği kapandı",
       "body": "{{handle}} taşıması için zamanında yanıt gelmedi."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Biri kodunuzla katıldı",
+      "body": "Koşulları sağladığında ödülünüzü alırsınız."
+    }
   }
 }

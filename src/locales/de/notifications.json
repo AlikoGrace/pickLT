@@ -335,5 +335,11 @@
       "title": "Crew-Anfrage geschlossen",
       "body": "Für Umzug {{handle}} kam keine Antwort in der Zeit."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Jemand hat sich mit Ihrem Code angemeldet",
+      "body": "Sie erhalten Ihre Prämie, sobald die Person die Bedingungen erfüllt."
+    }
   }
 }

@@ -335,5 +335,11 @@
       "title": "Richiesta di squadra chiusa",
       "body": "Nessuna risposta in tempo per il trasloco {{handle}}."
     }
+  },
+  "referrals": {
+    "joined": {
+      "title": "Qualcuno si è iscritto con il tuo codice",
+      "body": "Riceverai il premio appena soddisferà le condizioni."
+    }
   }
 }

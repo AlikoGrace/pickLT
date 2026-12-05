@@ -1,0 +1,85 @@
+{
+  "invite": {
+    "client": {
+      "title": "Invita amici"
+    },
+    "mover": {
+      "title": "Invita autisti"
+    },
+    "code": {
+      "label": "Il tuo codice"
+    },
+    "copy": {
+      "cta": "Copia codice"
+    },
+    "copied": "Codice copiato",
+    "share": {
+      "cta": "Condividi",
+      "clientWithReward": "Uso PickLte per il mio trasloco. Con il mio codice {{code}} hai {{amount}} di sconto sul tuo primo trasloco: {{url}}",
+      "client": "Uso PickLte per il mio trasloco. Registrati con il mio codice {{code}}: {{url}}",
+      "mover": "Diventa autista con PickLte. Registrati con il mio codice {{code}}: {{url}}"
+    },
+    "noCampaign": "Al momento non ci sono promozioni attive. Puoi comunque condividere il tuo codice.",
+    "offer": {
+      "client": "Tu ricevi {{referrer}} e il tuo amico {{friend}} di sconto su un trasloco, quando il tuo amico completa il primo trasloco.",
+      "clientReferrerOnly": "Ricevi {{referrer}} di sconto su un trasloco quando il tuo amico completa il primo trasloco.",
+      "mover_one": "Ricevi {{referrer}} di credito commissioni quando l'autista invitato è verificato e completa {{count}} trasloco.",
+      "mover_other": "Ricevi {{referrer}} di credito commissioni quando l'autista invitato è verificato e completa {{count}} traslochi.",
+      "until": "Valido fino al {{date}}."
+    },
+    "stats": {
+      "title": "I tuoi inviti",
+      "joined": "Iscritti",
+      "qualified": "Qualificati",
+      "rewarded": "Premiati"
+    },
+    "unavailable": "Impossibile caricare il tuo codice invito.",
+    "retry": {
+      "cta": "Riprova"
+    }
+  },
+  "signUp": {
+    "code": {
+      "label": "Codice invito (facoltativo)",
+      "placeholder": "8 caratteri"
+    },
+    "applied": "Codice invito applicato.",
+    "appliedWithReward": "Codice invito applicato. Hai {{amount}} di sconto sul tuo primo trasloco.",
+    "failed": "Non è stato possibile applicare il codice invito. Il tuo account è pronto."
+  },
+  "apply": {
+    "title": "Applicare il codice invito?",
+    "body": "Hai aperto un invito con il codice {{code}}.",
+    "confirm": {
+      "cta": "Applica codice"
+    },
+    "dismiss": {
+      "cta": "Non ora"
+    }
+  },
+  "landing": {
+    "client": {
+      "title": "Sei stato invitato su PickLte",
+      "body": "Prenota il tuo trasloco in pochi minuti e seguilo in tempo reale."
+    },
+    "mover": {
+      "title": "Guida con PickLte",
+      "body": "Accetta traslochi vicino a te e decidi tu quando lavorare."
+    },
+    "reward": "Registrati con il codice {{code}} e ottieni {{amount}} di sconto sul tuo primo trasloco.",
+    "plain": "Registrati con il codice {{code}}.",
+    "signUp": {
+      "cta": "Registrati nel browser"
+    },
+    "openApp": {
+      "cta": "Apri nell'app"
+    },
+    "invalid": {
+      "title": "Questo link di invito non è valido",
+      "body": "Controlla il link o chiedine uno nuovo. Puoi comunque registrarti senza codice."
+    },
+    "signUpPlain": {
+      "cta": "Registrati"
+    }
+  }
+}

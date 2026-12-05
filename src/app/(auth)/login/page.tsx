@@ -1,5 +1,6 @@
 'use client'
 
+import ReferralNoticeBanner from '@/components/ReferralNoticeBanner'
 import GoogleSignInButton from '@/components/GoogleSignInButton'
 import { useAuth } from '@/context/auth'
 import { oauthErrorMessageKey, parseOAuthErrorParam } from '@/lib/oauth-error'
@@ -257,6 +258,9 @@ function LoginContent() {
             {isMover ? t('web:login.moverBadge.label') : t('web:login.clientBadge.label')}
           </span>
         </div>
+
+        {/* A new account that came back from the Google redirect with a referral code */}
+        <ReferralNoticeBanner />
 
         {/* Error message */}
         {error && (

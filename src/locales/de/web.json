@@ -2127,5 +2127,8 @@
     "more": {
       "body": "Weitere Einzelheiten:"
     }
+  },
+  "referrals": {
+    "shareCopied": "Einladungstext kopiert"
   }
 }
