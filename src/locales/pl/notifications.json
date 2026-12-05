@@ -344,6 +344,14 @@
     "joined": {
       "title": "Ktoś dołączył z Twoim kodem",
       "body": "Otrzymasz nagrodę, gdy tylko ta osoba spełni warunki."
+    },
+    "rewardedMover": {
+      "title": "Nagroda za polecenie",
+      "body": "Otrzymujesz {{amount}} {{currency}} kredytu na opłaty za poleconego kierowcę. Pokryje Twoje następne opłaty platformy."
+    },
+    "rewardedClient": {
+      "title": "Nagroda za polecenie",
+      "body": "Znajomy ukończył pierwszą przeprowadzkę. Masz {{amount}} {{currency}} zniżki na przeprowadzkę."
     }
   }
 }

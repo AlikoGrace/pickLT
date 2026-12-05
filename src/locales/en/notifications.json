@@ -340,6 +340,14 @@
     "joined": {
       "title": "Someone joined with your code",
       "body": "You get your reward as soon as they qualify."
+    },
+    "rewardedMover": {
+      "title": "Referral reward",
+      "body": "You received {{amount}} {{currency}} in fee credit for a driver you referred. It pays your next platform fees."
+    },
+    "rewardedClient": {
+      "title": "Referral reward",
+      "body": "Your friend completed their first move. You get {{amount}} {{currency}} off a move."
     }
   }
 }

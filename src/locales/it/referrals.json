@@ -36,6 +36,10 @@
     "unavailable": "Impossibile caricare il tuo codice invito.",
     "retry": {
       "cta": "Riprova"
+    },
+    "progress": {
+      "title": "In corso",
+      "item": "Traslochi completati: {{done}} su {{needed}}"
     }
   },
   "signUp": {

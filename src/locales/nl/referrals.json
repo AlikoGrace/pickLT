@@ -36,6 +36,10 @@
     "unavailable": "Je uitnodigingscode kon niet worden geladen.",
     "retry": {
       "cta": "Opnieuw proberen"
+    },
+    "progress": {
+      "title": "Onderweg",
+      "item": "Afgeronde verhuizingen: {{done}} van {{needed}}"
     }
   },
   "signUp": {

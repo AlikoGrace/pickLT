@@ -340,6 +340,14 @@
     "joined": {
       "title": "Qualcuno si è iscritto con il tuo codice",
       "body": "Riceverai il premio appena soddisferà le condizioni."
+    },
+    "rewardedMover": {
+      "title": "Premio per l'invito",
+      "body": "Hai ricevuto {{amount}} {{currency}} di credito commissioni per un autista invitato. Paga le tue prossime commissioni della piattaforma."
+    },
+    "rewardedClient": {
+      "title": "Premio per l'invito",
+      "body": "Il tuo amico ha completato il primo trasloco. Hai {{amount}} {{currency}} di sconto su un trasloco."
     }
   }
 }

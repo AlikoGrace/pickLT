@@ -340,6 +340,14 @@
     "joined": {
       "title": "Iemand heeft zich met je code aangemeld",
       "body": "Je krijgt je beloning zodra die persoon aan de voorwaarden voldoet."
+    },
+    "rewardedMover": {
+      "title": "Aanbevelingsbeloning",
+      "body": "Je hebt {{amount}} {{currency}} kostentegoed gekregen voor een aangebrachte chauffeur. Het betaalt je volgende platformkosten."
+    },
+    "rewardedClient": {
+      "title": "Aanbevelingsbeloning",
+      "body": "Je vriend heeft de eerste verhuizing afgerond. Je krijgt {{amount}} {{currency}} korting op een verhuizing."
     }
   }
 }

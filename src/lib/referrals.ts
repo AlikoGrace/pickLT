@@ -33,10 +33,30 @@ export interface ReferralPeek {
   campaign: CampaignView | null
 }
 
+/** A referral still on the way: completed moves of the moves it needs. No names. */
+export interface ReferralProgress {
+  done: number
+  needed: number
+}
+
+/** The `progress` list of `getcode`, read defensively. */
+export function progressOf(raw: unknown): ReferralProgress[] {
+  if (!Array.isArray(raw)) return []
+  const out: ReferralProgress[] = []
+  for (const item of raw) {
+    const o = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>
+    const needed = typeof o.needed === 'number' && Number.isFinite(o.needed) ? Math.trunc(o.needed) : 0
+    const done = typeof o.done === 'number' && Number.isFinite(o.done) ? Math.trunc(o.done) : 0
+    if (needed >= 1) out.push({ done: Math.min(Math.max(0, done), needed), needed })
+  }
+  return out
+}
+
 export interface ReferralCodeInfo {
   code: string
   campaign: CampaignView | null
   stats: ReferralStats
+  progress: ReferralProgress[]
 }
 
 export interface ReferralApplied {
@@ -88,6 +108,7 @@ export function toCodeInfo(obj: Record<string, unknown>): ReferralCodeInfo | nul
     code,
     campaign: toCampaignView(obj.campaign),
     stats: { joined: count(s.joined), qualified: count(s.qualified), rewarded: count(s.rewarded) },
+    progress: progressOf(obj.progress),
   }
 }
 

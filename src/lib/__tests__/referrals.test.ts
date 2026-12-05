@@ -67,8 +67,13 @@ describe('classifyReferralResponse', () => {
     const body = JSON.stringify({ ok: true, code: 'abcd-2345', campaign: null, stats: { joined: 3, qualified: 2, rewarded: 1 } })
     expect(classifyReferralResponse(200, body, toCodeInfo)).toEqual({
       status: 'ok',
-      data: { code: 'ABCD2345', campaign: null, stats: { joined: 3, qualified: 2, rewarded: 1 } },
+      data: { code: 'ABCD2345', campaign: null, stats: { joined: 3, qualified: 2, rewarded: 1 }, progress: [] },
     })
+  })
+
+  it('reads progress as counts only, clamped, junk dropped', () => {
+    const info = toCodeInfo({ code: 'ABCD2345', progress: [{ done: 2, needed: 3 }, { done: 9, needed: 3 }, { done: 1 }, 'x', null] })
+    expect(info?.progress).toEqual([{ done: 2, needed: 3 }, { done: 3, needed: 3 }])
   })
 
   it('reads an apply answer', () => {

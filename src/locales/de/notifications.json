@@ -340,6 +340,14 @@
     "joined": {
       "title": "Jemand hat sich mit Ihrem Code angemeldet",
       "body": "Sie erhalten Ihre Prämie, sobald die Person die Bedingungen erfüllt."
+    },
+    "rewardedMover": {
+      "title": "Empfehlungsprämie",
+      "body": "Sie haben {{amount}} {{currency}} Gebührenguthaben für einen geworbenen Fahrer erhalten. Es wird mit Ihren nächsten Plattformgebühren verrechnet."
+    },
+    "rewardedClient": {
+      "title": "Empfehlungsprämie",
+      "body": "Ihr Freund hat den ersten Umzug abgeschlossen. Sie erhalten {{amount}} {{currency}} Rabatt auf einen Umzug."
     }
   }
 }

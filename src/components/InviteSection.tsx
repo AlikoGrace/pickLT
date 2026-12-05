@@ -83,7 +83,7 @@ export default function InviteSection({ audience, className }: { audience: Refer
     )
   }
 
-  const { code, campaign, stats } = state.info
+  const { code, campaign, stats, progress } = state.info
   const money = (cents: number, c: CampaignView) => formatMoney(cents / 100, { currency: c.currency, compact: true })
 
   const shareText = t(shareMessageKey(audience, campaign), {
@@ -165,6 +165,19 @@ export default function InviteSection({ audience, className }: { audience: Refer
           </div>
         ))}
       </dl>
+
+      {audience === 'mover' && progress.length > 0 ? (
+        <>
+          <h3 className="mt-4 text-sm font-medium text-neutral-500 dark:text-neutral-400">{t('referrals:invite.progress.title')}</h3>
+          <ul className="mt-2 space-y-2">
+            {progress.map((p, i) => (
+              <li key={i} className="rounded-xl bg-neutral-50 px-3 py-2 text-sm text-neutral-900 dark:bg-neutral-700/40 dark:text-neutral-100">
+                {t('referrals:invite.progress.item', { done: p.done, needed: p.needed })}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   )
 }

@@ -340,6 +340,14 @@
     "joined": {
       "title": "Quelqu'un s'est inscrit avec votre code",
       "body": "Vous recevrez votre récompense dès que la personne remplit les conditions."
+    },
+    "rewardedMover": {
+      "title": "Récompense de parrainage",
+      "body": "Vous avez reçu {{amount}} {{currency}} de crédit de frais pour un chauffeur parrainé. Il règle vos prochains frais de plateforme."
+    },
+    "rewardedClient": {
+      "title": "Récompense de parrainage",
+      "body": "Votre ami a terminé son premier déménagement. Vous avez {{amount}} {{currency}} de réduction sur un déménagement."
     }
   }
 }

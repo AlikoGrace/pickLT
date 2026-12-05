@@ -91,7 +91,7 @@ describe('getReferralCode', () => {
     const result = await getReferralCode('user_1', 'client')
     expect(result).toEqual({
       status: 'ok',
-      data: { code: 'ABCD2345', campaign: null, stats: { joined: 1, qualified: 0, rewarded: 0 } },
+      data: { code: 'ABCD2345', campaign: null, stats: { joined: 1, qualified: 0, rewarded: 0 }, progress: [] },
     })
     expect(h.createJWT).toHaveBeenCalledWith({ userId: 'user_1', duration: 60 })
     expect(h.jwtClients).toEqual(['jwt-for-user_1'])

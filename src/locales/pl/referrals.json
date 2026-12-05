@@ -38,6 +38,10 @@
     "unavailable": "Nie udało się wczytać kodu zaproszenia.",
     "retry": {
       "cta": "Spróbuj ponownie"
+    },
+    "progress": {
+      "title": "W toku",
+      "item": "Ukończone przeprowadzki: {{done}} z {{needed}}"
     }
   },
   "signUp": {

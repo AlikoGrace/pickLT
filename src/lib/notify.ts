@@ -42,6 +42,8 @@ export type NotifyType =
   | 'fee_restricted'
   | 'fee_paid'
   | 'fee_credit_granted'
+  | 'referral_joined'
+  | 'referral_rewarded'
   | 'system'
 
 /**

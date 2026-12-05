@@ -340,6 +340,14 @@
     "joined": {
       "title": "Alguien se registró con tu código",
       "body": "Recibirás tu recompensa en cuanto cumpla las condiciones."
+    },
+    "rewardedMover": {
+      "title": "Recompensa por recomendación",
+      "body": "Has recibido {{amount}} {{currency}} de crédito de comisión por un conductor recomendado. Paga tus próximas comisiones de plataforma."
+    },
+    "rewardedClient": {
+      "title": "Recompensa por recomendación",
+      "body": "Tu amigo completó su primera mudanza. Tienes {{amount}} {{currency}} de descuento en una mudanza."
     }
   }
 }

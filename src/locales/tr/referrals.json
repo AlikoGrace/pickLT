@@ -36,6 +36,10 @@
     "unavailable": "Davet kodunuz yüklenemedi.",
     "retry": {
       "cta": "Tekrar dene"
+    },
+    "progress": {
+      "title": "Devam edenler",
+      "item": "Tamamlanan taşıma: {{done}} / {{needed}}"
     }
   },
   "signUp": {

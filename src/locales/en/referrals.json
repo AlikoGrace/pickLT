@@ -36,6 +36,10 @@
     "unavailable": "Your invite code could not be loaded.",
     "retry": {
       "cta": "Try again"
+    },
+    "progress": {
+      "title": "On the way",
+      "item": "Moves completed: {{done}} of {{needed}}"
     }
   },
   "signUp": {

@@ -36,6 +36,10 @@
     "unavailable": "No se pudo cargar tu código de invitación.",
     "retry": {
       "cta": "Reintentar"
+    },
+    "progress": {
+      "title": "En camino",
+      "item": "Mudanzas completadas: {{done}} de {{needed}}"
     }
   },
   "signUp": {

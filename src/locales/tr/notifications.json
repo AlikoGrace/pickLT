@@ -340,6 +340,14 @@
     "joined": {
       "title": "Biri kodunuzla katıldı",
       "body": "Koşulları sağladığında ödülünüzü alırsınız."
+    },
+    "rewardedMover": {
+      "title": "Tavsiye ödülü",
+      "body": "Önerdiğiniz sürücü için {{amount}} {{currency}} ücret kredisi kazandınız. Sonraki platform ücretlerinizi öder."
+    },
+    "rewardedClient": {
+      "title": "Tavsiye ödülü",
+      "body": "Arkadaşınız ilk taşımasını tamamladı. Bir taşımada {{amount}} {{currency}} indirim kazandınız."
     }
   }
 }

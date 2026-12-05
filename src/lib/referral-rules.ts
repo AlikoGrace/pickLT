@@ -78,6 +78,36 @@ export type ApplyVerdict =
   | { ok: true; status: 'pending'; flags: null }
   | { ok: true; status: 'rejected'; reason: RejectReason; flags: { phone?: true; device?: true } | null };
 
+/** A `referrals` row as the rules read it. */
+export interface ReferralLike {
+  audience: string;
+  status: string;
+  terms?: unknown;
+  progressMoves?: unknown;
+  qualifyBy?: unknown;
+}
+
+export interface ReferralFacts {
+  /** The referrer's account exists and is neither deleted, blocked nor suspended. */
+  referrerActive: boolean;
+  /** The friend's completed moves: as the mover, or as the client. */
+  completedMoves: number;
+  /** Movers only: the friend's profile is verified. */
+  friendVerified?: boolean;
+  deviceMatch?: boolean;
+  phoneMatch?: boolean;
+}
+
+export interface ReferralStep {
+  patch: Record<string, string | number>;
+  reward?: true;
+}
+
+export interface IdentityLike {
+  phone: string | null | undefined;
+  installHashes: readonly string[] | null | undefined;
+}
+
 export const GLOBAL_SCOPE = 'GLOBAL';
 export const REFERRAL_AUDIENCES: readonly ReferralAudience[] = ['client', 'mover'];
 /** No 0/O/1/I: a code is read aloud and typed by hand. */
@@ -267,3 +297,105 @@ export function referralStats(rows: readonly { status?: unknown }[] | null | und
 
 /** Statuses that count against a referrer's cap (rule R5). */
 export const CAP_STATUSES = ['pending', 'qualified', 'rewarded'];
+
+// ── Qualifying and paying (plan referrals/4) ────────────────────────────────
+
+/** The terms frozen on a referral row (`terms` JSON), read defensively. */
+export function referralTerms(raw: unknown): CampaignTerms {
+  let v: unknown = raw;
+  if (typeof v === 'string') {
+    try {
+      v = JSON.parse(v);
+    } catch {
+      v = null;
+    }
+  }
+  const o = (v && typeof v === 'object' && !Array.isArray(v) ? v : {}) as Record<string, unknown>;
+  return {
+    name: typeof o.name === 'string' ? o.name : '',
+    currency: typeof o.currency === 'string' && o.currency ? o.currency : 'EUR',
+    referrerRewardCents: Math.max(0, int(o.referrerRewardCents)),
+    friendRewardCents: Math.max(0, int(o.friendRewardCents)),
+    qualifyMoves: Math.max(1, int(o.qualifyMoves) || 1),
+    qualifyWithinDays: Math.max(1, int(o.qualifyWithinDays) || 60),
+    capPerReferrer: Math.max(1, int(o.capPerReferrer) || 10),
+  };
+}
+
+/** Completed moves a referral needs: the campaign's number for movers, one for clients. */
+export function movesNeeded(referral: Pick<ReferralLike, 'audience' | 'terms'>): number {
+  return referral.audience === 'mover' ? referralTerms(referral.terms).qualifyMoves : 1;
+}
+
+/**
+ * Has the friend done what the campaign asks? A mover must also be verified.
+ * `facts`: `{ completedMoves, friendVerified }`.
+ */
+export function meetsQualification(
+  referral: Pick<ReferralLike, 'audience' | 'terms'>,
+  facts: Pick<ReferralFacts, 'completedMoves' | 'friendVerified'>,
+): boolean {
+  if (int(facts.completedMoves) < movesNeeded(referral)) return false;
+  return referral.audience === 'mover' ? facts.friendVerified === true : true;
+}
+
+/**
+ * The next state of one referral, or null when nothing changes.
+ *
+ *   { patch }                 write these columns
+ *   { patch, reward: true }   pay the referrer first (idempotent), then write the patch
+ *
+ * `facts`: `{ referrerActive, completedMoves, friendVerified, deviceMatch, phoneMatch }`.
+ * Order (master §4): a referrer who is gone gets nothing; a referral that ran
+ * out of time expires (R4); the same person behind both accounts is rejected
+ * at the moment it would pay (R2); then it qualifies; a qualified one is paid.
+ */
+export function stepReferral(referral: ReferralLike, facts: ReferralFacts, nowMs: number): ReferralStep | null {
+  const nowIso = new Date(nowMs).toISOString();
+  if (referral.status === 'qualified') {
+    if (!facts.referrerActive) return { patch: { status: 'rejected', rejectReason: 'referrerInactive' } };
+    return { patch: { status: 'rewarded', rewardedAt: nowIso }, reward: true };
+  }
+  if (referral.status !== 'pending') return null;
+  if (!facts.referrerActive) return { patch: { status: 'rejected', rejectReason: 'referrerInactive' } };
+
+  const done = Math.max(0, int(facts.completedMoves));
+  const progress = Math.min(done, movesNeeded(referral));
+  const by = ms(referral.qualifyBy);
+  if (Number.isFinite(by) && nowMs > by) {
+    return { patch: { status: 'expired', progressMoves: progress } };
+  }
+  if (meetsQualification(referral, facts)) {
+    if (facts.deviceMatch || facts.phoneMatch) {
+      const flags: { phone?: true; device?: true } = {};
+      if (facts.phoneMatch) flags.phone = true;
+      if (facts.deviceMatch) flags.device = true;
+      return {
+        patch: {
+          status: 'rejected',
+          rejectReason: facts.deviceMatch ? 'device' : 'phone',
+          flags: JSON.stringify(flags),
+          progressMoves: progress,
+        },
+      };
+    }
+    return { patch: { status: 'qualified', qualifiedAt: nowIso, progressMoves: progress } };
+  }
+  return progress === int(referral.progressMoves) ? null : { patch: { progressMoves: progress } };
+}
+
+/** Do the two accounts share a phone or a device? Same test as `checkApply` (R2). */
+export function sameIdentity(a: IdentityLike, b: IdentityLike): { phoneMatch: boolean; deviceMatch: boolean } {
+  const phone = phoneKey(a.phone);
+  return {
+    phoneMatch: !!phone && phone === phoneKey(b.phone),
+    deviceMatch: sharesDevice(a.installHashes, b.installHashes),
+  };
+}
+
+/** A referrer's referrals still on the way, for their own screen. No names, no ids. */
+export function referralProgress(rows: readonly ReferralLike[] | null | undefined): { done: number; needed: number }[] {
+  return (rows ?? [])
+    .filter((r) => r.status === 'pending')
+    .map((r) => ({ done: Math.min(Math.max(0, int(r.progressMoves)), movesNeeded(r)), needed: movesNeeded(r) }));
+}

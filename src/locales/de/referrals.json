@@ -36,6 +36,10 @@
     "unavailable": "Ihr Einladungscode konnte nicht geladen werden.",
     "retry": {
       "cta": "Erneut versuchen"
+    },
+    "progress": {
+      "title": "Unterwegs",
+      "item": "Abgeschlossene Umzüge: {{done}} von {{needed}}"
     }
   },
   "signUp": {

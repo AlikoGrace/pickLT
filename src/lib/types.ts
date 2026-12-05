@@ -293,6 +293,9 @@ export type NotificationType =
   | 'fee_restricted'
   | 'fee_paid'
   | 'fee_credit_granted'
+  // Referrals (plans referrals/3, 4)
+  | 'referral_joined'
+  | 'referral_rewarded'
   // In-app calls: a ring nobody answered (`calls` function, plan calls/0.master.md D6).
   | 'call_missed'
   | 'system'
