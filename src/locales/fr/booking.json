@@ -1050,7 +1050,7 @@
       "all_other": "Aucun déménageur à proximité n’a l’équipe nécessaire pour ce déménagement (au moins {{count}} personnes, chauffeur compris)."
     },
     "discount": {
-      "label": "Remise"
+      "label": "Remise (parrainage)"
     },
     "estimate": {
       "helper": "Estimation (confirmée dès l'acceptation par votre déménageur)"

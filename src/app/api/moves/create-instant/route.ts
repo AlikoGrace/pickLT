@@ -10,6 +10,7 @@ import { directAssignmentBlock } from '@/lib/mover-gates'
 import { dailyCapCheck, loadVettingConfig } from '@/lib/mover-vetting'
 import { relId } from '@/lib/notify'
 import { PricingReconcileError, crewMeetsMinimum, shortCrewFloor } from '@/lib/pricingEngine'
+import { creditIds, peekCreditCents, releaseForMove, reserveCredit, type HeldCredit } from '@/lib/client-credits-server'
 import { BasketCapError, priceMoveFields, quoteColumns, type PricedMove } from '@/lib/pricing-server'
 import { offerColumns, priceForMoverCrew, priceOfferForMover, priceShortCrewForMover, type MoverOffer } from '@/lib/offer-pricing-server'
 import { profileCrewSize } from '@/app/api/crew/crew-size'
@@ -184,6 +185,8 @@ export async function POST(req: NextRequest) {
         'instant',
         countryCode,
         'regular',
+        // The client's credit (referrals plan 5): read here, held once the price is accepted.
+        (currency) => peekCreditCents(databases, creditIds(), { userId, currency }, (m) => console.warn('[create-instant]', m)),
       )
     } catch (err) {
       if (err instanceof BasketCapError) {
@@ -281,8 +284,30 @@ export async function POST(req: NextRequest) {
 
     // ── Create the move document ────────────────────────────
     const moveId = ID.unique()
-    const move = await writeDroppingUnknownAttributes(
+
+    // The price is accepted: hold the client's credit for this move (referrals
+    // plan 5). The quote above already took `min(credit, platform fee)`. If the
+    // credit went elsewhere in the meantime (the same account booking twice at
+    // once) the price shown is no longer true: nothing is written.
+    let held: HeldCredit | null = null
+    if (priced.discountCents > 0) {
+      try {
+        held = await reserveCredit(databases, creditIds(), { userId, moveId, currency: priced.currency })
+      } catch (err) {
+        console.error('[create-instant] credit not reserved:', err)
+      }
+      if (!held || held.cents !== priced.discountCents) {
+        if (held) await releaseForMove(databases, creditIds(), moveId).catch(() => undefined)
+        return NextResponse.json({ error: t('errors:generic.internal'), fnCode: 'generic.unexpected' }, { status: 409 })
+      }
+    }
+    const creditColumns = held ? { discountCents: held.cents, discountSource: held.source } : {}
+
+    let move
+    try {
+      move = await writeDroppingUnknownAttributes(
       {
+        ...creditColumns,
         handle,
         // Pickup country (C2) — the market this move is priced and matched in.
         countryCode,
@@ -345,6 +370,11 @@ export async function POST(req: NextRequest) {
         ),
       'create-instant',
     )
+    } catch (err) {
+      // The row was not written: the credit held for it goes back.
+      if (held) await releaseForMove(databases, creditIds(), moveId).catch(() => undefined)
+      throw err
+    }
 
     // ── Create a move_request targeting the mover ───────────
     const expiresAt = new Date(Date.now() + 600_000).toISOString() // 10 min priority window (createpriorityrequest DEFAULT_WINDOW_SECONDS)

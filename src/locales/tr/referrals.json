@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Kaydol"
     }
+  },
+  "credits": {
+    "title": "Krediler",
+    "note": "Kredi, bir sonraki taşımanızın fiyatından kendiliğinden düşülür. Hizmet ücretimizden karşılanır, taşıyıcınız aynı tutarı kazanır.",
+    "left": "{{total}} tutarından {{left}} kaldı",
+    "expires": "{{date}} tarihine kadar geçerli",
+    "source": {
+      "referrer": "Tavsiye ödülü",
+      "friend": "Hoş geldin kredisi",
+      "admin": "PickLT kredisi"
+    },
+    "state": {
+      "available": "Bir sonraki taşımanızdan düşülür",
+      "firstMoveOnly": "Yalnızca ilk taşıma için geçerliydi",
+      "inUse": "Rezerve edilen bir taşıma için ayrıldı",
+      "used": "Kullanıldı",
+      "expired": "Süresi doldu"
+    }
   }
 }

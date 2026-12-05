@@ -199,6 +199,12 @@ export function quoteInputFromMove(
   }
 }
 
+/** `moves.discountCents` as the engine's `discountEur`; the engine caps it at the platform fee. */
+export function discountEurFromCents(raw: unknown): number {
+  const cents = Number(raw)
+  return Number.isFinite(cents) && cents > 0 ? Math.trunc(cents) / 100 : 0
+}
+
 /** The quote columns written on every priced `moves` row (master D13). */
 export interface QuoteColumns {
   estimatedPrice: number
@@ -326,6 +332,10 @@ export interface PricedMove {
   basket: WireBasket
   /** The rates the quote was priced with, for re-pricing it for one mover (plan pricing/8). */
   config: PricingConfig
+  /** The market's currency the quote is in. */
+  currency: CurrencyCode
+  /** The client credit offered to this quote, in cents (referrals plan 5); 0 when none. */
+  discountCents: number
 }
 
 /**
@@ -341,6 +351,12 @@ export async function priceMoveFields(
   mode: BookingMode,
   countryCode: string | null | undefined,
   fallbackTier: ServiceTier,
+  /**
+   * The client's credit for a quote in this currency, in cents (referrals plan
+   * 5). Server-resolved (`peekCreditCents`), never a body field: `fields` come
+   * from the request, so a discount is deliberately not one of them.
+   */
+  creditCents?: (currency: CurrencyCode) => Promise<number>,
 ): Promise<PricedMove> {
   // The market's currency and item prices (plan currency/0): the move is
   // priced, stored and later settled in the currency of its pickup country.
@@ -349,15 +365,19 @@ export async function priceMoveFields(
   const violation = basketCapViolation(basket, catalog)
   if (violation) throw new BasketCapError(violation)
   const classification = classifyBasketServer(basket, catalog, config, fields.moveType, fallbackTier)
+  const discountCents = creditCents ? Math.max(0, Math.trunc(await creditCents(currency)) || 0) : 0
   const breakdown = quoteMove(
-    quoteInputFromMove(
-      { ...fields, moveType: classification.moveType },
-      catalogForMarket(catalog, countryToIso2(countryCode), config),
-      mode,
-      countryCode,
-      currency,
-    ),
+    {
+      ...quoteInputFromMove(
+        { ...fields, moveType: classification.moveType },
+        catalogForMarket(catalog, countryToIso2(countryCode), config),
+        mode,
+        countryCode,
+        currency,
+      ),
+      discountEur: discountEurFromCents(discountCents),
+    },
     config,
   )
-  return { breakdown, columns: quoteColumns(breakdown), classification, basket: serializeBasket(basket), config }
+  return { breakdown, columns: quoteColumns(breakdown), classification, basket: serializeBasket(basket), config, currency, discountCents }
 }

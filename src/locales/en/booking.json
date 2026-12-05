@@ -1051,7 +1051,7 @@
       "all_other": "No mover nearby has the crew this move needs (at least {{count}} people, driver included)."
     },
     "discount": {
-      "label": "Discount"
+      "label": "Discount (referral)"
     },
     "estimate": {
       "helper": "Estimate, confirmed when your mover accepts"

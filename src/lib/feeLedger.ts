@@ -149,11 +149,11 @@ export function platformFeeCents(move: PayoutMoveLike, config?: PricingConfig | 
   if (!(gross > 0)) return 0
   const breakdown = breakdownOf(move)
   if (breakdown && Math.abs(breakdown.total - gross) < 0.005 && isNum(breakdown.platformFee)) {
-    return Math.max(0, Math.round(breakdown.platformFee * 100))
+    return Math.max(0, Math.round((breakdown.platformFee - (breakdown.discount || 0)) * 100))
   }
   const rates = payoutRatesFrom(breakdown, config)
   const exVatCents = Math.round((gross / (1 + rates.vatRate)) * 100)
-  const payoutCents = Math.round(moverPayoutFromGross(gross, rates) * 100)
+  const payoutCents = Math.round(moverPayoutFromGross(gross, rates, breakdown?.discount ?? 0) * 100)
   return Math.max(0, exVatCents - payoutCents)
 }
 

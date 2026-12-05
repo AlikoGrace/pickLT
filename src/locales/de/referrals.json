@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Registrieren"
     }
+  },
+  "credits": {
+    "title": "Guthaben",
+    "note": "Ein Guthaben wird automatisch vom Preis Ihres nächsten Umzugs abgezogen. Es wird aus unserer Servicegebühr bezahlt, Ihr Umzugshelfer verdient also gleich viel.",
+    "left": "{{left}} von {{total}} übrig",
+    "expires": "Gültig bis {{date}}",
+    "source": {
+      "referrer": "Empfehlungsprämie",
+      "friend": "Willkommensguthaben",
+      "admin": "Guthaben von PickLT"
+    },
+    "state": {
+      "available": "Wird bei Ihrem nächsten Umzug abgezogen",
+      "firstMoveOnly": "Galt nur für den ersten Umzug",
+      "inUse": "Für einen gebuchten Umzug reserviert",
+      "used": "Eingelöst",
+      "expired": "Abgelaufen"
+    }
   }
 }

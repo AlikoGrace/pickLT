@@ -1048,7 +1048,7 @@
       "all_other": "Nessun traslocatore nelle vicinanze ha la squadra necessaria per questo trasloco (almeno {{count}} persone, autista incluso)."
     },
     "discount": {
-      "label": "Sconto"
+      "label": "Sconto (invito)"
     },
     "estimate": {
       "helper": "Stima: confermata quando il traslocatore accetta"

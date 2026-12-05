@@ -3,8 +3,9 @@
  *
  *   FINAL PRICE = Base + Distance + Vehicle + Crew labour + Items + Packing
  *               + Handling/Access + Services + Storage
- *               → × mode multiplier (instant) → + platform fee − discount
- *               → floor at the minimum charge → + VAT
+ *               → × mode multiplier (instant) → + platform fee
+ *               → floor at the minimum charge → − discount (never more than
+ *                 the platform fee; the mover's pay is untouched) → + VAT
  *
  * One engine quotes both booking modes from the same inputs; the three service
  * tiers are configuration profiles of it, not separate calculators (Executive
@@ -207,10 +208,14 @@ export interface QuoteBreakdown {
   /** `adjustedSubtotal − operationalSubtotal`; 0 for scheduled. */
   modeAdjustment: number
   adjustedSubtotal: number
+  /** The full fee, before any discount. The mover's pay is `net + discount − platformFee`. */
   platformFee: number
+  /** A client credit, taken out of the platform fee: never more than `platformFee`. The platform keeps `platformFee − discount`. */
   discount: number
+  /** Present only when the fee capped the discount: the credit that was offered. A re-price uses it. */
+  discountRequested?: number
   minimumApplied: boolean
-  /** Before VAT, after the floor. */
+  /** Before VAT, after the floor and the discount. */
   net: number
   vatRate: number
   vat: number
@@ -765,13 +770,22 @@ function retotal(
   const adjustedSubtotal = roundHalfUp(operationalSubtotal * breakdown.modeMultiplier)
   const platformFee =
     roundHalfUp(adjustedSubtotal * rateOf('platformFee.rate')) + cents(rateOf('platformFee.fixed'))
-  const discount = Math.min(cents(breakdown.discount), adjustedSubtotal + platformFee)
-  const netRaw = adjustedSubtotal + platformFee - discount
-  const net = Math.max(cents(rateOf('pricing.minimumCharge')), netRaw)
+  // The discount comes out of the platform fee only (referrals master F1): it
+  // is capped at the fee and taken after the floor, so `net + discount −
+  // platformFee` (what the mover earns) is the same with or without it.
+  // What was asked for is kept when the fee capped it, so a re-price that
+  // raises the fee gives the rest of the credit back to the client.
+  const discountAsked = cents(nonNegative(breakdown.discountRequested ?? breakdown.discount))
+  const discount = Math.min(discountAsked, platformFee)
+  const netRaw = adjustedSubtotal + platformFee
+  const floored = Math.max(cents(rateOf('pricing.minimumCharge')), netRaw)
+  const net = floored - discount
   const vat = roundHalfUp(net * breakdown.vatRate)
 
+  const { discountRequested: _asked, ...rest } = breakdown
   return {
-    ...breakdown,
+    ...rest,
+    ...(discountAsked > discount ? { discountRequested: eur(discountAsked) } : {}),
     profile,
     lines,
     operationalSubtotal: eur(operationalSubtotal),
@@ -779,7 +793,7 @@ function retotal(
     adjustedSubtotal: eur(adjustedSubtotal),
     platformFee: eur(platformFee),
     discount: eur(discount),
-    minimumApplied: net > netRaw,
+    minimumApplied: floored > netRaw,
     net: eur(net),
     vat: eur(vat),
     total: eur(net + vat),
@@ -883,11 +897,17 @@ export function quoteMove(input: QuoteInput, config?: PricingConfig | null): Quo
 
   const platformFee =
     roundHalfUp(adjustedSubtotal * trace.get('platformFee.rate')) + cents(trace.get('platformFee.fixed'))
-  const discount = Math.min(cents(nonNegative(input.discountEur)), adjustedSubtotal + platformFee)
-  const netRaw = adjustedSubtotal + platformFee - discount
+  // The discount (a client credit, referrals plan 5) comes out of the platform
+  // fee only: capped at the fee and taken after the minimum charge, so the
+  // mover's `net + discount − platformFee` never moves because of it. VAT is
+  // charged on the discounted net.
+  const discountAsked = cents(nonNegative(input.discountEur))
+  const discount = Math.min(discountAsked, platformFee)
+  const netRaw = adjustedSubtotal + platformFee
   const minimum = cents(trace.get('pricing.minimumCharge'))
-  const net = Math.max(minimum, netRaw)
-  const minimumApplied = net > netRaw
+  const floored = Math.max(minimum, netRaw)
+  const net = floored - discount
+  const minimumApplied = floored > netRaw
   const vatRate = trace.get('tax.vatRate')
   const vat = roundHalfUp(net * vatRate)
   const total = net + vat
@@ -897,7 +917,7 @@ export function quoteMove(input: QuoteInput, config?: PricingConfig | null): Quo
   const lineSum = base + distance + vehicle + labor + extraHelpers + items + packing + handling + approach + services + storage
   if (lineSum !== operationalSubtotal) throw new PricingReconcileError('lines ≠ operational subtotal')
   if (operationalSubtotal + modeAdjustment !== adjustedSubtotal) throw new PricingReconcileError('mode adjustment')
-  if (Math.max(minimum, adjustedSubtotal + platformFee - discount) !== net) throw new PricingReconcileError('net')
+  if (Math.max(minimum, adjustedSubtotal + platformFee) - discount !== net || discount > platformFee) throw new PricingReconcileError('net')
   if (net + vat !== total) throw new PricingReconcileError('vat')
   if (![base, distance, vehicle, labor, extraHelpers, items, packing, handling, approach, services, storage, total].every(Number.isInteger)) {
     throw new PricingReconcileError('non-integer cents')
@@ -948,6 +968,7 @@ export function quoteMove(input: QuoteInput, config?: PricingConfig | null): Quo
     adjustedSubtotal: eur(adjustedSubtotal),
     platformFee: eur(platformFee),
     discount: eur(discount),
+    ...(discountAsked > discount ? { discountRequested: eur(discountAsked) } : {}),
     minimumApplied,
     net: eur(net),
     vatRate,

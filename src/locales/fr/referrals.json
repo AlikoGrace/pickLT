@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "S'inscrire"
     }
+  },
+  "credits": {
+    "title": "Crédits",
+    "note": "Un crédit est déduit automatiquement du prix de votre prochain déménagement. Il est pris sur nos frais de service, votre déménageur gagne donc autant.",
+    "left": "Reste {{left}} sur {{total}}",
+    "expires": "Valable jusqu'au {{date}}",
+    "source": {
+      "referrer": "Récompense de parrainage",
+      "friend": "Crédit de bienvenue",
+      "admin": "Crédit de PickLT"
+    },
+    "state": {
+      "available": "Déduit de votre prochain déménagement",
+      "firstMoveOnly": "Valable uniquement pour un premier déménagement",
+      "inUse": "Réservé pour un déménagement en cours",
+      "used": "Utilisé",
+      "expired": "Expiré"
+    }
   }
 }

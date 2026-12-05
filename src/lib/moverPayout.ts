@@ -60,9 +60,11 @@ export function payoutRatesFrom(
  * mover adjusted on site): strip VAT, then the fee that the engine would have
  * charged on top of the remaining subtotal. Never negative.
  */
-export function moverPayoutFromGross(grossEur: number, rates: PayoutRates): number {
+export function moverPayoutFromGross(grossEur: number, rates: PayoutRates, discountEur: number = 0): number {
   if (!Number.isFinite(grossEur) || grossEur <= 0) return 0
-  const exVat = round2(grossEur / (1 + rates.vatRate))
+  // A client credit lowered what the client paid, not what the mover earns
+  // (referrals plan 5): it is added back before the fee is taken off.
+  const exVat = round2(grossEur / (1 + rates.vatRate) + (discountEur > 0 ? discountEur : 0))
   const adjusted = round2((exVat - rates.feeFixed) / (1 + rates.feeRate))
   return Math.max(0, adjusted)
 }
@@ -83,7 +85,7 @@ export function moverPayoutEur(move: PayoutMoveLike, config?: PricingConfig | nu
       : move.priceBreakdown
 
   if (breakdown && Math.abs(breakdown.total - grossEur) < 0.005) {
-    return Math.max(0, round2(breakdown.net - breakdown.platformFee))
+    return Math.max(0, round2(breakdown.net + (breakdown.discount || 0) - breakdown.platformFee))
   }
-  return moverPayoutFromGross(grossEur, payoutRatesFrom(breakdown, config))
+  return moverPayoutFromGross(grossEur, payoutRatesFrom(breakdown, config), breakdown?.discount ?? 0)
 }

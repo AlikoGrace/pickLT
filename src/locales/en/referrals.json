@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Sign up"
     }
+  },
+  "credits": {
+    "title": "Credits",
+    "note": "A credit comes off the price of your next move by itself. It is paid out of our service fee, so your mover earns the same.",
+    "left": "{{left}} of {{total}} left",
+    "expires": "Valid until {{date}}",
+    "source": {
+      "referrer": "Referral reward",
+      "friend": "Welcome credit",
+      "admin": "Credit from PickLT"
+    },
+    "state": {
+      "available": "Comes off your next move",
+      "firstMoveOnly": "Was for a first move only",
+      "inUse": "Held for a booked move",
+      "used": "Used",
+      "expired": "Expired"
+    }
   }
 }

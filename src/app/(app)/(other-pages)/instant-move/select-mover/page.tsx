@@ -7,6 +7,7 @@ import { quoteForMover, quoteMove, type QuoteBreakdown, type QuoteInput } from '
 import { moverListToShow, shortCrewChoice, sortShortCrewMovers } from '@/lib/short-crew-display'
 import SmallerCrewToggle from '@/components/booking/SmallerCrewToggle'
 import { basketFromWire, kmFromMeters } from '@/lib/pricingInputs'
+import { useCreditDiscount } from '@/hooks/useClientCredits'
 import { useInventoryCatalog } from '@/hooks/useInventoryCatalog'
 import { usePricingConfig } from '@/hooks/usePricingConfig'
 import { useInventoryNames } from '@/lib/inventory-labels'
@@ -300,6 +301,7 @@ const SelectMoverPage = () => {
   // Each mover then only changes the vehicle line (pricing master D8) — the
   // list is comparable because two movers with the same truck quote the same
   // number, whatever crew they bring (master D7).
+  const creditDiscount = useCreditDiscount(currency)
   const quoteInput = useMemo<Omit<QuoteInput, 'vehicleType'> | null>(() => {
     if (!routeDistance || !catalogReady) return null
     return {
@@ -312,8 +314,10 @@ const SelectMoverPage = () => {
       catalog: marketCatalog,
       countryCode: pickupCountryCode,
       currency,
+      // The client's credit comes off every mover's price, as it will off the booking (referrals plan 5).
+      discountEur: creditDiscount,
     }
-  }, [routeDistance, routeDuration, catalogReady, marketCatalog, currency, pricedTier, extraHelpers, inventory, customItems, pickupCountryCode])
+  }, [routeDistance, routeDuration, catalogReady, marketCatalog, currency, pricedTier, extraHelpers, inventory, customItems, pickupCountryCode, creditDiscount])
 
   // Price every mover with the shared v3 engine and gate out anyone the job
   // exceeds: a vehicle that cannot hold the load, or a crew smaller than the

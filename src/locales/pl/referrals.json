@@ -87,5 +87,23 @@
     "signUpPlain": {
       "cta": "Zarejestruj się"
     }
+  },
+  "credits": {
+    "title": "Kredyty",
+    "note": "Kredyt sam odejmuje się od ceny następnej przeprowadzki. Pochodzi z naszej opłaty serwisowej, więc przewoźnik zarabia tyle samo.",
+    "left": "Zostało {{left}} z {{total}}",
+    "expires": "Ważny do {{date}}",
+    "source": {
+      "referrer": "Nagroda za polecenie",
+      "friend": "Kredyt powitalny",
+      "admin": "Kredyt od PickLT"
+    },
+    "state": {
+      "available": "Odejmie się od następnej przeprowadzki",
+      "firstMoveOnly": "Dotyczył tylko pierwszej przeprowadzki",
+      "inUse": "Zarezerwowany na zamówioną przeprowadzkę",
+      "used": "Wykorzystany",
+      "expired": "Wygasł"
+    }
   }
 }

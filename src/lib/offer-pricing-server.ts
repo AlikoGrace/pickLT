@@ -111,7 +111,7 @@ export function priceOfferForMover(args: {
     breakdown,
     approachM: metres,
     total: breakdown.total,
-    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+    payout: Math.round((breakdown.net + (breakdown.discount || 0) - breakdown.platformFee) * 100) / 100,
   }
 }
 
@@ -144,7 +144,7 @@ export function priceForMoverCrew(args: {
     breakdown,
     approachM: typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null,
     total: breakdown.total,
-    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+    payout: Math.round((breakdown.net + (breakdown.discount || 0) - breakdown.platformFee) * 100) / 100,
   }
 }
 
@@ -237,7 +237,7 @@ export function priceShortCrewForMover(args: {
     breakdown: short.quote,
     approachM: metres,
     total: short.quote.total,
-    payout: Math.round((short.quote.net - short.quote.platformFee) * 100) / 100,
+    payout: Math.round((short.quote.net + (short.quote.discount || 0) - short.quote.platformFee) * 100) / 100,
     shortCrew: { minimumCrew: short.minimumCrew, crew: short.crew, premium: short.premium },
   }
 }
@@ -281,7 +281,7 @@ export function priceForCrewSize(args: {
     breakdown,
     approachM: typeof move.approachM === 'number' && Number.isFinite(move.approachM) ? move.approachM : null,
     total: breakdown.total,
-    payout: Math.round((breakdown.net - breakdown.platformFee) * 100) / 100,
+    payout: Math.round((breakdown.net + (breakdown.discount || 0) - breakdown.platformFee) * 100) / 100,
   }
 }
 

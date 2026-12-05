@@ -371,16 +371,22 @@ describe('quoteMove — items, crew, vehicle, floor, discount', () => {
     expect(b.operationalSubtotal).toBe(116 + 45 + 120)
   })
 
-  it('applies the discount, then the minimum charge, then VAT', () => {
+  it('takes the discount out of the platform fee only, then VAT (referrals plan 5)', () => {
     const b = quoteMove(base({ discountEur: 100 }))
-    // 116 + 9.28 fee − 100 = 25.28 → floored at 49.
-    expect(b.discount).toBe(100)
-    expect(b.minimumApplied).toBe(true)
-    expect(b.net).toBe(49)
-    expect(b.vat).toBe(9.31)
-    expect(b.total).toBe(58.31)
-    // A discount can never exceed what is owed.
-    expect(quoteMove(base({ discountEur: 10_000 })).discount).toBe(125.28)
+    // 116 + 9.28 fee; the discount is capped at the fee, so the net is 116.
+    expect(b.platformFee).toBe(9.28)
+    expect(b.discount).toBe(9.28)
+    expect(b.discountRequested).toBe(100)
+    expect(b.minimumApplied).toBe(false)
+    expect(b.net).toBe(116)
+    expect(b.vat).toBe(22.04)
+    expect(b.total).toBe(138.04)
+    // A smaller credit is used in full and the fee line stays the full fee.
+    const small = quoteMove(base({ discountEur: 5.28 }))
+    expect(small.discount).toBe(5.28)
+    expect(small.discountRequested).toBeUndefined()
+    expect(small.platformFee).toBe(9.28)
+    expect(small.net).toBe(120)
   })
 
   it('honours admin overrides, including an explicit 0', () => {

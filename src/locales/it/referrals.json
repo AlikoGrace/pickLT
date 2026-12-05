@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Registrati"
     }
+  },
+  "credits": {
+    "title": "Crediti",
+    "note": "Il credito viene scalato da solo dal prezzo del tuo prossimo trasloco. Esce dalla nostra commissione di servizio, quindi il traslocatore guadagna lo stesso.",
+    "left": "Restano {{left}} di {{total}}",
+    "expires": "Valido fino al {{date}}",
+    "source": {
+      "referrer": "Premio per l'invito",
+      "friend": "Credito di benvenuto",
+      "admin": "Credito da PickLT"
+    },
+    "state": {
+      "available": "Scalato dal tuo prossimo trasloco",
+      "firstMoveOnly": "Valeva solo per il primo trasloco",
+      "inUse": "Riservato a un trasloco prenotato",
+      "used": "Usato",
+      "expired": "Scaduto"
+    }
   }
 }

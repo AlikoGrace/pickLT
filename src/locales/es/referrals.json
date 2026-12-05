@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Registrarse"
     }
+  },
+  "credits": {
+    "title": "Créditos",
+    "note": "El crédito se descuenta solo del precio de tu próxima mudanza. Sale de nuestra comisión de servicio, así que tu transportista gana lo mismo.",
+    "left": "Quedan {{left}} de {{total}}",
+    "expires": "Válido hasta el {{date}}",
+    "source": {
+      "referrer": "Recompensa por recomendación",
+      "friend": "Crédito de bienvenida",
+      "admin": "Crédito de PickLT"
+    },
+    "state": {
+      "available": "Se descuenta en tu próxima mudanza",
+      "firstMoveOnly": "Era solo para la primera mudanza",
+      "inUse": "Reservado para una mudanza contratada",
+      "used": "Usado",
+      "expired": "Caducado"
+    }
   }
 }

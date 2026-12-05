@@ -1048,7 +1048,7 @@
       "all_other": "Ningún transportista cercano tiene el equipo que necesita esta mudanza (al menos {{count}} personas, conductor incluido)."
     },
     "discount": {
-      "label": "Descuento"
+      "label": "Descuento (recomendación)"
     },
     "estimate": {
       "helper": "Estimación: se confirma cuando tu transportista acepta"

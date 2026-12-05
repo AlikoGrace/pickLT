@@ -1048,7 +1048,7 @@
       "all_other": "Geen verhuizer in de buurt heeft het team dat deze verhuizing nodig heeft (minstens {{count}} personen, chauffeur inbegrepen)."
     },
     "discount": {
-      "label": "Korting"
+      "label": "Korting (aanbeveling)"
     },
     "estimate": {
       "helper": "Schatting (definitief zodra je verhuizer accepteert)"

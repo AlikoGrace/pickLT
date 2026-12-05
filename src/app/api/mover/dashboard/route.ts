@@ -110,8 +110,10 @@ export async function GET() {
     const earningsThisMonth = Math.round(
       moverPayments.reduce((sum, p) => {
         const move = moverMoveById.get(p.moveId?.$id || p.moveId)
-        const rates = payoutRatesFrom(parseBreakdown(move?.priceBreakdown), pricingConfig)
-        return sum + moverPayoutFromGross((p.amount as number) || 0, rates)
+        const breakdown = parseBreakdown(move?.priceBreakdown)
+        const rates = payoutRatesFrom(breakdown, pricingConfig)
+        // A client credit lowered the payment, not the driver's pay (referrals plan 5).
+        return sum + moverPayoutFromGross((p.amount as number) || 0, rates, breakdown?.discount ?? 0)
       }, 0) * 100,
     ) / 100
 

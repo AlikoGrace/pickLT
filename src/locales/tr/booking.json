@@ -1048,7 +1048,7 @@
       "all_other": "Yakındaki hiçbir nakliyecinin bu taşınma için gereken ekibi yok (sürücü dahil en az {{count}} kişi)."
     },
     "discount": {
-      "label": "İndirim"
+      "label": "İndirim (tavsiye)"
     },
     "estimate": {
       "helper": "Tahmini fiyat (nakliyeciniz kabul ettiğinde kesinleşir)"

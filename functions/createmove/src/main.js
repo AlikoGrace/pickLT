@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+
 import { Client, Databases, ID, Permission, Query, Role } from 'node-appwrite';
 
 import {
@@ -9,6 +11,7 @@ import {
   serializeBasket,
 } from './basket.js';
 import { bookerRefusal } from './booker-gate.js';
+import { creditIdsFromEnv, peekCreditCents, releaseForMove, reserveCredit } from './client-credits.js';
 import { resolveMoveCountry, scopeLockViolation, warnIfNoMapboxToken } from './move-country.js';
 import { cardPaymentsAvailable, catalogForMarket, loadMarketCurrency } from './market-currency.js';
 import {
@@ -312,10 +315,33 @@ export default async ({ req, res, log, error }) => {
       data.paymentMethod = 'cash';
     }
 
+    // The client's credit (referrals plan 5): held for the row under an id made
+    // here, before the quote, so the price written is the price with the
+    // discount. Never client input; the engine takes `min(credit, platform fee)`.
+    // A failure here never blocks a booking: the move is priced without it.
+    const creditIds = creditIdsFromEnv();
+    let moveRowId = null;
+    if ((await peekCreditCents(databases, creditIds, { userId: clientId, currency: data.currency }, error)) > 0) {
+      moveRowId = randomBytes(10).toString('hex');
+      try {
+        const held = await reserveCredit(databases, creditIds, { userId: clientId, moveId: moveRowId, currency: data.currency, log });
+        if (held) Object.assign(data, { discountCents: held.cents, discountSource: held.source });
+        else moveRowId = null;
+      } catch (e) {
+        error(`createmove: credit not reserved: ${e.message}`);
+        moveRowId = null;
+      }
+    }
+    const giveCreditBack = async () => {
+      if (!moveRowId) return;
+      await releaseForMove(databases, creditIds, moveRowId, log).catch((e) => error(`createmove: credit release failed: ${e.message}`));
+    };
+
     let breakdown;
     try {
       breakdown = quoteMove(quoteInputFromRow(data, marketCatalog, null), overrides);
     } catch (e) {
+      await giveCreditBack();
       if (e instanceof PricingReconcileError) {
         error(`createmove: quote did not reconcile: ${e.message}`);
         return res.json({ error: 'Price could not be computed', fnCode: 'pricing.reconcile' }, 500);
@@ -328,7 +354,7 @@ export default async ({ req, res, log, error }) => {
     const createMove = (d) => databases.createDocument(
       DATABASE_ID,
       MOVES_COLLECTION,
-      ID.unique(),
+      moveRowId ?? ID.unique(),
       d,
       [
         // clientId is the client's Appwrite auth account id (users.$id ===
@@ -347,9 +373,17 @@ export default async ({ req, res, log, error }) => {
     } catch (e) {
       // Before the plan crew/3 schema: the same move without the toggle.
       const msg = String((e && e.message) || '');
-      if (!('allowSmallerCrew' in data) || !/unknown attribute|invalid document structure|attribute not found|unknown column/i.test(msg)) throw e;
+      if (!('allowSmallerCrew' in data) || !/unknown attribute|invalid document structure|attribute not found|unknown column/i.test(msg)) {
+        await giveCreditBack();
+        throw e;
+      }
       delete data.allowSmallerCrew;
-      move = await createMove(data);
+      try {
+        move = await createMove(data);
+      } catch (e2) {
+        await giveCreditBack();
+        throw e2;
+      }
     }
 
     // Create initial status history entry

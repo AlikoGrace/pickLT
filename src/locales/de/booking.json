@@ -1049,7 +1049,7 @@
       "all_other": "Kein Umzugsprofi in der Nähe hat das Team, das dieser Umzug braucht (mindestens {{count}} Personen, Fahrer eingeschlossen)."
     },
     "discount": {
-      "label": "Rabatt"
+      "label": "Rabatt (Empfehlung)"
     },
     "estimate": {
       "helper": "Schätzung, verbindlich, sobald Ihr Umzugshelfer annimmt"

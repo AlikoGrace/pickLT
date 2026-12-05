@@ -105,12 +105,14 @@ export async function GET(request: NextRequest) {
       const payment = payments.documents.find((p) => refId(p.moveId) === move.$id)
       const gross =
         (payment?.amount as number) || (move.finalPrice as number) || (move.estimatedPrice as number) || 0
-      const rates = payoutRatesFrom(parseBreakdown(move.priceBreakdown), pricingConfig)
+      const breakdown = parseBreakdown(move.priceBreakdown)
+      const rates = payoutRatesFrom(breakdown, pricingConfig)
       return {
         id: move.$id,
         date: move.$createdAt,
         description: `${(move.pickupLocation as string)?.split(',')[0] || 'Pickup'} → ${(move.dropoffLocation as string)?.split(',')[0] || 'Dropoff'}`,
-        amount: moverPayoutFromGross(gross, rates),
+        // A client credit lowered the gross, not the driver's pay (referrals plan 5).
+        amount: moverPayoutFromGross(gross, rates, breakdown?.discount ?? 0),
         // The move's own currency (plan currency/0); euro for an older row.
         currency: moveCurrency(move as { currency?: unknown }),
         type: 'earning' as const,

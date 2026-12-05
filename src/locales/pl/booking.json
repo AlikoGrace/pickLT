@@ -1073,7 +1073,7 @@
       "all_other": "Żaden przewoźnik w pobliżu nie ma ekipy potrzebnej do tej przeprowadzki (co najmniej {{count}} osoby, łącznie z kierowcą)."
     },
     "discount": {
-      "label": "Rabat"
+      "label": "Zniżka (polecenie)"
     },
     "estimate": {
       "helper": "Szacunek (potwierdzony, gdy przewoźnik zaakceptuje zlecenie)"

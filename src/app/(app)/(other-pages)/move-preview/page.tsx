@@ -30,6 +30,7 @@ import SmallerCrewToggle from '@/components/booking/SmallerCrewToggle'
 import { useQuoteCurrency } from '@/components/DisplayCurrency'
 import { catalogForMarket } from '@/lib/currency'
 import { crewLabel } from '@/components/mover/crewLabel'
+import { useCreditDiscount } from '@/hooks/useClientCredits'
 import { useInventoryCatalog } from '@/hooks/useInventoryCatalog'
 import { usePricingConfig } from '@/hooks/usePricingConfig'
 import { formatInventoryLabel, useInventoryNames } from '@/lib/inventory-labels'
@@ -209,6 +210,7 @@ const Page = () => {
     return enforcedTier(chosen, c.recommendedType)
   }, [moveType, catalogReady, catalog, inventory, customItems, pricingConfig])
 
+  const creditDiscount = useCreditDiscount(currency)
   const localQuote = useMemo<QuoteBreakdown | null>(() => {
     if (!catalogReady) return null
     try {
@@ -233,6 +235,8 @@ const Page = () => {
           services: additionalServices,
           storageWeeks,
           countryCode: pickupCountryCode,
+          // The client's credit comes off the booking, so it comes off the preview (referrals plan 5).
+          discountEur: creditDiscount,
         },
         pricingConfig,
       )
@@ -247,7 +251,7 @@ const Page = () => {
     catalogReady, marketCatalog, currency, pricingConfig, pricedTier, extraHelpers, routeInfo, routeDistanceMeters, routeDurationSeconds,
     inventory, customItems, floorLevel, elevatorAvailable, dropoffFloorLevel, dropoffElevatorAvailable,
     pickupArrangeHaltverbot, dropoffArrangeHaltverbot, packingServiceLevel, additionalServices, storageWeeks,
-  , pickupCountryCode])
+  , pickupCountryCode, creditDiscount])
   // The server's price after a declined "price changed" answer (plan
   // device-pass/4), shown while this page's quote is unchanged.
   const [serverPrice, setServerPrice] = useState<ServerPriceOverride | null>(null)

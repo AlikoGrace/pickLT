@@ -85,5 +85,23 @@
     "signUpPlain": {
       "cta": "Aanmelden"
     }
+  },
+  "credits": {
+    "title": "Tegoed",
+    "note": "Tegoed gaat vanzelf van de prijs van je volgende verhuizing af. Het komt uit onze servicekosten, dus je verhuizer verdient evenveel.",
+    "left": "Nog {{left}} van {{total}}",
+    "expires": "Geldig tot {{date}}",
+    "source": {
+      "referrer": "Aanbevelingsbeloning",
+      "friend": "Welkomsttegoed",
+      "admin": "Tegoed van PickLT"
+    },
+    "state": {
+      "available": "Gaat van je volgende verhuizing af",
+      "firstMoveOnly": "Gold alleen voor een eerste verhuizing",
+      "inUse": "Gereserveerd voor een geboekte verhuizing",
+      "used": "Gebruikt",
+      "expired": "Verlopen"
+    }
   }
 }
