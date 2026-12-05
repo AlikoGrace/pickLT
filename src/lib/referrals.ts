@@ -162,7 +162,7 @@ export function audienceOfUserType(userType: unknown): ReferralAudience | null {
 // ── Links and share text ────────────────────────────────────────────────────
 
 /** Where invite links point. The env overrides the production address. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://pick-lt.vercel.app').replace(/\/+$/, '')
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.picklte.com').replace(/\/+$/, '')
 
 export function inviteUrl(code: string): string {
   return `${SITE_URL}/invite/${code}`

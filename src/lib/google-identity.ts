@@ -14,7 +14,7 @@
  * `NEXT_PUBLIC_GOOGLE_CLIENT_ID` must name a "Web application" OAuth client, and:
  *
  *  1. That client's "Authorized JavaScript origins" must list every origin the
- *     web app is served from — e.g. `https://pick-lt.vercel.app` and
+ *     web app is served from — e.g. `https://www.picklte.com` and
  *     `http://localhost:3000` (no path, no trailing slash; Vercel preview
  *     domains need their own entries). GIS refuses to issue a credential from
  *     an unlisted origin ("The given origin is not allowed for the given

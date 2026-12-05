@@ -137,7 +137,7 @@ describe('audienceOfUserType', () => {
 
 describe('links', () => {
   it('builds the invite, app and sign-up links', () => {
-    expect(inviteUrl('ABCD2345')).toBe('https://pick-lt.vercel.app/invite/ABCD2345')
+    expect(inviteUrl('ABCD2345')).toBe('https://www.picklte.com/invite/ABCD2345')
     expect(appInviteUrl('client', 'ABCD2345')).toBe('picklte://invite/ABCD2345')
     expect(appInviteUrl('mover', 'ABCD2345')).toBe('pickltemover://invite/ABCD2345')
     expect(signUpHref('client', 'ABCD2345')).toBe('/signup?ref=ABCD2345')
