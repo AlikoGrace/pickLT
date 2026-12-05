@@ -85,6 +85,8 @@ export interface ReferralLike {
   terms?: unknown;
   progressMoves?: unknown;
   qualifyBy?: unknown;
+  /** Set by an admin's Reject or Approve anyway. */
+  decidedBy?: unknown;
 }
 
 export interface ReferralFacts {
@@ -348,7 +350,8 @@ export function meetsQualification(
  * `facts`: `{ referrerActive, completedMoves, friendVerified, deviceMatch, phoneMatch }`.
  * Order (master §4): a referrer who is gone gets nothing; a referral that ran
  * out of time expires (R4); the same person behind both accounts is rejected
- * at the moment it would pay (R2); then it qualifies; a qualified one is paid.
+ * at the moment it would pay (R2), unless an admin approved it; then it
+ * qualifies; a qualified one is paid.
  */
 export function stepReferral(referral: ReferralLike, facts: ReferralFacts, nowMs: number): ReferralStep | null {
   const nowIso = new Date(nowMs).toISOString();
@@ -366,7 +369,10 @@ export function stepReferral(referral: ReferralLike, facts: ReferralFacts, nowMs
     return { patch: { status: 'expired', progressMoves: progress } };
   }
   if (meetsQualification(referral, facts)) {
-    if (facts.deviceMatch || facts.phoneMatch) {
+    // An admin's "Approve anyway" (pending again, `decidedBy` set) settles the
+    // identity question: the match is not held against the referral twice.
+    const approved = typeof referral.decidedBy === 'string' && referral.decidedBy !== '';
+    if (!approved && (facts.deviceMatch || facts.phoneMatch)) {
       const flags: { phone?: true; device?: true } = {};
       if (facts.phoneMatch) flags.phone = true;
       if (facts.deviceMatch) flags.device = true;
