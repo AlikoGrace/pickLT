@@ -92,6 +92,35 @@ interface Props {
   onCancel: () => void
 }
 
+/**
+ * The card form in the site's own colours. Stripe's `night` theme is a
+ * purple-grey that matched nothing on the page in dark theme; its surfaces are
+ * set to the site's neutral scale instead, and the accent to the site's primary
+ * (the same colour as the Pay button under the form).
+ */
+export function feePayAppearance(dark: boolean): Record<string, unknown> {
+  if (!dark) return { theme: 'stripe', variables: { colorPrimary: '#4F46E5', borderRadius: '12px' } }
+  return {
+    theme: 'night',
+    variables: {
+      colorPrimary: '#818CF8',
+      colorBackground: '#1f2937',
+      colorText: '#f3f4f6',
+      colorTextSecondary: '#9ca3af',
+      colorTextPlaceholder: '#6b7280',
+      colorDanger: '#f87171',
+      borderRadius: '12px',
+    },
+    rules: {
+      '.Input': { border: '1px solid #374151', boxShadow: 'none' },
+      '.Input:focus': { border: '1px solid #818CF8', boxShadow: '0 0 0 1px #818CF8' },
+      '.Tab': { border: '1px solid #374151', boxShadow: 'none' },
+      '.Tab--selected': { border: '1px solid #818CF8', boxShadow: '0 0 0 1px #818CF8' },
+      '.Label': { color: '#d1d5db' },
+    },
+  }
+}
+
 export default function FeePayPanel({ onPaid, onCancel }: Props) {
   const { t } = useTranslation()
   const mountRef = useRef<HTMLDivElement>(null)
@@ -123,7 +152,7 @@ export default function FeePayPanel({ onPaid, onCancel }: Props) {
         const dark = document.documentElement.classList.contains('dark')
         const elements = stripe.elements({
           clientSecret: data.clientSecret,
-          appearance: { theme: dark ? 'night' : 'stripe', variables: { colorPrimary: '#1D64EC' } },
+          appearance: feePayAppearance(dark),
         })
         element = elements.create('payment', { layout: 'tabs' })
         element.mount(mountRef.current)

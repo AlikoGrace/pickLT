@@ -164,12 +164,15 @@ export default function FeeBalanceCard() {
   return (
     <section className="mb-6">
       <div
+        // Dark theme: the page's own card surface with the state colour on the
+        // border and the message line. The tinted dark fills (amber-950 and the
+        // like) read as mud next to the other cards.
         className={clsx(
           'rounded-2xl border p-4',
-          tone === 'red' && 'border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950',
-          tone === 'amber' && 'border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950',
-          tone === 'blue' && 'border-primary-200 bg-primary-50 dark:border-primary-800 dark:bg-primary-950',
-          tone === 'green' && 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950',
+          tone === 'red' && 'border-red-200 bg-red-50 dark:border-red-500/50 dark:bg-neutral-800',
+          tone === 'amber' && 'border-amber-200 bg-amber-50 dark:border-amber-500/50 dark:bg-neutral-800',
+          tone === 'blue' && 'border-primary-200 bg-primary-50 dark:border-primary-500/50 dark:bg-neutral-800',
+          tone === 'green' && 'border-green-200 bg-green-50 dark:border-green-500/50 dark:bg-neutral-800',
         )}
       >
         <div className="flex items-center gap-2 text-sm font-semibold text-neutral-700 dark:text-neutral-200">
