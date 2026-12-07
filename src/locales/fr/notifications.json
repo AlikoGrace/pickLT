@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Plus qu'une heure de travail aujourd'hui",
       "body": "Il vous reste environ 1 heure sur les 8 heures de travail d'aujourd'hui."
+    },
+    "moveStale": {
+      "title": "Êtes-vous toujours sur ce déménagement ?",
+      "body": "Le déménagement {{handle}} n'a pas changé depuis longtemps, son temps ne compte donc plus comme temps de travail. Mettez à jour son statut, ou terminez-le si le travail est fait."
     }
   },
   "account": {

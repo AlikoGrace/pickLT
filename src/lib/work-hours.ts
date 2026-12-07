@@ -4,8 +4,9 @@
  * A driver may work through the app for 8 hours per service day (day
  * boundaries in the platform zone), 4 more on request once an administrator
  * approves and the driver accepts the extra-hours terms. Working time is the
- * time the driver is online plus the time they are on a job, counted once
- * where the two overlap.
+ * time the driver is on a job, from starting the route to the end of
+ * unloading (owner 2026-12-05). A move left in one stage past its allowance
+ * stops counting at its cut-off (plan legal/9.1).
  *
  * Phases A (measure) and B (show) ship with `enforced: false`: the hours are
  * counted and shown, nothing is blocked. Phase C (enforce) waits for the
@@ -285,6 +286,97 @@ export function accrue(state: WorkDayState, working: boolean, nowMs: number, tz:
   }
   const changed = !working || !sameDay;
   return { days, changed };
+}
+
+/**
+ * `accrue`, except that a driver who is no longer working stopped at
+ * `closeAtMs` (the cut-off of a stale move) rather than now. The segment is
+ * closed at `closeAtMs`, never before it opened, and the days after it are
+ * rolled over to `nowMs` like any idle driver's. With `working`, no cut-off or
+ * a cut-off not in the past, it is plain `accrue`.
+ */
+export function accrueUntil(
+  state: WorkDayState,
+  working: boolean,
+  nowMs: number,
+  closeAtMs: number | null | undefined,
+  tz: string = DEFAULT_WORK_TZ,
+): AccrueResult {
+  const openMs = parseMs(state.openSince);
+  if (working || openMs == null || typeof closeAtMs !== 'number' || !Number.isFinite(closeAtMs) || closeAtMs >= nowMs) {
+    return accrue(state, working, nowMs, tz);
+  }
+  const closeMs = Math.max(closeAtMs, Math.min(openMs, nowMs));
+  const first = accrue(state, false, closeMs, tz);
+  const closed = first.days[first.days.length - 1];
+  const rest = accrue(closed, false, nowMs, tz);
+  const days = [...first.days.slice(0, -1), ...rest.days];
+  return { days, changed: true };
+}
+
+// ── Stale moves (plan legal/9.1) ────────────────────────────────────────────
+
+/** A stage with no job estimate is overdue after this long. */
+export const STALE_STAGE_DEFAULT_SECONDS = 6 * 3600;
+/** Shortest and longest time one stage of a move may run before it is overdue. */
+export const STALE_STAGE_MIN_SECONDS = 3 * 3600;
+export const STALE_STAGE_MAX_SECONDS = 12 * 3600;
+/** Added to the estimate (or the estimate doubled, whichever is longer). */
+export const STALE_STAGE_SLACK_SECONDS = 2 * 3600;
+
+/** The move fields the stale rule reads. */
+export interface StaleMoveInput {
+  $updatedAt?: string | null;
+  priceBreakdown?: unknown;
+}
+
+/**
+ * The job estimate of a move in seconds: `priceBreakdown.profile.billableHours`
+ * (pricing v3; the column holds JSON text or, already parsed, an object).
+ * Null when it is missing or not a positive number.
+ */
+export function estimatedJobSeconds(move: StaleMoveInput | null | undefined): number | null {
+  let breakdown: unknown = move ? move.priceBreakdown : null;
+  if (typeof breakdown === 'string') {
+    try {
+      breakdown = JSON.parse(breakdown);
+    } catch {
+      return null;
+    }
+  }
+  if (!breakdown || typeof breakdown !== 'object') return null;
+  const profile = (breakdown as { profile?: unknown }).profile;
+  if (!profile || typeof profile !== 'object') return null;
+  const hours = (profile as { billableHours?: unknown }).billableHours;
+  return typeof hours === 'number' && Number.isFinite(hours) && hours > 0 ? Math.round(hours * 3600) : null;
+}
+
+/**
+ * How long one stage of the move may run before it is overdue:
+ * max(2 x estimate, estimate + 2 h), kept within 3 h and 12 h; 6 h without an
+ * estimate.
+ */
+export function stageAllowanceSeconds(move: StaleMoveInput | null | undefined): number {
+  const estimate = estimatedJobSeconds(move);
+  if (estimate == null) return STALE_STAGE_DEFAULT_SECONDS;
+  const wanted = Math.max(2 * estimate, estimate + STALE_STAGE_SLACK_SECONDS);
+  return Math.min(STALE_STAGE_MAX_SECONDS, Math.max(STALE_STAGE_MIN_SECONDS, wanted));
+}
+
+/**
+ * When the move's current stage stops counting as working time: its last
+ * write (`$updatedAt`, which every status change sets) plus the allowance.
+ * Null when the move has no readable `$updatedAt` (then it is never stale).
+ */
+export function moveStageCutoffMs(move: StaleMoveInput | null | undefined): number | null {
+  const since = parseMs(move ? move.$updatedAt : null);
+  return since == null ? null : since + stageAllowanceSeconds(move) * 1000;
+}
+
+/** True when the move has sat in its current stage past its allowance. */
+export function isMoveStageStale(move: StaleMoveInput | null | undefined, nowMs: number): boolean {
+  const cutoff = moveStageCutoffMs(move);
+  return cutoff != null && nowMs >= cutoff;
 }
 
 /** The driver's seconds today, the running segment included. */

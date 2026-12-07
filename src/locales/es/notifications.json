@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Te queda una hora de trabajo hoy",
       "body": "Te queda aproximadamente 1 hora de las 8 horas de trabajo de hoy."
+    },
+    "moveStale": {
+      "title": "¿Sigues con esta mudanza?",
+      "body": "La mudanza {{handle}} no ha cambiado en mucho tiempo, así que su tiempo ya no cuenta como tiempo de trabajo. Actualiza su estado o finalízala si el trabajo está hecho."
     }
   },
   "account": {

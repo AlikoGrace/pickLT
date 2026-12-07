@@ -236,6 +236,10 @@
     "oneHourLeft": {
       "title": "Została Ci godzina pracy na dziś",
       "body": "Zostało Ci jeszcze około 1 godziny z dzisiejszych 8 godzin pracy."
+    },
+    "moveStale": {
+      "title": "Czy nadal realizujesz tę przeprowadzkę?",
+      "body": "Przeprowadzka {{handle}} od dawna się nie zmieniła, więc jej czas nie liczy się już jako czas pracy. Zaktualizuj jej status lub zakończ ją, jeśli praca jest wykonana."
     }
   },
   "account": {

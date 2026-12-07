@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "One hour of working time left today",
       "body": "You have about 1 hour left of today's 8 working hours."
+    },
+    "moveStale": {
+      "title": "Are you still on this move?",
+      "body": "Move {{handle}} has not changed for a long time, so its time no longer counts as working time. Update its status, or finish it if the job is done."
     }
   },
   "account": {

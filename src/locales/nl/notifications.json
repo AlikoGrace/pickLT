@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Nog één uur werktijd vandaag",
       "body": "Je hebt nog ongeveer 1 uur over van de 8 werkuren van vandaag."
+    },
+    "moveStale": {
+      "title": "Ben je nog bezig met deze verhuizing?",
+      "body": "Verhuizing {{handle}} is lang niet veranderd, dus de tijd telt niet meer als werktijd. Werk de status bij, of rond hem af als de klus klaar is."
     }
   },
   "account": {

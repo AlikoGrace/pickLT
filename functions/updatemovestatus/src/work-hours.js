@@ -210,6 +210,82 @@ export function accrue(state, working, nowMs, tz = DEFAULT_WORK_TZ) {
     const changed = !working || !sameDay;
     return { days, changed };
 }
+/**
+ * `accrue`, except that a driver who is no longer working stopped at
+ * `closeAtMs` (the cut-off of a stale move) rather than now. The segment is
+ * closed at `closeAtMs`, never before it opened, and the days after it are
+ * rolled over to `nowMs` like any idle driver's. With `working`, no cut-off or
+ * a cut-off not in the past, it is plain `accrue`.
+ */
+export function accrueUntil(state, working, nowMs, closeAtMs, tz = DEFAULT_WORK_TZ) {
+    const openMs = parseMs(state.openSince);
+    if (working || openMs == null || typeof closeAtMs !== 'number' || !Number.isFinite(closeAtMs) || closeAtMs >= nowMs) {
+        return accrue(state, working, nowMs, tz);
+    }
+    const closeMs = Math.max(closeAtMs, Math.min(openMs, nowMs));
+    const first = accrue(state, false, closeMs, tz);
+    const closed = first.days[first.days.length - 1];
+    const rest = accrue(closed, false, nowMs, tz);
+    const days = [...first.days.slice(0, -1), ...rest.days];
+    return { days, changed: true };
+}
+// ── Stale moves (plan legal/9.1) ────────────────────────────────────────────
+/** A stage with no job estimate is overdue after this long. */
+export const STALE_STAGE_DEFAULT_SECONDS = 6 * 3600;
+/** Shortest and longest time one stage of a move may run before it is overdue. */
+export const STALE_STAGE_MIN_SECONDS = 3 * 3600;
+export const STALE_STAGE_MAX_SECONDS = 12 * 3600;
+/** Added to the estimate (or the estimate doubled, whichever is longer). */
+export const STALE_STAGE_SLACK_SECONDS = 2 * 3600;
+/**
+ * The job estimate of a move in seconds: `priceBreakdown.profile.billableHours`
+ * (pricing v3; the column holds JSON text or, already parsed, an object).
+ * Null when it is missing or not a positive number.
+ */
+export function estimatedJobSeconds(move) {
+    let breakdown = move ? move.priceBreakdown : null;
+    if (typeof breakdown === 'string') {
+        try {
+            breakdown = JSON.parse(breakdown);
+        }
+        catch {
+            return null;
+        }
+    }
+    if (!breakdown || typeof breakdown !== 'object')
+        return null;
+    const profile = breakdown.profile;
+    if (!profile || typeof profile !== 'object')
+        return null;
+    const hours = profile.billableHours;
+    return typeof hours === 'number' && Number.isFinite(hours) && hours > 0 ? Math.round(hours * 3600) : null;
+}
+/**
+ * How long one stage of the move may run before it is overdue:
+ * max(2 x estimate, estimate + 2 h), kept within 3 h and 12 h; 6 h without an
+ * estimate.
+ */
+export function stageAllowanceSeconds(move) {
+    const estimate = estimatedJobSeconds(move);
+    if (estimate == null)
+        return STALE_STAGE_DEFAULT_SECONDS;
+    const wanted = Math.max(2 * estimate, estimate + STALE_STAGE_SLACK_SECONDS);
+    return Math.min(STALE_STAGE_MAX_SECONDS, Math.max(STALE_STAGE_MIN_SECONDS, wanted));
+}
+/**
+ * When the move's current stage stops counting as working time: its last
+ * write (`$updatedAt`, which every status change sets) plus the allowance.
+ * Null when the move has no readable `$updatedAt` (then it is never stale).
+ */
+export function moveStageCutoffMs(move) {
+    const since = parseMs(move ? move.$updatedAt : null);
+    return since == null ? null : since + stageAllowanceSeconds(move) * 1000;
+}
+/** True when the move has sat in its current stage past its allowance. */
+export function isMoveStageStale(move, nowMs) {
+    const cutoff = moveStageCutoffMs(move);
+    return cutoff != null && nowMs >= cutoff;
+}
 /** The driver's seconds today, the running segment included. */
 export function workedSecondsNow(snapshot, nowMs, tz = DEFAULT_WORK_TZ) {
     const state = stateFromSnapshot(snapshot, nowMs, tz);
@@ -354,8 +430,10 @@ function profileUserId(profile) {
  *
  * Never throws: the caller's own work has already succeeded and must not be
  * undone by a failed count. Returns { ok, changed, standing, today, todayRow,
- * config } or { ok: false, reason: 'misconfigured' | 'error' }. `todayRow` is
- * the row as written, or null when nothing was written.
+ * config, staleMoves } or { ok: false, reason: 'misconfigured' | 'error' }.
+ * `todayRow` is the row as written, or null when nothing was written.
+ * `staleMoves` lists the live moves past their stage allowance
+ * ({ $id, handle, status, cutoffAt }); they no longer count as work.
  */
 export async function touchWorkDay(ctx, moverProfileId, opts) {
     const options = opts || {};
@@ -372,14 +450,28 @@ export async function touchWorkDay(ctx, moverProfileId, opts) {
         const state = stateFromSnapshot(profile, nowMs, tz);
 
         // Always looked up: being online says nothing about working any more.
+        // A move left in one stage past its allowance stops counting at its
+        // cut-off (plan legal/9.1); it is reported back as `staleMoves`.
         let onJob = false;
+        let closeAtMs = null;
+        const staleMoves = [];
         if (ctx.movesCollection && ctx.Query) {
             const live = await ctx.databases.listDocuments(ctx.databaseId, ctx.movesCollection, [
                 ctx.Query.equal('moverProfileId', moverProfileId),
                 ctx.Query.equal('status', WORK_ACTIVE_STATUSES),
                 ctx.Query.limit(10),
             ]);
-            onJob = live.documents.some((m) => m.$id !== options.excludeMoveId);
+            for (const m of live.documents) {
+                if (m.$id === options.excludeMoveId) continue;
+                if (isMoveStageStale(m, nowMs)) {
+                    const cutoff = moveStageCutoffMs(m);
+                    staleMoves.push({ $id: m.$id, handle: m.handle || null, status: m.status, cutoffAt: new Date(cutoff).toISOString() });
+                    closeAtMs = closeAtMs == null ? cutoff : Math.max(closeAtMs, cutoff);
+                }
+                else {
+                    onJob = true;
+                }
+            }
         }
         else {
             // Cannot tell: keep a running segment running rather than lose time.
@@ -394,7 +486,7 @@ export async function touchWorkDay(ctx, moverProfileId, opts) {
             collectionId: ctx.configCollection,
             error: report,
         }));
-        const result = accrue(state, working, nowMs, tz);
+        const result = accrueUntil(state, working, nowMs, closeAtMs, tz);
         const today = result.days[result.days.length - 1];
         const extraStatus = profile.workDate === today.serviceDate && profile.workExtraStatus ? profile.workExtraStatus : 'none';
         const standing = standingFromSnapshot({ workDate: today.serviceDate, workSecondsToday: today.workedSeconds, workOpenSince: today.openSince, workExtraStatus: extraStatus }, nowMs, config, tz);
@@ -436,7 +528,7 @@ export async function touchWorkDay(ctx, moverProfileId, opts) {
             }
             await ctx.databases.updateDocument(ctx.databaseId, ctx.profilesCollection, moverProfileId, workSnapshotPatch(today, standing, extraStatus));
         }
-        return { ok: true, changed: result.changed || limitFlipped, standing, today, todayRow, config };
+        return { ok: true, changed: result.changed || limitFlipped, standing, today, todayRow, config, staleMoves };
     }
     catch (e) {
         report(`work-hours: touch for ${moverProfileId} failed: ${e && e.message ? e.message : e}`);

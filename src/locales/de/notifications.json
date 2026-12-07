@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Noch eine Stunde Arbeitszeit für heute",
       "body": "Von Ihren 8 Arbeitsstunden heute bleibt Ihnen noch etwa 1 Stunde."
+    },
+    "moveStale": {
+      "title": "Sind Sie noch bei diesem Umzug?",
+      "body": "Umzug {{handle}} hat sich lange nicht verändert, daher zählt seine Zeit nicht mehr als Arbeitszeit. Aktualisieren Sie den Status oder schließen Sie ihn ab, wenn der Auftrag erledigt ist."
     }
   },
   "account": {

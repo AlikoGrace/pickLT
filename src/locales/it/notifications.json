@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Ti resta un'ora di lavoro oggi",
       "body": "Ti resta circa 1 ora delle 8 ore di lavoro di oggi."
+    },
+    "moveStale": {
+      "title": "Sei ancora su questo trasloco?",
+      "body": "Il trasloco {{handle}} non cambia da molto tempo, quindi il suo tempo non conta più come orario di lavoro. Aggiorna il suo stato o chiudilo se il lavoro è finito."
     }
   },
   "account": {

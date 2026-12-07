@@ -232,6 +232,10 @@
     "oneHourLeft": {
       "title": "Bugün bir saatlik çalışma süreniz kaldı",
       "body": "Bugünkü 8 çalışma saatinizden yaklaşık 1 saatiniz kaldı."
+    },
+    "moveStale": {
+      "title": "Hâlâ bu taşımada mısınız?",
+      "body": "{{handle}} taşıması uzun süredir değişmedi, bu yüzden süresi artık çalışma süresi sayılmıyor. Durumunu güncelleyin ya da iş bittiyse tamamlayın."
     }
   },
   "account": {
