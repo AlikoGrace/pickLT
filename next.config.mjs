@@ -43,14 +43,8 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
-      {
-        protocol: 'https',
-        hostname: 'fra.cloud.appwrite.io',
-        port: '',
-        pathname: '/**',
-      },
-      // Self-hosted Appwrite (plan pickltmobile/.agent/plans/migration/0):
-      // files stored after the move carry this host.
+      // Self-hosted Appwrite on the VPS: every stored file is served from here
+      // (no Cloud hosts since the switch, 2026-12-06).
       {
         protocol: 'https',
         hostname: 'api.picklte.com',
