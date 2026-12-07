@@ -465,7 +465,8 @@
     "expired": "Dieser Code ist abgelaufen. Fordern Sie einen neuen an.",
     "tooManyAttempts": "Zu viele Versuche. Fordern Sie einen neuen Code an.",
     "notRequested": "Es wurde kein Code angefordert. Fordern Sie einen neuen an.",
-    "invalidFormat": "Geben Sie den 6-stelligen Code ein."
+    "invalidFormat": "Geben Sie den 6-stelligen Code ein.",
+    "invalid": "Dieser Code ist nicht richtig. Prüfen Sie ihn und versuchen Sie es erneut."
   },
   "password": {
     "tooShort": "Verwenden Sie mindestens 8 Zeichen.",
@@ -484,5 +485,19 @@
     "noCampaign": "Für diesen Code läuft gerade keine Aktion.",
     "notEligible": "Dieser Code kann für Ihr Konto nicht verwendet werden.",
     "noAccount": "Ihr Konto wurde nicht gefunden. Melden Sie sich erneut an."
+  },
+  "payout": {
+    "notEnabled": "Auszahlungen sind in Ihrem Land noch nicht verfügbar.",
+    "setupIncomplete": "Schließen Sie die Einrichtung der Auszahlungen ab, bevor Sie Geld auszahlen.",
+    "frozen": "Auszahlungen für Ihr Konto sind pausiert. Wenden Sie sich an den Support.",
+    "onHold": "Auszahlungen sind bis {{date}} pausiert, weil Ihre Konto- oder Bankdaten geändert wurden.",
+    "tooSoon": "Sie können alle 24 Stunden eine Auszahlung anfordern. Versuchen Sie es später erneut.",
+    "belowMinimum": "Die kleinste Auszahlung beträgt {{amount}} {{currency}}.",
+    "aboveAvailable": "Das ist mehr, als Sie derzeit auszahlen können.",
+    "invalidAmount": "Geben Sie einen gültigen Betrag ein.",
+    "notVerified": "Ihr Umzugsprofi-Konto muss verifiziert und aktiv sein, bevor Sie Geld auszahlen können.",
+    "transferFailed": "Die Auszahlung konnte nicht gesendet werden. Ihr Saldo wurde nicht belastet. Bitte versuchen Sie es erneut.",
+    "tryLater": "Die Auszahlung kann gerade nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+    "notFound": "Diese Auszahlung wurde nicht gefunden."
   }
 }

@@ -465,7 +465,8 @@
     "expired": "Este código ha caducado. Pide uno nuevo.",
     "tooManyAttempts": "Demasiados intentos. Pide un código nuevo.",
     "notRequested": "No se ha solicitado ningún código. Pide uno nuevo.",
-    "invalidFormat": "Introduce el código de 6 dígitos."
+    "invalidFormat": "Introduce el código de 6 dígitos.",
+    "invalid": "Ese código no es correcto. Revísalo e inténtalo de nuevo."
   },
   "password": {
     "tooShort": "Usa al menos 8 caracteres.",
@@ -484,5 +485,19 @@
     "noCampaign": "Ahora no hay ninguna promoción activa para este código.",
     "notEligible": "Este código no se puede usar en tu cuenta.",
     "noAccount": "No encontramos tu cuenta. Inicia sesión de nuevo."
+  },
+  "payout": {
+    "notEnabled": "Las transferencias aún no están disponibles en tu país.",
+    "setupIncomplete": "Termina de configurar las transferencias antes de retirar.",
+    "frozen": "Las transferencias de tu cuenta están en pausa. Contacta con soporte.",
+    "onHold": "Las transferencias están en pausa hasta el {{date}} porque han cambiado los datos de tu cuenta o de tu banco.",
+    "tooSoon": "Puedes solicitar una transferencia cada 24 horas. Inténtalo más tarde.",
+    "belowMinimum": "La transferencia mínima es de {{amount}} {{currency}}.",
+    "aboveAvailable": "Es más de lo que puedes retirar ahora mismo.",
+    "invalidAmount": "Introduce un importe válido.",
+    "notVerified": "Tu cuenta de transportista debe estar verificada y activa para poder retirar.",
+    "transferFailed": "No se ha podido enviar la transferencia. No se ha descontado nada de tu saldo. Inténtalo de nuevo.",
+    "tryLater": "La transferencia no se puede enviar ahora mismo. Inténtalo más tarde.",
+    "notFound": "No se ha encontrado esta transferencia."
   }
 }

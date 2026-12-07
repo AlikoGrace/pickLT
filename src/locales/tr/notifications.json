@@ -349,5 +349,23 @@
       "title": "Tavsiye ödülü",
       "body": "Arkadaşınız ilk taşımasını tamamladı. Bir taşımada {{amount}} {{currency}} indirim kazandınız."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Ödeme talep edildi",
+      "body": "{{amount}} {{currency}} tutarındaki ödemeniz banka hesabınıza doğru yolda."
+    },
+    "paid": {
+      "title": "Ödeme yapıldı",
+      "body": "{{amount}} {{currency}} tutarındaki ödemeniz banka hesabınıza yatırıldı."
+    },
+    "failed": {
+      "title": "Ödeme başarısız",
+      "body": "{{amount}} {{currency}} tutarındaki ödemeniz tamamlanamadı. Ayrıntılar için Kazançlar bölümünü açın."
+    },
+    "hold": {
+      "title": "Ödemeler duraklatıldı",
+      "body": "Hesap veya banka bilgileriniz değiştiği için ödemeler {{date}} tarihine kadar duraklatıldı. Bunu siz yapmadıysanız hemen destekle iletişime geçin."
+    }
   }
 }

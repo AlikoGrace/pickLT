@@ -353,5 +353,23 @@
       "title": "Nagroda za polecenie",
       "body": "Znajomy ukończył pierwszą przeprowadzkę. Masz {{amount}} {{currency}} zniżki na przeprowadzkę."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Wypłata zlecona",
+      "body": "Twoja wypłata {{amount}} {{currency}} jest w drodze na Twoje konto bankowe."
+    },
+    "paid": {
+      "title": "Wypłata zrealizowana",
+      "body": "Twoja wypłata {{amount}} {{currency}} została przekazana na Twoje konto bankowe."
+    },
+    "failed": {
+      "title": "Wypłata nieudana",
+      "body": "Nie udało się zrealizować Twojej wypłaty {{amount}} {{currency}}. Otwórz Zarobki, aby zobaczyć szczegóły."
+    },
+    "hold": {
+      "title": "Wypłaty wstrzymane",
+      "body": "Zmieniono dane Twojego konta lub banku, dlatego wypłaty są wstrzymane do {{date}}. Jeśli to nie Ty, natychmiast skontaktuj się z pomocą techniczną."
+    }
   }
 }

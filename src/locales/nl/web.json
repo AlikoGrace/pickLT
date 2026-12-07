@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Afgeronde verhuizingen"
       },
-      "payout": {
-        "helper": "Uitbetalingen worden wekelijks verwerkt"
-      },
-      "payoutAvailable": {
-        "label": "Beschikbaar voor uitbetaling"
-      },
       "period": {
         "month": {
           "caption": "deze maand",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Vernieuwen"
-      },
-      "requestPayout": {
-        "cta": "Uitbetaling aanvragen"
       },
       "subtitle": "Volg je inkomsten en prestaties",
       "title": "Verdiensten",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Bericht niet verzonden",
         "body": "De klant is niet op de hoogte gebracht. Je kunt hem een bericht sturen vanaf het klusscherm."
+      }
+    },
+    "payout": {
+      "title": "Uitbetalingen",
+      "available": {
+        "label": "Beschikbaar om op te nemen"
+      },
+      "pending": {
+        "label": "In afwachting tot {{date}}",
+        "undated": "In afwachting tot aanstaande maandag"
+      },
+      "held": {
+        "label": "Vastgehouden (betwiste verhuizingen)"
+      },
+      "bank": {
+        "label": "Bankrekening",
+        "connected": "Gekoppeld",
+        "change": {
+          "cta": "Bankrekening wijzigen",
+          "title": "Je bankrekening wijzigen",
+          "body": "Je bankrekening wijzig je bij Stripe. Voor je veiligheid worden uitbetalingen daarna {{hours}} uur gepauzeerd.",
+          "confirm": {
+            "cta": "Code bevestigen"
+          },
+          "confirming": {
+            "cta": "Bezig met controleren…"
+          },
+          "ready": "Code bevestigd. Open Stripe om je bankrekening te wijzigen.",
+          "open": {
+            "cta": "Stripe openen"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Uitbetalingen instellen",
+        "continue": {
+          "cta": "Verder met instellen"
+        },
+        "opening": {
+          "cta": "Stripe wordt geopend…"
+        },
+        "body": "Voeg je bankrekening toe bij Stripe, onze betaalpartner, om je verdiensten uit verhuizingen met kaartbetaling te ontvangen. PickLte ziet je bankgegevens nooit.",
+        "pending": {
+          "body": "Het instellen van je uitbetalingen is nog niet klaar. Ga verder bij Stripe om het af te ronden."
+        },
+        "restricted": {
+          "body": "Stripe heeft meer gegevens nodig voordat je kunt worden uitbetaald. Ga verder met instellen om ze aan te leveren."
+        }
+      },
+      "notEnabled": {
+        "body": "Uitbetalingen naar een bankrekening zijn in jouw land nog niet beschikbaar. Neem contact op met support om je verdiensten uit verhuizingen met kaartbetaling te ontvangen."
+      },
+      "hold": {
+        "bank": "Je bankrekening voor uitbetalingen is gewijzigd. Voor je veiligheid zijn uitbetalingen gepauzeerd tot {{date}}.",
+        "email": "Je e-mailadres is gewijzigd. Voor je veiligheid zijn uitbetalingen gepauzeerd tot {{date}}.",
+        "phone": "Je telefoonnummer is gewijzigd. Voor je veiligheid zijn uitbetalingen gepauzeerd tot {{date}}.",
+        "password": "Je wachtwoord is gewijzigd. Voor je veiligheid zijn uitbetalingen gepauzeerd tot {{date}}.",
+        "admin": "Uitbetalingen zijn gepauzeerd tot {{date}}. Neem contact op met support als je vragen hebt.",
+        "undated": "Uitbetalingen zijn voor je veiligheid gepauzeerd. Probeer het later opnieuw."
+      },
+      "frozen": {
+        "body": "Uitbetalingen voor je account zijn gepauzeerd. Neem contact op met support."
+      },
+      "minimum": {
+        "helper": "De kleinste uitbetaling is {{amount}}."
+      },
+      "helper": "Verdiensten uit verhuizingen met kaartbetaling komen elke maandag vrij en worden via Stripe naar je eigen bankrekening uitbetaald. Openstaande platformkosten gaan er eerst af. Tegoed voor kosten wordt niet uitbetaald.",
+      "withdraw": {
+        "cta": "Opnemen",
+        "title": "Opnemen naar je bankrekening",
+        "amount": {
+          "label": "Bedrag ({{currency}})",
+          "helper": "Minimaal {{min}}. Beschikbaar {{max}}."
+        },
+        "code": {
+          "helper": "We mailen je een code om te bevestigen. Eén uitbetaling per 24 uur."
+        },
+        "confirm": {
+          "cta": "{{amount}} opnemen"
+        },
+        "confirming": {
+          "cta": "Bezig met opnemen…"
+        },
+        "success": {
+          "title": "Uitbetaling aangevraagd",
+          "body": "{{amount}} is onderweg naar je bankrekening.",
+          "arrival": "Verwacht uiterlijk {{date}}."
+        },
+        "done": {
+          "cta": "Klaar"
+        }
+      },
+      "sendCode": {
+        "cta": "Mail mij een code"
+      },
+      "sending": {
+        "cta": "Bezig met verzenden…"
+      },
+      "cancel": {
+        "cta": "Annuleren"
+      },
+      "code": {
+        "body": "We hebben een 6-cijferige code gemaild naar {{email}}. De code is 10 minuten geldig.",
+        "bodyNoHint": "We hebben een 6-cijferige code naar je e-mailadres gemaild. De code is 10 minuten geldig.",
+        "label": "6-cijferige code",
+        "resend": {
+          "cta": "Nieuwe code sturen",
+          "wait": "Nieuwe code sturen over {{seconds}} s"
+        },
+        "resent": "Er is een nieuwe code verstuurd."
+      },
+      "history": {
+        "title": "Uitbetalingsgeschiedenis",
+        "arrival": "Komt aan op {{date}}",
+        "retry": {
+          "cta": "Opnieuw proberen"
+        },
+        "retrying": {
+          "cta": "Nieuwe poging…"
+        },
+        "bankFailed": {
+          "helper": "Je bank heeft deze uitbetaling teruggestuurd. Controleer je bankrekening en probeer het opnieuw."
+        },
+        "failed": {
+          "helper": "Deze uitbetaling is niet verstuurd. Het bedrag staat weer op je saldo."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Aangevraagd"
+        },
+        "transferred": {
+          "label": "In behandeling"
+        },
+        "inTransit": {
+          "label": "Onderweg"
+        },
+        "paid": {
+          "label": "Uitbetaald"
+        },
+        "bankFailed": {
+          "label": "Teruggestuurd door de bank"
+        },
+        "failed": {
+          "label": "Mislukt"
+        }
+      },
+      "return": {
+        "complete": "Het instellen van uitbetalingen is voltooid.",
+        "pending": "Bedankt. Stripe controleert je gegevens nog. Dit kan een paar minuten duren.",
+        "expired": "De instellink is verlopen. Begin opnieuw om het instellen van uitbetalingen af te ronden."
+      },
+      "app": {
+        "title": "Uitbetalingen instellen",
+        "body": "Je kunt nu terug naar de PickLte Mover-app.",
+        "cta": "Terug naar de app"
+      },
+      "error": {
+        "generic": "Er is iets misgegaan. Probeer het opnieuw.",
+        "load": "Je uitbetalingen konden niet worden geladen."
       }
     }
   },

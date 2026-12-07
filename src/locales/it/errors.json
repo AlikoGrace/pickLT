@@ -465,7 +465,8 @@
     "expired": "Questo codice è scaduto. Richiedine uno nuovo.",
     "tooManyAttempts": "Troppi tentativi. Richiedi un nuovo codice.",
     "notRequested": "Nessun codice richiesto. Richiedine uno nuovo.",
-    "invalidFormat": "Inserisci il codice di 6 cifre."
+    "invalidFormat": "Inserisci il codice di 6 cifre.",
+    "invalid": "Il codice non è corretto. Controllalo e riprova."
   },
   "password": {
     "tooShort": "Usa almeno 8 caratteri.",
@@ -484,5 +485,19 @@
     "noCampaign": "Al momento non ci sono promozioni attive per questo codice.",
     "notEligible": "Questo codice non può essere usato per il tuo account.",
     "noAccount": "Non abbiamo trovato il tuo account. Accedi di nuovo."
+  },
+  "payout": {
+    "notEnabled": "Gli accrediti non sono ancora disponibili nel tuo paese.",
+    "setupIncomplete": "Completa la configurazione degli accrediti prima di prelevare.",
+    "frozen": "Gli accrediti del tuo account sono in pausa. Contatta l’assistenza.",
+    "onHold": "Gli accrediti sono in pausa fino al {{date}} perché i dati del tuo account o della tua banca sono cambiati.",
+    "tooSoon": "Puoi richiedere un accredito ogni 24 ore. Riprova più tardi.",
+    "belowMinimum": "L’accredito minimo è di {{amount}} {{currency}}.",
+    "aboveAvailable": "È più di quanto puoi prelevare in questo momento.",
+    "invalidAmount": "Inserisci un importo valido.",
+    "notVerified": "Il tuo account traslocatore deve essere verificato e attivo per poter prelevare.",
+    "transferFailed": "Non è stato possibile inviare l’accredito. Nulla è stato scalato dal tuo saldo. Riprova.",
+    "tryLater": "L’accredito non può essere inviato in questo momento. Riprova più tardi.",
+    "notFound": "Accredito non trovato."
   }
 }

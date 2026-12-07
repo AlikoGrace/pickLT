@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Moves Completed"
       },
-      "payout": {
-        "helper": "Payouts are processed weekly"
-      },
-      "payoutAvailable": {
-        "label": "Available for Payout"
-      },
       "period": {
         "month": {
           "caption": "this month",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Refresh"
-      },
-      "requestPayout": {
-        "cta": "Request Payout"
       },
       "subtitle": "Track your income and performance",
       "title": "Earnings",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Message didn't send",
         "body": "The client was not notified. You can message them from the job screen."
+      }
+    },
+    "payout": {
+      "title": "Payouts",
+      "available": {
+        "label": "Available to withdraw"
+      },
+      "pending": {
+        "label": "Pending until {{date}}",
+        "undated": "Pending until next Monday"
+      },
+      "held": {
+        "label": "On hold (disputed moves)"
+      },
+      "bank": {
+        "label": "Bank account",
+        "connected": "Connected",
+        "change": {
+          "cta": "Change bank account",
+          "title": "Change your bank account",
+          "body": "You change your bank account with Stripe. For your security, payouts are then paused for {{hours}} hours.",
+          "confirm": {
+            "cta": "Confirm code"
+          },
+          "confirming": {
+            "cta": "Checking…"
+          },
+          "ready": "Code confirmed. Open Stripe to change your bank account.",
+          "open": {
+            "cta": "Open Stripe"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Set up payouts",
+        "continue": {
+          "cta": "Continue setup"
+        },
+        "opening": {
+          "cta": "Opening Stripe…"
+        },
+        "body": "Add your bank account with Stripe, our payment partner, to receive your earnings from card moves. PickLte never sees your bank details.",
+        "pending": {
+          "body": "Your payout setup is not finished yet. Continue with Stripe to complete it."
+        },
+        "restricted": {
+          "body": "Stripe needs more information before it can pay you. Continue the setup to provide it."
+        }
+      },
+      "notEnabled": {
+        "body": "Payouts to a bank account are not available in your country yet. Contact support to receive your earnings from card moves."
+      },
+      "hold": {
+        "bank": "Your payout bank account was changed. For your security, payouts are paused until {{date}}.",
+        "email": "Your email address was changed. For your security, payouts are paused until {{date}}.",
+        "phone": "Your phone number was changed. For your security, payouts are paused until {{date}}.",
+        "password": "Your password was changed. For your security, payouts are paused until {{date}}.",
+        "admin": "Payouts are paused until {{date}}. Contact support if you have questions.",
+        "undated": "Payouts are paused for your security. Please try again later."
+      },
+      "frozen": {
+        "body": "Payouts on your account are paused. Contact support."
+      },
+      "minimum": {
+        "helper": "The smallest payout is {{amount}}."
+      },
+      "helper": "Earnings from card moves are released every Monday and paid to your own bank account through Stripe. Platform fees you owe come off first. Fee credit is not paid out.",
+      "withdraw": {
+        "cta": "Withdraw",
+        "title": "Withdraw to your bank account",
+        "amount": {
+          "label": "Amount ({{currency}})",
+          "helper": "Minimum {{min}}. Available {{max}}."
+        },
+        "code": {
+          "helper": "We email you a code to confirm. One payout every 24 hours."
+        },
+        "confirm": {
+          "cta": "Withdraw {{amount}}"
+        },
+        "confirming": {
+          "cta": "Withdrawing…"
+        },
+        "success": {
+          "title": "Payout requested",
+          "body": "{{amount}} is on its way to your bank account.",
+          "arrival": "Expected by {{date}}."
+        },
+        "done": {
+          "cta": "Done"
+        }
+      },
+      "sendCode": {
+        "cta": "Email me a code"
+      },
+      "sending": {
+        "cta": "Sending…"
+      },
+      "cancel": {
+        "cta": "Cancel"
+      },
+      "code": {
+        "body": "We emailed a 6-digit code to {{email}}. It is valid for 10 minutes.",
+        "bodyNoHint": "We emailed a 6-digit code to your email address. It is valid for 10 minutes.",
+        "label": "6-digit code",
+        "resend": {
+          "cta": "Send a new code",
+          "wait": "Send a new code in {{seconds}} s"
+        },
+        "resent": "A new code was sent."
+      },
+      "history": {
+        "title": "Payout history",
+        "arrival": "Arrives {{date}}",
+        "retry": {
+          "cta": "Retry"
+        },
+        "retrying": {
+          "cta": "Retrying…"
+        },
+        "bankFailed": {
+          "helper": "Your bank returned this payout. Check your bank account, then retry."
+        },
+        "failed": {
+          "helper": "This payout was not sent. The amount is back in your balance."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Requested"
+        },
+        "transferred": {
+          "label": "Processing"
+        },
+        "inTransit": {
+          "label": "On its way"
+        },
+        "paid": {
+          "label": "Paid"
+        },
+        "bankFailed": {
+          "label": "Returned by bank"
+        },
+        "failed": {
+          "label": "Failed"
+        }
+      },
+      "return": {
+        "complete": "Payout setup is complete.",
+        "pending": "Thank you. Stripe is still checking your details. This can take a few minutes.",
+        "expired": "The setup link expired. Start again to finish setting up payouts."
+      },
+      "app": {
+        "title": "Payout setup",
+        "body": "You can go back to the PickLte Mover app now.",
+        "cta": "Return to the app"
+      },
+      "error": {
+        "generic": "Something went wrong. Please try again.",
+        "load": "Could not load your payouts."
       }
     }
   },

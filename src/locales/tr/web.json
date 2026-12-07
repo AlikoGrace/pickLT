@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Tamamlanan taşınmalar"
       },
-      "payout": {
-        "helper": "Hakedişler haftalık olarak işlenir"
-      },
-      "payoutAvailable": {
-        "label": "Hakedişe uygun tutar"
-      },
       "period": {
         "month": {
           "caption": "bu ay",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Yenile"
-      },
-      "requestPayout": {
-        "cta": "Hakediş talep et"
       },
       "subtitle": "Gelirinizi ve performansınızı takip edin",
       "title": "Kazançlar",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Mesaj gönderilemedi",
         "body": "Müşteri bilgilendirilmedi. İş ekranından ona mesaj gönderebilirsiniz."
+      }
+    },
+    "payout": {
+      "title": "Hakediş ödemeleri",
+      "available": {
+        "label": "Çekilebilir tutar"
+      },
+      "pending": {
+        "label": "{{date}} tarihine kadar beklemede",
+        "undated": "Gelecek pazartesiye kadar beklemede"
+      },
+      "held": {
+        "label": "Bekletiliyor (itirazlı taşımalar)"
+      },
+      "bank": {
+        "label": "Banka hesabı",
+        "connected": "Bağlı",
+        "change": {
+          "cta": "Banka hesabını değiştir",
+          "title": "Banka hesabınızı değiştirin",
+          "body": "Banka hesabınızı Stripe üzerinden değiştirirsiniz. Güvenliğiniz için ödemeler bunun ardından {{hours}} saat duraklatılır.",
+          "confirm": {
+            "cta": "Kodu onayla"
+          },
+          "confirming": {
+            "cta": "Kontrol ediliyor…"
+          },
+          "ready": "Kod onaylandı. Banka hesabınızı değiştirmek için Stripe’ı açın.",
+          "open": {
+            "cta": "Stripe’ı aç"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Ödemeleri ayarla",
+        "continue": {
+          "cta": "Kuruluma devam et"
+        },
+        "opening": {
+          "cta": "Stripe açılıyor…"
+        },
+        "body": "Kartla ödenen taşımalardan kazancınızı almak için banka hesabınızı ödeme ortağımız Stripe’a ekleyin. PickLte banka bilgilerinizi hiçbir zaman görmez.",
+        "pending": {
+          "body": "Ödeme kurulumunuz henüz tamamlanmadı. Tamamlamak için Stripe’da devam edin."
+        },
+        "restricted": {
+          "body": "Stripe’ın size ödeme yapabilmesi için ek bilgiye ihtiyacı var. Bilgileri vermek için kuruluma devam edin."
+        }
+      },
+      "notEnabled": {
+        "body": "Banka hesabına ödeme ülkenizde henüz kullanılamıyor. Kartla ödenen taşımalardan kazancınızı almak için destek ekibiyle iletişime geçin."
+      },
+      "hold": {
+        "bank": "Ödeme banka hesabınız değiştirildi. Güvenliğiniz için ödemeler {{date}} tarihine kadar duraklatıldı.",
+        "email": "E-posta adresiniz değiştirildi. Güvenliğiniz için ödemeler {{date}} tarihine kadar duraklatıldı.",
+        "phone": "Telefon numaranız değiştirildi. Güvenliğiniz için ödemeler {{date}} tarihine kadar duraklatıldı.",
+        "password": "Şifreniz değiştirildi. Güvenliğiniz için ödemeler {{date}} tarihine kadar duraklatıldı.",
+        "admin": "Ödemeler {{date}} tarihine kadar duraklatıldı. Sorularınız için destek ekibiyle iletişime geçin.",
+        "undated": "Ödemeler güvenliğiniz için duraklatıldı. Lütfen daha sonra tekrar deneyin."
+      },
+      "frozen": {
+        "body": "Hesabınızdaki ödemeler duraklatıldı. Destek ekibiyle iletişime geçin."
+      },
+      "minimum": {
+        "helper": "En düşük ödeme tutarı {{amount}}."
+      },
+      "helper": "Kartla ödenen taşımalardan kazançlar her pazartesi serbest bırakılır ve Stripe üzerinden kendi banka hesabınıza ödenir. Borçlu olduğunuz platform ücretleri önce düşülür. Ücret kredisi ödenmez.",
+      "withdraw": {
+        "cta": "Para çek",
+        "title": "Banka hesabınıza çekin",
+        "amount": {
+          "label": "Tutar ({{currency}})",
+          "helper": "En az {{min}}. Çekilebilir {{max}}."
+        },
+        "code": {
+          "helper": "Onay için size e-postayla bir kod göndeririz. 24 saatte bir ödeme yapılabilir."
+        },
+        "confirm": {
+          "cta": "{{amount}} çek"
+        },
+        "confirming": {
+          "cta": "Çekiliyor…"
+        },
+        "success": {
+          "title": "Ödeme talep edildi",
+          "body": "{{amount}} banka hesabınıza doğru yolda.",
+          "arrival": "Tahmini varış: {{date}}."
+        },
+        "done": {
+          "cta": "Tamam"
+        }
+      },
+      "sendCode": {
+        "cta": "Bana e-postayla kod gönder"
+      },
+      "sending": {
+        "cta": "Gönderiliyor…"
+      },
+      "cancel": {
+        "cta": "İptal"
+      },
+      "code": {
+        "body": "{{email}} adresine 6 haneli bir kod gönderdik. Kod 10 dakika geçerlidir.",
+        "bodyNoHint": "E-posta adresinize 6 haneli bir kod gönderdik. Kod 10 dakika geçerlidir.",
+        "label": "6 haneli kod",
+        "resend": {
+          "cta": "Yeni kod gönder",
+          "wait": "{{seconds}} sn sonra yeni kod gönder"
+        },
+        "resent": "Yeni bir kod gönderildi."
+      },
+      "history": {
+        "title": "Ödeme geçmişi",
+        "arrival": "Varış: {{date}}",
+        "retry": {
+          "cta": "Tekrar dene"
+        },
+        "retrying": {
+          "cta": "Tekrar deneniyor…"
+        },
+        "bankFailed": {
+          "helper": "Bankanız bu ödemeyi geri gönderdi. Banka hesabınızı kontrol edip tekrar deneyin."
+        },
+        "failed": {
+          "helper": "Bu ödeme gönderilmedi. Tutar bakiyenize geri döndü."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Talep edildi"
+        },
+        "transferred": {
+          "label": "İşleniyor"
+        },
+        "inTransit": {
+          "label": "Yolda"
+        },
+        "paid": {
+          "label": "Ödendi"
+        },
+        "bankFailed": {
+          "label": "Banka geri gönderdi"
+        },
+        "failed": {
+          "label": "Başarısız"
+        }
+      },
+      "return": {
+        "complete": "Ödeme kurulumu tamamlandı.",
+        "pending": "Teşekkürler. Stripe bilgilerinizi hâlâ kontrol ediyor. Bu birkaç dakika sürebilir.",
+        "expired": "Kurulum bağlantısının süresi doldu. Ödeme kurulumunu tamamlamak için yeniden başlayın."
+      },
+      "app": {
+        "title": "Ödeme kurulumu",
+        "body": "Artık PickLte Mover uygulamasına dönebilirsiniz.",
+        "cta": "Uygulamaya dön"
+      },
+      "error": {
+        "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+        "load": "Ödemeleriniz yüklenemedi."
       }
     }
   },

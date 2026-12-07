@@ -465,7 +465,8 @@
     "expired": "Ce code a expiré. Demandez-en un nouveau.",
     "tooManyAttempts": "Trop de tentatives. Demandez un nouveau code.",
     "notRequested": "Aucun code n'a été demandé. Demandez-en un nouveau.",
-    "invalidFormat": "Saisissez le code à 6 chiffres."
+    "invalidFormat": "Saisissez le code à 6 chiffres.",
+    "invalid": "Ce code n'est pas correct. Vérifiez-le et réessayez."
   },
   "password": {
     "tooShort": "Utilisez au moins 8 caractères.",
@@ -484,5 +485,19 @@
     "noCampaign": "Aucune offre n'est en cours pour ce code.",
     "notEligible": "Ce code ne peut pas être utilisé pour votre compte.",
     "noAccount": "Votre compte est introuvable. Reconnectez-vous."
+  },
+  "payout": {
+    "notEnabled": "Les versements ne sont pas encore disponibles dans votre pays.",
+    "setupIncomplete": "Terminez la configuration des versements avant de retirer.",
+    "frozen": "Les versements de votre compte sont suspendus. Contactez le support.",
+    "onHold": "Les versements sont suspendus jusqu’au {{date}} car les informations de votre compte ou de votre banque ont changé.",
+    "tooSoon": "Vous pouvez demander un versement toutes les 24 heures. Réessayez plus tard.",
+    "belowMinimum": "Le versement minimum est de {{amount}} {{currency}}.",
+    "aboveAvailable": "C’est plus que ce que vous pouvez retirer pour le moment.",
+    "invalidAmount": "Saisissez un montant valide.",
+    "notVerified": "Votre compte déménageur doit être vérifié et actif pour pouvoir retirer.",
+    "transferFailed": "Le versement n’a pas pu être envoyé. Rien n’a été prélevé sur votre solde. Veuillez réessayer.",
+    "tryLater": "Le versement ne peut pas être envoyé pour le moment. Veuillez réessayer plus tard.",
+    "notFound": "Ce versement est introuvable."
   }
 }

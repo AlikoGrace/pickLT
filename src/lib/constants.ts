@@ -43,6 +43,9 @@ export const APPWRITE = {
     // Referral codes, sign-up apply and the public invite page (plan referrals/3).
     // Slug id; called only from the server (`lib/referrals-server.ts`).
     REFERRALS: process.env.NEXT_PUBLIC_FUNCTION_REFERRALS ?? 'referrals',
+    // Mover payouts through Stripe Connect (plan payouts/0, §12). Slug id; called
+    // only from the server (`lib/payouts-server.ts`).
+    PAYOUTS: process.env.NEXT_PUBLIC_FUNCTION_PAYOUTS ?? 'payouts',
     // PROCESS_PAYMENT and SEND_NOTIFICATION are intentionally absent.
     // processpayment marked moves paid with no authentication and no payment
     // provider; sendnotification wrote a notification to any userId with no

@@ -349,5 +349,23 @@
       "title": "Premio per l'invito",
       "body": "Il tuo amico ha completato il primo trasloco. Hai {{amount}} {{currency}} di sconto su un trasloco."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Accredito richiesto",
+      "body": "Il tuo accredito di {{amount}} {{currency}} è in arrivo sul tuo conto bancario."
+    },
+    "paid": {
+      "title": "Accredito pagato",
+      "body": "Il tuo accredito di {{amount}} {{currency}} è stato versato sul tuo conto bancario."
+    },
+    "failed": {
+      "title": "Accredito non riuscito",
+      "body": "Non è stato possibile completare il tuo accredito di {{amount}} {{currency}}. Apri Guadagni per i dettagli."
+    },
+    "hold": {
+      "title": "Accrediti in pausa",
+      "body": "I dati del tuo account o della tua banca sono cambiati, quindi gli accrediti sono in pausa fino al {{date}}. Se non sei stato tu, contatta subito l’assistenza."
+    }
   }
 }

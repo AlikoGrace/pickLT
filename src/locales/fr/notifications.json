@@ -349,5 +349,23 @@
       "title": "Récompense de parrainage",
       "body": "Votre ami a terminé son premier déménagement. Vous avez {{amount}} {{currency}} de réduction sur un déménagement."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Versement demandé",
+      "body": "Votre versement de {{amount}} {{currency}} est en route vers votre compte bancaire."
+    },
+    "paid": {
+      "title": "Versement effectué",
+      "body": "Votre versement de {{amount}} {{currency}} a été versé sur votre compte bancaire."
+    },
+    "failed": {
+      "title": "Versement échoué",
+      "body": "Votre versement de {{amount}} {{currency}} n’a pas pu être effectué. Ouvrez Revenus pour en savoir plus."
+    },
+    "hold": {
+      "title": "Versements suspendus",
+      "body": "Les informations de votre compte ou de votre banque ont changé : les versements sont suspendus jusqu’au {{date}}. Si ce n’était pas vous, contactez le support immédiatement."
+    }
   }
 }

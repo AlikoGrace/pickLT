@@ -349,5 +349,23 @@
       "title": "Recompensa por recomendación",
       "body": "Tu amigo completó su primera mudanza. Tienes {{amount}} {{currency}} de descuento en una mudanza."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Transferencia solicitada",
+      "body": "Tu transferencia de {{amount}} {{currency}} va de camino a tu cuenta bancaria."
+    },
+    "paid": {
+      "title": "Transferencia pagada",
+      "body": "Tu transferencia de {{amount}} {{currency}} se ha pagado en tu cuenta bancaria."
+    },
+    "failed": {
+      "title": "Transferencia fallida",
+      "body": "Tu transferencia de {{amount}} {{currency}} no se ha podido completar. Abre Ganancias para ver los detalles."
+    },
+    "hold": {
+      "title": "Transferencias en pausa",
+      "body": "Han cambiado los datos de tu cuenta o de tu banco, así que las transferencias están en pausa hasta el {{date}}. Si no has sido tú, contacta con soporte ahora."
+    }
   }
 }

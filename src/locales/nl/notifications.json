@@ -349,5 +349,23 @@
       "title": "Aanbevelingsbeloning",
       "body": "Je vriend heeft de eerste verhuizing afgerond. Je krijgt {{amount}} {{currency}} korting op een verhuizing."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Uitbetaling aangevraagd",
+      "body": "Je uitbetaling van {{amount}} {{currency}} is onderweg naar je bankrekening."
+    },
+    "paid": {
+      "title": "Uitbetaling voltooid",
+      "body": "Je uitbetaling van {{amount}} {{currency}} is op je bankrekening gestort."
+    },
+    "failed": {
+      "title": "Uitbetaling mislukt",
+      "body": "Je uitbetaling van {{amount}} {{currency}} kon niet worden voltooid. Open Verdiensten voor details."
+    },
+    "hold": {
+      "title": "Uitbetalingen gepauzeerd",
+      "body": "Je account- of bankgegevens zijn gewijzigd, dus uitbetalingen zijn gepauzeerd tot {{date}}. Was jij dit niet, neem dan nu contact op met support."
+    }
   }
 }

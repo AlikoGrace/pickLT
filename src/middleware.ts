@@ -7,6 +7,7 @@ import {
   normalizeLocale,
   type Locale,
 } from '@/lib/i18n-config'
+import { isPayoutAppReturn } from '@/lib/payout-view'
 
 /**
  * Session-based route protection middleware + locale negotiation.
@@ -154,7 +155,9 @@ export default async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
   const { locale, hadCookie } = resolveRequestLocale(req)
 
-  if (isProtected(pathname)) {
+  // Stripe's way back to the mover app (`/earnings?payout=...&app=1`) is shown
+  // signed out: the page then offers nothing but the "Return to the app" button.
+  if (isProtected(pathname) && !isPayoutAppReturn(pathname, req.nextUrl.searchParams)) {
     const cookieValue = req.cookies.get(COOKIE_NAME)?.value
     const isValid = await verifySession(cookieValue)
     if (!isValid) {

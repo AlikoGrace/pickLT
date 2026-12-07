@@ -349,5 +349,23 @@
       "title": "Referral reward",
       "body": "Your friend completed their first move. You get {{amount}} {{currency}} off a move."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Payout requested",
+      "body": "Your payout of {{amount}} {{currency}} is on its way to your bank account."
+    },
+    "paid": {
+      "title": "Payout paid",
+      "body": "Your payout of {{amount}} {{currency}} has been paid to your bank account."
+    },
+    "failed": {
+      "title": "Payout failed",
+      "body": "Your payout of {{amount}} {{currency}} could not be completed. Open Earnings for details."
+    },
+    "hold": {
+      "title": "Payouts paused",
+      "body": "Your account or bank details changed, so payouts are paused until {{date}}. If this was not you, contact support now."
+    }
   }
 }

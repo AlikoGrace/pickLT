@@ -13,6 +13,8 @@ import FeeStatusBanner from '@/components/mover/FeeStatusBanner'
 import VettingStatusBanner from '@/components/mover/VettingStatusBanner'
 import OnlineSwitch from '@/components/mover/OnlineSwitch'
 import DeviceCheckGate from '@/components/mover/DeviceCheckGate'
+import PayoutAppReturn from '@/components/mover/PayoutAppReturn'
+import { isPayoutAppReturn } from '@/lib/payout-view'
 import { feeStandingAllowsWork } from '@/lib/feeLedger'
 import type { MoverProfileDoc, VehicleDoc } from '@/lib/types'
 import { client } from '@/lib/appwrite'
@@ -390,6 +392,14 @@ const MoverDashboardLayout = ({ children }: Props) => {
       redirectTo = '/dashboard'
     }
   }
+  // Stripe's way back to the mover app (plan payouts/0 §12): the phone's
+  // browser usually holds no web session (or not one that may see Earnings), so
+  // `/earnings?payout=...&app=1` then shows the "Return to the app" button
+  // instead of going to the login. Read from the address bar, after auth has
+  // loaded (so never during server rendering).
+  const payoutAppReturn =
+    redirectTo !== null && typeof window !== 'undefined' && isPayoutAppReturn(pathname, window.location.search)
+  if (payoutAppReturn) redirectTo = null
   useEffect(() => {
     if (redirectTo) router.replace(redirectTo)
   }, [redirectTo, router])
@@ -402,6 +412,8 @@ const MoverDashboardLayout = ({ children }: Props) => {
       </div>
     )
   }
+
+  if (payoutAppReturn) return <PayoutAppReturn page />
 
   if (!user || redirectTo) return null
 

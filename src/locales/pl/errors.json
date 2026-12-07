@@ -469,7 +469,8 @@
     "expired": "Ten kod wygasł. Poproś o nowy.",
     "tooManyAttempts": "Zbyt wiele prób. Poproś o nowy kod.",
     "notRequested": "Nie zamówiono kodu. Poproś o nowy.",
-    "invalidFormat": "Wpisz 6-cyfrowy kod."
+    "invalidFormat": "Wpisz 6-cyfrowy kod.",
+    "invalid": "Ten kod jest nieprawidłowy. Sprawdź go i spróbuj ponownie."
   },
   "password": {
     "tooShort": "Użyj co najmniej 8 znaków.",
@@ -488,5 +489,19 @@
     "noCampaign": "Dla tego kodu nie trwa obecnie żadna promocja.",
     "notEligible": "Tego kodu nie można użyć na Twoim koncie.",
     "noAccount": "Nie znaleźliśmy Twojego konta. Zaloguj się ponownie."
+  },
+  "payout": {
+    "notEnabled": "Wypłaty nie są jeszcze dostępne w Twoim kraju.",
+    "setupIncomplete": "Dokończ konfigurację wypłat, zanim wypłacisz środki.",
+    "frozen": "Wypłaty z Twojego konta są wstrzymane. Skontaktuj się z pomocą techniczną.",
+    "onHold": "Wypłaty są wstrzymane do {{date}}, ponieważ zmieniono dane Twojego konta lub banku.",
+    "tooSoon": "Możesz zlecić jedną wypłatę na 24 godziny. Spróbuj ponownie później.",
+    "belowMinimum": "Najmniejsza wypłata to {{amount}} {{currency}}.",
+    "aboveAvailable": "To więcej, niż możesz teraz wypłacić.",
+    "invalidAmount": "Wpisz prawidłową kwotę.",
+    "notVerified": "Twoje konto przewoźnika musi być zweryfikowane i aktywne, aby wypłacać środki.",
+    "transferFailed": "Nie udało się wysłać wypłaty. Nic nie zostało pobrane z Twojego salda. Spróbuj ponownie.",
+    "tryLater": "Wypłaty nie można teraz wysłać. Spróbuj ponownie później.",
+    "notFound": "Nie znaleziono tej wypłaty."
   }
 }

@@ -349,5 +349,23 @@
       "title": "Empfehlungsprämie",
       "body": "Ihr Freund hat den ersten Umzug abgeschlossen. Sie erhalten {{amount}} {{currency}} Rabatt auf einen Umzug."
     }
+  },
+  "payout": {
+    "requested": {
+      "title": "Auszahlung angefordert",
+      "body": "Ihre Auszahlung von {{amount}} {{currency}} ist auf dem Weg zu Ihrem Bankkonto."
+    },
+    "paid": {
+      "title": "Auszahlung erfolgt",
+      "body": "Ihre Auszahlung von {{amount}} {{currency}} wurde auf Ihr Bankkonto überwiesen."
+    },
+    "failed": {
+      "title": "Auszahlung fehlgeschlagen",
+      "body": "Ihre Auszahlung von {{amount}} {{currency}} konnte nicht abgeschlossen werden. Details finden Sie unter Verdienst."
+    },
+    "hold": {
+      "title": "Auszahlungen pausiert",
+      "body": "Ihre Konto- oder Bankdaten wurden geändert, daher sind Auszahlungen bis {{date}} pausiert. Wenn Sie das nicht waren, wenden Sie sich sofort an den Support."
+    }
   }
 }

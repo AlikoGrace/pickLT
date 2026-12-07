@@ -465,7 +465,8 @@
     "expired": "Bu kodun süresi doldu. Yeni bir kod isteyin.",
     "tooManyAttempts": "Çok fazla deneme. Yeni bir kod isteyin.",
     "notRequested": "Kod istenmedi. Yeni bir kod isteyin.",
-    "invalidFormat": "6 haneli kodu girin."
+    "invalidFormat": "6 haneli kodu girin.",
+    "invalid": "Bu kod doğru değil. Kontrol edip tekrar deneyin."
   },
   "password": {
     "tooShort": "En az 8 karakter kullanın.",
@@ -484,5 +485,19 @@
     "noCampaign": "Bu kod için şu anda bir kampanya yok.",
     "notEligible": "Bu kod hesabınız için kullanılamaz.",
     "noAccount": "Hesabınız bulunamadı. Tekrar giriş yapın."
+  },
+  "payout": {
+    "notEnabled": "Ödemeler ülkenizde henüz kullanılamıyor.",
+    "setupIncomplete": "Para çekmeden önce ödeme kurulumunu tamamlayın.",
+    "frozen": "Hesabınızdaki ödemeler duraklatıldı. Destekle iletişime geçin.",
+    "onHold": "Hesap veya banka bilgileriniz değiştiği için ödemeler {{date}} tarihine kadar duraklatıldı.",
+    "tooSoon": "24 saatte bir ödeme talep edebilirsiniz. Daha sonra tekrar deneyin.",
+    "belowMinimum": "En düşük ödeme tutarı {{amount}} {{currency}}.",
+    "aboveAvailable": "Bu tutar şu anda çekebileceğinizden fazla.",
+    "invalidAmount": "Geçerli bir tutar girin.",
+    "notVerified": "Para çekebilmeniz için nakliyeci hesabınızın doğrulanmış ve etkin olması gerekir.",
+    "transferFailed": "Ödeme gönderilemedi. Bakiyenizden bir şey düşülmedi. Lütfen tekrar deneyin.",
+    "tryLater": "Ödeme şu anda gönderilemiyor. Lütfen daha sonra tekrar deneyin.",
+    "notFound": "Bu ödeme bulunamadı."
   }
 }

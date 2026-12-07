@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Mudanzas completadas"
       },
-      "payout": {
-        "helper": "Los abonos se procesan cada semana"
-      },
-      "payoutAvailable": {
-        "label": "Disponible para abono"
-      },
       "period": {
         "month": {
           "caption": "este mes",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Actualizar"
-      },
-      "requestPayout": {
-        "cta": "Solicitar abono"
       },
       "subtitle": "Sigue tus ingresos y tu rendimiento",
       "title": "Ganancias",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "El mensaje no se envió",
         "body": "No se ha avisado al cliente. Puedes escribirle desde la pantalla del trabajo."
+      }
+    },
+    "payout": {
+      "title": "Transferencias a tu banco",
+      "available": {
+        "label": "Disponible para retirar"
+      },
+      "pending": {
+        "label": "Pendiente hasta el {{date}}",
+        "undated": "Pendiente hasta el próximo lunes"
+      },
+      "held": {
+        "label": "Retenido (mudanzas en disputa)"
+      },
+      "bank": {
+        "label": "Cuenta bancaria",
+        "connected": "Conectada",
+        "change": {
+          "cta": "Cambiar cuenta bancaria",
+          "title": "Cambiar tu cuenta bancaria",
+          "body": "La cuenta bancaria se cambia en Stripe. Por tu seguridad, después las transferencias quedan en pausa durante {{hours}} horas.",
+          "confirm": {
+            "cta": "Confirmar código"
+          },
+          "confirming": {
+            "cta": "Comprobando…"
+          },
+          "ready": "Código confirmado. Abre Stripe para cambiar tu cuenta bancaria.",
+          "open": {
+            "cta": "Abrir Stripe"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Configurar transferencias",
+        "continue": {
+          "cta": "Continuar la configuración"
+        },
+        "opening": {
+          "cta": "Abriendo Stripe…"
+        },
+        "body": "Añade tu cuenta bancaria en Stripe, nuestro socio de pagos, para recibir tus ganancias de mudanzas pagadas con tarjeta. PickLte nunca ve tus datos bancarios.",
+        "pending": {
+          "body": "La configuración de tus transferencias aún no está terminada. Continúa en Stripe para completarla."
+        },
+        "restricted": {
+          "body": "Stripe necesita más información antes de poder pagarte. Continúa la configuración para facilitarla."
+        }
+      },
+      "notEnabled": {
+        "body": "Las transferencias a una cuenta bancaria todavía no están disponibles en tu país. Contacta con soporte para recibir tus ganancias de mudanzas pagadas con tarjeta."
+      },
+      "hold": {
+        "bank": "Se ha cambiado tu cuenta bancaria para las transferencias. Por tu seguridad, las transferencias están en pausa hasta el {{date}}.",
+        "email": "Se ha cambiado tu correo electrónico. Por tu seguridad, las transferencias están en pausa hasta el {{date}}.",
+        "phone": "Se ha cambiado tu número de teléfono. Por tu seguridad, las transferencias están en pausa hasta el {{date}}.",
+        "password": "Se ha cambiado tu contraseña. Por tu seguridad, las transferencias están en pausa hasta el {{date}}.",
+        "admin": "Las transferencias están en pausa hasta el {{date}}. Contacta con soporte si tienes preguntas.",
+        "undated": "Las transferencias están en pausa por tu seguridad. Inténtalo de nuevo más tarde."
+      },
+      "frozen": {
+        "body": "Las transferencias de tu cuenta están en pausa. Contacta con soporte."
+      },
+      "minimum": {
+        "helper": "La transferencia mínima es de {{amount}}."
+      },
+      "helper": "Las ganancias de mudanzas pagadas con tarjeta se liberan cada lunes y se transfieren a tu propia cuenta bancaria a través de Stripe. Primero se descuentan las comisiones de la plataforma que debas. El crédito de tarifas no se transfiere.",
+      "withdraw": {
+        "cta": "Retirar",
+        "title": "Retirar a tu cuenta bancaria",
+        "amount": {
+          "label": "Importe ({{currency}})",
+          "helper": "Mínimo {{min}}. Disponible {{max}}."
+        },
+        "code": {
+          "helper": "Te enviamos un código por correo para confirmar. Una transferencia cada 24 horas."
+        },
+        "confirm": {
+          "cta": "Retirar {{amount}}"
+        },
+        "confirming": {
+          "cta": "Retirando…"
+        },
+        "success": {
+          "title": "Transferencia solicitada",
+          "body": "{{amount}} van de camino a tu cuenta bancaria.",
+          "arrival": "Llegada prevista: {{date}}."
+        },
+        "done": {
+          "cta": "Listo"
+        }
+      },
+      "sendCode": {
+        "cta": "Enviarme un código por correo"
+      },
+      "sending": {
+        "cta": "Enviando…"
+      },
+      "cancel": {
+        "cta": "Cancelar"
+      },
+      "code": {
+        "body": "Hemos enviado un código de 6 dígitos a {{email}}. Es válido durante 10 minutos.",
+        "bodyNoHint": "Hemos enviado un código de 6 dígitos a tu correo electrónico. Es válido durante 10 minutos.",
+        "label": "Código de 6 dígitos",
+        "resend": {
+          "cta": "Enviar un código nuevo",
+          "wait": "Enviar un código nuevo en {{seconds}} s"
+        },
+        "resent": "Se ha enviado un código nuevo."
+      },
+      "history": {
+        "title": "Historial de transferencias",
+        "arrival": "Llega el {{date}}",
+        "retry": {
+          "cta": "Reintentar"
+        },
+        "retrying": {
+          "cta": "Reintentando…"
+        },
+        "bankFailed": {
+          "helper": "Tu banco ha devuelto esta transferencia. Revisa tu cuenta bancaria y vuelve a intentarlo."
+        },
+        "failed": {
+          "helper": "Esta transferencia no se ha enviado. El importe vuelve a estar en tu saldo."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Solicitada"
+        },
+        "transferred": {
+          "label": "En proceso"
+        },
+        "inTransit": {
+          "label": "En camino"
+        },
+        "paid": {
+          "label": "Pagada"
+        },
+        "bankFailed": {
+          "label": "Devuelta por el banco"
+        },
+        "failed": {
+          "label": "Fallida"
+        }
+      },
+      "return": {
+        "complete": "La configuración de las transferencias está completa.",
+        "pending": "Gracias. Stripe todavía está comprobando tus datos. Puede tardar unos minutos.",
+        "expired": "El enlace de configuración ha caducado. Empieza de nuevo para terminar de configurar las transferencias."
+      },
+      "app": {
+        "title": "Configuración de transferencias",
+        "body": "Ya puedes volver a la app PickLte Mover.",
+        "cta": "Volver a la app"
+      },
+      "error": {
+        "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+        "load": "No se han podido cargar tus transferencias."
       }
     }
   },

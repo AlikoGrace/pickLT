@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Abgeschlossene Umzüge"
       },
-      "payout": {
-        "helper": "Auszahlungen werden wöchentlich verarbeitet"
-      },
-      "payoutAvailable": {
-        "label": "Zur Auszahlung verfügbar"
-      },
       "period": {
         "month": {
           "caption": "diesen Monat",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Aktualisieren"
-      },
-      "requestPayout": {
-        "cta": "Auszahlung anfordern"
       },
       "subtitle": "Behalten Sie Einnahmen und Leistung im Blick",
       "title": "Verdienst",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Nachricht nicht gesendet",
         "body": "Der Kunde wurde nicht benachrichtigt. Sie können ihn über den Auftragsbildschirm anschreiben."
+      }
+    },
+    "payout": {
+      "title": "Auszahlungen",
+      "available": {
+        "label": "Zur Auszahlung verfügbar"
+      },
+      "pending": {
+        "label": "Ausstehend bis {{date}}",
+        "undated": "Ausstehend bis nächsten Montag"
+      },
+      "held": {
+        "label": "Zurückgehalten (strittige Umzüge)"
+      },
+      "bank": {
+        "label": "Bankkonto",
+        "connected": "Verbunden",
+        "change": {
+          "cta": "Bankkonto ändern",
+          "title": "Bankkonto ändern",
+          "body": "Ihr Bankkonto ändern Sie bei Stripe. Zu Ihrer Sicherheit sind Auszahlungen danach {{hours}} Stunden lang pausiert.",
+          "confirm": {
+            "cta": "Code bestätigen"
+          },
+          "confirming": {
+            "cta": "Wird geprüft…"
+          },
+          "ready": "Code bestätigt. Öffnen Sie Stripe, um Ihr Bankkonto zu ändern.",
+          "open": {
+            "cta": "Stripe öffnen"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Auszahlungen einrichten",
+        "continue": {
+          "cta": "Einrichtung fortsetzen"
+        },
+        "opening": {
+          "cta": "Stripe wird geöffnet…"
+        },
+        "body": "Hinterlegen Sie Ihr Bankkonto bei Stripe, unserem Zahlungspartner, um Ihren Verdienst aus Kartenzahlungen zu erhalten. PickLte sieht Ihre Bankdaten nie.",
+        "pending": {
+          "body": "Die Einrichtung Ihrer Auszahlungen ist noch nicht abgeschlossen. Setzen Sie sie bei Stripe fort."
+        },
+        "restricted": {
+          "body": "Stripe benötigt weitere Angaben, bevor Auszahlungen möglich sind. Setzen Sie die Einrichtung fort, um sie nachzureichen."
+        }
+      },
+      "notEnabled": {
+        "body": "Auszahlungen auf ein Bankkonto sind in Ihrem Land noch nicht verfügbar. Wenden Sie sich an den Support, um Ihren Verdienst aus Kartenzahlungen zu erhalten."
+      },
+      "hold": {
+        "bank": "Ihr Bankkonto für Auszahlungen wurde geändert. Zu Ihrer Sicherheit sind Auszahlungen bis {{date}} pausiert.",
+        "email": "Ihre E-Mail-Adresse wurde geändert. Zu Ihrer Sicherheit sind Auszahlungen bis {{date}} pausiert.",
+        "phone": "Ihre Telefonnummer wurde geändert. Zu Ihrer Sicherheit sind Auszahlungen bis {{date}} pausiert.",
+        "password": "Ihr Passwort wurde geändert. Zu Ihrer Sicherheit sind Auszahlungen bis {{date}} pausiert.",
+        "admin": "Auszahlungen sind bis {{date}} pausiert. Bei Fragen wenden Sie sich an den Support.",
+        "undated": "Auszahlungen sind zu Ihrer Sicherheit pausiert. Bitte versuchen Sie es später erneut."
+      },
+      "frozen": {
+        "body": "Auszahlungen für Ihr Konto sind pausiert. Wenden Sie sich an den Support."
+      },
+      "minimum": {
+        "helper": "Die kleinste Auszahlung beträgt {{amount}}."
+      },
+      "helper": "Verdienste aus Kartenzahlungen werden jeden Montag freigegeben und über Stripe auf Ihr eigenes Bankkonto ausgezahlt. Offene Plattformgebühren werden zuerst abgezogen. Gebührenguthaben wird nicht ausgezahlt.",
+      "withdraw": {
+        "cta": "Auszahlen",
+        "title": "Auf Ihr Bankkonto auszahlen",
+        "amount": {
+          "label": "Betrag ({{currency}})",
+          "helper": "Mindestens {{min}}. Verfügbar {{max}}."
+        },
+        "code": {
+          "helper": "Zur Bestätigung senden wir Ihnen einen Code per E-Mail. Eine Auszahlung alle 24 Stunden."
+        },
+        "confirm": {
+          "cta": "{{amount}} auszahlen"
+        },
+        "confirming": {
+          "cta": "Wird ausgezahlt…"
+        },
+        "success": {
+          "title": "Auszahlung angefordert",
+          "body": "{{amount}} sind auf dem Weg zu Ihrem Bankkonto.",
+          "arrival": "Voraussichtlich bis {{date}}."
+        },
+        "done": {
+          "cta": "Fertig"
+        }
+      },
+      "sendCode": {
+        "cta": "Code per E-Mail senden"
+      },
+      "sending": {
+        "cta": "Wird gesendet…"
+      },
+      "cancel": {
+        "cta": "Abbrechen"
+      },
+      "code": {
+        "body": "Wir haben einen 6-stelligen Code an {{email}} gesendet. Er ist 10 Minuten gültig.",
+        "bodyNoHint": "Wir haben einen 6-stelligen Code an Ihre E-Mail-Adresse gesendet. Er ist 10 Minuten gültig.",
+        "label": "6-stelliger Code",
+        "resend": {
+          "cta": "Neuen Code senden",
+          "wait": "Neuen Code senden in {{seconds}} s"
+        },
+        "resent": "Ein neuer Code wurde gesendet."
+      },
+      "history": {
+        "title": "Auszahlungsverlauf",
+        "arrival": "Ankunft {{date}}",
+        "retry": {
+          "cta": "Erneut versuchen"
+        },
+        "retrying": {
+          "cta": "Neuer Versuch…"
+        },
+        "bankFailed": {
+          "helper": "Ihre Bank hat diese Auszahlung zurückgewiesen. Prüfen Sie Ihr Bankkonto und versuchen Sie es erneut."
+        },
+        "failed": {
+          "helper": "Diese Auszahlung wurde nicht gesendet. Der Betrag ist wieder in Ihrem Saldo."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Angefordert"
+        },
+        "transferred": {
+          "label": "In Bearbeitung"
+        },
+        "inTransit": {
+          "label": "Unterwegs"
+        },
+        "paid": {
+          "label": "Ausgezahlt"
+        },
+        "bankFailed": {
+          "label": "Von der Bank zurückgewiesen"
+        },
+        "failed": {
+          "label": "Fehlgeschlagen"
+        }
+      },
+      "return": {
+        "complete": "Die Einrichtung der Auszahlungen ist abgeschlossen.",
+        "pending": "Vielen Dank. Stripe prüft Ihre Angaben noch. Das kann einige Minuten dauern.",
+        "expired": "Der Einrichtungslink ist abgelaufen. Starten Sie erneut, um die Auszahlungen fertig einzurichten."
+      },
+      "app": {
+        "title": "Einrichtung der Auszahlungen",
+        "body": "Sie können jetzt zur PickLte Mover App zurückkehren.",
+        "cta": "Zurück zur App"
+      },
+      "error": {
+        "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+        "load": "Ihre Auszahlungen konnten nicht geladen werden."
       }
     }
   },

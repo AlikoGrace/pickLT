@@ -472,12 +472,6 @@
       "movesCompleted": {
         "label": "Ukończone przeprowadzki"
       },
-      "payout": {
-        "helper": "Wypłaty są realizowane co tydzień"
-      },
-      "payoutAvailable": {
-        "label": "Dostępne do wypłaty"
-      },
       "period": {
         "month": {
           "caption": "w tym miesiącu",
@@ -498,9 +492,6 @@
       },
       "refresh": {
         "a11y": "Odśwież"
-      },
-      "requestPayout": {
-        "cta": "Zleć wypłatę"
       },
       "subtitle": "Śledź swoje przychody i wyniki",
       "title": "Zarobki",
@@ -1561,6 +1552,166 @@
       "sendFailed": {
         "title": "Wiadomość nie została wysłana",
         "body": "Klient nie otrzymał powiadomienia. Możesz napisać do niego z ekranu zlecenia."
+      }
+    },
+    "payout": {
+      "title": "Wypłaty",
+      "available": {
+        "label": "Dostępne do wypłaty"
+      },
+      "pending": {
+        "label": "Oczekuje do: {{date}}",
+        "undated": "Oczekuje do najbliższego poniedziałku"
+      },
+      "held": {
+        "label": "Wstrzymane (sporne przeprowadzki)"
+      },
+      "bank": {
+        "label": "Konto bankowe",
+        "connected": "Połączone",
+        "change": {
+          "cta": "Zmień konto bankowe",
+          "title": "Zmiana konta bankowego",
+          "body": "Konto bankowe zmienisz w Stripe. Dla Twojego bezpieczeństwa wypłaty są potem wstrzymane na {{hours}} godz.",
+          "confirm": {
+            "cta": "Potwierdź kod"
+          },
+          "confirming": {
+            "cta": "Sprawdzanie…"
+          },
+          "ready": "Kod potwierdzony. Otwórz Stripe, aby zmienić konto bankowe.",
+          "open": {
+            "cta": "Otwórz Stripe"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Skonfiguruj wypłaty",
+        "continue": {
+          "cta": "Kontynuuj konfigurację"
+        },
+        "opening": {
+          "cta": "Otwieranie Stripe…"
+        },
+        "body": "Dodaj swoje konto bankowe w Stripe, u naszego partnera płatniczego, aby otrzymywać zarobki z przeprowadzek opłaconych kartą. PickLte nigdy nie widzi Twoich danych bankowych.",
+        "pending": {
+          "body": "Konfiguracja wypłat nie jest jeszcze zakończona. Dokończ ją w Stripe."
+        },
+        "restricted": {
+          "body": "Stripe potrzebuje dodatkowych informacji, zanim będzie mógł wypłacić Ci pieniądze. Kontynuuj konfigurację, aby je podać."
+        }
+      },
+      "notEnabled": {
+        "body": "Wypłaty na konto bankowe nie są jeszcze dostępne w Twoim kraju. Skontaktuj się z pomocą techniczną, aby otrzymać zarobki z przeprowadzek opłaconych kartą."
+      },
+      "hold": {
+        "bank": "Konto bankowe do wypłat zostało zmienione. Dla Twojego bezpieczeństwa wypłaty są wstrzymane do {{date}}.",
+        "email": "Twój adres e-mail został zmieniony. Dla Twojego bezpieczeństwa wypłaty są wstrzymane do {{date}}.",
+        "phone": "Twój numer telefonu został zmieniony. Dla Twojego bezpieczeństwa wypłaty są wstrzymane do {{date}}.",
+        "password": "Twoje hasło zostało zmienione. Dla Twojego bezpieczeństwa wypłaty są wstrzymane do {{date}}.",
+        "admin": "Wypłaty są wstrzymane do {{date}}. W razie pytań skontaktuj się z pomocą techniczną.",
+        "undated": "Wypłaty są wstrzymane dla Twojego bezpieczeństwa. Spróbuj ponownie później."
+      },
+      "frozen": {
+        "body": "Wypłaty na Twoim koncie są wstrzymane. Skontaktuj się z pomocą techniczną."
+      },
+      "minimum": {
+        "helper": "Najmniejsza wypłata to {{amount}}."
+      },
+      "helper": "Zarobki z przeprowadzek opłaconych kartą są zwalniane w każdy poniedziałek i wypłacane przez Stripe na Twoje własne konto bankowe. Najpierw odliczane są należne opłaty platformy. Kredyt na opłaty nie jest wypłacany.",
+      "withdraw": {
+        "cta": "Wypłać",
+        "title": "Wypłata na konto bankowe",
+        "amount": {
+          "label": "Kwota ({{currency}})",
+          "helper": "Minimum {{min}}. Dostępne {{max}}."
+        },
+        "code": {
+          "helper": "Aby potwierdzić, wyślemy Ci kod e-mailem. Jedna wypłata na 24 godziny."
+        },
+        "confirm": {
+          "cta": "Wypłać {{amount}}"
+        },
+        "confirming": {
+          "cta": "Trwa wypłata…"
+        },
+        "success": {
+          "title": "Zlecono wypłatę",
+          "body": "Kwota {{amount}} jest w drodze na Twoje konto bankowe.",
+          "arrival": "Przewidywany termin: {{date}}."
+        },
+        "done": {
+          "cta": "Gotowe"
+        }
+      },
+      "sendCode": {
+        "cta": "Wyślij mi kod e-mailem"
+      },
+      "sending": {
+        "cta": "Wysyłanie…"
+      },
+      "cancel": {
+        "cta": "Anuluj"
+      },
+      "code": {
+        "body": "Wysłaliśmy 6-cyfrowy kod na adres {{email}}. Jest ważny przez 10 minut.",
+        "bodyNoHint": "Wysłaliśmy 6-cyfrowy kod na Twój adres e-mail. Jest ważny przez 10 minut.",
+        "label": "Kod 6-cyfrowy",
+        "resend": {
+          "cta": "Wyślij nowy kod",
+          "wait": "Wyślij nowy kod za {{seconds}} s"
+        },
+        "resent": "Wysłano nowy kod."
+      },
+      "history": {
+        "title": "Historia wypłat",
+        "arrival": "Dotrze {{date}}",
+        "retry": {
+          "cta": "Ponów"
+        },
+        "retrying": {
+          "cta": "Ponawianie…"
+        },
+        "bankFailed": {
+          "helper": "Twój bank odrzucił tę wypłatę. Sprawdź konto bankowe i spróbuj ponownie."
+        },
+        "failed": {
+          "helper": "Ta wypłata nie została wysłana. Kwota wróciła do Twojego salda."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Zlecona"
+        },
+        "transferred": {
+          "label": "W realizacji"
+        },
+        "inTransit": {
+          "label": "W drodze"
+        },
+        "paid": {
+          "label": "Wypłacona"
+        },
+        "bankFailed": {
+          "label": "Odrzucona przez bank"
+        },
+        "failed": {
+          "label": "Nieudana"
+        }
+      },
+      "return": {
+        "complete": "Konfiguracja wypłat została zakończona.",
+        "pending": "Dziękujemy. Stripe nadal sprawdza Twoje dane. Może to potrwać kilka minut.",
+        "expired": "Link do konfiguracji wygasł. Zacznij ponownie, aby dokończyć konfigurację wypłat."
+      },
+      "app": {
+        "title": "Konfiguracja wypłat",
+        "body": "Możesz teraz wrócić do aplikacji PickLte Mover.",
+        "cta": "Wróć do aplikacji"
+      },
+      "error": {
+        "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+        "load": "Nie udało się wczytać Twoich wypłat."
       }
     }
   },

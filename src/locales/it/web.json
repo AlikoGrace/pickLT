@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Traslochi completati"
       },
-      "payout": {
-        "helper": "Gli accrediti vengono elaborati ogni settimana"
-      },
-      "payoutAvailable": {
-        "label": "Disponibile per l’accredito"
-      },
       "period": {
         "month": {
           "caption": "questo mese",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Aggiorna"
-      },
-      "requestPayout": {
-        "cta": "Richiedi accredito"
       },
       "subtitle": "Segui i tuoi incassi e i tuoi risultati",
       "title": "Guadagni",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Messaggio non inviato",
         "body": "Il cliente non è stato avvisato. Puoi scrivergli dalla schermata del lavoro."
+      }
+    },
+    "payout": {
+      "title": "Accrediti",
+      "available": {
+        "label": "Disponibile per il prelievo"
+      },
+      "pending": {
+        "label": "In attesa fino a {{date}}",
+        "undated": "In attesa fino a lunedì prossimo"
+      },
+      "held": {
+        "label": "Trattenuto (traslochi contestati)"
+      },
+      "bank": {
+        "label": "Conto bancario",
+        "connected": "Collegato",
+        "change": {
+          "cta": "Cambia conto bancario",
+          "title": "Cambia il tuo conto bancario",
+          "body": "Il conto bancario si cambia su Stripe. Per la tua sicurezza, dopo la modifica gli accrediti restano in pausa per {{hours}} ore.",
+          "confirm": {
+            "cta": "Conferma codice"
+          },
+          "confirming": {
+            "cta": "Verifica in corso…"
+          },
+          "ready": "Codice confermato. Apri Stripe per cambiare il tuo conto bancario.",
+          "open": {
+            "cta": "Apri Stripe"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Configura gli accrediti",
+        "continue": {
+          "cta": "Continua la configurazione"
+        },
+        "opening": {
+          "cta": "Apertura di Stripe…"
+        },
+        "body": "Aggiungi il tuo conto bancario su Stripe, il nostro partner per i pagamenti, per ricevere i guadagni dei traslochi pagati con carta. PickLte non vede mai i tuoi dati bancari.",
+        "pending": {
+          "body": "La configurazione degli accrediti non è ancora terminata. Continua su Stripe per completarla."
+        },
+        "restricted": {
+          "body": "Stripe ha bisogno di altre informazioni prima di poterti pagare. Continua la configurazione per fornirle."
+        }
+      },
+      "notEnabled": {
+        "body": "Gli accrediti su conto bancario non sono ancora disponibili nel tuo paese. Contatta l’assistenza per ricevere i guadagni dei traslochi pagati con carta."
+      },
+      "hold": {
+        "bank": "Il conto bancario per gli accrediti è stato modificato. Per la tua sicurezza, gli accrediti sono in pausa fino a {{date}}.",
+        "email": "Il tuo indirizzo email è stato modificato. Per la tua sicurezza, gli accrediti sono in pausa fino a {{date}}.",
+        "phone": "Il tuo numero di telefono è stato modificato. Per la tua sicurezza, gli accrediti sono in pausa fino a {{date}}.",
+        "password": "La tua password è stata modificata. Per la tua sicurezza, gli accrediti sono in pausa fino a {{date}}.",
+        "admin": "Gli accrediti sono in pausa fino a {{date}}. Contatta l’assistenza se hai domande.",
+        "undated": "Gli accrediti sono in pausa per la tua sicurezza. Riprova più tardi."
+      },
+      "frozen": {
+        "body": "Gli accrediti del tuo account sono in pausa. Contatta l’assistenza."
+      },
+      "minimum": {
+        "helper": "L’accredito minimo è di {{amount}}."
+      },
+      "helper": "I guadagni dei traslochi pagati con carta vengono sbloccati ogni lunedì e accreditati sul tuo conto bancario tramite Stripe. Le commissioni della piattaforma che devi vengono detratte per prime. Il credito commissioni non viene accreditato.",
+      "withdraw": {
+        "cta": "Preleva",
+        "title": "Preleva sul tuo conto bancario",
+        "amount": {
+          "label": "Importo ({{currency}})",
+          "helper": "Minimo {{min}}. Disponibile {{max}}."
+        },
+        "code": {
+          "helper": "Ti inviamo un codice via email per confermare. Un accredito ogni 24 ore."
+        },
+        "confirm": {
+          "cta": "Preleva {{amount}}"
+        },
+        "confirming": {
+          "cta": "Prelievo in corso…"
+        },
+        "success": {
+          "title": "Accredito richiesto",
+          "body": "{{amount}} sono in arrivo sul tuo conto bancario.",
+          "arrival": "Arrivo previsto entro il {{date}}."
+        },
+        "done": {
+          "cta": "Fatto"
+        }
+      },
+      "sendCode": {
+        "cta": "Inviami un codice via email"
+      },
+      "sending": {
+        "cta": "Invio in corso…"
+      },
+      "cancel": {
+        "cta": "Annulla"
+      },
+      "code": {
+        "body": "Abbiamo inviato un codice di 6 cifre a {{email}}. È valido per 10 minuti.",
+        "bodyNoHint": "Abbiamo inviato un codice di 6 cifre al tuo indirizzo email. È valido per 10 minuti.",
+        "label": "Codice di 6 cifre",
+        "resend": {
+          "cta": "Invia un nuovo codice",
+          "wait": "Invia un nuovo codice tra {{seconds}} s"
+        },
+        "resent": "È stato inviato un nuovo codice."
+      },
+      "history": {
+        "title": "Cronologia degli accrediti",
+        "arrival": "Arrivo il {{date}}",
+        "retry": {
+          "cta": "Riprova"
+        },
+        "retrying": {
+          "cta": "Nuovo tentativo…"
+        },
+        "bankFailed": {
+          "helper": "La tua banca ha respinto questo accredito. Controlla il tuo conto bancario e riprova."
+        },
+        "failed": {
+          "helper": "Questo accredito non è stato inviato. L’importo è di nuovo nel tuo saldo."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Richiesto"
+        },
+        "transferred": {
+          "label": "In elaborazione"
+        },
+        "inTransit": {
+          "label": "In arrivo"
+        },
+        "paid": {
+          "label": "Accreditato"
+        },
+        "bankFailed": {
+          "label": "Respinto dalla banca"
+        },
+        "failed": {
+          "label": "Non riuscito"
+        }
+      },
+      "return": {
+        "complete": "La configurazione degli accrediti è completa.",
+        "pending": "Grazie. Stripe sta ancora verificando i tuoi dati. Possono volerci alcuni minuti.",
+        "expired": "Il link di configurazione è scaduto. Ricomincia per completare la configurazione degli accrediti."
+      },
+      "app": {
+        "title": "Configurazione degli accrediti",
+        "body": "Ora puoi tornare all’app PickLte Mover.",
+        "cta": "Torna all’app"
+      },
+      "error": {
+        "generic": "Qualcosa è andato storto. Riprova.",
+        "load": "Impossibile caricare i tuoi accrediti."
       }
     }
   },

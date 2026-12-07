@@ -465,7 +465,8 @@
     "expired": "This code has expired. Ask for a new one.",
     "tooManyAttempts": "Too many attempts. Ask for a new code.",
     "notRequested": "No code was requested. Ask for a new one.",
-    "invalidFormat": "Enter the 6-digit code."
+    "invalidFormat": "Enter the 6-digit code.",
+    "invalid": "That code is not right. Check it and try again."
   },
   "password": {
     "tooShort": "Use at least 8 characters.",
@@ -484,5 +485,19 @@
     "noCampaign": "No promotion is running for this code right now.",
     "notEligible": "This code cannot be used for your account.",
     "noAccount": "We could not find your account. Sign in again."
+  },
+  "payout": {
+    "notEnabled": "Payouts are not available in your country yet.",
+    "setupIncomplete": "Finish setting up payouts before you withdraw.",
+    "frozen": "Payouts on your account are paused. Contact support.",
+    "onHold": "Payouts are paused until {{date}} because your account or bank details changed.",
+    "tooSoon": "You can request one payout every 24 hours. Try again later.",
+    "belowMinimum": "The smallest payout is {{amount}} {{currency}}.",
+    "aboveAvailable": "This is more than you can withdraw right now.",
+    "invalidAmount": "Enter a valid amount.",
+    "notVerified": "Your mover account must be verified and active before you can withdraw.",
+    "transferFailed": "The payout could not be sent. Nothing was taken from your balance. Please try again.",
+    "tryLater": "The payout cannot be sent right now. Please try again later.",
+    "notFound": "This payout was not found."
   }
 }

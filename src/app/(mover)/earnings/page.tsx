@@ -13,6 +13,7 @@ import {
 import { formatDateWith, formatMoney, formatPercent } from '@/lib/format'
 import { payoutRatesFrom } from '@/lib/moverPayout'
 import FeeBalanceCard from '@/components/mover/FeeBalanceCard'
+import PayoutCard from '@/components/mover/PayoutCard'
 
 type TimePeriod = 'today' | 'week' | 'month' | 'year'
 
@@ -163,6 +164,11 @@ const EarningsPage = () => {
         </div>
       </div>
 
+      {/* Payouts to the mover's bank through Stripe (plan payouts/0.master.md §8) */}
+      <Suspense fallback={null}>
+        <PayoutCard />
+      </Suspense>
+
       {/* Platform balance — fees owed on cash moves (plan fees/0.master.md §6) */}
       <Suspense fallback={null}>
         <FeeBalanceCard />
@@ -297,26 +303,6 @@ const EarningsPage = () => {
           ))
           )}
         </div>
-      </div>
-
-      {/* Payout Section */}
-      <div className="mt-8 bg-neutral-100 dark:bg-neutral-800 rounded-2xl p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div className="min-w-0">
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              {t('web:mover.earnings.payoutAvailable.label')}
-            </p>
-            <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-              {formatMoney(Number(total), { currency })}
-            </p>
-          </div>
-          <button className="px-4 py-2 max-sm:min-h-10 bg-primary-600 text-white rounded-full text-sm font-medium hover:bg-primary-700 transition-colors">
-            {t('web:mover.earnings.requestPayout.cta')}
-          </button>
-        </div>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">
-          {t('web:mover.earnings.payout.helper')}
-        </p>
       </div>
     </div>
   )

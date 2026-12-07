@@ -296,6 +296,11 @@ export type NotificationType =
   // Referrals (plans referrals/3, 4)
   | 'referral_joined'
   | 'referral_rewarded'
+  // Mover payouts (plan payouts/0, §12); written by the `payouts` function.
+  | 'payout_requested'
+  | 'payout_paid'
+  | 'payout_failed'
+  | 'payout_hold'
   // In-app calls: a ring nobody answered (`calls` function, plan calls/0.master.md D6).
   | 'call_missed'
   | 'system'

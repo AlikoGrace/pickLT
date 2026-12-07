@@ -466,12 +466,6 @@
       "movesCompleted": {
         "label": "Déménagements terminés"
       },
-      "payout": {
-        "helper": "Les versements sont traités chaque semaine"
-      },
-      "payoutAvailable": {
-        "label": "Disponible pour versement"
-      },
       "period": {
         "month": {
           "caption": "ce mois-ci",
@@ -492,9 +486,6 @@
       },
       "refresh": {
         "a11y": "Actualiser"
-      },
-      "requestPayout": {
-        "cta": "Demander un versement"
       },
       "subtitle": "Suivez vos revenus et vos performances",
       "title": "Revenus",
@@ -1545,6 +1536,166 @@
       "sendFailed": {
         "title": "Message non envoyé",
         "body": "Le client n'a pas été prévenu. Vous pouvez lui écrire depuis l'écran de la mission."
+      }
+    },
+    "payout": {
+      "title": "Versements",
+      "available": {
+        "label": "Disponible au retrait"
+      },
+      "pending": {
+        "label": "En attente jusqu’au {{date}}",
+        "undated": "En attente jusqu’à lundi prochain"
+      },
+      "held": {
+        "label": "Retenu (déménagements en litige)"
+      },
+      "bank": {
+        "label": "Compte bancaire",
+        "connected": "Connecté",
+        "change": {
+          "cta": "Changer de compte bancaire",
+          "title": "Changer de compte bancaire",
+          "body": "Le compte bancaire se modifie chez Stripe. Pour votre sécurité, les versements sont ensuite suspendus pendant {{hours}} heures.",
+          "confirm": {
+            "cta": "Confirmer le code"
+          },
+          "confirming": {
+            "cta": "Vérification…"
+          },
+          "ready": "Code confirmé. Ouvrez Stripe pour changer de compte bancaire.",
+          "open": {
+            "cta": "Ouvrir Stripe"
+          }
+        }
+      },
+      "setup": {
+        "cta": "Configurer les versements",
+        "continue": {
+          "cta": "Poursuivre la configuration"
+        },
+        "opening": {
+          "cta": "Ouverture de Stripe…"
+        },
+        "body": "Ajoutez votre compte bancaire chez Stripe, notre partenaire de paiement, pour recevoir vos revenus des déménagements payés par carte. PickLte ne voit jamais vos coordonnées bancaires.",
+        "pending": {
+          "body": "La configuration de vos versements n’est pas terminée. Poursuivez-la chez Stripe."
+        },
+        "restricted": {
+          "body": "Stripe a besoin d’informations supplémentaires avant de pouvoir vous payer. Poursuivez la configuration pour les fournir."
+        }
+      },
+      "notEnabled": {
+        "body": "Les versements sur un compte bancaire ne sont pas encore disponibles dans votre pays. Contactez le support pour recevoir vos revenus des déménagements payés par carte."
+      },
+      "hold": {
+        "bank": "Votre compte bancaire de versement a été modifié. Pour votre sécurité, les versements sont suspendus jusqu’au {{date}}.",
+        "email": "Votre adresse e-mail a été modifiée. Pour votre sécurité, les versements sont suspendus jusqu’au {{date}}.",
+        "phone": "Votre numéro de téléphone a été modifié. Pour votre sécurité, les versements sont suspendus jusqu’au {{date}}.",
+        "password": "Votre mot de passe a été modifié. Pour votre sécurité, les versements sont suspendus jusqu’au {{date}}.",
+        "admin": "Les versements sont suspendus jusqu’au {{date}}. Contactez le support pour toute question.",
+        "undated": "Les versements sont suspendus pour votre sécurité. Veuillez réessayer plus tard."
+      },
+      "frozen": {
+        "body": "Les versements de votre compte sont suspendus. Contactez le support."
+      },
+      "minimum": {
+        "helper": "Le versement minimum est de {{amount}}."
+      },
+      "helper": "Les revenus des déménagements payés par carte sont libérés chaque lundi et versés sur votre propre compte bancaire via Stripe. Les frais de plateforme que vous devez sont déduits en premier. Le crédit de frais n’est pas versé.",
+      "withdraw": {
+        "cta": "Retirer",
+        "title": "Retirer vers votre compte bancaire",
+        "amount": {
+          "label": "Montant ({{currency}})",
+          "helper": "Minimum {{min}}. Disponible {{max}}."
+        },
+        "code": {
+          "helper": "Nous vous envoyons un code par e-mail pour confirmer. Un versement toutes les 24 heures."
+        },
+        "confirm": {
+          "cta": "Retirer {{amount}}"
+        },
+        "confirming": {
+          "cta": "Retrait en cours…"
+        },
+        "success": {
+          "title": "Versement demandé",
+          "body": "{{amount}} sont en route vers votre compte bancaire.",
+          "arrival": "Arrivée prévue le {{date}}."
+        },
+        "done": {
+          "cta": "Terminé"
+        }
+      },
+      "sendCode": {
+        "cta": "Recevoir un code par e-mail"
+      },
+      "sending": {
+        "cta": "Envoi…"
+      },
+      "cancel": {
+        "cta": "Annuler"
+      },
+      "code": {
+        "body": "Nous avons envoyé un code à 6 chiffres à {{email}}. Il est valable 10 minutes.",
+        "bodyNoHint": "Nous avons envoyé un code à 6 chiffres à votre adresse e-mail. Il est valable 10 minutes.",
+        "label": "Code à 6 chiffres",
+        "resend": {
+          "cta": "Envoyer un nouveau code",
+          "wait": "Envoyer un nouveau code dans {{seconds}} s"
+        },
+        "resent": "Un nouveau code a été envoyé."
+      },
+      "history": {
+        "title": "Historique des versements",
+        "arrival": "Arrivée le {{date}}",
+        "retry": {
+          "cta": "Réessayer"
+        },
+        "retrying": {
+          "cta": "Nouvel essai…"
+        },
+        "bankFailed": {
+          "helper": "Votre banque a renvoyé ce versement. Vérifiez votre compte bancaire, puis réessayez."
+        },
+        "failed": {
+          "helper": "Ce versement n’a pas été envoyé. Le montant est de nouveau dans votre solde."
+        }
+      },
+      "status": {
+        "requested": {
+          "label": "Demandé"
+        },
+        "transferred": {
+          "label": "En cours de traitement"
+        },
+        "inTransit": {
+          "label": "En route"
+        },
+        "paid": {
+          "label": "Versé"
+        },
+        "bankFailed": {
+          "label": "Renvoyé par la banque"
+        },
+        "failed": {
+          "label": "Échoué"
+        }
+      },
+      "return": {
+        "complete": "La configuration des versements est terminée.",
+        "pending": "Merci. Stripe vérifie encore vos informations. Cela peut prendre quelques minutes.",
+        "expired": "Le lien de configuration a expiré. Recommencez pour terminer la configuration des versements."
+      },
+      "app": {
+        "title": "Configuration des versements",
+        "body": "Vous pouvez maintenant revenir à l’application PickLte Mover.",
+        "cta": "Revenir à l’application"
+      },
+      "error": {
+        "generic": "Une erreur est survenue. Veuillez réessayer.",
+        "load": "Impossible de charger vos versements."
       }
     }
   },

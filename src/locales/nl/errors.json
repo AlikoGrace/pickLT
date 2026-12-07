@@ -465,7 +465,8 @@
     "expired": "Deze code is verlopen. Vraag een nieuwe aan.",
     "tooManyAttempts": "Te veel pogingen. Vraag een nieuwe code aan.",
     "notRequested": "Er is geen code aangevraagd. Vraag een nieuwe aan.",
-    "invalidFormat": "Voer de code van 6 cijfers in."
+    "invalidFormat": "Voer de code van 6 cijfers in.",
+    "invalid": "Die code klopt niet. Controleer hem en probeer het opnieuw."
   },
   "password": {
     "tooShort": "Gebruik minstens 8 tekens.",
@@ -484,5 +485,19 @@
     "noCampaign": "Voor deze code loopt nu geen actie.",
     "notEligible": "Deze code kan niet voor je account worden gebruikt.",
     "noAccount": "We konden je account niet vinden. Meld je opnieuw aan."
+  },
+  "payout": {
+    "notEnabled": "Uitbetalingen zijn in jouw land nog niet beschikbaar.",
+    "setupIncomplete": "Rond het instellen van uitbetalingen af voordat je geld opneemt.",
+    "frozen": "Uitbetalingen voor je account zijn gepauzeerd. Neem contact op met support.",
+    "onHold": "Uitbetalingen zijn gepauzeerd tot {{date}} omdat je account- of bankgegevens zijn gewijzigd.",
+    "tooSoon": "Je kunt elke 24 uur één uitbetaling aanvragen. Probeer het later opnieuw.",
+    "belowMinimum": "De kleinste uitbetaling is {{amount}} {{currency}}.",
+    "aboveAvailable": "Dit is meer dan je nu kunt opnemen.",
+    "invalidAmount": "Voer een geldig bedrag in.",
+    "notVerified": "Je verhuizersaccount moet geverifieerd en actief zijn voordat je geld kunt opnemen.",
+    "transferFailed": "De uitbetaling kon niet worden verstuurd. Er is niets van je saldo afgeschreven. Probeer het opnieuw.",
+    "tryLater": "De uitbetaling kan nu niet worden verstuurd. Probeer het later opnieuw.",
+    "notFound": "Deze uitbetaling is niet gevonden."
   }
 }
