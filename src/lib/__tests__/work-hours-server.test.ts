@@ -116,6 +116,26 @@ const SCENARIOS: { name: string; seed: Record<string, AnyDoc[]>; opts: AnyDoc }[
     opts: {},
   },
   {
+    // No estimate: 6 h allowance, so a stage last written 7 h ago stopped counting 1 h ago (plan legal/9.1).
+    name: 'a stale move closes the segment at its cut-off',
+    seed: {
+      profiles: [{ $id: 'p1', userId: 'u1', isOnline: true, workDate: '2026-12-01', workSecondsToday: 0, workOpenSince: iso(NOW - 8 * H) }],
+      moves: [{ $id: 'm1', handle: 'MV-1', moverProfileId: 'p1', status: 'loading', $updatedAt: iso(NOW - 7 * H) }],
+    },
+    opts: {},
+  },
+  {
+    name: 'a stale move beside a live one keeps counting',
+    seed: {
+      profiles: [{ $id: 'p1', userId: 'u1', isOnline: true, workDate: '2026-12-01', workSecondsToday: 0, workOpenSince: iso(NOW - 8 * H) }],
+      moves: [
+        { $id: 'm1', handle: 'MV-1', moverProfileId: 'p1', status: 'loading', $updatedAt: iso(NOW - 7 * H) },
+        { $id: 'm2', handle: 'MV-2', moverProfileId: 'p1', status: 'in_transit', $updatedAt: iso(NOW - H) },
+      ],
+    },
+    opts: {},
+  },
+  {
     name: 'crosses the limit',
     seed: { profiles: [{ $id: 'p1', userId: 'u1', isOnline: true, workDate: '2026-12-01', workSecondsToday: 7 * 3600, workOpenSince: iso(NOW - H) }], moves: [] },
     opts: {},
@@ -134,6 +154,15 @@ describe('touchWorkDay (web) writes what the function writes', () => {
     expect(a).toEqual(b)
     expect(web.writes).toEqual(js.writes)
     expect(web.store).toEqual(js.store)
+  })
+
+  it('a stale move is reported and its time stops at the cut-off', async () => {
+    const seed = SCENARIOS.find((c) => c.name === 'a stale move closes the segment at its cut-off')!.seed
+    const r = await touchWorkDay(fakeDb(seed).databases, 'p1', { nowMs: NOW, config: WORK_HOURS_DEFAULT_CONFIG })
+    if (!r.ok) throw new Error('touch failed')
+    expect(r.staleMoves).toEqual([{ $id: 'm1', handle: 'MV-1', status: 'loading', cutoffAt: iso(NOW - H) }])
+    expect(r.today.openSince).toBeNull()
+    expect(r.today.workedSeconds).toBe(7 * 3600)
   })
 
   it('touchWorkDayForMove excludes a move that ended, not one still live', async () => {

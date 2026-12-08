@@ -20,8 +20,10 @@ import { TRACKED_STATUSES, isOnJob } from './mover-position'
 import {
   CONFIG_KEY_WORK_HOURS,
   WORK_HOURS_DEFAULT_CONFIG,
-  accrue,
+  accrueUntil,
+  isMoveStageStale,
   isWorking,
+  moveStageCutoffMs,
   parseWorkHoursConfig,
   standingFromSnapshot,
   stateFromSnapshot,
@@ -97,9 +99,25 @@ export interface TouchOptions {
   config?: WorkHoursConfig
 }
 
+/** A live move past its stage allowance (plan legal/9.1): it no longer counts as work. */
+export interface StaleMove {
+  $id: string
+  handle: string | null
+  status: string
+  cutoffAt: string
+}
+
 export type TouchResult =
   | { ok: false; reason: 'misconfigured' | 'error' }
-  | { ok: true; changed: boolean; standing: WorkStanding; today: WorkDayState; todayRow: AnyDoc | null; config: WorkHoursConfig }
+  | {
+      ok: true
+      changed: boolean
+      standing: WorkStanding
+      today: WorkDayState
+      todayRow: AnyDoc | null
+      config: WorkHoursConfig
+      staleMoves: StaleMove[]
+    }
 
 /**
  * Brings one driver's working time up to now and writes what changed (the
@@ -121,15 +139,29 @@ export async function touchWorkDay(databases: WorkHoursDb, moverProfileId: strin
     const state = stateFromSnapshot(profile, nowMs, tz)
 
     // Always looked up: being online says nothing about working any more.
+    // A move left in one stage past its allowance stops counting at its
+    // cut-off (plan legal/9.1); it is reported back as `staleMoves`.
     const live = await databases.listDocuments(db, APPWRITE.COLLECTIONS.MOVES, [
       Query.equal('moverProfileId', moverProfileId),
       Query.equal('status', [...WORK_ACTIVE_STATUSES]),
       Query.limit(10),
     ])
-    const onJob = live.documents.some((m) => m.$id !== opts.excludeMoveId)
+    let onJob = false
+    let closeAtMs: number | null = null
+    const staleMoves: StaleMove[] = []
+    for (const m of live.documents) {
+      if (m.$id === opts.excludeMoveId) continue
+      if (isMoveStageStale(m, nowMs)) {
+        const cutoff = moveStageCutoffMs(m) as number
+        staleMoves.push({ $id: m.$id, handle: m.handle || null, status: m.status, cutoffAt: new Date(cutoff).toISOString() })
+        closeAtMs = closeAtMs == null ? cutoff : Math.max(closeAtMs, cutoff)
+      } else {
+        onJob = true
+      }
+    }
     const working = isWorking({ onJob })
     const config = opts.config ?? (await loadWorkHoursConfig(databases))
-    const result = accrue(state, working, nowMs, tz)
+    const result = accrueUntil(state, working, nowMs, closeAtMs, tz)
     const today = result.days[result.days.length - 1]
     const extraStatus: string = profile.workDate === today.serviceDate && profile.workExtraStatus ? profile.workExtraStatus : 'none'
     const standing = standingFromSnapshot(
@@ -174,7 +206,7 @@ export async function touchWorkDay(databases: WorkHoursDb, moverProfileId: strin
       }
       await databases.updateDocument(db, profiles, moverProfileId, workSnapshotPatch(today, standing, extraStatus))
     }
-    return { ok: true, changed: result.changed || limitFlipped, standing, today, todayRow, config }
+    return { ok: true, changed: result.changed || limitFlipped, standing, today, todayRow, config, staleMoves }
   } catch (err) {
     console.error(`[work-hours] touch for ${moverProfileId} failed:`, err)
     return { ok: false, reason: 'error' }
