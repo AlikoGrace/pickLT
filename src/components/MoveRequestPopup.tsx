@@ -217,69 +217,18 @@ const InfoRow = ({ label, value, icon: Icon }: { label: string; value: React.Rea
   </div>
 )
 
-// ─── Alarm sound using inline WAV (reliable across all browsers) ─────────
-// Generates a short, urgent two-tone siren WAV and plays it via <audio>.
-// Much more reliable than Web Audio API oscillators for autoplay.
-
-let _alarmDataUrl: string | null = null
-
-/** Generate a ~2 s urgent two-tone siren as a WAV data-URL */
-function getAlarmDataUrl(): string {
-  if (_alarmDataUrl) return _alarmDataUrl
-
-  const sampleRate = 44100
-  const duration = 2.0
-  const samples = Math.floor(sampleRate * duration)
-  const buffer = new ArrayBuffer(44 + samples * 2)
-  const dv = new DataView(buffer)
-
-  // ── WAV header ──
-  const ws = (o: number, s: string) => {
-    for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i))
-  }
-  ws(0, 'RIFF')
-  dv.setUint32(4, 36 + samples * 2, true)
-  ws(8, 'WAVE')
-  ws(12, 'fmt ')
-  dv.setUint32(16, 16, true) // chunk size
-  dv.setUint16(20, 1, true) // PCM
-  dv.setUint16(22, 1, true) // mono
-  dv.setUint32(24, sampleRate, true)
-  dv.setUint32(28, sampleRate * 2, true) // byte rate
-  dv.setUint16(32, 2, true) // block align
-  dv.setUint16(34, 16, true) // bits per sample
-  ws(36, 'data')
-  dv.setUint32(40, samples * 2, true)
-
-  // ── Audio data: urgent two-tone siren (880 Hz ↔ 1320 Hz) ──
-  for (let i = 0; i < samples; i++) {
-    const t = i / sampleRate
-    // Alternate between 1320 Hz and 880 Hz every 0.15 s
-    const freq = t % 0.3 < 0.15 ? 1320 : 880
-    // Fade in/out envelope
-    const env = Math.min(1, Math.min(t * 15, (duration - t) * 15))
-    // Fundamental + harmonic for richer tone
-    const s1 = Math.sin(2 * Math.PI * freq * t) * 0.55
-    const s2 = Math.sin(2 * Math.PI * freq * 2 * t) * 0.15
-    // Slight pulse modulation for urgency
-    const pulse = 0.85 + 0.15 * Math.sin(2 * Math.PI * 8 * t)
-    const sample = (s1 + s2) * env * pulse
-    dv.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, sample * 32767)), true)
-  }
-
-  // Convert to base64 data URL
-  const bytes = new Uint8Array(buffer)
-  let binary = ''
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i])
-  _alarmDataUrl = 'data:audio/wav;base64,' + btoa(binary)
-  return _alarmDataUrl
-}
+// ─── Alarm sound ─────────────────────────────────────────
+// A soft marimba double ring ("Marimba Notification" by Qvantor, Freesound
+// 879785, CC0), the same file the mover app plays (plan mover/t7). Replaces a
+// synthesized 880/1320 Hz siren that startled movers. Source and edit notes:
+// pickltmover/assets/sounds/README.md.
+const REQUEST_ALERT_SRC = '/sounds/request-alert.mp3'
 
 let _alarmAudio: HTMLAudioElement | null = null
 
 function getAlarmAudio(): HTMLAudioElement {
   if (!_alarmAudio) {
-    _alarmAudio = new Audio(getAlarmDataUrl())
+    _alarmAudio = new Audio(REQUEST_ALERT_SRC)
     _alarmAudio.loop = true
     _alarmAudio.volume = 1.0
   }
@@ -291,9 +240,17 @@ function getAlarmAudio(): HTMLAudioElement {
 if (typeof window !== 'undefined') {
   const warmUp = () => {
     const audio = getAlarmAudio()
-    // Play + immediately pause to "unlock" the element
-    audio.play().then(() => audio.pause()).catch(() => {})
-    audio.currentTime = 0
+    // Play + immediately pause to "unlock" the element. Muted, so the
+    // recording's first note never leaks out on the mover's first click.
+    audio.muted = true
+    audio
+      .play()
+      .then(() => audio.pause())
+      .catch(() => {})
+      .finally(() => {
+        audio.currentTime = 0
+        audio.muted = false
+      })
     window.removeEventListener('click', warmUp)
     window.removeEventListener('touchstart', warmUp)
     window.removeEventListener('keydown', warmUp)
@@ -307,6 +264,7 @@ function createAlarmSound(): { play: () => void; stop: () => void } {
   return {
     play: () => {
       const audio = getAlarmAudio()
+      audio.muted = false
       audio.currentTime = 0
       audio.play().catch(() => {})
     },
